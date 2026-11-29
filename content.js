@@ -148,7 +148,7 @@ const sections = [
 
   en: [
     {
-      text: "It began for ordinary reasons. I wanted to train again, to regain what I knew of Aiki Jūjutsu. I got out the old books. Things began coming back to me, and before long I found myself contemplating how I wanted to train, how I needed to train. Where could I train like that? I had not expected to consider organizing a school."
+      text: "It began for ordinary reasons. I wanted to train again, to regain what I knew of Aiki Budo. I got out the old books. Things began coming back to me, and before long I found myself contemplating how I wanted to train, how I needed to train. Where could I train like that? I had not expected to consider organizing a new school."
     },
     {
       text: "There was a question I had never had much reason to settle before. If I was going to establish a practice, what exactly was the lineage I was receiving?"
