@@ -169,7 +169,7 @@ const sections = [
       text: "“Charleston, South Carolina. Ah, lineage,” I said. “Do you know Aikidō? I’m thinking about where to train.”"
     },
     {
-      text: "“The Holy City, yes. I’ve seen it, and its silver bridge called Grace… Well, a lot of people say it all begins with Shinra Saburō Minamoto no Yoshimitsu.”"
+      text: "“The Holy City? I’ve been years ago, with its narrow silver bridge named Grace… Well, a lot of people say it all began with Shinra Saburō Minamoto no Yoshimitsu.”"
     },
     {
       text: "“What? I know the name,” I said. “Not much more than that.”"
