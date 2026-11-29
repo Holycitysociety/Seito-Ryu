@@ -564,14 +564,19 @@ const sections = [
    TAKEMUSU AIKI
    ========================================================= */
 
+
+/* =========================================================
+   TAKEMUSU AIKI
+   ========================================================= */
+
 {
-  jpTitle: "武産合気と合気実験場",
-  enTitle: "Takemusu Aiki and the Aiki Jikkenjō",
+  jpTitle: "武産合気と合気産び実験場",
+  enTitle: "Takemusu Aiki and the Aiki Musubi Jikkenjō",
 
   jp: `
 　この物語こそ、君の問いへの正しい答えであり、君がどう応じるべきかを定める。
 　だが、もし君の目的が本当に武産合気なら、稽古はいつまでも、問いが発せられる前からすべての答えが分かっている世界に留まることはできない。
-　源氏には、そのような不確実性を作り出す必要はなかった。戦が十分以上に与えていた。彼らの戦場は試験だった。現実で、容赦がなく、絶対的だった。……それを合気実験場と呼ぼう。
+　源氏には、そのような不確実性を作り出す必要はなかった。戦が十分以上に与えていた。彼らの戦場は試験だった。現実で、容赦がなく、絶対的だった。……それを合気産び実験場と呼ぼう。
 　武産合気を主題とする新しい流派を興すべきだ。
 　だから、君の夢の流派にとっての問いは、合気がもう一度、技を生み出すことのできる条件を作れるかどうかだ……。
 　そういえば、大先生はこのことをかなりよくご存じだった。そして、ホーリー・シティの流派からそれが生まれてくることを、きっと喜ばれるだろう。
@@ -586,7 +591,7 @@ const sections = [
     },
     {
       class: "sequence",
-      text: "The Minamoto did not need to create such uncertainty. War gave them more than enough. Their battlefield was a test: real, unforgiving, and absolute. Let’s call it… the 合気実験場, Aiki Jikkenjō."
+      text: "The Minamoto did not need to create such uncertainty. War gave them more than enough. Their battlefield was a test: real, unforgiving, and absolute. Let’s call it… the 合気産び実験場, Aiki Musubi Jikkenjō."
     },
     {
       class: "closing",
@@ -600,6 +605,7 @@ const sections = [
     }
   ]
 },
+
 
 
 /* =========================================================
