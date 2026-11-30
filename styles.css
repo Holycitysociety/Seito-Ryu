@@ -30,15 +30,8 @@
   --en-size: 18px;
   --en-leading: 1.46;
 
-  /*
-   * 25% taller Japanese columns retained.
-   */
   --jp-field-height: min(75svh, 800px);
 
-  /*
-   * Dedicated Japanese text gutters.
-   * Mobile gets generous outer and inner spacing.
-   */
   --jp-gutter-left: 18px;
   --jp-gutter-right: 12px;
 
@@ -60,6 +53,15 @@
   --hero-romaji-size: clamp(12px, 3.3vw, 17px);
   --hero-romaji-line: 1.15;
   --hero-romaji-track: 0.075em;
+
+  /*
+   * Aiki Musubi no Bu — hero tagline
+   */
+  --hero-tagline-gap: 24px;
+  --hero-tagline-jp: clamp(21px, 5.6vw, 29px);
+  --hero-tagline-rom: clamp(13px, 3.5vw, 17px);
+  --hero-tagline-en: clamp(13px, 3.6vw, 17px);
+  --hero-tagline-max: 32ch;
 
   --hero-mark-gap-top: 20px;
   --hero-mark-gap-bottom: 24px;
@@ -364,6 +366,67 @@ main {
   white-space: nowrap;
 }
 
+/* ---------------------------------------
+   Hero — Aiki Musubi no Bu
+--------------------------------------- */
+
+.hero-tagline {
+  display: grid;
+  justify-items: center;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  margin-top: var(--hero-tagline-gap);
+
+  color: var(--ink);
+  text-align: center;
+}
+
+.hero-tagline span {
+  display: block;
+  max-width: 100%;
+}
+
+.hero-tagline .tagline-jp {
+  font-family: var(--brush);
+  font-size: var(--hero-tagline-jp);
+  font-weight: 400;
+
+  line-height: 1.15;
+  letter-spacing: .045em;
+
+  white-space: nowrap;
+}
+
+.hero-tagline .tagline-rom {
+  margin-top: 5px;
+
+  font-size: var(--hero-tagline-rom);
+  font-weight: 400;
+
+  line-height: 1.2;
+  letter-spacing: .065em;
+}
+
+.hero-tagline .tagline-en {
+  width: 100%;
+  max-width: var(--hero-tagline-max);
+
+  margin-top: 7px;
+
+  font-size: var(--hero-tagline-en);
+  font-style: italic;
+  font-weight: 400;
+
+  line-height: 1.35;
+  letter-spacing: .015em;
+
+  text-align: center;
+  text-wrap: balance;
+}
+
 .hero-mark {
   margin:
     var(--hero-mark-gap-top)
@@ -488,9 +551,6 @@ main {
  * The padding is INSIDE the left grid cell.
  * The page itself is measured only after
  * that padding has been applied.
- *
- * This prevents Japanese text from touching
- * the left edge of the mobile viewport.
  */
 
 .jp-block {
@@ -520,10 +580,7 @@ main {
 /*
  * Japanese text panels.
  *
- * The width is always the available content
- * width of .jp-block, not the viewport width.
- *
- * JavaScript now checks the actual rendered
+ * JavaScript checks the actual rendered
  * glyph positions before splitting.
  */
 
@@ -560,10 +617,6 @@ main {
   overflow-wrap: anywhere;
   word-break: normal;
 
-  /*
-   * Safety boundary only.
-   * Text is split before reaching this edge.
-   */
   overflow: hidden;
 }
 
@@ -862,6 +915,22 @@ body.aiki-imprint-revealed .aiki-seal {
     --hero-romaji-line: 1.12;
     --hero-romaji-track: .14em;
 
+    /*
+     * Desktop tagline proportions.
+     */
+    --hero-tagline-gap: 32px;
+
+    --hero-tagline-jp:
+      clamp(30px, 3.2vw, 48px);
+
+    --hero-tagline-rom:
+      clamp(18px, 1.65vw, 25px);
+
+    --hero-tagline-en:
+      clamp(18px, 1.55vw, 24px);
+
+    --hero-tagline-max: 65ch;
+
     --hero-mark-gap-top: 28px;
     --hero-mark-gap-bottom: 36px;
     --hero-mark-size: 36px;
@@ -911,6 +980,14 @@ body.aiki-imprint-revealed .aiki-seal {
 
   .menu span {
     width: 22px;
+  }
+
+  .hero-tagline .tagline-rom {
+    margin-top: 7px;
+  }
+
+  .hero-tagline .tagline-en {
+    margin-top: 9px;
   }
 
   .section {
