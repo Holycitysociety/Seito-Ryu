@@ -11,8 +11,8 @@
   <meta name="robots" content="notranslate">
   <meta http-equiv="Content-Language" content="en, ja">
 
-  <title>Seitō-ryū Aiki Budō</title>
-  <meta name="description" content="Seitō-ryū Aiki Budō">
+  <title>Seito-ryū Aiki Budō</title>
+  <meta name="description" content="Seito-ryū Aiki Budō">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,11 +33,11 @@
       <img
         class="mon"
         src="/assets/seito-mon.png"
-        alt="Seitō-ryū mon"
+        alt="Seito-ryū mon"
       >
       <div class="brand-stack">
         <span class="jp" lang="ja">聖都流合気武道</span>
-        <span class="romaji">SEITŌ-RYŪ AIKI BUDŌ</span>
+        <span class="romaji">SEITO-RYŪ AIKI BUDŌ</span>
       </div>
     </a>
 
@@ -58,7 +58,7 @@
         <img
           class="hero-mon"
           src="/assets/seito-mon.png"
-          alt="Seitō-ryū mon"
+          alt="Seito-ryū mon"
         >
 
         <div class="hero-wordmark">
@@ -66,8 +66,22 @@
             <h1 data-title-jp lang="ja">聖都流合気武道</h1>
             <div class="hero-rule" aria-hidden="true"></div>
             <div class="romaji" data-title-romaji>
-              SEITŌ-RYŪ AIKI BUDŌ
+              SEITO-RYŪ AIKI BUDŌ
             </div>
+          </div>
+
+          <div class="hero-tagline">
+            <span class="tagline-jp" lang="ja">
+              合気産びの武
+            </span>
+
+            <span class="tagline-rom">
+              Aiki Musubi no Bu
+            </span>
+
+            <span class="tagline-en" lang="en">
+              A Spontaneous Martial Expression of Generative Aiki
+            </span>
           </div>
 
           <div class="hero-mark">
@@ -100,7 +114,7 @@
         aria-hidden="true"
       >
       <div class="jp" lang="ja">聖都流合気武道</div>
-      <div class="romaji">SEITŌ-RYŪ AIKI BUDŌ</div>
+      <div class="romaji">SEITO-RYŪ AIKI BUDŌ</div>
       <div class="meta">
         創流期 — Sōryū-ki — Formative Period
       </div>
@@ -316,17 +330,8 @@
     /*
      * Vertical Japanese pagination.
      *
-     * IMPORTANT:
-     *
-     * The previous version relied on scrollWidth.
-     * On some mobile browsers, that can fail to detect
-     * columns extending beyond the LEFT boundary.
-     *
-     * This version measures the actual rendered glyph
-     * rectangles using DOM Range.getClientRects().
-     *
-     * Text is accepted only when every measured rectangle
-     * fits inside the probe's boundaries.
+     * Measures actual rendered glyph rectangles
+     * using DOM Range.getClientRects().
      */
 
     function createJapanesePage(text) {
@@ -352,7 +357,6 @@
       /*
        * Visible overflow is required for accurate
        * measurement of out-of-bounds text.
-       * Visibility:hidden still allows layout.
        */
       probe.style.overflow = "visible";
       probe.style.visibility = "hidden";
@@ -375,10 +379,6 @@
       const panel = probe.getBoundingClientRect();
       const rectangles = range.getClientRects();
 
-      /*
-       * Small safety margin for font rendering,
-       * subpixel rounding and Safari.
-       */
       const tolerance = 2;
 
       for (const rect of rectangles) {
@@ -460,10 +460,6 @@
         while (remaining.length && safety < 1000) {
           safety++;
 
-          /*
-           * Strip whitespace only at the start
-           * of a continuation block.
-           */
           while (
             remaining.length &&
             /^\s$/.test(remaining[0])
