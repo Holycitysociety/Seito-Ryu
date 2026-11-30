@@ -41,6 +41,8 @@
   --hero-mon-w: min(78vw, 410px);
   --hero-wordmark-lift: -54px;
 
+  --hero-nudge-y: -14px;
+
   --hero-title-size: clamp(30px, 8vw, 44px);
   --hero-title-line: 1.08;
   --hero-title-track: 0.015em;
@@ -55,13 +57,14 @@
   --hero-romaji-track: 0.075em;
 
   /*
-   * Aiki Musubi no Bu — hero tagline
+   * Aiki Musubi no Bu — hero tagline.
+   * English remains on one line.
    */
   --hero-tagline-gap: 24px;
   --hero-tagline-jp: clamp(21px, 5.6vw, 29px);
   --hero-tagline-rom: clamp(13px, 3.5vw, 17px);
-  --hero-tagline-en: clamp(13px, 3.6vw, 17px);
-  --hero-tagline-max: 32ch;
+  --hero-tagline-en: clamp(10px, 3.4vw, 17px);
+  --hero-tagline-max: 100%;
 
   --hero-mark-gap-top: 20px;
   --hero-mark-gap-bottom: 24px;
@@ -298,6 +301,8 @@ main {
   display: grid;
   justify-items: center;
   align-content: start;
+
+  transform: translateY(var(--hero-nudge-y));
 }
 
 .hero-mon {
@@ -309,7 +314,12 @@ main {
   display: grid;
   justify-items: center;
 
-  width: max-content;
+  /*
+   * Allow the tagline to use the full available
+   * width independently of the main title.
+   */
+  width: 100%;
+  min-width: 0;
   max-width: 100%;
 
   margin-top: var(--hero-wordmark-lift);
@@ -411,7 +421,7 @@ main {
 }
 
 .hero-tagline .tagline-en {
-  width: 100%;
+  width: max-content;
   max-width: var(--hero-tagline-max);
 
   margin-top: 7px;
@@ -424,7 +434,13 @@ main {
   letter-spacing: .015em;
 
   text-align: center;
-  text-wrap: balance;
+
+  /*
+   * Preserve the complete English tagline
+   * as one uninterrupted line.
+   */
+  white-space: nowrap;
+  text-wrap: nowrap;
 }
 
 .hero-mark {
@@ -898,6 +914,8 @@ body.aiki-imprint-revealed .aiki-seal {
     --hero-mon-w: min(45vw, 525.6px);
     --hero-wordmark-lift: -108px;
 
+    --hero-nudge-y: 0px;
+
     --hero-title-size:
       clamp(54.4px, 4.8vw, 89.6px);
 
@@ -929,7 +947,7 @@ body.aiki-imprint-revealed .aiki-seal {
     --hero-tagline-en:
       clamp(18px, 1.55vw, 24px);
 
-    --hero-tagline-max: 65ch;
+    --hero-tagline-max: 100%;
 
     --hero-mark-gap-top: 28px;
     --hero-mark-gap-bottom: 36px;
@@ -1006,6 +1024,7 @@ body.aiki-imprint-revealed .aiki-seal {
 
   .section-mark img {
     width: 30px;
+    height: auto;
   }
 
   .section-title .kicker {
