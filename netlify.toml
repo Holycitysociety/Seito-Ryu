@@ -1,0 +1,22 @@
+
+[build]
+  base = "."
+  publish = "dist"
+
+  command = """
+    set -e
+    npm install --prefix app --include=dev
+    rm -rf dist
+    mkdir -p dist
+    cp index.html styles.css content.js dist/
+    cp -R assets dist/
+    for file in Budokai.html Seito.html Suenaka.html; do
+      if [ -f "$file" ]; then
+        cp "$file" dist/
+      fi
+    done
+    npm run build --prefix app
+  """
+
+[build.environment]
+  NODE_VERSION = "22"
