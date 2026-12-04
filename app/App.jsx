@@ -6,14 +6,15 @@ import React, {
 } from "react";
 
 import { createRoot } from "react-dom/client";
-
 import { createThirdwebClient } from "thirdweb";
 
 import {
   ThirdwebProvider,
   ConnectButton,
+  AutoConnect,
   useActiveAccount,
   useActiveWallet,
+  useConnectModal,
   useIsAutoConnecting
 } from "thirdweb/react";
 
@@ -21,11 +22,7 @@ import { inAppWallet } from "thirdweb/wallets";
 
 /* =====================================================
    SEITO-RYŪ
-   聖都流
-
-   KI MUSUBI
-   THIRDWEB AUTHENTICATION GATE
-   KI PATRON WALLET
+   PUBLIC DISCOVERY · AUTHENTICATION · PARTICIPATION
 ===================================================== */
 
 const CLIENT_ID =
@@ -40,19 +37,14 @@ const client = CLIENT_ID
 const wallets = [
   inAppWallet({
     auth: {
-      options: [
-        "email",
-        "google",
-        "passkey"
-      ]
+      options: ["email", "google", "passkey"]
     }
   })
 ];
 
 const APP_METADATA = {
   name: "Seito-ryū",
-  description:
-    "Ki Musubi · Ki Patron Wallet",
+  description: "Ki Musubi · Ki Patron Wallet",
   url: window.location.origin,
   logoUrl:
     window.location.origin +
@@ -60,8 +52,7 @@ const APP_METADATA = {
 };
 
 /* =====================================================
-   LOCKED VISUAL CONFIGURATION
-   RADIAL PLASMA 20
+   LOCKED RADIAL PLASMA 20
 ===================================================== */
 
 const TAU = Math.PI * 2;
@@ -82,8 +73,7 @@ const STAGES = [
   {
     jp: "気結び",
     en: "KI MUSUBI",
-    meaning:
-      "Energy entering relationship."
+    meaning: "Energy entering relationship."
   },
   {
     jp: "合気産び",
@@ -96,6 +86,48 @@ const STAGES = [
     en: "COLLECTIVE AIKI MUSUBI",
     meaning:
       "Many energies. One purpose. Greater fruit."
+  }
+];
+
+/* =====================================================
+   PUBLIC OFFERINGS
+===================================================== */
+
+const OFFERINGS = [
+  {
+    id: "budokai",
+    jp: "武道会",
+    en: "Holy City Budō Society",
+    desc:
+      "Training · Instructors · Founding membership"
+  },
+  {
+    id: "patrons",
+    jp: "後援",
+    en: "Ki Patron Society",
+    desc:
+      "Support the founding of a living tradition"
+  },
+  {
+    id: "kimusubi",
+    jp: "気結び",
+    en: "Ki Musubi",
+    desc:
+      "Relationships · Projects · Participation"
+  },
+  {
+    id: "library",
+    jp: "伝書",
+    en: "Library",
+    desc:
+      "Educational content · Illustrated technical folios"
+  },
+  {
+    id: "account",
+    jp: "気両",
+    en: "Ki Patron Wallet",
+    desc:
+      "KIRYŌ · Contributions · Entitlements"
   }
 ];
 
@@ -207,10 +239,7 @@ function EnergyField({ stage = 2 }) {
       );
 
       c.fillStyle = g;
-
-      c.fillRect(
-        x-r,y-r,r*2,r*2
-      );
+      c.fillRect(x-r,y-r,r*2,r*2);
     }
 
     function line(
@@ -335,10 +364,6 @@ function EnergyField({ stage = 2 }) {
         p.x,p.y,r*0.2,ice,0.4
       );
 
-      // The kanji is the energy center.
-      // No physical glass spheres.
-      // No radial filaments.
-
       c.globalCompositeOperation =
         "source-over";
 
@@ -377,12 +402,8 @@ function EnergyField({ stage = 2 }) {
       const angle = t*0.58;
 
       const join = clamp(blend);
-
-      const harmony =
-        clamp(blend-1);
-
-      const collective =
-        clamp(blend-2);
+      const harmony = clamp(blend-1);
+      const collective = clamp(blend-2);
 
       c.globalCompositeOperation =
         "source-over";
@@ -404,7 +425,7 @@ function EnergyField({ stage = 2 }) {
       c.globalCompositeOperation =
         "lighter";
 
-      // Cosmic depth. No arrows.
+      // Cosmic background. No arrows.
 
       for (const s of stars) {
         const u =
@@ -524,7 +545,7 @@ function EnergyField({ stage = 2 }) {
         };
       }
 
-      // Outer-circumference ghost trails.
+      // Outer circumference ghost trails.
 
       for (let i=0;i<2;i++) {
         const color =
@@ -575,7 +596,6 @@ function EnergyField({ stage = 2 }) {
       }
 
       // Collective formation.
-      // 240 illustrative participants.
 
       if (collective>0.002) {
         const Q = R*2.02;
@@ -701,7 +721,7 @@ function EnergyField({ stage = 2 }) {
           0.95*harmony
         );
 
-        // Three-dimensional golden nucleus.
+        // Golden generative nucleus.
 
         c.globalCompositeOperation =
           "source-over";
@@ -717,21 +737,10 @@ function EnergyField({ stage = 2 }) {
             X,Y,cr
           );
 
-        core.addColorStop(
-          0,"#fffdec"
-        );
-
-        core.addColorStop(
-          0.25,"#fff0a4"
-        );
-
-        core.addColorStop(
-          0.62,"#ffc83e"
-        );
-
-        core.addColorStop(
-          1,"#e9a31a"
-        );
+        core.addColorStop(0,"#fffdec");
+        core.addColorStop(0.25,"#fff0a4");
+        core.addColorStop(0.62,"#ffc83e");
+        core.addColorStop(1,"#e9a31a");
 
         c.save();
 
@@ -747,7 +756,6 @@ function EnergyField({ stage = 2 }) {
         c.restore();
 
         // Independent golden fruit.
-        // No connecting lines.
 
         c.globalCompositeOperation =
           "lighter";
@@ -781,8 +789,7 @@ function EnergyField({ stage = 2 }) {
           glow(
             x,y,
             4+p.r*2,
-            gold,
-            f*0.24
+            gold,f*0.24
           );
 
           dot(
@@ -793,7 +800,6 @@ function EnergyField({ stage = 2 }) {
         }
 
         // Heaven and Earth.
-        // No Jin marker.
 
         c.globalCompositeOperation =
           "source-over";
@@ -863,7 +869,9 @@ function EnergyField({ stage = 2 }) {
 
         draw();
 
-      } else if (blend!==target.current) {
+      } else if (
+        blend!==target.current
+      ) {
         blend = target.current;
         draw();
       }
@@ -899,7 +907,55 @@ function EnergyField({ stage = 2 }) {
 }
 
 /* =====================================================
-   KI PATRON WORDMARK
+   ICONS
+===================================================== */
+
+function LockIcon() {
+  return (
+    <svg
+      width="15"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      aria-hidden="true"
+    >
+      <rect
+        x="5"
+        y="10"
+        width="14"
+        height="11"
+        rx="2"
+      />
+
+      <path
+        d="M8 10V6a4 4 0 0 1 8 0v4"
+      />
+
+      <path d="M12 14v3"/>
+    </svg>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg
+      width="9"
+      height="16"
+      viewBox="0 0 9 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden="true"
+    >
+      <path d="M1 1l6 7-6 7"/>
+    </svg>
+  );
+}
+
+/* =====================================================
+   KI PATRON BRANDING
 ===================================================== */
 
 function PatronTitle({ society=false }) {
@@ -926,85 +982,19 @@ function PatronTitle({ society=false }) {
 }
 
 /* =====================================================
-   THIRDWEB CONNECTION CONTROL
-
-   This component remains mounted during the transition
-   from the public sign-on gate to the application.
-===================================================== */
-
-function WalletConnect({ authenticated=false }) {
-  if (!client) {
-    return (
-      <div
-        className="configuration-error"
-        role="alert"
-      >
-        <strong>SIGN IN UNAVAILABLE</strong>
-
-        <p>
-          Thirdweb Client ID is not configured.
-        </p>
-
-        <code>
-          VITE_THIRDWEB_CLIENT_ID
-        </code>
-
-        <small>
-          Configure the deployment environment
-          and rebuild the application.
-        </small>
-      </div>
-    );
-  }
-
-  return (
-    <div className={
-      authenticated
-        ? "connect connected-control"
-        : "connect signon-control"
-    }>
-      <ConnectButton
-        client={client}
-        wallets={wallets}
-        appMetadata={APP_METADATA}
-        showAllWallets={false}
-        autoConnect={{ timeout:15000 }}
-        theme="dark"
-
-        connectButton={{
-          label:"SIGN IN",
-          style:{
-            width:"100%",
-            minHeight:"52px",
-            background:"#15294e",
-            color:"#ffe3a0",
-            border:"1px solid #a68d55",
-            borderRadius:"6px",
-            fontWeight:"500",
-            letterSpacing:".16em"
-          }
-        }}
-
-        connectModal={{
-          title:"Seito-ryū",
-          size:"compact"
-        }}
-      />
-    </div>
-  );
-}
-
-/* =====================================================
    HEADER
+
+   Sign-in always visible to signed-out visitors.
 ===================================================== */
 
-function Header({ authenticated=false }) {
+function Header({
+  authenticated,
+  onSignIn,
+  busy
+}) {
   return (
     <header className="header">
-      <a
-        href={authenticated ? "#" : "/"}
-        className="brand"
-      >
+      <a href="#" className="brand">
         <img
           src="/assets/seito-mon.png"
           alt="Seito-ryū crest"
@@ -1021,15 +1011,29 @@ function Header({ authenticated=false }) {
         </div>
       </a>
 
-      <nav>
-        <a href="/Seito.html">
+      <nav className="header-nav">
+        <a
+          href="/Seito.html"
+          className="engi-link"
+        >
           縁起 · ENGI
         </a>
 
-        {authenticated && (
-          <a href="#account">
+        {authenticated ? (
+          <a
+            href="#account"
+            className="header-signin"
+          >
             WALLET
           </a>
+        ) : (
+          <button
+            className="header-signin"
+            onClick={onSignIn}
+            disabled={busy}
+          >
+            SIGN IN
+          </button>
         )}
       </nav>
     </header>
@@ -1037,7 +1041,12 @@ function Header({ authenticated=false }) {
 }
 
 /* =====================================================
-   AIKI MUSUBI EXPERIENCE
+   AIKI MUSUBI
+
+   Removed:
+   Light / Heat / Power section
+   Separate Divine Love section
+   Interpretive disclaimer
 ===================================================== */
 
 function Musubi() {
@@ -1092,123 +1101,159 @@ function Musubi() {
           </button>
         ))}
       </div>
-
-      {stage>=2 && (
-        <div className="principles">
-          <div>
-            <strong>光</strong>
-            <small>Light</small>
-          </div>
-
-          <div>
-            <strong>熱</strong>
-            <small>Heat</small>
-          </div>
-
-          <div>
-            <strong>力</strong>
-            <small>Power</small>
-          </div>
-        </div>
-      )}
-
-      <div className="divine">
-        <div className="jp gold">
-          愛
-        </div>
-
-        <p>Divine Love</p>
-
-        <small>
-          The generative basis
-        </small>
-      </div>
-
-      <p className="fine">
-        An interpretive model of Seito-ryū
-        metaphysics and participation.
-        Not a projection of financial returns.
-      </p>
     </section>
   );
 }
 
 /* =====================================================
-   PUBLIC SIGN-ON GATE
+   OFFERINGS MENU
 
-   No authenticated navigation.
-   No account dashboard.
-   No membership or patronage interfaces.
+   Public discovery.
+   Actual sign-on required for entry.
 ===================================================== */
 
-function SignOnGate() {
+function OfferingsMenu({
+  authenticated,
+  onEnter,
+  busy
+}) {
   return (
-    <div className="signon-gate">
-      <Musubi/>
+    <section className="offerings">
 
-      <section className="gate-description">
-        <div className="jp gold">
-          気結び
-        </div>
-
-        <h2>Enter Ki Musubi</h2>
-
-        <p>
-          Sign in to establish your individual
-          account and Ki Patron Wallet.
-        </p>
-
-        <p>
-          Your account connects you to the
-          Seito-ryū community, educational
-          services and patronage.
-        </p>
-
-        <a
-          href="#signin-control"
-          className="secondary-button"
-          onClick={event=>{
-            event.preventDefault();
-
-            document
-              .getElementById("signin-control")
-              ?.scrollIntoView({
-                behavior:"smooth",
-                block:"center"
-              });
-          }}
+      {OFFERINGS.map(item=>(
+        <button
+          className="offering-row"
+          key={item.id}
+          disabled={busy}
+          onClick={()=>onEnter(item.id)}
         >
-          Return to Sign In
-        </a>
-      </section>
-    </div>
+          <span className="offering-jp">
+            {item.jp}
+          </span>
+
+          <span className="offering-copy">
+            <strong>{item.en}</strong>
+
+            <small>{item.desc}</small>
+          </span>
+
+          <span className="offering-icons">
+            {!authenticated && (
+              <LockIcon/>
+            )}
+
+            <Chevron/>
+          </span>
+        </button>
+      ))}
+    </section>
   );
 }
 
 /* =====================================================
-   AUTHENTICATED APPLICATION DASHBOARD
+   PUBLIC LANDING PAGE
+
+   Animation → Offerings → Authentication
 ===================================================== */
 
-function Dashboard({ account }) {
+function PublicHome({
+  onEnter,
+  onSignIn,
+  busy,
+  reconnecting,
+  error
+}) {
   return (
-    <section className="dashboard">
-      <div className="identity">
-        <div className="jp gold">
-          気結び
+    <>
+      <Musubi/>
+
+      <OfferingsMenu
+        authenticated={false}
+        onEnter={onEnter}
+        busy={busy}
+      />
+
+      <div className="join-area">
+        <button
+          className="join-button"
+          onClick={onSignIn}
+          disabled={busy}
+        >
+          {busy
+            ? "CONNECTING…"
+            : "JOIN · SIGN IN"}
+        </button>
+
+        <div className="auth-methods">
+          EMAIL · GOOGLE · PASSKEY
         </div>
 
-        <h1>KI MUSUBI</h1>
+        {reconnecting && (
+          <p className="fine" role="status">
+            Restoring your account…
+          </p>
+        )}
 
-        <p className="motto">
-          Energy entering relationship.
-        </p>
+        {error && (
+          <p className="auth-error" role="alert">
+            {error}
+          </p>
+        )}
+
+        {!client && (
+          <p className="auth-error" role="alert">
+            Sign-in requires Thirdweb configuration.
+          </p>
+        )}
       </div>
+    </>
+  );
+}
 
-      <EnergyField stage={2}/>
+/* =====================================================
+   AUTHENTICATED ACCOUNT CONTROL
+===================================================== */
+
+function ConnectedControl({ account }) {
+  return (
+    <section className="connected-bar">
+      <a
+        className="account-indicator"
+        href="#account"
+      >
+        <span className="status-dot"/>
+
+        <span>
+          KI PATRON WALLET
+        </span>
+      </a>
+
+      {client && (
+        <ConnectButton
+          client={client}
+          wallets={wallets}
+          appMetadata={APP_METADATA}
+          showAllWallets={false}
+          autoConnect={false}
+          theme="dark"
+        />
+      )}
+    </section>
+  );
+}
+
+/* =====================================================
+   AUTHENTICATED DASHBOARD
+===================================================== */
+
+function Dashboard({ account,onEnter }) {
+  return (
+    <>
+      <Musubi/>
 
       <a
-        href="#account"
         className="wallet-summary"
+        href="#account"
       >
         <div className="jp gold">
           気後援ウォレット
@@ -1227,15 +1272,13 @@ function Dashboard({ account }) {
 
         <div className="summary-divider"/>
 
-        <div className="summary-balance">
+        <div className="balance-row">
           <div>
             <small>ECONOMIC ACCOUNT</small>
 
-            <div className="jp gold">
-              気両
-            </div>
-
-            <strong>KIRYŌ</strong>
+            <h2 className="gold">
+              気両 · KIRYŌ
+            </h2>
           </div>
 
           <div className="balance">
@@ -1248,72 +1291,40 @@ function Dashboard({ account }) {
         </small>
       </a>
 
-      <section className="portal-grid">
-        <a
-          href="#budokai"
-          className="portal"
-        >
-          <span>
-            聖都合気武道会
-          </span>
+      <OfferingsMenu
+        authenticated={true}
+        onEnter={onEnter}
+        busy={false}
+      />
+    </>
+  );
+}
 
-          <strong>
-            SEITO AIKI BUDŌKAI
-          </strong>
+/* =====================================================
+   ACCOUNT MENU ROW
+===================================================== */
 
-          <small>
-            Train · Cultivate
-          </small>
-        </a>
+function AccountRow({
+  jp,
+  en,
+  desc,
+  href
+}) {
+  return (
+    <a className="account-row" href={href}>
+      <span className="row-jp">
+        {jp}
+      </span>
 
-        <a
-          href="#patrons"
-          className="portal"
-        >
-          <span>
-            気後援会
-          </span>
+      <span className="account-copy">
+        <strong>{en}</strong>
+        <small>{desc}</small>
+      </span>
 
-          <PatronTitle society/>
-
-          <small>
-            Support · Participate
-          </small>
-        </a>
-
-        <a
-          href="#kimusubi"
-          className="portal"
-        >
-          <span>
-            気結び
-          </span>
-
-          <strong>
-            KI MUSUBI
-          </strong>
-
-          <small>
-            Connect · Generate
-          </small>
-        </a>
-
-        <a
-          href="#account"
-          className="portal"
-        >
-          <span className="gold">
-            気両
-          </span>
-
-          <strong>KIRYŌ</strong>
-
-          <small>
-            Economic account
-          </small>
-        </a>
-      </section>
-    </section>
+      <span className="account-chevron">
+        <Chevron/>
+      </span>
+    </a>
   );
 }
 
@@ -1350,10 +1361,64 @@ function Account({ account }) {
         <PatronTitle/>
       </div>
 
-      <EnergyField stage={1}/>
+      <div className="panel gold-panel">
+        <small className="section-label">
+          ECONOMIC ACCOUNT
+        </small>
 
-      <div className="panel">
-        <small>
+        <h2 className="gold">
+          気両 · KIRYŌ
+        </h2>
+
+        <div className="balance">
+          —
+        </div>
+
+        <div className="balance-row">
+          <span>USDC balance</span>
+          <span>—</span>
+        </div>
+      </div>
+
+      <section className="account-menu">
+        <AccountRow
+          jp="気結び"
+          en="Ki Musubi"
+          desc="Relationships and participation"
+          href="#kimusubi"
+        />
+
+        <AccountRow
+          jp="後援"
+          en="Patronage"
+          desc="Supported projects and commitments"
+          href="#patrons"
+        />
+
+        <AccountRow
+          jp="門人会"
+          en="Membership"
+          desc="Enrollment and institutional status"
+          href="#membership"
+        />
+
+        <AccountRow
+          jp="伝書"
+          en="Library"
+          desc="Authorized educational content"
+          href="#library"
+        />
+
+        <AccountRow
+          jp="記録"
+          en="History"
+          desc="Payments, receipts and entitlements"
+          href="#history"
+        />
+      </section>
+
+      <div className="panel wallet-details">
+        <small className="section-label">
           KI PATRON IDENTITY
         </small>
 
@@ -1367,53 +1432,17 @@ function Account({ account }) {
         </p>
 
         <button
-          className="secondary-button copy-button"
+          className="secondary-button full-width"
           onClick={copyAddress}
         >
           Copy wallet address
         </button>
 
         {copyStatus && (
-          <p
-            className="fine"
-            role="status"
-          >
+          <p className="fine" role="status">
             {copyStatus}
           </p>
         )}
-      </div>
-
-      <div className="panel gold-panel">
-        <div className="jp gold">
-          気両
-        </div>
-
-        <h2>KIRYŌ</h2>
-
-        <div className="balance">
-          —
-        </div>
-
-        <p>Economic account</p>
-
-        <hr/>
-
-        <div className="balance-row">
-          <span>USDC balance</span>
-          <span>—</span>
-        </div>
-
-        <hr/>
-
-        <p>
-          1 KIRYŌ = 10 mg fine gold
-        </p>
-
-        <small>
-          Gold-denominated unit of account.
-          Balance and settlement services
-          not yet enabled.
-        </small>
       </div>
 
       <div className="denominations">
@@ -1436,89 +1465,12 @@ function Account({ account }) {
         </div>
       </div>
 
-      <div className="account-heading">
-        <small>
-          PARTICIPATION
-        </small>
-      </div>
-
-      <AccountRow
-        jp="気結び"
-        en="Ki Musubi"
-        desc="Relationships and participation"
-        href="#kimusubi"
-      />
-
-      <AccountRow
-        jp="合気産び"
-        en="Aiki Musubi"
-        desc="Generativity"
-        href="#kimusubi"
-      />
-
-      <AccountRow
-        jp="気後援会"
-        en="Ki Patron Society"
-        desc="Patronage"
-        href="#patrons"
-      />
-
-      <AccountRow
-        jp="門人会"
-        en="Monjinkai"
-        desc="Membership"
-        href="#membership"
-      />
-
-      <AccountRow
-        jp="伝書"
-        en="Library"
-        desc="Authorized educational content"
-        href="#library"
-      />
-
-      <AccountRow
-        jp="記録"
-        en="History"
-        desc="Payments, receipts and entitlements"
-        href="#history"
-      />
-
       <p className="fine">
-        Your Thirdweb wallet is connected.
-        KIRYŌ issuance, economic settlement,
-        membership entitlements and patronage
-        payments remain inactive.
+        Gold-denominated unit of account.
+        KIRYŌ balance and settlement services
+        are not yet enabled.
       </p>
     </section>
-  );
-}
-
-function AccountRow({
-  jp,
-  en,
-  desc,
-  href
-}) {
-  return (
-    <a
-      className="account-row"
-      href={href}
-    >
-      <span className="row-jp">
-        {jp}
-      </span>
-
-      <div>
-        <strong>{en}</strong>
-
-        <small>{desc}</small>
-      </div>
-
-      <span className="pending">
-        ›
-      </span>
-    </a>
   );
 }
 
@@ -1529,7 +1481,7 @@ function AccountRow({
 function Budokai() {
   return (
     <section className="identity budokai">
-      <div className="jp">
+      <div className="jp gold">
         聖都合気武道会
       </div>
 
@@ -1553,9 +1505,9 @@ function Budokai() {
 
       <a
         className="primary-button"
-        href="/Budokai.html"
+        href="#membership"
       >
-        Visit the Budōkai
+        Founding Membership
       </a>
 
       <a
@@ -1567,16 +1519,16 @@ function Budokai() {
 
       <a
         className="secondary-button"
-        href="#membership"
+        href="#patrons"
       >
-        Founding Membership
+        Ki Patron Society
       </a>
 
       <a
         className="secondary-button"
-        href="#patrons"
+        href="/Budokai.html"
       >
-        Ki Patron Society
+        About the Budōkai
       </a>
     </section>
   );
@@ -1584,9 +1536,6 @@ function Budokai() {
 
 /* =====================================================
    KI PATRON SOCIETY
-
-   General founding patronage.
-   No specific equipment fundraising designation.
 ===================================================== */
 
 function Patrons() {
@@ -1609,7 +1558,7 @@ function Patrons() {
       <EnergyField stage={3}/>
 
       <div className="panel patron-panel">
-        <small>
+        <small className="section-label">
           FOUNDING PATRONAGE
         </small>
 
@@ -1667,7 +1616,7 @@ function Membership() {
       </p>
 
       <div className="panel">
-        <small>
+        <small className="section-label">
           FOUNDING COHORT
         </small>
 
@@ -1734,9 +1683,8 @@ function Instructors() {
         </p>
 
         <p>
-          Each instructor's credentials,
-          lineage and affiliation are
-          individually reviewed.
+          Credentials, lineage and affiliation
+          are individually reviewed.
         </p>
 
         <button
@@ -1758,9 +1706,7 @@ function Instructors() {
 }
 
 /* =====================================================
-   LIBRARY AND RECORDS
-
-   No fabricated content access or transaction records.
+   EDUCATIONAL LIBRARY
 ===================================================== */
 
 function Library() {
@@ -1772,20 +1718,61 @@ function Library() {
 
       <h1>LIBRARY</h1>
 
-      <div className="panel">
+      <div className="panel library-panel">
+        <div className="jp gold">
+          形
+        </div>
+
         <h2>
-          Educational Content
+          Kata Folios
         </h2>
 
         <p>
-          Authorized educational materials
+          Illustrated technical studies
+          and instructional materials.
+        </p>
+
+        <small>
+          Content access not yet enabled.
+        </small>
+      </div>
+
+      <div className="panel library-panel">
+        <div className="jp gold">
+          合気
+        </div>
+
+        <h2>
+          Aiki Studies
+        </h2>
+
+        <p>
+          The study, cultivation and
+          experimental practice of aiki.
+        </p>
+
+        <small>
+          Content access not yet enabled.
+        </small>
+      </div>
+
+      <div className="panel library-panel">
+        <div className="jp gold">
+          縁起
+        </div>
+
+        <h2>
+          Seito-ryū Engi
+        </h2>
+
+        <p>
+          Founding narratives, traditions
           and transmission documents.
         </p>
 
-        <p className="fine">
-          Content entitlement services
-          have not yet been enabled.
-        </p>
+        <small>
+          Content access not yet enabled.
+        </small>
       </div>
 
       <a
@@ -1797,6 +1784,10 @@ function Library() {
     </section>
   );
 }
+
+/* =====================================================
+   ACCOUNT HISTORY
+===================================================== */
 
 function History() {
   return (
@@ -1814,10 +1805,10 @@ function History() {
           will appear here.
         </p>
 
-        <p className="fine">
+        <small>
           Transaction history services
-          have not yet been enabled.
-        </p>
+          are not yet enabled.
+        </small>
       </div>
 
       <a
@@ -1831,14 +1822,128 @@ function History() {
 }
 
 /* =====================================================
+   KI MUSUBI PARTICIPATION
+===================================================== */
+
+function KiMusubi() {
+  return (
+    <>
+      <Musubi/>
+
+      <div className="panel participation-panel">
+        <div className="jp gold">
+          気結び
+        </div>
+
+        <h2>Participation</h2>
+
+        <p>
+          Relationships, projects and
+          contributions throughout
+          the Seito-ryū community.
+        </p>
+
+        <a
+          className="secondary-button"
+          href="#budokai"
+        >
+          Holy City Budō Society
+        </a>
+
+        <a
+          className="secondary-button"
+          href="#patrons"
+        >
+          Ki Patron Society
+        </a>
+      </div>
+    </>
+  );
+}
+
+/* =====================================================
+   PROTECTED ROUTES
+===================================================== */
+
+const VALID_ROUTES = new Set([
+  "",
+  "account",
+  "kimusubi",
+  "budokai",
+  "patrons",
+  "membership",
+  "instructors",
+  "library",
+  "history"
+]);
+
+function getRoute() {
+  const route =
+    window.location.hash.slice(1);
+
+  return VALID_ROUTES.has(route)
+    ? route
+    : "";
+}
+
+function ProtectedApplication({
+  route,
+  account,
+  onEnter
+}) {
+  switch (route) {
+    case "account":
+      return (
+        <Account account={account}/>
+      );
+
+    case "kimusubi":
+      return <KiMusubi/>;
+
+    case "budokai":
+      return <Budokai/>;
+
+    case "patrons":
+      return <Patrons/>;
+
+    case "membership":
+      return <Membership/>;
+
+    case "instructors":
+      return <Instructors/>;
+
+    case "library":
+      return <Library/>;
+
+    case "history":
+      return <History/>;
+
+    default:
+      return (
+        <Dashboard
+          account={account}
+          onEnter={onEnter}
+        />
+      );
+  }
+}
+
+/* =====================================================
    AUTHENTICATED NAVIGATION
 ===================================================== */
 
 function BottomNavigation({ route }) {
   const activeRoute =
-    ["patrons","library","history"].includes(route)
+    [
+      "patrons",
+      "library",
+      "history"
+    ].includes(route)
       ? "account"
-      : ["membership","instructors"].includes(route)
+      : [
+          "membership",
+          "instructors"
+        ].includes(route)
         ? "budokai"
         : route;
 
@@ -1868,7 +1973,6 @@ function BottomNavigation({ route }) {
           }
         >
           <strong>{jp}</strong>
-
           <small>{label}</small>
         </a>
       ))}
@@ -1902,59 +2006,16 @@ function Footer() {
 }
 
 /* =====================================================
-   AUTHENTICATED ROUTE CONTROLLER
-===================================================== */
+   ROOT APPLICATION
 
-function AuthenticatedApplication({
-  route,
-  account
-}) {
-  switch (route) {
-    case "account":
-      return (
-        <Account account={account}/>
-      );
+   Public:
+   Animation and offering previews.
 
-    case "kimusubi":
-      return <Musubi/>;
+   Private:
+   Authenticated application interface.
 
-    case "budokai":
-      return <Budokai/>;
-
-    case "patrons":
-      return <Patrons/>;
-
-    case "membership":
-      return <Membership/>;
-
-    case "instructors":
-      return <Instructors/>;
-
-    case "library":
-      return <Library/>;
-
-    case "history":
-      return <History/>;
-
-    default:
-      return (
-        <Dashboard account={account}/>
-      );
-  }
-}
-
-/* =====================================================
-   ROOT AUTHENTICATION GATE
-
-   THIS IS THE CRITICAL IMPLEMENTATION.
-
-   The application is rendered only after Thirdweb
-   provides an active in-app wallet account.
-
-   Direct navigation cannot bypass this UI gate.
-
-   Thirdweb's wallet connection state, not a local
-   Boolean or fabricated login flag, governs access.
+   Every offering launches the real Thirdweb
+   sign-on modal when the visitor is signed out.
 ===================================================== */
 
 function App() {
@@ -1964,8 +2025,13 @@ function App() {
   const activeWallet =
     useActiveWallet();
 
-  const isAutoConnecting =
+  const reconnecting =
     useIsAutoConnecting();
+
+  const {
+    connect,
+    isConnecting
+  } = useConnectModal();
 
   const authenticated = Boolean(
     client &&
@@ -1974,11 +2040,15 @@ function App() {
   );
 
   const [route,setRoute] =
-    useState(
-      window.location.hash.slice(1)
-    );
+    useState(getRoute);
 
-  const previouslyAuthenticated =
+  const [error,setError] =
+    useState("");
+
+  const busy =
+    isConnecting || reconnecting;
+
+  const signInPending =
     useRef(false);
 
   useEffect(()=>{
@@ -1986,11 +2056,7 @@ function App() {
       "Seito-ryū | Ki Musubi";
 
     function update() {
-      setRoute(
-        window.location.hash.slice(1)
-      );
-
-      window.scrollTo(0,0);
+      setRoute(getRoute());
     }
 
     window.addEventListener(
@@ -2004,28 +2070,89 @@ function App() {
         update
       );
     };
-
   },[]);
 
   useEffect(()=>{
-    if (
-      authenticated &&
-      !previouslyAuthenticated.current
-    ) {
+    if (authenticated) {
+      setError("");
       window.scrollTo(0,0);
     }
+  },[authenticated,route]);
 
-    if (
-      !authenticated &&
-      previouslyAuthenticated.current
-    ) {
-      window.scrollTo(0,0);
+  function navigate(destination="") {
+    const next =
+      VALID_ROUTES.has(destination)
+        ? destination
+        : "";
+
+    setRoute(next);
+
+    window.location.hash =
+      next ? `#${next}` : "#";
+  }
+
+  async function enter(destination=route) {
+    setError("");
+
+    if (authenticated) {
+      navigate(destination);
+      return;
     }
 
-    previouslyAuthenticated.current =
-      authenticated;
+    if (!client) {
+      setError(
+        "Sign-in is unavailable. " +
+        "Thirdweb configuration is missing."
+      );
 
-  },[authenticated]);
+      return;
+    }
+
+    if (busy || signInPending.current) {
+      return;
+    }
+
+    signInPending.current = true;
+
+    // Retain the selected destination in the URL.
+    // OAuth redirects and reloads can return here.
+    // The route alone never grants access.
+
+    navigate(destination);
+
+    try {
+      await connect({
+        client,
+        wallets,
+        appMetadata: APP_METADATA,
+
+        showAllWallets: false,
+
+        setActive: true,
+
+        title: "Seito-ryū",
+
+        titleIcon:
+          "/assets/seito-mon.png",
+
+        size: "compact",
+
+        theme: "dark"
+      });
+
+      // Do not set a local logged-in flag.
+      // Thirdweb's active account controls access.
+
+    } catch {
+      setError(
+        "Sign-in was cancelled or could not " +
+        "be completed. You may try again."
+      );
+
+    } finally {
+      signInPending.current = false;
+    }
+  }
 
   return (
     <div
@@ -2037,74 +2164,42 @@ function App() {
     >
       <style>{CSS}</style>
 
+      {client && (
+        <AutoConnect
+          client={client}
+          wallets={wallets}
+          appMetadata={APP_METADATA}
+          timeout={15000}
+        />
+      )}
+
       <Header
         authenticated={authenticated}
+        onSignIn={()=>enter(route)}
+        busy={busy}
       />
 
-      {/* Persistent Thirdweb control */}
-
-      <section
-        id="signin-control"
-        className={
-          authenticated
-            ? "authentication-bar connected"
-            : "authentication-bar"
-        }
-      >
-        {!authenticated && (
-          <div className="signon-heading">
-            <div className="signon-jp">
-              気結び
-            </div>
-
-            <h1>KI MUSUBI</h1>
-
-            <p>
-              Enter the Seito-ryū application
-            </p>
-          </div>
-        )}
-
-        <WalletConnect
-          authenticated={authenticated}
+      {authenticated && (
+        <ConnectedControl
+          account={account}
         />
-
-        {!authenticated && client && (
-          <div className="authentication-methods">
-            EMAIL · GOOGLE · PASSKEY
-          </div>
-        )}
-
-        {!authenticated &&
-          isAutoConnecting && (
-            <div
-              className="reconnecting"
-              role="status"
-            >
-              Restoring your wallet connection…
-            </div>
-        )}
-
-        {authenticated && (
-          <a
-            href="#account"
-            className="account-shortcut"
-          >
-            <span className="status-dot"/>
-
-            KI PATRON WALLET
-          </a>
-        )}
-      </section>
+      )}
 
       <main>
         {authenticated ? (
-          <AuthenticatedApplication
+          <ProtectedApplication
             route={route}
             account={account}
+            onEnter={enter}
           />
         ) : (
-          <SignOnGate/>
+          <PublicHome
+            onEnter={enter}
+            onSignIn={()=>enter(route)}
+            busy={busy}
+            reconnecting={reconnecting}
+            error={error}
+          />
         )}
       </main>
 
@@ -2119,7 +2214,6 @@ function App() {
 
 /* =====================================================
    VISUAL SYSTEM
-   ORIGINAL INDIGO / GOLD IDENTITY
 ===================================================== */
 
 const CSS = `
@@ -2163,7 +2257,7 @@ button {
 
 button:disabled {
   cursor: default;
-  opacity: .48;
+  opacity: .55;
 }
 
 .seito-app {
@@ -2175,16 +2269,13 @@ button:disabled {
   padding-bottom: 90px;
 }
 
-.seito-app.signed-out {
-  padding-bottom: 25px;
-}
-
 /* HEADER */
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 20px 16px;
   border-bottom: 1px solid var(--line);
   max-width: 850px;
@@ -2195,6 +2286,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .brand img {
@@ -2215,140 +2307,25 @@ button:disabled {
   color: var(--muted);
 }
 
-.header nav {
+.header-nav {
   display: flex;
-  gap: 14px;
+  align-items: center;
+  gap: 12px;
   font-size: 10px;
   letter-spacing: .06em;
   color: var(--muted);
 }
 
-/* AUTHENTICATION GATE */
-
-.authentication-bar {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 24px 20px 16px;
-  text-align: center;
-}
-
-.signon-heading {
-  padding: 10px 0 20px;
-}
-
-.signon-jp {
-  font-family: Georgia,serif;
-  font-size: 36px;
+.header-signin {
+  display: block;
+  padding: 11px 12px;
+  border: 1px solid #a68d55;
+  background: #142443;
+  border-radius: 4px;
   color: var(--gold);
+  font-size: 10px;
   letter-spacing: .1em;
-}
-
-.signon-heading h1 {
-  font-size: 22px;
-  letter-spacing: .2em;
-  margin: 12px 0;
-}
-
-.signon-heading p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 0;
-}
-
-.connect {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.signon-control {
-  width: 100%;
-  max-width: 360px;
-  margin: 0 auto;
-}
-
-.signon-control > button {
-  width: 100%;
-}
-
-.authentication-methods {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: .15em;
-  margin: 17px 0 4px;
-}
-
-.reconnecting {
-  font-size: 11px;
-  color: var(--gold);
-  margin-top: 13px;
-}
-
-.configuration-error {
-  width: 100%;
-  max-width: 420px;
-  margin: auto;
-  border: 1px solid #966a43;
-  border-radius: 6px;
-  padding: 22px 15px;
-  background: #1d1513;
-  color: #ffe3a0;
-}
-
-.configuration-error strong {
-  font-size: 12px;
-  letter-spacing: .12em;
-}
-
-.configuration-error p {
-  font-size: 13px;
-}
-
-.configuration-error code {
-  display: block;
-  overflow-wrap: anywhere;
-  font-size: 11px;
-  background: #100e12;
-  padding: 12px 6px;
-  margin: 15px 0;
-}
-
-.configuration-error small {
-  display: block;
-  line-height: 1.6;
-}
-
-.authentication-bar.connected {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px;
-  border-bottom: 1px solid var(--line);
-}
-
-.account-shortcut {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 10px;
-  color: var(--gold);
-  letter-spacing: .06em;
-}
-
-.gate-description {
-  max-width: 480px;
-  margin: 25px auto 10px;
-  padding: 28px 14px;
-  text-align: center;
-  border-top: 1px solid var(--line);
-}
-
-.gate-description p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
+  white-space: nowrap;
 }
 
 /* MAIN */
@@ -2399,7 +2376,11 @@ h2 {
   line-height: 1.5;
 }
 
-/* FOUR STAGES */
+small {
+  color: var(--muted);
+}
+
+/* LOCKED ANIMATION STAGE SELECTOR */
 
 .stage-grid {
   display: grid;
@@ -2433,62 +2414,143 @@ h2 {
   box-shadow: 0 0 15px #ffca3820;
 }
 
-.principles {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  text-align: center;
+/* PUBLIC OFFERINGS */
+
+.offerings {
+  margin-top: 24px;
   border-top: 1px solid var(--line);
-  margin-top: 30px;
-  padding-top: 24px;
+  border-bottom: 1px solid var(--line);
+  background: #090e20;
+  border-radius: 6px;
+  padding: 0 15px;
 }
 
-.principles strong {
-  display: block;
-  font-size: 30px;
-  font-weight: 400;
-  margin-bottom: 10px;
-}
-
-small {
-  color: var(--muted);
-}
-
-.divine {
-  text-align: center;
-  padding: 28px 0;
-}
-
-.divine p {
-  margin: 8px 0;
-}
-
-/* DASHBOARD WALLET SUMMARY */
-
-.wallet-summary {
-  display: block;
-  text-align: center;
-  border: 1px solid #7c663a;
-  border-radius: 8px;
-  padding: 26px 20px;
-  background: radial-gradient(
-    ellipse at top,
-    #15213c,
-    #090f23 70%
-  );
-}
-
-.wallet-summary > .jp {
-  font-size: 23px;
-}
-
-.wallet-status {
+.offering-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 9px;
-  color: #b6d9c6;
+  gap: 12px;
+  width: 100%;
+  padding: 23px 0;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  transition: background .2s;
+}
+
+.offering-row:last-child {
+  border-bottom: 0;
+}
+
+.offering-row:hover {
+  background: #14203a;
+}
+
+.offering-jp {
+  flex-shrink: 0;
+  width: 69px;
+  color: var(--gold);
+  font-family: Georgia,serif;
+  font-size: 19px;
+}
+
+.offering-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.offering-copy strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.offering-copy small {
+  display: block;
+  color: var(--muted);
   font-size: 12px;
-  margin: 22px 0 12px;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+.offering-icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.offering-icons svg:first-child {
+  opacity: .75;
+}
+
+/* ACQUISITION CTA */
+
+.join-area {
+  text-align: center;
+  padding: 25px 0 10px;
+}
+
+.join-button {
+  display: block;
+  width: 100%;
+  padding: 19px 12px;
+  background: linear-gradient(
+    135deg,#1b3159,#10203e
+  );
+  color: var(--gold);
+  border: 1px solid #a68d55;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  transition: background .2s;
+}
+
+.join-button:hover {
+  background: #20365e;
+}
+
+.auth-methods {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .15em;
+}
+
+.auth-error {
+  color: #ffc0a5;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 16px auto;
+  max-width: 350px;
+}
+
+/* AUTHENTICATED ACCOUNT CONTROL */
+
+.connected-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 720px;
+  padding: 14px 16px;
+  margin: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.account-indicator {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: .1em;
 }
 
 .status-dot {
@@ -2496,81 +2558,19 @@ small {
   width: 7px;
   height: 7px;
   background: #7bcba1;
-  box-shadow: 0 0 8px #7bcba155;
   border-radius: 50%;
+  box-shadow: 0 0 8px #7bcba155;
   flex-shrink: 0;
 }
 
-.summary-divider {
-  height: 1px;
-  background: var(--line);
-  margin: 22px 0;
-}
-
-.summary-balance {
+.wallet-status {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  text-align: left;
-  margin-bottom: 22px;
-}
-
-.summary-balance .jp {
-  font-size: 27px;
-  margin-top: 9px;
-}
-
-.summary-balance small {
-  font-size: 9px;
-  letter-spacing: .08em;
-}
-
-.summary-balance strong {
-  font-weight: 400;
-  font-size: 11px;
-  letter-spacing: .15em;
-}
-
-/* APPLICATION PORTALS */
-
-.portal-grid {
-  display: grid;
-  grid-template-columns:
-    repeat(2,minmax(0,1fr));
-  gap: 10px;
-  margin: 24px 0;
-}
-
-.portal {
-  display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  text-align: center;
-  gap: 12px;
-  padding: 22px 8px;
-  min-height: 145px;
-  border: 1px solid var(--line);
-  background: radial-gradient(
-    ellipse at top,
-    #11204a,
-    #060b19
-  );
-  border-radius: 8px;
-}
-
-.portal > span {
-  font-size: clamp(17px,4vw,24px);
-  font-family: Georgia,serif;
-}
-
-.portal strong {
-  font-size: 10px;
-  letter-spacing: .08em;
-}
-
-.portal small {
-  font-size: 11px;
+  gap: 9px;
+  color: #b6d9c6;
+  font-size: 12px;
+  margin: 22px 0 12px;
 }
 
 /* KI PATRON WORDMARK */
@@ -2598,12 +2598,33 @@ small {
   margin-top: 4px;
 }
 
-.portal .patron-title {
-  font-size: 9px;
-  margin: 0;
+/* WALLET SUMMARY */
+
+.wallet-summary {
+  display: block;
+  margin-top: 24px;
+  text-align: center;
+  border: 1px solid #7c663a;
+  border-radius: 8px;
+  padding: 26px 20px;
+  background: radial-gradient(
+    ellipse at top,
+    #15213c,
+    #090f23 70%
+  );
 }
 
-/* ACCOUNT */
+.wallet-summary > .jp {
+  font-size: 24px;
+}
+
+.summary-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 22px 0;
+}
+
+/* ACCOUNT PANELS */
 
 .panel {
   border: 1px solid var(--line);
@@ -2617,29 +2638,32 @@ small {
   line-height: 1.7;
 }
 
-.account .panel:first-of-type {
-  text-align: center;
-}
-
 .gold-panel {
   border-color: #7c663a;
   background: linear-gradient(
-    135deg,
-    #111728,
-    #080d1c
+    135deg,#131b30,#090f21
   );
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: .08em;
 }
 
 .balance {
   color: var(--gold);
-  font-size: 40px;
-  margin: 18px 0;
+  font-size: 45px;
+  font-weight: 400;
+  margin: 24px 0;
 }
 
 .balance-row {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: var(--muted);
   font-size: 13px;
 }
 
@@ -2651,18 +2675,9 @@ small {
   user-select: text;
 }
 
-.copy-button {
-  width: 100%;
-  max-width: 300px;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  font-size: 12px !important;
-}
-
-hr {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 18px 0;
+.wallet-details {
+  text-align: center;
+  margin-top: 24px;
 }
 
 .denominations {
@@ -2670,7 +2685,7 @@ hr {
   grid-template-columns:
     repeat(3,minmax(0,1fr));
   gap: 8px;
-  margin: 16px 0 28px;
+  margin: 16px 0;
 }
 
 .denominations > div {
@@ -2699,41 +2714,54 @@ hr {
   margin-bottom: 0;
 }
 
-.account-heading {
-  margin: 25px 0 10px;
-  font-size: 10px;
-  letter-spacing: .14em;
+/* AUTHENTICATED ACCOUNT MENU */
+
+.account-menu {
+  padding: 0 14px;
+  background: #090e20;
+  border-radius: 6px;
 }
 
 .account-row {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 18px 0;
+  gap: 15px;
+  padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.account-row small {
-  display: block;
-  margin-top: 5px;
-  line-height: 1.5;
-}
-
-.account-row strong {
-  font-size: 14px;
-  font-weight: 500;
+.account-row:last-child {
+  border-bottom: 0;
 }
 
 .row-jp {
   color: var(--gold);
-  min-width: 74px;
-  font-size: 17px;
+  flex-shrink: 0;
+  width: 64px;
+  font-family: Georgia,serif;
+  font-size: 18px;
 }
 
-.pending {
-  margin-left: auto;
+.account-copy {
+  flex: 1;
+}
+
+.account-copy strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.account-copy small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.account-chevron {
   color: var(--muted);
-  font-size: 23px;
+  flex-shrink: 0;
 }
 
 /* BUDŌKAI */
@@ -2744,7 +2772,7 @@ hr {
   margin: 20px 0;
 }
 
-/* FOUNDING MEMBERSHIP */
+/* MEMBERSHIP */
 
 .membership-price {
   color: var(--gold);
@@ -2765,16 +2793,22 @@ hr {
   padding: 30px 20px;
 }
 
-.patron-panel > small {
-  font-size: 10px;
-  letter-spacing: .1em;
-}
-
 .patron-goal {
   font-family: Georgia,serif;
   color: var(--gold);
   font-size: 56px;
   margin: 28px 0 12px;
+}
+
+/* LIBRARY AND PARTICIPATION */
+
+.library-panel {
+  padding: 28px 18px;
+}
+
+.participation-panel {
+  margin-top: 26px;
+  text-align: center;
 }
 
 /* BUTTONS */
@@ -2805,8 +2839,6 @@ hr {
   width: 100%;
 }
 
-/* FOOTNOTES */
-
 .fine {
   color: var(--muted);
   font-size: 11px;
@@ -2819,7 +2851,7 @@ hr {
 
 footer {
   max-width: 600px;
-  margin: auto;
+  margin: 20px auto 0;
   padding: 36px 24px;
   border-top: 1px solid var(--line);
   text-align: center;
@@ -2883,26 +2915,17 @@ footer small {
   color: var(--gold);
 }
 
+/* ACCESSIBILITY */
+
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid #a5caff;
   outline-offset: 3px;
 }
 
-@media (min-width:800px) {
-  .portal-grid {
-    grid-template-columns: repeat(4,1fr);
-  }
-}
-
 @media (max-width:380px) {
   .header {
     padding: 16px 12px;
-  }
-
-  .header nav {
-    gap: 9px;
-    font-size: 9px;
   }
 
   .brand {
@@ -2914,16 +2937,52 @@ a:focus-visible {
     height: 30px;
   }
 
+  .header-nav {
+    gap: 8px;
+  }
+
+  .engi-link {
+    font-size: 9px;
+  }
+
   main {
     padding: 12px;
   }
 
-  .authentication-bar.connected {
-    justify-content: center;
+  .offerings {
+    padding: 0 12px;
   }
 
-  .row-jp {
-    min-width: 62px;
+  .offering-jp {
+    width: 58px;
+    font-size: 17px;
+  }
+
+  .offering-copy strong {
+    font-size: 14px;
+  }
+
+  .offering-icons {
+    gap: 7px;
+  }
+}
+
+@media (min-width:800px) {
+  .offering-row {
+    padding: 25px 12px;
+  }
+
+  .offering-jp {
+    width: 100px;
+    font-size: 24px;
+  }
+
+  .offering-copy strong {
+    font-size: 17px;
+  }
+
+  .offering-copy small {
+    font-size: 13px;
   }
 }
 
