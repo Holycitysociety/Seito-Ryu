@@ -25,10 +25,12 @@ import { inAppWallet } from "thirdweb/wallets";
    聖都流
 
    AIKI MUSUBI
+   VERTICAL KANJI TRANSMUTATION
    COLLECTIVE GENERATIVITY
-   THIRDWEB AUTHENTICATION
    KI PATRON WALLET
 ===================================================== */
+
+/* THIRDWEB CONFIGURATION */
 
 const CLIENT_ID =
   import.meta.env.VITE_THIRDWEB_CLIENT_ID;
@@ -42,11 +44,7 @@ const client = CLIENT_ID
 const wallets = [
   inAppWallet({
     auth: {
-      options: [
-        "email",
-        "google",
-        "passkey"
-      ]
+      options: ["email", "google", "passkey"]
     }
   })
 ];
@@ -61,9 +59,9 @@ const APP_METADATA = {
 };
 
 /* =====================================================
-   RADIAL PLASMA 20
+   VISUAL CONFIGURATION
 
-   Revised collective growth configuration.
+   RADIAL PLASMA 20
 ===================================================== */
 
 const TAU = Math.PI * 2;
@@ -73,55 +71,90 @@ const STYLE = {
   plasma: 0,
   radiation: 0.13,
   trails: 1,
-  collectiveGrowth: 0.48,
-  patronCount: 110
+  patronCount: 144,
+  sphereFinalRadius: 2.75
 };
 
 const AUTO_PLAY = {
   enabled: true,
-  durations: [
-    5000,
-    6000,
-    10000,
-    12000
-  ],
-  manualPause: 15000
+  manualHold: 15
+};
+
+const ICE = "203,239,255";
+const INDIGO = "89,129,255";
+const GOLD = "255,214,100";
+
+const clamp = v =>
+  Math.max(0, Math.min(1, v));
+
+const smooth = v => {
+  const u = clamp(v);
+  return u * u * (3 - 2 * u);
+};
+
+const random = i => {
+  const n =
+    Math.sin(i * 127.1 + 311.7) *
+    43758.5453;
+
+  return n - Math.floor(n);
 };
 
 /* =====================================================
-   FOUR STAGES OF AIKI MUSUBI
+   CANONICAL NARRATIVE
+
+   0. KI
+   1. KI MUSUBI
+   2. VERTICAL TRANSMUTATION
+   3. AIKI MUSUBI
+   4. COLLECTIVE AIKI MUSUBI
 ===================================================== */
 
 const STAGES = [
   {
     jp: "気",
     en: "KI",
-    meaning:
-      "Created potential."
+    meaning: "Created potential.",
+    duration: 5
   },
   {
     jp: "気結び",
     en: "KI MUSUBI",
     meaning:
-      "Energy entering relationship."
+      "Distinct energies enter into relationship.",
+    duration: 6
+  },
+  {
+    jp: "",
+    en: "KI MUSUBI",
+    meaning:
+      "Ai enters, harmonizing energies.",
+    duration: 14
   },
   {
     jp: "合気産び",
     en: "AIKI MUSUBI",
     meaning:
-      "Ai enters, harmonizing the energies, and their union becomes spontaneously generative."
+      "Ai enters, harmonizing energies, which become spontaneously generative.",
+    duration: 10
   },
   {
     jp: "合気産び",
     en: "COLLECTIVE AIKI MUSUBI",
     meaning:
-      "As the Ki of each patron joins in harmony, the collective energies grow, yielding ever greater fruit."
+      "As each patron’s Ki enters the generative center, the common field expands, encompassing the whole and bearing ever greater fruit.",
+    duration: 15
   }
 ];
 
-/* =====================================================
-   PUBLIC OFFERINGS
-===================================================== */
+const TOTAL_DURATION =
+  STAGES.reduce(
+    (total, stage) =>
+      total + stage.duration,
+    0
+  );
+
+/* PUBLIC OFFERINGS */
 
 const OFFERINGS = [
   {
@@ -162,46 +195,231 @@ const OFFERINGS = [
 ];
 
 /* =====================================================
-   AIKI MUSUBI ENERGY FIELD
+   NARRATIVE CLOCK
 
-   Stage 0:
-   Individual Ki.
+   One shared clock controls:
+   - Animation
+   - Stage progression
+   - Text transformation
+   - Pause and resume
+   - Manual stage selection
 
-   Stage 1:
-   Ki enters relationship.
-
-   Stage 2:
-   Ai enters and harmonizes the energies.
-   Spontaneous generativity emerges.
-
-   Stage 3:
-   Patron Ki enters the original two fields.
-   The two fields grow progressively.
-   Generative fruit becomes more abundant.
-
-   No separate collective sphere.
-   No physical glass spheres.
-   No radial plasma filaments.
-   No arrows.
-   No connecting lines between golden motes.
-   No Jin marker.
+   Prevents animation and captions from
+   drifting out of synchronization.
 ===================================================== */
 
-function EnergyField({
-  stage = 2,
-  paused = false
-}) {
+function useNarrative({
+  initialStage = 0,
+  sequence = true
+} = {}) {
+
+  const [reducedMotion, setReducedMotion] =
+    useState(() =>
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    );
+
+  const clock = useRef({
+    stage: initialStage,
+    elapsed: 0,
+    time: 0,
+    paused: false,
+    manual: false,
+    reduced: reducedMotion
+  });
+
+  const [view, setView] = useState({
+    stage: initialStage,
+    phase: 0,
+    paused: false
+  });
+
+  const phaseOf = (stage, elapsed) => {
+    if (stage !== 2) return 0;
+    if (elapsed < 2.5) return 0;
+    if (elapsed < 6.5) return 1;
+    if (elapsed < 11.5) return 2;
+    return 3;
+  };
+
+  function publish() {
+    const state = clock.current;
+
+    const next = {
+      stage: state.stage,
+      phase: phaseOf(
+        state.stage,
+        state.elapsed
+      ),
+      paused: state.paused
+    };
+
+    setView(previous =>
+      previous.stage === next.stage &&
+      previous.phase === next.phase &&
+      previous.paused === next.paused
+        ? previous
+        : next
+    );
+  }
+
+  function selectStage(stage) {
+    const state = clock.current;
+
+    state.stage = stage;
+    state.manual = true;
+
+    state.elapsed =
+      state.reduced || state.paused
+        ? STAGES[stage].duration - 0.01
+        : 0;
+
+    publish();
+  }
+
+  function togglePlayback() {
+    clock.current.paused =
+      !clock.current.paused;
+
+    publish();
+  }
+
+  useEffect(() => {
+    const media = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    function update() {
+      clock.current.reduced =
+        media.matches;
+
+      setReducedMotion(media.matches);
+
+      if (media.matches) {
+        clock.current.elapsed =
+          STAGES[
+            clock.current.stage
+          ].duration - 0.01;
+      }
+
+      publish();
+    }
+
+    update();
+
+    if (media.addEventListener) {
+      media.addEventListener(
+        "change", update
+      );
+
+      return () =>
+        media.removeEventListener(
+          "change", update
+        );
+    }
+
+    media.addListener(update);
+
+    return () =>
+      media.removeListener(update);
+
+  }, []);
+
+  useEffect(() => {
+    let frame;
+    let previousTime = 0;
+
+    function tick(now) {
+      const dt = previousTime
+        ? Math.min(
+            0.05,
+            (now - previousTime) / 1000
+          )
+        : 0;
+
+      previousTime = now;
+
+      const state = clock.current;
+
+      if (
+        !state.paused &&
+        !state.reduced
+      ) {
+        state.time += dt;
+        state.elapsed += dt;
+
+        const duration =
+          STAGES[state.stage].duration;
+
+        const hold = state.manual
+          ? Math.max(
+              duration,
+              AUTO_PLAY.manualHold
+            )
+          : duration;
+
+        if (state.elapsed >= hold) {
+          if (
+            sequence &&
+            AUTO_PLAY.enabled
+          ) {
+            state.stage =
+              (state.stage + 1) %
+              STAGES.length;
+
+            state.elapsed = 0;
+            state.manual = false;
+          } else {
+            state.elapsed = duration;
+          }
+        }
+
+        publish();
+      }
+
+      frame =
+        requestAnimationFrame(tick);
+    }
+
+    frame =
+      requestAnimationFrame(tick);
+
+    return () =>
+      cancelAnimationFrame(frame);
+
+  }, [sequence]);
+
+  return {
+    clock,
+    stage: view.stage,
+    phase: view.phase,
+    paused: view.paused,
+    reducedMotion,
+    selectStage,
+    togglePlayback
+  };
+}
+
+/* =====================================================
+   ENERGY FIELD
+
+   気
+   気結び
+
+   愛 enters from Heaven.
+
+   結 transmutes into 産.
+   合 manifests above 気.
+
+   合気産び emerges.
+
+   Patron Ki enters the central sphere,
+   which expands to encompass the whole.
+===================================================== */
+
+function EnergyField({ clock }) {
   const canvas = useRef(null);
-  const target = useRef(stage);
-  const playbackPaused = useRef(paused);
-
-  useEffect(() => {
-    target.current = stage;
-  }, [stage]);
-
-  useEffect(() => {
-    playbackPaused.current = paused;
-  }, [paused]);
 
   useEffect(() => {
     const cv = canvas.current;
@@ -210,117 +428,121 @@ function EnergyField({
     if (!c) return;
 
     let W = 340;
-    let H = 440;
-    let t = 0;
-    let last = 0;
+    let H = 460;
     let frame;
-    let blend = target.current;
-    let previousStage = target.current;
+    let lastSignature = "";
 
-    let stageElapsed = 0;
-
-    let growth =
-      target.current === 3 ? 0 : 0;
-
-    let aiEntrance =
-      target.current === 2 ||
-      target.current === 3
-        ? 1
-        : 0;
-
-    const media = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
-
-    let reduced = media.matches;
-
-    function updateMotion(event) {
-      reduced = event.matches;
-    }
-
-    if (media.addEventListener) {
-      media.addEventListener(
-        "change",
-        updateMotion
-      );
-    } else {
-      media.addListener(updateMotion);
-    }
-
-    const ice = "203,239,255";
-    const indigo = "89,129,255";
-    const gold = "255,214,100";
-
-    const clamp = v =>
-      Math.max(0, Math.min(1, v));
-
-    const smooth = v => {
-      const u = clamp(v);
-      return u*u*(3-2*u);
-    };
+    /* COSMIC BACKGROUND */
 
     const stars = Array.from(
-      { length: 60 },
-      () => ({
-        a: Math.random() * TAU,
-        u: Math.random(),
-        v: 0.025 + Math.random() * 0.035
-      })
-    );
-
-    /* Golden fruit.
-
-       The first 46 motes belong to the
-       original generative relationship.
-
-       Additional motes gradually become
-       visible as collective Ki is absorbed.
-    */
-
-    const seeds = Array.from(
-      { length: 110 },
+      { length: 75 },
       (_, i) => ({
         a: i * 2.399963,
-        p: Math.random(),
-        v: 0.035 + Math.random() * 0.05,
-        r: 0.7 + Math.random(),
-        z: Math.random()
+        u: random(i + 400),
+        v: 0.02 + random(i + 500) * 0.04
       })
     );
 
-    /* Illustrative patron Ki.
+    /* GOLDEN FRUIT */
 
-       These are not actual patron counts.
-       Every particle enters one of the
-       original two energy fields.
+    const seeds = Array.from(
+      { length: 144 },
+      (_, i) => ({
+        a: i * 2.399963,
+        p: random(i + 800),
+        v: 0.035 + random(i + 900) * 0.05,
+        size: 0.7 + random(i + 950),
+        depth: random(i + 980)
+      })
+    );
+
+    /* INDIVIDUAL PATRON KI
+
+       Nonuniform entry points.
+       Independent curved trajectories.
+       Gradual movement into the sphere.
+
+       These are illustrative particles,
+       not actual patron account data.
     */
 
     const patrons = Array.from(
       { length: STYLE.patronCount },
       (_, i) => ({
-        a: i * 2.399963,
         start:
-          i / STYLE.patronCount * 9.1,
+          Math.floor(i / 3) * 0.19 +
+          random(i + 10) * 0.24,
+
         duration:
-          1.8 + (i % 6) * 0.15,
-        side: i % 2,
+          2.0 + random(i + 30) * 1.6,
+
+        angle:
+          random(i + 50) * TAU,
+
+        radius:
+          0.54 + random(i + 70) * 0.19,
+
+        depth:
+          (random(i + 90) - 0.5) * 1.3,
+
+        bend:
+          (0.35 + random(i + 110) * 0.9) *
+          (i % 2 === 0 ? 1 : -1),
+
         size:
-          1.5 + (i % 5) * 0.38,
-        curvature:
-          i % 2 === 0 ? 1 : -1,
-        kanji: i % 4 === 0
+          1.3 + random(i + 130) * 1.5,
+
+        side: i % 2,
+        symbol: i % 3 === 0
       })
     );
 
-    function dot(x,y,r,color,opacity) {
-      if (opacity <= 0) return;
+    /* DRAWING PRIMITIVES */
+
+    function glow(x, y, r, color, opacity) {
+      if (r < 0.1 || opacity <= 0.001) {
+        return;
+      }
+
+      const gradient =
+        c.createRadialGradient(
+          x, y, 0, x, y, r
+        );
+
+      gradient.addColorStop(
+        0,
+        `rgba(${color},${clamp(opacity)})`
+      );
+
+      gradient.addColorStop(
+        0.3,
+        `rgba(${color},${clamp(opacity * 0.34)})`
+      );
+
+      gradient.addColorStop(
+        1,
+        `rgba(${color},0)`
+      );
+
+      c.fillStyle = gradient;
+
+      c.fillRect(
+        x - r,
+        y - r,
+        r * 2,
+        r * 2
+      );
+    }
+
+    function dot(x, y, r, color, opacity) {
+      if (opacity <= 0.001) return;
 
       c.beginPath();
 
       c.arc(
-        x,y,
-        Math.max(0.1,r),
-        0,TAU
+        x, y,
+        Math.max(0.1, r),
+        0, TAU
       );
 
       c.fillStyle =
@@ -329,52 +551,31 @@ function EnergyField({
       c.fill();
     }
 
-    function glow(x,y,r,color,opacity) {
-      if (r < 0.1 || opacity <= 0) {
-        return;
-      }
-
-      const g = c.createRadialGradient(
-        x,y,0,x,y,r
-      );
-
-      g.addColorStop(
-        0,
-        `rgba(${color},${clamp(opacity)})`
-      );
-
-      g.addColorStop(
-        0.3,
-        `rgba(${color},${clamp(opacity*0.34)})`
-      );
-
-      g.addColorStop(
-        1,
-        `rgba(${color},0)`
-      );
-
-      c.fillStyle = g;
-
-      c.fillRect(
-        x-r,y-r,r*2,r*2
-      );
-    }
-
     function line(
-      x1,y1,x2,y2,color,width
+      x1, y1, x2, y2,
+      color, width
     ) {
       c.beginPath();
-      c.moveTo(x1,y1);
-      c.lineTo(x2,y2);
+      c.moveTo(x1, y1);
+      c.lineTo(x2, y2);
       c.strokeStyle = color;
       c.lineWidth = width;
       c.lineCap = "round";
       c.stroke();
     }
 
-    function drawKanji(
-      x,y,size,color,opacity=1
+    function glyph(
+      value,
+      x,
+      y,
+      size,
+      color,
+      opacity = 1,
+      blur = 0,
+      font = "Georgia, serif"
     ) {
+      if (opacity <= 0.001) return;
+
       c.save();
 
       c.globalCompositeOperation =
@@ -387,227 +588,95 @@ function EnergyField({
       c.textBaseline = "middle";
 
       c.font =
-        `${size}px Georgia, serif`;
+        `${size}px ${font}`;
 
-      c.shadowColor =
-        `rgb(${color})`;
+      c.fillStyle = color;
+      c.shadowColor = color;
+      c.shadowBlur = blur;
 
-      c.shadowBlur =
-        Math.max(4,size*0.25);
-
-      c.fillStyle = "#f1f8ff";
-
-      c.fillText(
-        "気",
-        x,y
-      );
+      c.fillText(value, x, y);
 
       c.restore();
     }
 
     /* =================================================
-       PEARLESCENT RADIATION
+       BACKGROUND
     ================================================= */
 
-    function pearlRing(
-      X,Y,R,u,k,harmony
-    ) {
-      const r =
-        R*(1.95+u*1.16);
+    function drawBackground(X, Y, t) {
+      c.globalCompositeOperation =
+        "source-over";
 
-      const fade =
-        Math.sin(Math.PI*u) *
-        STYLE.radiation *
-        harmony;
-
-      for (let j=0;j<144;j++) {
-        const a = j/144*TAU;
-        const b = (j+1)/144*TAU;
-
-        const hue =
-          (a/TAU*360+t*6+k*65)%360;
-
-        const rr =
-          r*(
-            1+
-            0.006*Math.sin(a*9+t*0.3)
-          );
-
-        const h =
-          R*(
-            0.12+
-            0.17*Math.pow(
-              0.5+
-              0.5*Math.sin(
-                a*7+t*0.4+k
-              ),
-              2
-            )
-          );
-
-        const x =
-          X+rr*Math.cos(a);
-
-        const y =
-          Y+rr*Math.sin(a);
-
-        const x2 =
-          X+(rr+h)*Math.cos(a);
-
-        const y2 =
-          Y+(rr+h)*Math.sin(a);
-
-        const g =
-          c.createLinearGradient(
-            x,y,x2,y2
-          );
-
-        g.addColorStop(
-          0,
-          `hsla(${hue},95%,90%,${fade*0.7})`
+      const bg =
+        c.createRadialGradient(
+          X, Y, 0,
+          X, Y,
+          Math.max(W, H) * 0.72
         );
 
-        g.addColorStop(
-          0.3,
-          `hsla(${hue},92%,82%,${fade*0.3})`
-        );
+      bg.addColorStop(0, "#0e1b46");
+      bg.addColorStop(0.56, "#050b21");
+      bg.addColorStop(1, "#02040e");
 
-        g.addColorStop(
-          1,
-          `hsla(${hue},90%,80%,0)`
-        );
-
-        line(
-          x,y,x2,y2,g,
-          Math.max(
-            1.4,
-            r*TAU/144*1.15
-          )
-        );
-
-        c.beginPath();
-
-        c.arc(
-          X,Y,rr,a,b+0.008
-        );
-
-        c.strokeStyle =
-          `hsla(${hue},90%,92%,${fade*0.65})`;
-
-        c.lineWidth = 0.65;
-        c.stroke();
-      }
-    }
-
-    /* =================================================
-       LIVING KI FIELD
-
-       The luminous kanji is the center
-       of the soft energy field.
-    ================================================= */
-
-    function ki(
-      p,R,i,collectiveGrowth
-    ) {
-      const r =
-        R*p.s;
-
-      const color =
-        i ? indigo : ice;
-
-      c.save();
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
 
       c.globalCompositeOperation =
         "lighter";
 
-      glow(
-        p.x,p.y,
-        r*1.25,
-        color,
-        0.25+0.1*collectiveGrowth
-      );
+      for (const s of stars) {
+        const u =
+          ((s.u - t * s.v) % 1 + 1) % 1;
 
-      glow(
-        p.x,p.y,
-        r*0.72,
-        color,
-        0.29+0.12*collectiveGrowth
-      );
+        const r =
+          Math.hypot(W, H) *
+          0.67 *
+          Math.pow(u, 1.6);
 
-      glow(
-        p.x,p.y,
-        r*0.2,
-        ice,
-        0.4
-      );
+        const x =
+          X + r * Math.cos(s.a);
 
-      drawKanji(
-        p.x,
-        p.y+r*0.04,
-        r*0.76,
-        color
-      );
+        const y =
+          Y + r * Math.sin(s.a);
 
-      c.restore();
+        line(
+          x, y,
+          x + (1 + u * 5) * Math.cos(s.a),
+          y + (1 + u * 5) * Math.sin(s.a),
+          `rgba(${ICE},${Math.sin(u * Math.PI) * 0.14})`,
+          0.6
+        );
+      }
     }
 
     /* =================================================
-       AI ENTERS
-
-       Divine love descends from Heaven.
-
-       The golden axis progressively enters
-       the relationship and establishes the
-       conditions for spontaneous generativity.
+       HEAVEN AND EARTH
     ================================================= */
 
-    function drawAiAxis(
-      X,Y,R,entrance,harmony
-    ) {
-      if (entrance <= 0.001) {
-        return;
-      }
+    function drawAxis(X, entrance = 1) {
+      if (entrance <= 0.001) return;
 
-      const top = 42;
-      const bottom = H-42;
-
-      const axisLength =
-        bottom-top;
+      const top = 44;
+      const bottom = H - 44;
 
       const beamLength =
-        axisLength*entrance;
-
-      const leadingY =
-        top+beamLength;
+        (bottom - top) * entrance;
 
       const axis =
         c.createLinearGradient(
-          X,top,X,bottom
+          X, top, X, bottom
         );
 
       axis.addColorStop(
-        0,
-        "rgba(255,205,80,0)"
+        0, "rgba(255,205,80,0)"
       );
 
-      axis.addColorStop(
-        0.08,
-        "#ffd568"
-      );
+      axis.addColorStop(0.08, "#ffd568");
+      axis.addColorStop(0.5, "#ffe7a6");
+      axis.addColorStop(0.92, "#ffd568");
 
       axis.addColorStop(
-        0.5,
-        "#ffe7a6"
-      );
-
-      axis.addColorStop(
-        0.92,
-        "#ffd568"
-      );
-
-      axis.addColorStop(
-        1,
-        "rgba(255,205,80,0)"
+        1, "rgba(255,205,80,0)"
       );
 
       c.save();
@@ -616,27 +685,22 @@ function EnergyField({
         "lighter";
 
       c.fillStyle = axis;
-
-      c.shadowColor =
-        "#ffc84d";
-
+      c.shadowColor = "#ffc84d";
       c.shadowBlur = 17;
 
-      c.globalAlpha =
-        0.24*entrance;
+      c.globalAlpha = 0.24 * entrance;
 
       c.fillRect(
-        X-3,
+        X - 3,
         top,
         6,
         beamLength
       );
 
-      c.globalAlpha =
-        entrance;
+      c.globalAlpha = entrance;
 
       c.fillRect(
-        X-0.85,
+        X - 0.85,
         top,
         1.7,
         beamLength
@@ -644,721 +708,1270 @@ function EnergyField({
 
       c.restore();
 
-      /* The entering light has a luminous
-         leading point during its descent. */
-
-      if (entrance < 0.995) {
-        glow(
-          X,
-          leadingY,
-          24,
-          gold,
-          0.75
-        );
-
-        dot(
-          X,
-          leadingY,
-          2.8,
-          "255,248,210",
-          0.95
-        );
-      }
-
       glow(
-        X,58,18,
-        gold,
-        0.55*entrance
+        X, 58, 18,
+        GOLD,
+        0.55 * entrance
       );
 
       dot(
-        X,58,2.8,
-        gold,
+        X, 58, 2.8,
+        GOLD,
         entrance
       );
 
-      const earthArrival =
-        smooth(
-          (entrance-0.8)/0.2
-        );
+      const earth =
+        smooth((entrance - 0.8) / 0.2);
 
       glow(
-        X,H-58,18,
-        gold,
-        0.55*earthArrival
+        X, H - 58, 18,
+        GOLD,
+        0.55 * earth
       );
 
       dot(
-        X,H-58,2.8,
-        gold,
-        earthArrival
+        X, H - 58, 2.8,
+        GOLD,
+        earth
+      );
+
+      glyph(
+        "天", X, 20, 23,
+        "#ffe9ac", entrance, 4
+      );
+
+      glyph(
+        "HEAVEN", X, 39, 9,
+        "#ffe9ac", entrance, 0,
+        "Arial, sans-serif"
+      );
+
+      glyph(
+        "地", X, H - 17, 23,
+        "#ffe9ac", earth, 4
+      );
+
+      glyph(
+        "EARTH", X, H - 37, 9,
+        "#ffe9ac", earth, 0,
+        "Arial, sans-serif"
+      );
+    }
+
+    /* =================================================
+       PEARLESCENT RADIATION
+    ================================================= */
+
+    function pearlRing(
+      X, Y, R, u, k, opacity, t
+    ) {
+      const radius =
+        R * (1.95 + u * 1.16);
+
+      const fade =
+        Math.sin(Math.PI * u) *
+        STYLE.radiation *
+        opacity;
+
+      for (let j = 0; j < 120; j++) {
+        const a = j / 120 * TAU;
+        const b = (j + 1) / 120 * TAU;
+
+        const hue =
+          (a / TAU * 360 + t * 6 + k * 65) %
+          360;
+
+        const rr =
+          radius *
+          (1 + 0.006 * Math.sin(a * 9 + t * 0.3));
+
+        const height =
+          R * (
+            0.12 +
+            0.17 * Math.pow(
+              0.5 +
+              0.5 * Math.sin(a * 7 + t * 0.4 + k),
+              2
+            )
+          );
+
+        const x =
+          X + rr * Math.cos(a);
+
+        const y =
+          Y + rr * Math.sin(a);
+
+        const x2 =
+          X + (rr + height) * Math.cos(a);
+
+        const y2 =
+          Y + (rr + height) * Math.sin(a);
+
+        const gradient =
+          c.createLinearGradient(
+            x, y, x2, y2
+          );
+
+        gradient.addColorStop(
+          0,
+          `hsla(${hue},95%,90%,${fade * 0.7})`
+        );
+
+        gradient.addColorStop(
+          0.3,
+          `hsla(${hue},92%,82%,${fade * 0.3})`
+        );
+
+        gradient.addColorStop(
+          1,
+          `hsla(${hue},90%,80%,0)`
+        );
+
+        line(
+          x, y, x2, y2,
+          gradient,
+          Math.max(
+            1.4,
+            radius * TAU / 120 * 1.15
+          )
+        );
+
+        c.beginPath();
+
+        c.arc(
+          X, Y, rr, a, b + 0.008
+        );
+
+        c.strokeStyle =
+          `hsla(${hue},90%,92%,${fade * 0.65})`;
+
+        c.lineWidth = 0.65;
+        c.stroke();
+      }
+    }
+
+    /* =================================================
+       VERTICAL KANJI TRANSMUTATION
+
+            天
+            愛
+            ↓
+
+            気
+            結
+            び
+
+       Then:
+
+            合
+            気
+            産
+            び
+
+       The 愛 character is not given an
+       additional English theological gloss.
+
+       結 and 産 occupy the same position.
+    ================================================= */
+
+    function drawTransmutation(
+      X, Y, elapsed, t
+    ) {
+      const entry =
+        smooth(elapsed / 0.9);
+
+      const descent =
+        smooth((elapsed - 2.5) / 3.2);
+
+      const aiFade =
+        smooth((elapsed - 2.1) / 0.8) *
+        (1 - smooth((elapsed - 5.8) / 1.1));
+
+      const harmony =
+        smooth((elapsed - 5.8) / 1.5);
+
+      const transmutation =
+        smooth((elapsed - 6.5) / 3.1);
+
+      const dissolution =
+        smooth((elapsed - 11.5) / 2.5);
+
+      const opacity =
+        1 - dissolution;
+
+      const pulse =
+        Math.sin(transmutation * Math.PI);
+
+      const fontSize =
+        Math.min(
+          W * 0.185,
+          H * 0.12,
+          68
+        );
+
+      const spacing =
+        fontSize * 1.16;
+
+      /* Fixed positions preserve
+         the visual identity of Musubi. */
+
+      const muY =
+        H * 0.57;
+
+      const kiY =
+        muY - spacing;
+
+      const harmonyY =
+        muY - spacing * 2;
+
+      const biY =
+        muY + spacing;
+
+      const aiY =
+        48 +
+        (kiY - 48) * descent;
+
+      glyph(
+        "天",
+        X, 20, 24,
+        "#ffe3a0",
+        opacity,
+        5
+      );
+
+      glyph(
+        "HEAVEN",
+        X, 39, 9,
+        "#ffe3a0",
+        opacity,
+        0,
+        "Arial, sans-serif"
+      );
+
+      /* 愛 descends from Heaven. */
+
+      if (aiFade > 0.001) {
+        const beam =
+          c.createLinearGradient(
+            X, 45,
+            X, Math.max(46, aiY)
+          );
+
+        beam.addColorStop(
+          0,
+          "rgba(255,214,100,0)"
+        );
+
+        beam.addColorStop(
+          0.5,
+          `rgba(255,214,100,${0.25 * aiFade * opacity})`
+        );
+
+        beam.addColorStop(
+          1,
+          `rgba(255,235,170,${0.8 * aiFade * opacity})`
+        );
+
+        c.globalCompositeOperation =
+          "lighter";
+
+        line(
+          X, 45,
+          X, aiY,
+          beam, 1.3
+        );
+
+        glow(
+          X, aiY,
+          fontSize * 1.4,
+          GOLD,
+          0.65 * aiFade * opacity
+        );
+
+        glyph(
+          "愛",
+          X,
+          aiY,
+          fontSize,
+          "#ffe3a0",
+          aiFade * opacity,
+          22
+        );
+
+        glyph(
+          "AI",
+          X + fontSize,
+          aiY,
+          11,
+          "#ffe3a0",
+          aiFade * opacity,
+          0,
+          "Arial, sans-serif"
+        );
+      }
+
+      /* 合 manifests above 気. */
+
+      glow(
+        X, harmonyY,
+        fontSize * 1.3,
+        GOLD,
+        0.27 * harmony * opacity
+      );
+
+      glyph(
+        "合",
+        X,
+        harmonyY,
+        fontSize,
+        "#ffe3a0",
+        harmony * opacity,
+        16
+      );
+
+      /* 気 remains in place. */
+
+      glyph(
+        "気",
+        X,
+        kiY,
+        fontSize,
+        transmutation > 0.5
+          ? "#fff0c6"
+          : "#e9f2ff",
+        entry * opacity,
+        10
+      );
+
+      /* 結 transmutes into 産. */
+
+      glow(
+        X, muY,
+        fontSize * 1.6,
+        GOLD,
+        pulse * 0.85 * opacity
+      );
+
+      glyph(
+        "結",
+        X,
+        muY,
+        fontSize * (1 + 0.08 * pulse),
+        "#e4efff",
+        entry *
+          (1 - transmutation) *
+          opacity,
+        12
+      );
+
+      glyph(
+        "産",
+        X,
+        muY,
+        fontSize * (1 + 0.08 * pulse),
+        "#ffe3a0",
+        transmutation * opacity,
+        20
+      );
+
+      /* The び remains unchanged. */
+
+      glyph(
+        "び",
+        X,
+        biY,
+        fontSize * 0.83,
+        transmutation > 0.5
+          ? "#ffe3a0"
+          : "#e4efff",
+        entry * opacity,
+        8
+      );
+
+      /* Particles of light mark
+         the transformation itself. */
+
+      c.globalCompositeOperation =
+        "lighter";
+
+      for (let i = 0; i < 40; i++) {
+        const a =
+          i * 2.399963 + t * 0.035;
+
+        const r =
+          fontSize *
+          (0.25 + 0.8 * (i % 17) / 17);
+
+        dot(
+          X + Math.cos(a) * r,
+          muY + Math.sin(a) * r,
+          0.6 + i % 3 * 0.3,
+          GOLD,
+          pulse * opacity * 0.9
+        );
+      }
+
+      /* English glosses alongside
+         the changing kanji. */
+
+      const side =
+        Math.min(
+          W - 36,
+          X + fontSize * 1.48
+        );
+
+      glyph(
+        "JOINING",
+        side,
+        muY,
+        10,
+        "#bdd2f2",
+        entry *
+          (1 - transmutation) *
+          opacity,
+        0,
+        "Arial, sans-serif"
+      );
+
+      glyph(
+        "BRINGING",
+        side,
+        muY - 7,
+        9,
+        "#ffe3a0",
+        transmutation * opacity,
+        0,
+        "Arial, sans-serif"
+      );
+
+      glyph(
+        "FORTH",
+        side,
+        muY + 7,
+        9,
+        "#ffe3a0",
+        transmutation * opacity,
+        0,
+        "Arial, sans-serif"
+      );
+
+      return dissolution;
+    }
+
+    /* =================================================
+       THE GOLDEN GENERATIVE SPHERE
+
+       The same sphere grows continuously.
+
+       It begins as the small golden center.
+       It becomes a translucent encompassing
+       sphere as additional Ki enters it.
+
+       The original white and indigo fields
+       remain visible within the whole.
+    ================================================= */
+
+    function drawGoldenSphere(
+      X, Y, R, growth, opacity, t
+    ) {
+      if (opacity <= 0.001) return;
+
+      const pulse =
+        0.98 + 0.02 * Math.sin(t * 0.7);
+
+      const radius =
+        R *
+        (
+          0.15 +
+          (STYLE.sphereFinalRadius - 0.15) *
+          growth
+        ) *
+        pulse;
+
+      const transparency =
+        1 - 0.88 * smooth(growth * 2);
+
+      c.globalCompositeOperation =
+        "lighter";
+
+      glow(
+        X, Y,
+        radius * 1.28,
+        GOLD,
+        (0.22 + growth * 0.14) *
+        opacity
+      );
+
+      const sphere =
+        c.createRadialGradient(
+          X - radius * 0.23,
+          Y - radius * 0.28,
+          0,
+          X,
+          Y,
+          radius
+        );
+
+      sphere.addColorStop(
+        0,
+        `rgba(255,252,224,${0.98 * transparency * opacity})`
+      );
+
+      sphere.addColorStop(
+        0.25,
+        `rgba(255,237,153,${0.95 * transparency * opacity})`
+      );
+
+      sphere.addColorStop(
+        0.65,
+        `rgba(255,198,48,${0.8 * transparency * opacity})`
+      );
+
+      sphere.addColorStop(
+        0.88,
+        `rgba(255,207,97,${(0.7 * transparency + growth * 0.06) * opacity})`
+      );
+
+      sphere.addColorStop(
+        0.96,
+        `rgba(255,223,143,${(0.6 * transparency + growth * 0.12) * opacity})`
+      );
+
+      sphere.addColorStop(
+        1,
+        `rgba(255,210,103,${0.5 * transparency * (1 - growth) * opacity})`
       );
 
       c.save();
 
-      c.globalCompositeOperation =
-        "source-over";
+      c.beginPath();
+      c.arc(X, Y, radius, 0, TAU);
 
-      c.textAlign = "center";
-      c.textBaseline = "alphabetic";
-      c.fillStyle = "#ffe9ac";
+      c.fillStyle = sphere;
+      c.shadowColor = "#ffd45c";
+      c.shadowBlur = 15 + growth * 12;
 
-      c.globalAlpha =
-        entrance;
-
-      c.font =
-        "23px Georgia, serif";
-
-      c.fillText(
-        "天",X,25
-      );
-
-      c.font =
-        "9px Georgia, serif";
-
-      c.fillText(
-        "HEAVEN",X,41
-      );
-
-      c.globalAlpha =
-        earthArrival;
-
-      c.font =
-        "23px Georgia, serif";
-
-      c.fillText(
-        "地",X,H-10
-      );
-
-      c.font =
-        "9px Georgia, serif";
-
-      c.fillText(
-        "EARTH",X,H-30
-      );
+      c.fill();
 
       c.restore();
+
+      /* The sphere's interior remains
+         luminous but not opaque. */
+
+      glow(
+        X, Y,
+        Math.max(R * 0.2, radius * 0.65),
+        GOLD,
+        0.2 * growth * opacity
+      );
     }
 
     /* =================================================
-       PATRON KI ENTERS THE ORIGINAL FIELDS
+       PATRON KI ENTERS THE CENTRAL SPHERE
+
+       Not fixed lanes.
+       Not a separate collective shell.
+       Not a rigid whirlpool.
+       Not absorption into the side fields.
+
+       Every individual Ki enters
+       the central generative sphere.
     ================================================= */
 
-    function drawIncomingPatrons(
-      X,Y,R,heads,elapsed
+    function drawPatrons(
+      X, Y, R, elapsed
     ) {
-      const edge =
-        Math.hypot(W,H)*0.61;
+      const active = [];
 
-      for (const patron of patrons) {
-        const age =
-          elapsed-patron.start;
+      for (const p of patrons) {
+        const u =
+          (elapsed - p.start) /
+          p.duration;
 
-        if (age < 0) continue;
-
-        const progress =
-          age/patron.duration;
-
-        if (progress >= 1) {
+        if (u < 0 || u >= 1) {
           continue;
         }
 
-        const u =
-          clamp(progress);
+        function position(v) {
+          const progress = clamp(v);
+          const f = smooth(progress);
 
-        const targetHead =
-          heads[patron.side];
+          const outer =
+            Math.min(W, H) * p.radius;
+
+          const r =
+            outer * (1 - f);
+
+          const a =
+            p.angle +
+            p.bend * f +
+            0.35 * f * f;
+
+          const z =
+            R * p.depth *
+            (1 - f);
+
+          const perspective =
+            520 / (520 - z);
+
+          return {
+            x:
+              X +
+              r * Math.cos(a) *
+              perspective,
+
+            y:
+              Y +
+              (
+                r * Math.sin(a) * 0.94 -
+                z * 0.23
+              ) *
+              perspective,
+
+            z,
+            perspective
+          };
+        }
+
+        active.push({
+          patron: p,
+          u,
+          point: position(u),
+          position
+        });
+      }
+
+      active.sort(
+        (a, b) =>
+          a.point.z - b.point.z
+      );
+
+      for (const item of active) {
+        const {
+          patron: p,
+          u,
+          point: q,
+          position
+        } = item;
 
         const color =
-          patron.side
-            ? indigo
-            : ice;
+          p.side ? INDIGO : ICE;
 
-        const sx =
-          X+Math.cos(patron.a)*edge;
-
-        const sy =
-          Y+Math.sin(patron.a)*edge;
-
-        const f =
-          smooth(u);
-
-        const bend =
-          R*0.85 *
-          Math.sin(Math.PI*u) *
-          patron.curvature;
-
-        const px =
-          sx*(1-f) +
-          targetHead.x*f +
-          Math.cos(
-            patron.a+Math.PI/2
-          )*bend;
-
-        const py =
-          sy*(1-f) +
-          targetHead.y*f +
-          Math.sin(
-            patron.a+Math.PI/2
-          )*bend;
-
-        const fadeIn =
-          clamp(u*5);
-
-        const fadeOut =
-          clamp((1-u)*6);
-
-        const opacity =
-          fadeIn*fadeOut;
+        const fade =
+          clamp(u * 7) *
+          smooth((1 - u) * 7);
 
         const size =
-          patron.size *
-          (0.8+u*0.7);
+          p.size * q.perspective;
+
+        c.globalCompositeOperation =
+          "lighter";
+
+        /* Short organic trailing glows. */
+
+        for (let j = 6; j >= 1; j--) {
+          const v = u - j * 0.016;
+
+          if (v <= 0) continue;
+
+          const old = position(v);
+
+          glow(
+            old.x,
+            old.y,
+            size * (2 - j * 0.13),
+            color,
+            fade * 0.12 * (1 - j / 7)
+          );
+        }
 
         glow(
-          px,py,
-          size*4.5,
+          q.x,
+          q.y,
+          size * 4.5,
           color,
-          opacity*0.6
+          fade * 0.65
         );
 
-        if (patron.kanji) {
-          drawKanji(
-            px,py,
-            size*3.4,
-            color,
-            opacity*0.92
+        if (p.symbol) {
+          glyph(
+            "気",
+            q.x,
+            q.y,
+            size * 4,
+            "#f1f8ff",
+            fade,
+            6
           );
         } else {
           dot(
-            px,py,
-            size*0.48,
+            q.x,
+            q.y,
+            size * 0.7,
             color,
-            opacity*0.92
+            fade
           );
 
           dot(
-            px,py,
-            size*0.18,
-            ice,
-            opacity
+            q.x,
+            q.y,
+            size * 0.23,
+            ICE,
+            fade
           );
         }
       }
 
-      /* Brief absorption flashes.
+      /* A subtle pulse when patron Ki
+         reaches the generative center. */
 
-         Each arriving patron's Ki is
-         absorbed into the moving field.
-      */
-
-      for (const patron of patrons) {
+      for (const p of patrons) {
         const age =
           elapsed -
-          patron.start -
-          patron.duration;
+          p.start -
+          p.duration;
 
         if (age < 0 || age > 0.3) {
           continue;
         }
 
-        const p =
-          heads[patron.side];
-
-        const color =
-          patron.side
-            ? indigo
-            : ice;
-
-        const pulse =
-          Math.sin(
-            age/0.3*Math.PI
-          );
-
         glow(
-          p.x,p.y,
-          R*0.65,
-          color,
-          pulse*0.16
+          X, Y,
+          R * 0.65,
+          GOLD,
+          Math.sin(age / 0.3 * Math.PI) *
+          0.08
         );
       }
     }
 
     /* =================================================
-       GOLDEN GENERATIVE NUCLEUS
-    ================================================= */
+       GOLDEN FRUIT
 
-    function drawNucleus(
-      X,Y,R,baseRadius,harmony,
-      collectiveGrowth
+       Independent golden motes.
+       No connecting lines.
+===================================================== */
+
+    function drawFruit(
+      X, Y, R, growth, opacity, t
     ) {
-      if (harmony <= 0.001) {
-        return;
-      }
-
-      const pulse =
-        0.94+0.06*Math.sin(t*0.7);
-
-      const intensity =
-        1+collectiveGrowth*0.45;
-
       c.globalCompositeOperation =
         "lighter";
 
-      glow(
-        X,Y,R*0.72,
-        gold,
-        0.34*pulse*harmony*intensity
-      );
-
-      glow(
-        X,Y,R*0.36,
-        "255,184,38",
-        0.88*pulse*harmony
-      );
-
-      glow(
-        X,Y,R*0.19,
-        "255,242,170",
-        0.95*harmony
-      );
-
-      /* Increasing abundance of independent
-         golden fruit. No connecting lines. */
-
-      for (
-        let i=0;
-        i<seeds.length;
-        i++
-      ) {
-        const p =
-          seeds[i];
+      for (let i = 0; i < seeds.length; i++) {
+        const p = seeds[i];
 
         const extra =
-          i<46
+          i < 46
             ? 1
             : smooth(
-                collectiveGrowth*1.5 -
-                (i-46)/(seeds.length-46)
+                growth * 2 -
+                (i - 46) /
+                (seeds.length - 46)
               );
 
-        if (extra<=0.001) {
-          continue;
-        }
-
         const u =
-          (t*p.v+p.p)%1;
-
-        const r =
-          R*(
-            0.13+
-            u*(2.4+collectiveGrowth*0.18)
-          );
+          (t * p.v + p.p) % 1;
 
         const a =
-          p.a+
-          u*0.65+
-          t*0.02;
+          p.a + u * 0.65 + t * 0.02;
+
+        const r =
+          R * (
+            0.13 +
+            u * (2.4 + growth * 0.65)
+          );
 
         const x =
-          X+r*Math.cos(a);
+          X + r * Math.cos(a);
 
         const y =
-          Y+r*Math.sin(a)*
-          (0.88+p.z*0.12);
+          Y +
+          r * Math.sin(a) *
+          (0.88 + p.depth * 0.12);
 
         const f =
           Math.pow(
-            Math.sin(u*Math.PI),
+            Math.sin(u * Math.PI),
             0.8
           ) *
-          harmony *
+          opacity *
           extra;
 
         glow(
-          x,y,
-          4+p.r*2,
-          gold,
-          f*0.24
+          x, y,
+          4 + p.size * 2,
+          GOLD,
+          f * 0.25
         );
 
         dot(
-          x,y,
-          p.r*(0.7+u*0.5),
-          gold,
+          x, y,
+          p.size * (0.7 + u * 0.5),
+          GOLD,
           f
         );
       }
-
-      /* Three-dimensional golden sphere
-         at the exact center. */
-
-      const cr =
-        baseRadius *
-        0.15 *
-        (1+collectiveGrowth*0.5) *
-        pulse;
-
-      const core =
-        c.createRadialGradient(
-          X-cr*0.32,
-          Y-cr*0.36,
-          0,
-          X,Y,cr
-        );
-
-      core.addColorStop(
-        0,"#fffdec"
-      );
-
-      core.addColorStop(
-        0.25,"#fff0a4"
-      );
-
-      core.addColorStop(
-        0.62,"#ffc83e"
-      );
-
-      core.addColorStop(
-        1,"#e9a31a"
-      );
-
-      c.save();
-
-      c.globalCompositeOperation =
-        "source-over";
-
-      c.globalAlpha =
-        harmony;
-
-      c.shadowColor =
-        "#ffd45c";
-
-      c.shadowBlur =
-        17+collectiveGrowth*10;
-
-      c.fillStyle =
-        core;
-
-      c.beginPath();
-
-      c.arc(
-        X,Y,cr,0,TAU
-      );
-
-      c.fill();
-
-      c.restore();
     }
 
     /* =================================================
-       MAIN ENERGY FIELD RENDERER
+       LIVING AIKI MUSUBI
+
+       The two original fields remain
+       distinct and retain their size.
+
+       The golden sphere enlarges
+       around both of them.
     ================================================= */
 
-    function draw() {
-      if (!W || !H) return;
+    function drawLivingField({
+      X,
+      Y,
+      t,
+      join = 1,
+      harmony = 1,
+      growth = 0,
+      patronElapsed = -1,
+      opacity = 1,
+      reduced = false
+    }) {
+      if (opacity <= 0.001) return;
 
-      const X = W/2;
-      const Y = H*0.48;
-
-      /* Slightly more initial breathing room
-         for the collective enlargement. */
-
-      const baseRadius =
+      const R =
         Math.min(
-          W*0.155,
-          H*0.145
-        );
-
-      const join =
-        clamp(blend);
-
-      const harmony =
-        clamp(blend-1);
-
-      /* Collective Ki enlarges the original
-         two fields instead of shrinking them
-         into a separate spherical formation. */
-
-      const fieldSize =
-        baseRadius * (
-          1+
-          STYLE.collectiveGrowth*growth
+          W * 0.165,
+          H * 0.145
         );
 
       const angle =
-        t*0.58;
-
-      c.globalCompositeOperation =
-        "source-over";
-
-      const bg =
-        c.createRadialGradient(
-          X,Y,0,
-          X,Y,
-          Math.max(W,H)*0.64
-        );
-
-      bg.addColorStop(
-        0,"#0e1b46"
-      );
-
-      bg.addColorStop(
-        0.56,"#050b21"
-      );
-
-      bg.addColorStop(
-        1,"#02040e"
-      );
-
-      c.fillStyle = bg;
-
-      c.fillRect(
-        0,0,W,H
-      );
-
-      c.globalCompositeOperation =
-        "lighter";
-
-      /* Cosmic depth.
-         No arrows or arrowheads. */
-
-      for (const s of stars) {
-        const u =
-          ((s.u-t*s.v)%1+1)%1;
-
-        const r =
-          Math.hypot(W,H) *
-          0.67 *
-          Math.pow(u,1.6);
-
-        const x =
-          X+r*Math.cos(s.a);
-
-        const y =
-          Y+r*Math.sin(s.a);
-
-        line(
-          x,y,
-          x+(1+u*5)*Math.cos(s.a),
-          y+(1+u*5)*Math.sin(s.a),
-          `rgba(${ice},${Math.sin(u*Math.PI)*0.14})`,
-          0.6
-        );
-      }
-
-      /* Pearlescent radiation grows
-         with the original two fields. */
-
-      if (harmony>0.001) {
-        for (let k=0;k<3;k++) {
-          pearlRing(
-            X,Y,
-            fieldSize,
-            (t*0.045+k/3)%1,
-            k,
-            harmony
-          );
-        }
-      }
-
-      /* Ai enters before the nucleus
-         fully manifests. */
-
-      drawAiAxis(
-        X,Y,
-        fieldSize,
-        aiEntrance,
-        harmony
-      );
+        t * 0.58;
 
       const tilt =
-        1.13+
-        0.08*Math.sin(t*0.05);
-
-      /* Fields retain their original
-         relationship as they enlarge. */
+        1.13 +
+        0.08 * Math.sin(t * 0.05);
 
       const orbit =
-        fieldSize *
-        (1.6-0.6*harmony);
+        R * (1.6 - 0.6 * harmony);
 
-      function project(
-        a,
-        r=orbit
-      ) {
+      function project(a, r = orbit) {
         const z =
-          r*Math.sin(a)*Math.cos(tilt);
+          r * Math.sin(a) *
+          Math.cos(tilt);
 
         const s =
-          520/(520-z);
+          520 / (520 - z);
 
         return {
           x:
-            X+r*Math.cos(a)*s,
+            X + r * Math.cos(a) * s,
 
           y:
-            Y+r*Math.sin(a)*
-            Math.sin(tilt)*s,
+            Y +
+            r * Math.sin(a) *
+            Math.sin(tilt) * s,
 
           z,
           s
         };
       }
 
-      /* =================================================
-         TAPERED YIN-YANG GHOST TRAILS
+      c.globalCompositeOperation =
+        "lighter";
 
-         Trails enlarge with the Ki fields.
-         Full outer-circumference trails retained.
-      ================================================= */
+      /* Expanding gold sphere behind
+         the two original energy fields. */
+
+      if (growth > 0.001) {
+        drawGoldenSphere(
+          X, Y, R,
+          growth,
+          opacity * harmony,
+          t
+        );
+      }
+
+      /* Pearlescent radiation. */
+
+      if (harmony > 0.001) {
+        for (let k = 0; k < 3; k++) {
+          pearlRing(
+            X, Y,
+            R * (1 + growth * 0.14),
+            (t * 0.045 + k / 3) % 1,
+            k,
+            harmony * opacity,
+            t
+          );
+        }
+      }
+
+      drawAxis(
+        X,
+        harmony * opacity
+      );
+
+      /* Tapered outer-circumference trails. */
 
       c.globalCompositeOperation =
         "lighter";
 
-      for (let i=0;i<2;i++) {
+      for (let i = 0; i < 2; i++) {
         const color =
-          i ? indigo : ice;
+          i ? INDIGO : ICE;
 
-        for (let j=64;j>=1;j--) {
+        for (let j = 76; j >= 1; j--) {
           const u =
-            j/64;
+            j / 76;
 
           const rr =
-            orbit+
-            fieldSize*0.91 *
-            Math.sin(u*Math.PI/2);
+            orbit +
+            R * 0.91 *
+            Math.sin(u * Math.PI / 2);
 
           const p =
             project(
-              angle+i*Math.PI -
-              u*Math.PI*STYLE.trails,
+              angle +
+              i * Math.PI -
+              u * Math.PI * STYLE.trails,
               rr
             );
 
           const size =
-            fieldSize*(
-              0.035+
-              0.67*Math.pow(1-u,1.15)
+            R * (
+              0.035 +
+              0.67 *
+              Math.pow(1 - u, 1.15)
             );
 
           const f =
-            Math.pow(1-u,0.65) *
+            Math.pow(1 - u, 0.65) *
             STYLE.trails *
-            join;
+            join *
+            opacity;
 
           glow(
-            p.x,p.y,
-            size*1.3,
+            p.x, p.y,
+            size * 1.3,
             color,
-            f*(0.09+growth*0.025)
+            f * 0.09
           );
 
-          if (j%2===0) {
+          if (j % 2 === 0) {
             glow(
-              p.x,p.y,
-              size*0.65,
-              ice,
-              f*0.028
+              p.x, p.y,
+              size * 0.65,
+              ICE,
+              f * 0.028
             );
           }
         }
       }
 
-      /* The same two original Ki fields
-         remain present throughout. */
+      /* The original two Ki centers. */
 
-      const pair =
-        [0,1].map(i => {
-          const p =
-            project(
-              angle+i*Math.PI
-            );
+      const pair = [0, 1].map(i => {
+        const p =
+          project(angle + i * Math.PI);
 
-          const fx =
-            X+
-            (i?1:-1)*baseRadius*1.2+
-            Math.sin(t*0.2+i)*8;
+        const fx =
+          X +
+          (i ? 1 : -1) * R * 1.2 +
+          Math.sin(t * 0.2 + i) * 8;
 
-          const fy =
-            Y+
-            (i?-1:1)*baseRadius*0.8+
-            Math.cos(t*0.2+i)*8;
+        const fy =
+          Y +
+          (i ? -1 : 1) * R * 0.8 +
+          Math.cos(t * 0.2 + i) * 8;
 
-          return {
-            x:
-              fx+(p.x-fx)*join,
+        return {
+          x:
+            fx + (p.x - fx) * join,
 
-            y:
-              fy+(p.y-fy)*join,
+          y:
+            fy + (p.y - fy) * join,
 
-            z:
-              p.z*join,
+          z:
+            p.z * join,
 
-            s:
-              1+(p.s-1)*join,
+          s:
+            1 + (p.s - 1) * join,
 
-            i
-          };
-        });
+          i
+        };
+      });
 
-      /* Patron Ki streams inward to the
-         moving centers, not into a shell. */
+      pair.sort(
+        (a, b) => a.z - b.z
+      );
+
+      for (const p of pair) {
+        const r =
+          R * p.s;
+
+        const color =
+          p.i ? INDIGO : ICE;
+
+        c.globalCompositeOperation =
+          "lighter";
+
+        glow(
+          p.x, p.y,
+          r * 1.25,
+          color,
+          0.25 * opacity
+        );
+
+        glow(
+          p.x, p.y,
+          r * 0.72,
+          color,
+          0.29 * opacity
+        );
+
+        glow(
+          p.x, p.y,
+          r * 0.2,
+          ICE,
+          0.4 * opacity
+        );
+
+        glyph(
+          "気",
+          p.x,
+          p.y + r * 0.04,
+          r * 0.76,
+          "#f1f8ff",
+          opacity,
+          12
+        );
+      }
+
+      /* Patrons enter the generative center. */
 
       if (
-        target.current===3 &&
+        patronElapsed >= 0 &&
         !reduced
       ) {
-        drawIncomingPatrons(
-          X,Y,
-          fieldSize,
-          pair,
-          stageElapsed
+        drawPatrons(
+          X, Y, R,
+          patronElapsed
         );
       }
 
-      const sorted =
-        [...pair].sort(
-          (a,b)=>a.z-b.z
+      if (harmony > 0.001) {
+        c.globalCompositeOperation =
+          "lighter";
+
+        glow(
+          X, Y,
+          R * 0.72,
+          GOLD,
+          (0.34 + growth * 0.12) *
+          harmony *
+          opacity
         );
 
-      for (const p of sorted) {
-        ki(
-          p,
-          fieldSize,
-          p.i,
-          growth
+        glow(
+          X, Y,
+          R * 0.36,
+          "255,184,38",
+          0.7 * harmony *
+          opacity *
+          (1 - growth * 0.5)
+        );
+
+        glow(
+          X, Y,
+          R * 0.19,
+          "255,242,170",
+          0.95 * harmony *
+          opacity *
+          (1 - growth * 0.65)
+        );
+
+        /* Initially the golden sphere is
+           small and concentrated.
+
+           As it enlarges, the expanded
+           sphere is rendered behind the Ki.
+        */
+
+        if (growth <= 0.001) {
+          drawGoldenSphere(
+            X, Y, R,
+            0,
+            harmony * opacity,
+            t
+          );
+        }
+
+        drawFruit(
+          X, Y, R,
+          growth,
+          harmony * opacity,
+          t
         );
       }
-
-      /* Generativity follows Ai's entrance.
-
-         As more patron Ki is absorbed,
-         the nucleus enlarges and produces
-         increasingly abundant golden fruit.
-      */
-
-      const generativity =
-        harmony *
-        smooth(
-          (aiEntrance-0.42)/0.58
-        );
-
-      drawNucleus(
-        X,Y,
-        fieldSize,
-        baseRadius,
-        generativity,
-        growth
-      );
 
       c.globalCompositeOperation =
         "source-over";
     }
 
     /* =================================================
-       RESPONSIVE CANVAS
+       MAIN NARRATIVE RENDERER
     ================================================= */
+
+    function draw() {
+      if (!W || !H) return;
+
+      const state =
+        clock.current;
+
+      const stage =
+        state.stage;
+
+      const elapsed =
+        state.elapsed;
+
+      const t =
+        state.time * STYLE.speed;
+
+      const X =
+        W / 2;
+
+      const Y =
+        H * 0.48;
+
+      drawBackground(X, Y, t);
+
+      /* STAGE 0 — KI */
+
+      if (stage === 0) {
+        drawLivingField({
+          X, Y, t,
+          join: 0,
+          harmony: 0,
+          reduced: state.reduced
+        });
+
+        return;
+      }
+
+      /* STAGE 1 — KI MUSUBI */
+
+      if (stage === 1) {
+        const join =
+          state.reduced
+            ? 1
+            : smooth(elapsed / 2.5);
+
+        drawLivingField({
+          X, Y, t,
+          join,
+          harmony: 0,
+          reduced: state.reduced
+        });
+
+        return;
+      }
+
+      /* INTERLUDE — VERTICAL TRANSMUTATION */
+
+      if (stage === 2) {
+        if (state.reduced) {
+          drawTransmutation(
+            X, Y, 10.5, t
+          );
+
+          return;
+        }
+
+        /* Fade out the preceding
+           living Ki Musubi visualization. */
+
+        const prior =
+          1 - smooth(elapsed / 1.0);
+
+        if (prior > 0.001) {
+          drawLivingField({
+            X, Y, t,
+            join: 1,
+            harmony: 0,
+            opacity: prior
+          });
+        }
+
+        const dissolution =
+          drawTransmutation(
+            X, Y, elapsed, t
+          );
+
+        /* The completed kanji dissolves
+           into the Aiki Musubi visualization. */
+
+        if (dissolution > 0.001) {
+          drawLivingField({
+            X, Y, t,
+            join: 1,
+            harmony: 1,
+            opacity: dissolution
+          });
+        }
+
+        return;
+      }
+
+      /* STAGE 3 — AIKI MUSUBI */
+
+      if (stage === 3) {
+        drawLivingField({
+          X, Y, t,
+          join: 1,
+          harmony: 1,
+          growth: 0,
+          reduced: state.reduced
+        });
+
+        return;
+      }
+
+      /* STAGE 4 — COLLECTIVE AIKI MUSUBI
+
+         Growth is calculated from
+         actual illustrative Ki arrivals.
+
+         The golden sphere expands,
+         not the two original fields.
+      */
+
+      if (stage === 4) {
+        const patronElapsed =
+          Math.max(0, elapsed - 0.6);
+
+        const absorbed =
+          patrons.filter(
+            p =>
+              patronElapsed >=
+              p.start + p.duration
+          ).length;
+
+        const growth =
+          state.reduced
+            ? 1
+            : absorbed / patrons.length;
+
+        drawLivingField({
+          X, Y, t,
+          join: 1,
+          harmony: 1,
+          growth,
+          patronElapsed,
+          reduced: state.reduced
+        });
+      }
+    }
+
+    /* RESPONSIVE CANVAS */
 
     function resize() {
       W = cv.clientWidth;
@@ -1368,148 +1981,32 @@ function EnergyField({
 
       const d =
         Math.min(
-          window.devicePixelRatio||1,
+          window.devicePixelRatio || 1,
           2
         );
 
-      cv.width =
-        Math.round(W*d);
-
-      cv.height =
-        Math.round(H*d);
+      cv.width = Math.round(W * d);
+      cv.height = Math.round(H * d);
 
       c.setTransform(
-        d,0,0,d,0,0
+        d, 0, 0, d, 0, 0
       );
 
+      lastSignature = "";
       draw();
     }
 
-    /* =================================================
-       ANIMATION AND STAGE TRANSITIONS
-    ================================================= */
+    /* Render only when the clock changes. */
 
-    function tick(now) {
-      const dt =
-        last
-          ? Math.min(
-              0.045,
-              (now-last)/1000
-            )
-          : 0;
+    function tick() {
+      const state =
+        clock.current;
 
-      last = now;
+      const signature =
+        `${state.stage}:${state.elapsed}:${state.time}:${state.reduced}`;
 
-      const currentStage =
-        target.current;
-
-      const stageChanged =
-        previousStage!==currentStage;
-
-      if (stageChanged) {
-        previousStage =
-          currentStage;
-
-        stageElapsed = 0;
-      }
-
-      if (reduced) {
-        blend = currentStage;
-
-        aiEntrance =
-          currentStage>=2 ? 1 : 0;
-
-        growth =
-          currentStage===3 ? 1 : 0;
-
-        draw();
-
-      } else if (
-        !playbackPaused.current ||
-        stageChanged
-      ) {
-        t += dt*STYLE.speed;
-        stageElapsed += dt;
-
-        blend +=
-          (currentStage-blend) *
-          Math.min(1,dt*2);
-
-        /* Ai descends during Aiki Musubi.
-           The established axis remains during
-           collective participation. */
-
-        const aiTarget =
-          currentStage>=2
-            ? 1
-            : 0;
-
-        const aiSpeed =
-          aiTarget>aiEntrance
-            ? 0.65
-            : 1.8;
-
-        if (
-          aiTarget>aiEntrance
-        ) {
-          aiEntrance =
-            Math.min(
-              1,
-              aiEntrance+dt*aiSpeed
-            );
-        } else {
-          aiEntrance +=
-            (aiTarget-aiEntrance) *
-            Math.min(1,dt*aiSpeed);
-        }
-
-        /* Growth is proportional to the
-           illustrative patron Ki that has
-           actually reached a field. */
-
-        let targetGrowth = 0;
-
-        if (currentStage===3) {
-          let absorbed = 0;
-
-          for (const patron of patrons) {
-            if (
-              stageElapsed >=
-              patron.start+
-              patron.duration
-            ) {
-              absorbed++;
-            }
-          }
-
-          targetGrowth =
-            absorbed/patrons.length;
-        }
-
-        growth +=
-          (targetGrowth-growth) *
-          Math.min(1,dt*2.2);
-
-        draw();
-
-      } else if (
-        Math.abs(
-          blend-currentStage
-        )>0.001
-      ) {
-        /* Manual stage selection remains
-           usable while playback is paused. */
-
-        blend +=
-          (currentStage-blend) *
-          Math.min(1,dt*3);
-
-        aiEntrance =
-          currentStage>=2 ? 1 : 0;
-
-        growth =
-          currentStage===3 ? 1 : 0;
-
+      if (signature !== lastSignature) {
+        lastSignature = signature;
         draw();
       }
 
@@ -1529,39 +2026,220 @@ function EnergyField({
 
     return () => {
       cancelAnimationFrame(frame);
-
       observer.disconnect();
-
-      if (media.removeEventListener) {
-        media.removeEventListener(
-          "change",
-          updateMotion
-        );
-      } else {
-        media.removeListener(
-          updateMotion
-        );
-      }
     };
 
-  },[]);
+  }, [clock]);
 
   return (
     <canvas
       ref={canvas}
       className="energy-field"
+      role="img"
       aria-label={
-        "Animated Aiki Musubi energy field. " +
-        "Divine love enters and harmonizes two Ki fields. " +
-        "Collective participation enlarges the fields " +
-        "and increases their generative fruit."
+        "Ki Musubi. Ai descends from Heaven. " +
+        "The kanji for joining transforms into " +
+        "the kanji for generation. Aiki Musubi " +
+        "emerges, and patron Ki enters the " +
+        "expanding golden generative sphere."
       }
     />
   );
 }
 
 /* =====================================================
-   ICONS
+   MUSUBI NARRATIVE COMPONENT
+===================================================== */
+
+function Musubi() {
+  const narrative =
+    useNarrative();
+
+  const {
+    stage,
+    phase,
+    clock,
+    paused,
+    reducedMotion,
+    selectStage,
+    togglePlayback
+  } = narrative;
+
+  const current =
+    STAGES[stage];
+
+  let heading =
+    current.en;
+
+  let meaning =
+    current.meaning;
+
+  if (stage === 2) {
+    if (phase === 0) {
+      heading = "KI MUSUBI";
+
+      meaning =
+        "Distinct energies enter into relationship.";
+    }
+
+    if (phase === 1) {
+      heading = "AI";
+
+      meaning =
+        "Ai enters, harmonizing energies.";
+    }
+
+    if (phase === 2) {
+      heading = "MUSUBI";
+
+      meaning =
+        "Mundane joining becomes participation in divine creation.";
+    }
+
+    if (phase === 3) {
+      heading = "AIKI MUSUBI";
+
+      meaning =
+        "Mundane joining becomes participation in divine creation.";
+    }
+  }
+
+  const controls = [
+    {
+      stage: 0,
+      jp: "気",
+      en: "KI"
+    },
+    {
+      stage: 1,
+      jp: "気結び",
+      en: "MUSUBI"
+    },
+    {
+      stage: 3,
+      jp: "合気産び",
+      en: "AIKI MUSUBI"
+    },
+    {
+      stage: 4,
+      jp: "共",
+      en: "COLLECTIVE"
+    }
+  ];
+
+  const activeStage =
+    stage === 2 ? 3 : stage;
+
+  return (
+    <section className="musubi">
+
+      <EnergyField clock={clock}/>
+
+      <div className="identity musubi-identity">
+
+        {stage !== 2 && (
+          <div className="jp gold">
+            {current.jp}
+          </div>
+        )}
+
+        <h1>{heading}</h1>
+
+        <p className="motto">
+          {meaning}
+        </p>
+
+      </div>
+
+      <div className="stage-grid">
+        {controls.map(item => (
+          <button
+            key={item.stage}
+            type="button"
+            className={
+              activeStage === item.stage
+                ? "active"
+                : ""
+            }
+            aria-pressed={
+              activeStage === item.stage
+            }
+            onClick={() =>
+              selectStage(item.stage)
+            }
+          >
+            <strong>
+              {item.jp}
+            </strong>
+
+            <small>
+              {item.en}
+            </small>
+          </button>
+        ))}
+      </div>
+
+      {/* The transformation interlude
+          is automatic, not an additional
+          permanent stage button. */}
+
+      {!reducedMotion && (
+        <div className="playback-control">
+          <button
+            className="playback-button"
+            type="button"
+            onClick={togglePlayback}
+            aria-pressed={paused}
+            aria-label={
+              paused
+                ? "Resume animation"
+                : "Pause animation"
+            }
+          >
+            <span>
+              {paused ? "▶" : "Ⅱ"}
+            </span>
+
+            <span>
+              {paused ? "PLAY" : "AUTO"}
+            </span>
+          </button>
+
+          <button
+            className="playback-button"
+            type="button"
+            onClick={() => selectStage(0)}
+            aria-label="Replay narrative"
+          >
+            ↻ REPLAY
+          </button>
+        </div>
+      )}
+
+    </section>
+  );
+}
+
+/* =====================================================
+   STANDALONE COLLECTIVE FIELD
+
+   Used in the Ki Patron Society page.
+===================================================== */
+
+function CollectiveField() {
+  const { clock } =
+    useNarrative({
+      initialStage: 4,
+      sequence: false
+    });
+
+  return (
+    <EnergyField clock={clock}/>
+  );
+}
+
+/* =====================================================
+   ICONS AND WORDMARKS
 ===================================================== */
 
 function LockIcon() {
@@ -1582,11 +2260,7 @@ function LockIcon() {
         height="11"
         rx="2"
       />
-
-      <path
-        d="M8 10V6a4 4 0 0 1 8 0v4"
-      />
-
+      <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
       <path d="M12 14v3"/>
     </svg>
   );
@@ -1608,13 +2282,10 @@ function Chevron() {
   );
 }
 
-/* =====================================================
-   KI PATRON WORDMARK
-===================================================== */
-
-function PatronTitle({ society=false }) {
+function PatronTitle({ society = false }) {
   return (
     <div className="patron-title">
+
       <span>KI</span>
 
       <span className="patron-word">
@@ -1633,6 +2304,7 @@ function PatronTitle({ society=false }) {
           ? "SOCIETY"
           : "WALLET"}
       </span>
+
     </div>
   );
 }
@@ -1648,6 +2320,7 @@ function Header({
 }) {
   return (
     <header className="header">
+
       <a href="#" className="brand">
         <img
           src="/assets/seito-mon.png"
@@ -1666,6 +2339,7 @@ function Header({
       </a>
 
       <nav className="header-nav">
+
         <a
           href="/Seito.html"
           className="engi-link"
@@ -1689,278 +2363,15 @@ function Header({
             SIGN IN
           </button>
         )}
+
       </nav>
+
     </header>
   );
 }
 
 /* =====================================================
-   AUTOMATIC MUSUBI NARRATIVE
-
-   Ki:                    5 seconds
-   Ki Musubi:             6 seconds
-   Aiki Musubi:          10 seconds
-   Collective:           12 seconds
-
-   Total:                33 seconds
-
-   Manual selection:    15-second hold
-===================================================== */
-
-function Musubi() {
-  const [stage,setStage] =
-    useState(0);
-
-  const [manualUntil,setManualUntil] =
-    useState(0);
-
-  const [paused,setPaused] =
-    useState(false);
-
-  const [reducedMotion,setReducedMotion] =
-    useState(() =>
-      window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches
-    );
-
-  const stageTimer =
-    useRef(null);
-
-  useEffect(() => {
-    const media =
-      window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      );
-
-    function updatePreference(event) {
-      setReducedMotion(
-        event.matches
-      );
-    }
-
-    if (media.addEventListener) {
-      media.addEventListener(
-        "change",
-        updatePreference
-      );
-
-      return () => {
-        media.removeEventListener(
-          "change",
-          updatePreference
-        );
-      };
-    }
-
-    media.addListener(
-      updatePreference
-    );
-
-    return () => {
-      media.removeListener(
-        updatePreference
-      );
-    };
-  },[]);
-
-  /* Automatic stage progression. */
-
-  useEffect(() => {
-    clearTimeout(
-      stageTimer.current
-    );
-
-    if (
-      !AUTO_PLAY.enabled ||
-      reducedMotion ||
-      paused
-    ) {
-      return;
-    }
-
-    const remainingManualPause =
-      Math.max(
-        0,
-        manualUntil-Date.now()
-      );
-
-    const delay =
-      remainingManualPause>0
-        ? remainingManualPause
-        : AUTO_PLAY.durations[stage];
-
-    stageTimer.current =
-      setTimeout(() => {
-        setManualUntil(0);
-
-        setStage(current =>
-          (current+1)%STAGES.length
-        );
-      },delay);
-
-    return () => {
-      clearTimeout(
-        stageTimer.current
-      );
-    };
-
-  },[
-    stage,
-    manualUntil,
-    reducedMotion,
-    paused
-  ]);
-
-  function selectStage(index) {
-    clearTimeout(
-      stageTimer.current
-    );
-
-    setManualUntil(
-      Date.now()+AUTO_PLAY.manualPause
-    );
-
-    setStage(index);
-  }
-
-  function togglePlayback() {
-    if (paused) {
-      setManualUntil(0);
-    }
-
-    setPaused(
-      current=>!current
-    );
-  }
-
-  return (
-    <section className="musubi">
-
-      <EnergyField
-        stage={stage}
-        paused={paused}
-      />
-
-      <div className="identity">
-
-        <div className="jp gold">
-          {STAGES[stage].jp}
-        </div>
-
-        <h1>
-          {STAGES[stage].en}
-        </h1>
-
-        <p className="motto">
-          {STAGES[stage].meaning}
-        </p>
-
-      </div>
-
-      <div className="stage-grid">
-        {[
-          "気",
-          "気結び",
-          "合気産び",
-          "共"
-        ].map((jp,i)=>(
-          <button
-            key={i}
-            className={
-              stage===i
-                ? "active"
-                : ""
-            }
-            onClick={
-              ()=>selectStage(i)
-            }
-            aria-pressed={
-              stage===i
-            }
-          >
-            <strong>{jp}</strong>
-
-            <small>
-              {[
-                "KI",
-                "MUSUBI",
-                "AIKI MUSUBI",
-                "COLLECTIVE"
-              ][i]}
-            </small>
-          </button>
-        ))}
-      </div>
-
-      {!reducedMotion &&
-        AUTO_PLAY.enabled && (
-          <div className="playback-control">
-            <button
-              type="button"
-              className="playback-button"
-              onClick={togglePlayback}
-              aria-pressed={paused}
-              aria-label={
-                paused
-                  ? "Resume animation"
-                  : "Pause animation"
-              }
-            >
-              {paused ? (
-                <svg
-                  width="10"
-                  height="12"
-                  viewBox="0 0 10 12"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M1 0L10 6L1 12Z"/>
-                </svg>
-              ) : (
-                <svg
-                  width="10"
-                  height="12"
-                  viewBox="0 0 10 12"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <rect
-                    x="1"
-                    y="1"
-                    width="2.5"
-                    height="10"
-                    rx=".5"
-                  />
-
-                  <rect
-                    x="6.5"
-                    y="1"
-                    width="2.5"
-                    height="10"
-                    rx=".5"
-                  />
-                </svg>
-              )}
-
-              <span>
-                {paused
-                  ? "PLAY"
-                  : "AUTO"}
-              </span>
-            </button>
-          </div>
-        )}
-
-    </section>
-  );
-}
-
-/* =====================================================
-   OFFERINGS
-
-   Public discovery.
-   Thirdweb authentication required for entry.
+   PUBLIC OFFERINGS
 ===================================================== */
 
 function OfferingsMenu({
@@ -1970,34 +2381,24 @@ function OfferingsMenu({
 }) {
   return (
     <section className="offerings">
-      {OFFERINGS.map(item=>(
+      {OFFERINGS.map(item => (
         <button
           className="offering-row"
           key={item.id}
           disabled={busy}
-          onClick={
-            ()=>onEnter(item.id)
-          }
+          onClick={() => onEnter(item.id)}
         >
           <span className="offering-jp">
             {item.jp}
           </span>
 
           <span className="offering-copy">
-            <strong>
-              {item.en}
-            </strong>
-
-            <small>
-              {item.desc}
-            </small>
+            <strong>{item.en}</strong>
+            <small>{item.desc}</small>
           </span>
 
           <span className="offering-icons">
-            {!authenticated && (
-              <LockIcon/>
-            )}
-
+            {!authenticated && <LockIcon/>}
             <Chevron/>
           </span>
         </button>
@@ -2028,6 +2429,7 @@ function PublicHome({
       />
 
       <div className="join-area">
+
         <button
           className="join-button"
           onClick={onSignIn}
@@ -2043,10 +2445,7 @@ function PublicHome({
         </div>
 
         {reconnecting && (
-          <p
-            className="fine"
-            role="status"
-          >
+          <p className="fine" role="status">
             Restoring your account…
           </p>
         )}
@@ -2068,13 +2467,14 @@ function PublicHome({
             Sign-in requires Thirdweb configuration.
           </p>
         )}
+
       </div>
     </>
   );
 }
 
 /* =====================================================
-   CONNECTED ACCOUNT CONTROL
+   CONNECTED ACCOUNT
 ===================================================== */
 
 function ConnectedControl() {
@@ -2086,10 +2486,7 @@ function ConnectedControl() {
         href="#account"
       >
         <span className="status-dot"/>
-
-        <span>
-          KI PATRON WALLET
-        </span>
+        <span>KI PATRON WALLET</span>
       </a>
 
       {client && (
@@ -2111,10 +2508,7 @@ function ConnectedControl() {
    AUTHENTICATED DASHBOARD
 ===================================================== */
 
-function Dashboard({
-  account,
-  onEnter
-}) {
+function Dashboard({ account, onEnter }) {
   return (
     <>
       <Musubi/>
@@ -2142,23 +2536,20 @@ function Dashboard({
 
         <div className="balance-row">
           <div>
-            <small>
-              ECONOMIC ACCOUNT
-            </small>
+            <small>ECONOMIC ACCOUNT</small>
 
             <h2 className="gold">
               気両 · KIRYŌ
             </h2>
           </div>
 
-          <div className="balance">
-            —
-          </div>
+          <div className="balance">—</div>
         </div>
 
         <small>
           Open Ki Patron Wallet
         </small>
+
       </a>
 
       <OfferingsMenu
@@ -2171,7 +2562,7 @@ function Dashboard({
 }
 
 /* =====================================================
-   ACCOUNT MENU ROW
+   ACCOUNT NAVIGATION
 ===================================================== */
 
 function AccountRow({
@@ -2181,23 +2572,21 @@ function AccountRow({
   href
 }) {
   return (
-    <a
-      className="account-row"
-      href={href}
-    >
+    <a className="account-row" href={href}>
+
       <span className="row-jp">
         {jp}
       </span>
 
       <span className="account-copy">
         <strong>{en}</strong>
-
         <small>{desc}</small>
       </span>
 
       <span className="account-chevron">
         <Chevron/>
       </span>
+
     </a>
   );
 }
@@ -2207,7 +2596,7 @@ function AccountRow({
 ===================================================== */
 
 function Account({ account }) {
-  const [copyStatus,setCopyStatus] =
+  const [copyStatus, setCopyStatus] =
     useState("");
 
   async function copyAddress() {
@@ -2216,10 +2605,7 @@ function Account({ account }) {
         account.address
       );
 
-      setCopyStatus(
-        "Address copied."
-      );
-
+      setCopyStatus("Address copied.");
     } catch {
       setCopyStatus(
         "Unable to copy automatically."
@@ -2239,6 +2625,7 @@ function Account({ account }) {
       </div>
 
       <div className="panel gold-panel">
+
         <small className="section-label">
           ECONOMIC ACCOUNT
         </small>
@@ -2247,15 +2634,13 @@ function Account({ account }) {
           気両 · KIRYŌ
         </h2>
 
-        <div className="balance">
-          —
-        </div>
+        <div className="balance">—</div>
 
         <div className="balance-row">
           <span>USDC balance</span>
-
           <span>—</span>
         </div>
+
       </div>
 
       <section className="account-menu">
@@ -2298,6 +2683,7 @@ function Account({ account }) {
       </section>
 
       <div className="panel wallet-details">
+
         <small className="section-label">
           KI PATRON IDENTITY
         </small>
@@ -2319,16 +2705,15 @@ function Account({ account }) {
         </button>
 
         {copyStatus && (
-          <p
-            className="fine"
-            role="status"
-          >
+          <p className="fine" role="status">
             {copyStatus}
           </p>
         )}
+
       </div>
 
       <div className="denominations">
+
         <div>
           <strong>1</strong>
           <small>KIRYŌ</small>
@@ -2346,6 +2731,7 @@ function Account({ account }) {
           <small>KIRYŌ</small>
           <p>16 grams</p>
         </div>
+
       </div>
 
       <p className="fine">
@@ -2374,9 +2760,7 @@ function Budokai() {
         SEITO AIKI BUDŌKAI
       </h1>
 
-      <p>
-        Holy City Budō Society
-      </p>
+      <p>Holy City Budō Society</p>
 
       <img
         className="feature-image"
@@ -2429,6 +2813,7 @@ function Patrons() {
     <section className="patrons">
 
       <div className="identity">
+
         <div className="jp gold">
           後援
         </div>
@@ -2436,15 +2821,15 @@ function Patrons() {
         <PatronTitle society/>
 
         <p className="motto">
-          As the Ki of each patron joins
-          in harmony, the collective energies
-          grow, yielding ever greater fruit.
+          {STAGES[4].meaning}
         </p>
+
       </div>
 
-      <EnergyField stage={3}/>
+      <CollectiveField/>
 
       <div className="panel patron-panel">
+
         <small className="section-label">
           FOUNDING PATRONAGE
         </small>
@@ -2473,6 +2858,7 @@ function Patrons() {
         >
           Patronage checkout not yet enabled
         </button>
+
       </div>
 
       <a
@@ -2505,13 +2891,12 @@ function Membership() {
       </p>
 
       <div className="panel">
+
         <small className="section-label">
           FOUNDING COHORT
         </small>
 
-        <h2>
-          10–15 members
-        </h2>
+        <h2>10–15 members</h2>
 
         <div className="membership-price">
           $150
@@ -2529,6 +2914,7 @@ function Membership() {
         >
           Enrollment not yet enabled
         </button>
+
       </div>
 
       <p className="fine">
@@ -2562,6 +2948,7 @@ function Instructors() {
       <h1>INSTRUCTOR REGISTRY</h1>
 
       <div className="panel">
+
         <h2>
           Japanese Martial Traditions
         </h2>
@@ -2584,6 +2971,7 @@ function Instructors() {
         >
           Applications not yet enabled
         </button>
+
       </div>
 
       <a
@@ -2602,6 +2990,27 @@ function Instructors() {
 ===================================================== */
 
 function Library() {
+  const sections = [
+    {
+      jp: "形",
+      en: "Kata Folios",
+      desc:
+        "Illustrated technical studies and instructional materials."
+    },
+    {
+      jp: "合気",
+      en: "Aiki Studies",
+      desc:
+        "The study, cultivation and experimental practice of aiki."
+    },
+    {
+      jp: "縁起",
+      en: "Seito-ryū Engi",
+      desc:
+        "Founding narratives, traditions and transmission documents."
+    }
+  ];
+
   return (
     <section className="identity">
 
@@ -2611,56 +3020,24 @@ function Library() {
 
       <h1>LIBRARY</h1>
 
-      <div className="panel library-panel">
-        <div className="jp gold">
-          形
+      {sections.map(item => (
+        <div
+          className="panel library-panel"
+          key={item.en}
+        >
+          <div className="jp gold">
+            {item.jp}
+          </div>
+
+          <h2>{item.en}</h2>
+
+          <p>{item.desc}</p>
+
+          <small>
+            Content access not yet enabled.
+          </small>
         </div>
-
-        <h2>Kata Folios</h2>
-
-        <p>
-          Illustrated technical studies
-          and instructional materials.
-        </p>
-
-        <small>
-          Content access not yet enabled.
-        </small>
-      </div>
-
-      <div className="panel library-panel">
-        <div className="jp gold">
-          合気
-        </div>
-
-        <h2>Aiki Studies</h2>
-
-        <p>
-          The study, cultivation and
-          experimental practice of aiki.
-        </p>
-
-        <small>
-          Content access not yet enabled.
-        </small>
-      </div>
-
-      <div className="panel library-panel">
-        <div className="jp gold">
-          縁起
-        </div>
-
-        <h2>Seito-ryū Engi</h2>
-
-        <p>
-          Founding narratives, traditions
-          and transmission documents.
-        </p>
-
-        <small>
-          Content access not yet enabled.
-        </small>
-      </div>
+      ))}
 
       <a
         className="secondary-button"
@@ -2688,6 +3065,7 @@ function History() {
       <h1>ACCOUNT HISTORY</h1>
 
       <div className="panel">
+
         <p>
           Payment receipts, institutional
           relationships and entitlements
@@ -2698,6 +3076,7 @@ function History() {
           Transaction history services
           are not yet enabled.
         </small>
+
       </div>
 
       <a
@@ -2721,6 +3100,7 @@ function KiMusubi() {
       <Musubi/>
 
       <div className="panel participation-panel">
+
         <div className="jp gold">
           気結び
         </div>
@@ -2746,13 +3126,14 @@ function KiMusubi() {
         >
           Ki Patron Society
         </a>
+
       </div>
     </>
   );
 }
 
 /* =====================================================
-   PROTECTED ROUTES
+   APPLICATION ROUTES
 ===================================================== */
 
 const VALID_ROUTES = new Set([
@@ -2782,11 +3163,8 @@ function ProtectedApplication({
   onEnter
 }) {
   switch (route) {
-
     case "account":
-      return (
-        <Account account={account}/>
-      );
+      return <Account account={account}/>;
 
     case "kimusubi":
       return <KiMusubi/>;
@@ -2820,53 +3198,45 @@ function ProtectedApplication({
 }
 
 /* =====================================================
-   AUTHENTICATED NAVIGATION
+   BOTTOM NAVIGATION
 ===================================================== */
 
 function BottomNavigation({ route }) {
   const activeRoute =
-    [
-      "patrons",
-      "library",
-      "history"
-    ].includes(route)
+    ["patrons", "library", "history"].includes(route)
       ? "account"
-      : [
-          "membership",
-          "instructors"
-        ].includes(route)
+      : ["membership", "instructors"].includes(route)
         ? "budokai"
         : route;
+
+  const links = [
+    ["", "Home", "聖"],
+    ["kimusubi", "Musubi", "気"],
+    ["budokai", "Budōkai", "武"],
+    ["account", "Wallet", "両"]
+  ];
 
   return (
     <nav
       className="bottom-nav"
       aria-label="Application navigation"
     >
-      {[
-        ["","Home","聖"],
-        ["kimusubi","Musubi","気"],
-        ["budokai","Budōkai","武"],
-        ["account","Wallet","両"]
-      ].map(([id,label,jp])=>(
+      {links.map(([id, label, jp]) => (
         <a
-          href={
-            id ? `#${id}` : "#"
-          }
+          href={id ? `#${id}` : "#"}
           key={id}
           className={
-            activeRoute===id
+            activeRoute === id
               ? "selected"
               : ""
           }
           aria-current={
-            activeRoute===id
+            activeRoute === id
               ? "page"
               : undefined
           }
         >
           <strong>{jp}</strong>
-
           <small>{label}</small>
         </a>
       ))}
@@ -2881,6 +3251,7 @@ function BottomNavigation({ route }) {
 function Footer() {
   return (
     <footer>
+
       <div className="jp">
         合気産びの武
       </div>
@@ -2897,6 +3268,7 @@ function Footer() {
       <small>
         創流期 · Charleston · 2026
       </small>
+
     </footer>
   );
 }
@@ -2904,11 +3276,17 @@ function Footer() {
 /* =====================================================
    ROOT APPLICATION
 
-   Public discovery → Thirdweb sign-on
-   → Selected offering → Persistent wallet.
+   Public landing page
+          ↓
+   Selected offering
+          ↓
+   Thirdweb sign-on
+          ↓
+   Authenticated destination
 
-   No protected application interface is
-   rendered without an authenticated account.
+   UI-level gating only.
+   Backend entitlement enforcement remains
+   a separate implementation requirement.
 ===================================================== */
 
 function App() {
@@ -2930,18 +3308,17 @@ function App() {
     Boolean(
       client &&
       account &&
-      activeWallet?.id===wallets[0].id
+      activeWallet?.id === wallets[0].id
     );
 
-  const [route,setRoute] =
+  const [route, setRoute] =
     useState(getRoute);
 
-  const [error,setError] =
+  const [error, setError] =
     useState("");
 
   const busy =
-    isConnecting ||
-    reconnecting;
+    isConnecting || reconnecting;
 
   const signInPending =
     useRef(false);
@@ -2951,37 +3328,28 @@ function App() {
       "Seito-ryū | Ki Musubi";
 
     function update() {
-      setRoute(
-        getRoute()
-      );
+      setRoute(getRoute());
     }
 
     window.addEventListener(
-      "hashchange",
-      update
+      "hashchange", update
     );
 
-    return () => {
+    return () =>
       window.removeEventListener(
-        "hashchange",
-        update
+        "hashchange", update
       );
-    };
-  },[]);
+
+  }, []);
 
   useEffect(() => {
     if (authenticated) {
       setError("");
-      window.scrollTo(0,0);
+      window.scrollTo(0, 0);
     }
-  },[
-    authenticated,
-    route
-  ]);
+  }, [authenticated, route]);
 
-  function navigate(
-    destination=""
-  ) {
+  function navigate(destination = "") {
     const next =
       VALID_ROUTES.has(destination)
         ? destination
@@ -2993,9 +3361,7 @@ function App() {
       next ? `#${next}` : "#";
   }
 
-  async function enter(
-    destination=route
-  ) {
+  async function enter(destination = route) {
     setError("");
 
     if (authenticated) {
@@ -3012,17 +3378,13 @@ function App() {
       return;
     }
 
-    if (
-      busy ||
-      signInPending.current
-    ) {
+    if (busy || signInPending.current) {
       return;
     }
 
-    signInPending.current =
-      true;
+    signInPending.current = true;
 
-    /* Preserve the intended destination
+    /* Preserve the selected offering
        through the authentication process. */
 
     navigate(destination);
@@ -3031,27 +3393,13 @@ function App() {
       await connect({
         client,
         wallets,
-
-        appMetadata:
-          APP_METADATA,
-
-        showAllWallets:
-          false,
-
-        setActive:
-          true,
-
-        title:
-          "Seito-ryū",
-
-        titleIcon:
-          "/assets/seito-mon.png",
-
-        size:
-          "compact",
-
-        theme:
-          "dark"
+        appMetadata: APP_METADATA,
+        showAllWallets: false,
+        setActive: true,
+        title: "Seito-ryū",
+        titleIcon: "/assets/seito-mon.png",
+        size: "compact",
+        theme: "dark"
       });
 
     } catch {
@@ -3061,8 +3409,7 @@ function App() {
       );
 
     } finally {
-      signInPending.current =
-        false;
+      signInPending.current = false;
     }
   }
 
@@ -3087,7 +3434,7 @@ function App() {
 
       <Header
         authenticated={authenticated}
-        onSignIn={()=>enter(route)}
+        onSignIn={() => enter(route)}
         busy={busy}
       />
 
@@ -3105,7 +3452,7 @@ function App() {
         ) : (
           <PublicHome
             onEnter={enter}
-            onSignIn={()=>enter(route)}
+            onSignIn={() => enter(route)}
             busy={busy}
             reconnecting={reconnecting}
             error={error}
@@ -3116,9 +3463,7 @@ function App() {
       <Footer/>
 
       {authenticated && (
-        <BottomNavigation
-          route={route}
-        />
+        <BottomNavigation route={route}/>
       )}
 
     </div>
@@ -3130,9 +3475,9 @@ function App() {
 ===================================================== */
 
 const CSS = `
+
 :root {
   color-scheme: dark;
-
   --bg: #02040e;
   --panel: #090f23;
   --ink: #eef5ff;
@@ -3156,7 +3501,7 @@ body,
 }
 
 body {
-  font-family: Arial,sans-serif;
+  font-family: Arial, sans-serif;
 }
 
 a {
@@ -3210,7 +3555,7 @@ button:disabled {
 }
 
 .brand-jp {
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-size: 24px;
   letter-spacing: .12em;
 }
@@ -3253,7 +3598,7 @@ main {
 .energy-field {
   display: block;
   width: 100%;
-  height: clamp(350px,110vw,540px);
+  height: clamp(400px, 125vw, 570px);
 }
 
 .identity {
@@ -3262,7 +3607,7 @@ main {
 }
 
 .jp {
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-size: 32px;
 }
 
@@ -3271,7 +3616,7 @@ main {
 }
 
 h1 {
-  font-size: clamp(18px,5vw,30px);
+  font-size: clamp(18px, 5vw, 30px);
   font-weight: 400;
   letter-spacing: .18em;
   margin: 14px 0;
@@ -3284,20 +3629,20 @@ h2 {
 
 .motto {
   color: var(--gold);
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-style: italic;
   font-size: 19px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 small {
   color: var(--muted);
 }
 
-/* AUTOMATIC MUSUBI NARRATIVE */
+/* MUSUBI NARRATIVE */
 
 .musubi .identity {
-  min-height: 230px;
+  min-height: 240px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -3312,7 +3657,7 @@ small {
 .stage-grid {
   display: grid;
   grid-template-columns:
-    repeat(4,minmax(0,1fr));
+    repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -3344,11 +3689,10 @@ small {
   box-shadow: 0 0 15px #ffca3820;
 }
 
-/* PLAYBACK */
-
 .playback-control {
   display: flex;
   justify-content: center;
+  gap: 10px;
   padding: 12px 0 0;
 }
 
@@ -3372,7 +3716,7 @@ small {
   opacity: 1;
 }
 
-/* PUBLIC OFFERINGS */
+/* OFFERINGS */
 
 .offerings {
   margin-top: 24px;
@@ -3409,7 +3753,7 @@ small {
   flex-shrink: 0;
   width: 69px;
   color: var(--gold);
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-size: 19px;
 }
 
@@ -3457,9 +3801,10 @@ small {
   display: block;
   width: 100%;
   padding: 19px 12px;
-  background: linear-gradient(
-    135deg,#1b3159,#10203e
-  );
+  background:
+    linear-gradient(
+      135deg, #1b3159, #10203e
+    );
   color: var(--gold);
   border: 1px solid #a68d55;
   border-radius: 6px;
@@ -3488,7 +3833,7 @@ small {
   max-width: 350px;
 }
 
-/* CONNECTED ACCOUNT */
+/* ACCOUNT CONTROL */
 
 .connected-bar {
   display: flex;
@@ -3531,14 +3876,14 @@ small {
   margin: 22px 0 12px;
 }
 
-/* KI PATRON WORDMARK */
+/* PATRON WORDMARK */
 
 .patron-title {
   display: flex;
   align-items: flex-start;
   justify-content: center;
   gap: .35em;
-  font-size: clamp(14px,4vw,25px);
+  font-size: clamp(14px, 4vw, 25px);
   letter-spacing: .05em;
   margin: 14px auto 0;
 }
@@ -3565,11 +3910,12 @@ small {
   border: 1px solid #7c663a;
   border-radius: 8px;
   padding: 26px 20px;
-  background: radial-gradient(
-    ellipse at top,
-    #15213c,
-    #090f23 70%
-  );
+  background:
+    radial-gradient(
+      ellipse at top,
+      #15213c,
+      #090f23 70%
+    );
 }
 
 .wallet-summary > .jp {
@@ -3582,7 +3928,7 @@ small {
   margin: 22px 0;
 }
 
-/* ACCOUNT PANELS */
+/* PANELS */
 
 .panel {
   border: 1px solid var(--line);
@@ -3598,9 +3944,10 @@ small {
 
 .gold-panel {
   border-color: #7c663a;
-  background: linear-gradient(
-    135deg,#131b30,#090f21
-  );
+  background:
+    linear-gradient(
+      135deg, #131b30, #090f21
+    );
 }
 
 .section-label {
@@ -3641,7 +3988,7 @@ small {
 .denominations {
   display: grid;
   grid-template-columns:
-    repeat(3,minmax(0,1fr));
+    repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin: 16px 0;
 }
@@ -3658,7 +4005,7 @@ small {
   display: block;
   font-size: 23px;
   color: var(--gold);
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-weight: 400;
 }
 
@@ -3696,7 +4043,7 @@ small {
   color: var(--gold);
   flex-shrink: 0;
   width: 64px;
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-size: 18px;
 }
 
@@ -3734,7 +4081,7 @@ small {
 
 .membership-price {
   color: var(--gold);
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-size: 48px;
   margin: 24px 0;
 }
@@ -3752,7 +4099,7 @@ small {
 }
 
 .patron-goal {
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   color: var(--gold);
   font-size: 56px;
   margin: 28px 0 12px;
@@ -3823,7 +4170,7 @@ footer .jp {
 
 footer em {
   display: block;
-  font-family: Georgia,serif;
+  font-family: Georgia, serif;
   font-size: 15px;
   line-height: 1.5;
 }
@@ -3842,8 +4189,7 @@ footer small {
   right: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns:
-    repeat(4,1fr);
+  grid-template-columns: repeat(4, 1fr);
   padding:
     12px 8px
     calc(12px + env(safe-area-inset-bottom));
@@ -3882,9 +4228,10 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-/* RESPONSIVE */
+/* MOBILE */
 
-@media (max-width:380px) {
+@media (max-width: 380px) {
+
   .header {
     padding: 16px 12px;
   }
@@ -3928,16 +4275,20 @@ a:focus-visible {
   }
 
   .musubi .identity {
-    min-height: 250px;
+    min-height: 255px;
   }
 
   .musubi h1 {
     font-size: 17px;
     letter-spacing: .14em;
   }
+
 }
 
-@media (min-width:800px) {
+/* DESKTOP */
+
+@media (min-width: 800px) {
+
   .offering-row {
     padding: 25px 12px;
   }
@@ -3954,13 +4305,17 @@ a:focus-visible {
   .offering-copy small {
     font-size: 13px;
   }
+
 }
 
-@media (prefers-reduced-motion:reduce) {
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
   }
 }
+
 `;
 
 /* =====================================================
