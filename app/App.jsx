@@ -4039,6 +4039,152 @@ a:focus-visible {
   }
 }
 
+/* =====================================================
+   COMPACT FULL-SCREEN MOBILE MUSUBI
+===================================================== */
+
+@media (max-width: 767px) {
+
+  .header {
+    min-height: 56px;
+    padding: 10px 12px;
+  }
+
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-jp {
+    font-size: 21px;
+  }
+
+  .header-signin {
+    padding: 8px 10px;
+  }
+
+  main {
+    padding: 8px 12px;
+  }
+
+  .musubi {
+    display: grid;
+    grid-template-rows:
+      minmax(180px, 1fr)
+      auto
+      auto
+      auto;
+
+    height: calc(100vh - 72px);
+    height: calc(100svh - 72px);
+
+    gap: 6px;
+  }
+
+  .energy-field {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: block;
+  }
+
+  .musubi .identity {
+    min-height: 0;
+    padding: 4px 4px 8px;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .musubi .identity > .jp,
+  .transforming-title {
+    font-size: clamp(30px, 9vw, 40px);
+    line-height: 1.2;
+  }
+
+  .transforming-title {
+    min-height: 1.2em;
+  }
+
+  .transforming-mu {
+    height: 1.2em;
+  }
+
+  .mu-joining,
+  .mu-generation {
+    line-height: 1.2;
+  }
+
+  .musubi h1 {
+    font-size: 15px;
+    letter-spacing: .16em;
+    line-height: 1.3;
+    margin: 4px 0;
+  }
+
+  .musubi .motto {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 6px 0 2px;
+    max-width: 340px;
+  }
+
+  .stage-grid {
+    gap: 5px;
+  }
+
+  .stage-grid button {
+    padding: 9px 2px;
+    min-height: 58px;
+  }
+
+  .stage-grid button strong {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .stage-grid button small {
+    font-size: 7px;
+  }
+
+  .playback-control {
+    padding: 0;
+    gap: 8px;
+  }
+
+  .playback-button {
+    min-height: 26px;
+    padding: 5px 12px;
+    font-size: 9px;
+  }
+
+  .authenticated .musubi {
+    height: calc(100svh - 210px);
+    min-height: 420px;
+  }
+
+  .patrons .energy-field {
+    height: clamp(280px, 90vw, 420px);
+  }
+
+}
+
+/* Short screens and landscape */
+
+@media (max-width: 767px)
+and (max-height: 500px) {
+
+  .musubi,
+  .authenticated .musubi {
+    height: auto;
+    min-height: 0;
+  }
+
+  .musubi .energy-field {
+    height: 260px;
+  }
+
+}
+
 `;
 
 /* =====================================================
