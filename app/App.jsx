@@ -24,16 +24,85 @@ import { inAppWallet } from "thirdweb/wallets";
    SEITO-RYŪ
    聖都流
 
-   SYNCHRONIZED AIKI MUSUBI
+   UNIVERSAL AIKI MUSUBI VISUALIZATION
 
-   Heaven
-   Golden Musubi sphere
-   Golden Ai relay
-   Horizontal transmutation
-   Spontaneous generativity
-   Collective expansion
+   HOLY CITY BUDŌKAI EDITION
 
-   気結び → 合気結び → 合気産び
+   気
+   気結び
+   合気産び
+   聖都合気武道会
+===================================================== */
+
+/* =====================================================
+   PAGE MANIFESTATION
+
+   Change this single setting to configure
+   the final manifestation of the visualization.
+
+   seito
+   seitoryu
+   budokai
+   suenaka
+   patrons
+===================================================== */
+
+const DEFAULT_MANIFESTATION = "budokai";
+
+const MANIFESTATIONS = {
+  seito: {
+    jp: "聖都",
+    en: "SEITO",
+    sub: "HOLY CITY",
+    controlJP: "聖都",
+    controlEN: "SEITO",
+    meaning:
+      "Through collective Aiki Musubi, a sacred space emerges, expands and bears fruit."
+  },
+
+  seitoryu: {
+    jp: "聖都流",
+    en: "SEITO-RYŪ",
+    sub: "HOLY CITY TRADITION",
+    controlJP: "聖都流",
+    controlEN: "SEITO-RYŪ",
+    meaning:
+      "Through collective Aiki Musubi, a living martial tradition emerges, expands and bears fruit."
+  },
+
+  budokai: {
+    jp: "聖都合気武道会",
+    en: "SEITO AIKI BUDŌKAI",
+    sub: "HOLY CITY BUDŌ SOCIETY",
+    controlJP: "武道会",
+    controlEN: "BUDŌKAI",
+    meaning:
+      "Through collective Aiki Musubi, a sacred space emerges, expands and bears fruit."
+  },
+
+  suenaka: {
+    jp: "末中系師範会",
+    en: "SUENAKA-KEI SHIHANKAI",
+    sub: "SUENAKA LINEAGE",
+    controlJP: "師範会",
+    controlEN: "SHIHANKAI",
+    meaning:
+      "Through collective Aiki Musubi, the teachings of a martial lineage are preserved, cultivated and transmitted."
+  },
+
+  patrons: {
+    jp: "後援",
+    en: "KI PATRON SOCIETY",
+    sub: "",
+    controlJP: "後援",
+    controlEN: "PATRONS",
+    meaning:
+      "Through collective Aiki Musubi, individual contributions become the fruit of a shared undertaking."
+  }
+};
+
+/* =====================================================
+   THIRDWEB
 ===================================================== */
 
 const CLIENT_ID =
@@ -64,6 +133,8 @@ const APP_METADATA = {
 
 /* =====================================================
    RADIAL PLASMA 20
+
+   Approved visual settings.
 ===================================================== */
 
 const TAU = Math.PI * 2;
@@ -178,29 +249,17 @@ const OFFERINGS = [
 ];
 
 /* =====================================================
-   CORRECTED CHOREOGRAPHY
+   AIKI MUSUBI CHOREOGRAPHY
 
-   0.00–3.00  合 descends from Heaven.
-
-   3.00–4.20  Golden Musubi sphere forms.
-
-   4.20–4.70  Golden sphere settles.
-
-   4.45–4.70  Second 合 emerges from sphere.
-
-   4.70–6.65  合 travels downward to title.
-
-   6.65–6.90  合 settles before 気結び.
-
-   6.90–7.80  Illumination moves toward 結.
-
-   7.80–10.10 結 transmutes into 産.
-
-   10.10–11.0 Golden title settles.
-
-   11.0–14.0  Spontaneous generativity.
-
-   No event anticipates its cause.
+   Heaven
+     ↓
+   Golden Musubi sphere
+     ↓
+   Second 合
+     ↓
+   合気結び
+     ↓
+   合気産び
 ===================================================== */
 
 const CHOREOGRAPHY = {
@@ -214,8 +273,8 @@ const CHOREOGRAPHY = {
   landingEnd: 6.9,
 
   kiPulseStart: 6.9,
-
   muFocusStart: 7.35,
+
   transmutationStart: 7.8,
   transmutationEnd: 10.1,
 
@@ -229,16 +288,10 @@ function transformation(elapsed) {
     elapsed/C.descentEnd
   );
 
-  /* The sphere cannot begin forming
-     until the original 合 reaches center. */
-
   const nucleus = smooth(
     (elapsed-C.descentEnd)/
     (C.sphereFormEnd-C.descentEnd)
   );
-
-  /* The original 合 disappears INTO
-     the forming golden sphere. */
 
   const absorption = smooth(
     (elapsed-C.descentEnd)/0.65
@@ -247,9 +300,6 @@ function transformation(elapsed) {
   const descendingOpacity =
     smooth(elapsed/0.35) *
     (1-absorption);
-
-  /* The second 合 only emerges after
-     the golden sphere has fully formed. */
 
   const relayBirth = smooth(
     (elapsed-C.relayBirthStart)/
@@ -266,23 +316,15 @@ function transformation(elapsed) {
     (C.landingEnd-C.relayEnd)
   );
 
-  /* The title makes space for 合
-     while the relay approaches it. */
-
   const slot = smooth(
     (elapsed-5.5)/1.1
   );
-
-  /* Light travels through 気 after
-     合 has settled into the title. */
 
   const kiPulse =
     smooth(
       (elapsed-C.kiPulseStart)/0.3
     ) *
     (1-smooth((elapsed-7.35)/0.45));
-
-  /* The next focal point is 結. */
 
   const muFocus =
     smooth(
@@ -305,24 +347,13 @@ function transformation(elapsed) {
     (C.settledEnd-C.transmutationEnd)
   );
 
-  /* The golden fruit begins to emerge
-     with the transformation into 産.
-
-     The sphere already exists before this.
-  */
-
   const generativity = smooth(
     (elapsed-8.2)/2.4
   );
 
-  /* Distinct formation pulse. */
-
   const centerPulse =
     smooth((elapsed-3)/0.55) *
     (1-smooth((elapsed-4.2)/0.6));
-
-  /* Small response as the second 合
-     emerges from the completed sphere. */
 
   const releasePulse =
     smooth((elapsed-4.4)/0.3) *
@@ -358,6 +389,110 @@ function transformation(elapsed) {
 }
 
 /* =====================================================
+   COLLECTIVE AIKI MUSUBI
+
+   Each individual Ki enters the center.
+
+   The sphere grows according to the number
+   of absorbed illustrative patron Ki.
+
+   Once the common sphere encompasses
+   the original fields, the institutional
+   manifestation begins to emerge.
+
+   The title and sphere share the SAME
+   calculation of collective growth.
+===================================================== */
+
+const PATRONS = Array.from(
+  {length:STYLE.patronCount},
+  (_,i)=>({
+    start:
+      Math.floor(i/3)*0.19+
+      random(i+10)*0.24,
+
+    duration:
+      2+random(i+30)*1.6,
+
+    angle:
+      random(i+50)*TAU,
+
+    radius:
+      0.54+random(i+70)*0.19,
+
+    depth:
+      (random(i+90)-0.5)*1.3,
+
+    bend:
+      (0.35+random(i+110)*0.9)*
+      (i%2===0?1:-1),
+
+    size:
+      1.3+random(i+130)*1.5,
+
+    side:i%2,
+    symbol:i%3===0
+  })
+);
+
+const COLLECTIVE = {
+  entryDelay: 0.6,
+
+  /* Society emerges only after
+     substantial collective expansion. */
+
+  manifestationStart: 0.82,
+  manifestationEnd: 0.97
+};
+
+function collectivePhase(
+  elapsed,
+  reduced=false
+) {
+  const patronElapsed =
+    elapsed-COLLECTIVE.entryDelay;
+
+  let absorbed=0;
+
+  for (const p of PATRONS) {
+    const arrival=
+      patronElapsed-
+      p.start-
+      p.duration;
+
+    absorbed+=smooth(arrival/0.35);
+  }
+
+  const growth=reduced
+    ? 1
+    : clamp(absorbed/PATRONS.length);
+
+  const emergence=smooth(
+    (
+      growth-
+      COLLECTIVE.manifestationStart
+    )/
+    (
+      COLLECTIVE.manifestationEnd-
+      COLLECTIVE.manifestationStart
+    )
+  );
+
+  return {
+    patronElapsed,
+    absorbed,
+    growth,
+    emergence,
+
+    manifestationPulse:
+      Math.sin(emergence*Math.PI),
+
+    fulfillment:
+      smooth((growth-0.97)/0.03)
+  };
+}
+
+/* =====================================================
    SHARED NARRATIVE CLOCK
 ===================================================== */
 
@@ -372,30 +507,33 @@ function useNarrative({
       ).matches
     );
 
-  const clock = useRef({
-    stage: initialStage,
+  const clock=useRef({
+    stage:initialStage,
 
-    elapsed: reducedMotion
+    elapsed:reducedMotion
       ? STAGES[initialStage].duration
       : 0,
 
-    time: 0,
-    paused: false,
-    manual: false,
-    reduced: reducedMotion
+    time:0,
+    paused:false,
+    manual:false,
+    reduced:reducedMotion
   });
 
-  const [view,setView] = useState({
-    stage: initialStage,
-    elapsed: clock.current.elapsed,
-    paused: false
+  const [view,setView]=useState({
+    stage:initialStage,
+    elapsed:clock.current.elapsed,
+    paused:false
   });
 
   function publish() {
-    const s = clock.current;
+    const s=clock.current;
 
-    const elapsed =
-      s.stage===2
+    /* Both linguistic transformations
+       receive the shared animation time. */
+
+    const elapsed=
+      s.stage>=2
         ? Math.floor(s.elapsed*30)/30
         : 0;
 
@@ -456,7 +594,6 @@ function useNarrative({
 
     function update() {
       clock.current.reduced=media.matches;
-
       setReducedMotion(media.matches);
 
       if (media.matches) {
@@ -515,7 +652,9 @@ function useNarrative({
 
         if (s.elapsed>=hold) {
           if (sequence && AUTO_PLAY.enabled) {
-            s.stage=(s.stage+1)%STAGES.length;
+            s.stage=
+              (s.stage+1)%STAGES.length;
+
             s.elapsed=0;
             s.manual=false;
           } else {
@@ -549,7 +688,7 @@ function useNarrative({
 }
 
 /* =====================================================
-   ENERGY FIELD
+   UNIVERSAL ENERGY FIELD
 ===================================================== */
 
 function EnergyField({clock}) {
@@ -583,37 +722,6 @@ function EnergyField({clock}) {
         v:0.035+random(i+900)*0.05,
         size:0.7+random(i+950),
         depth:random(i+980)
-      })
-    );
-
-    const patrons=Array.from(
-      {length:STYLE.patronCount},
-      (_,i)=>({
-        start:
-          Math.floor(i/3)*0.19+
-          random(i+10)*0.24,
-
-        duration:
-          2+random(i+30)*1.6,
-
-        angle:
-          random(i+50)*TAU,
-
-        radius:
-          0.54+random(i+70)*0.19,
-
-        depth:
-          (random(i+90)-0.5)*1.3,
-
-        bend:
-          (0.35+random(i+110)*0.9)*
-          (i%2===0?1:-1),
-
-        size:
-          1.3+random(i+130)*1.5,
-
-        side:i%2,
-        symbol:i%3===0
       })
     );
 
@@ -689,7 +797,6 @@ function EnergyField({clock}) {
         "source-over";
 
       c.globalAlpha=clamp(opacity);
-
       c.textAlign="center";
       c.textBaseline="middle";
       c.font=`${size}px ${font}`;
@@ -841,13 +948,7 @@ function EnergyField({clock}) {
     }
 
     /* =================================================
-       FIRST AI
-
-       合 descends from Heaven.
-
-       It reaches the center and is absorbed.
-
-       The golden Musubi sphere then forms.
+       FIRST AI DESCENDS FROM HEAVEN
     ================================================= */
 
     function drawDescendingAi(X,Y,trans) {
@@ -861,9 +962,6 @@ function EnergyField({clock}) {
 
       const baseSize=
         Math.min(43,W*0.12);
-
-      /* The character contracts slightly
-         as it is absorbed into the center. */
 
       const size=
         baseSize*(1-0.65*trans.absorption);
@@ -974,15 +1072,14 @@ function EnergyField({clock}) {
     }
 
     /* =================================================
-       GOLDEN GENERATIVE SPHERE
+       GOLDEN MUSUBI SPHERE
 
-       Formation:
-       The sphere grows from a single point
-       after the arrival of 合.
+       One sphere throughout the narrative.
 
-       Collective expansion:
-       The same sphere enlarges as patron
-       Ki enters its center.
+       Initially generated by Ai.
+
+       Subsequently enlarged by the
+       participation of individual Ki.
     ================================================= */
 
     function sphereRadius(R,growth) {
@@ -1004,13 +1101,6 @@ function EnergyField({clock}) {
 
       const pulse=
         0.99+0.01*Math.sin(t*0.7);
-
-      /* During initial formation, the sphere
-         physically grows from a point.
-
-         During collective expansion,
-         its radius is determined by patron Ki.
-      */
 
       const radius=
         sphereRadius(R,growth)*
@@ -1077,7 +1167,6 @@ function EnergyField({clock}) {
       c.shadowBlur=15+growth*12;
 
       c.fill();
-
       c.restore();
 
       glow(
@@ -1089,12 +1178,14 @@ function EnergyField({clock}) {
     }
 
     /* =================================================
-       ORGANIC PATRON KI
+       INDIVIDUAL PATRON KI
 
-       All Ki enters the generative center.
+       Independent organic trajectories.
 
-       Illustrative participation particles.
-       No fixed spiral tracks.
+       Each enters the original golden center.
+
+       No fixed whirlpool.
+       No separate constellation.
     ================================================= */
 
     function drawPatrons(
@@ -1102,7 +1193,7 @@ function EnergyField({clock}) {
     ) {
       const active=[];
 
-      for (const p of patrons) {
+      for (const p of PATRONS) {
         const u=
           (elapsed-p.start)/p.duration;
 
@@ -1207,7 +1298,9 @@ function EnergyField({clock}) {
         }
       }
 
-      for (const p of patrons) {
+      /* Individual absorption pulses. */
+
+      for (const p of PATRONS) {
         const age=
           elapsed-p.start-p.duration;
 
@@ -1297,7 +1390,8 @@ function EnergyField({clock}) {
       growth=0,
       patronElapsed=-1,
       reduced=false,
-      trans=null
+      trans=null,
+      collective=null
     }) {
       const R=
         Math.min(
@@ -1336,7 +1430,7 @@ function EnergyField({clock}) {
       c.globalCompositeOperation=
         "lighter";
 
-      /* Expanded sphere behind original Ki. */
+      /* Expanded sphere behind the Ki. */
 
       if (growth>0.001) {
         drawGoldenSphere(
@@ -1406,7 +1500,7 @@ function EnergyField({clock}) {
         }
       }
 
-      /* Original two Ki centers. */
+      /* The two original Ki centers. */
 
       const pair=[0,1].map(i=>{
         const p=project(
@@ -1469,7 +1563,7 @@ function EnergyField({clock}) {
         );
       }
 
-      /* Collective participation. */
+      /* Incoming collective participation. */
 
       if (
         patronElapsed>=0 &&
@@ -1480,16 +1574,7 @@ function EnergyField({clock}) {
         );
       }
 
-      /* =================================================
-         GOLDEN MUSUBI SPHERE FORMATION
-
-         1. 合 reaches the center.
-         2. The sphere forms visibly.
-         3. The sphere settles.
-         4. The second 合 emerges.
-
-         The sphere persists throughout.
-      ================================================= */
+      /* Golden Musubi center. */
 
       if (nucleus>0.001) {
         c.globalCompositeOperation=
@@ -1526,8 +1611,7 @@ function EnergyField({clock}) {
         }
       }
 
-      /* The golden fruit emerges as
-         the written 結 becomes 産. */
+      /* Spontaneously generated fruit. */
 
       if (generativity>0.001) {
         drawFruit(
@@ -1536,11 +1620,11 @@ function EnergyField({clock}) {
         );
       }
 
+      /* Initial formation and Ai relay. */
+
       if (trans) {
         c.globalCompositeOperation=
           "lighter";
-
-        /* Distinct formation illumination. */
 
         glow(
           X,Y,
@@ -1556,9 +1640,6 @@ function EnergyField({clock}) {
           trans.centerPulse*0.65
         );
 
-        /* A smaller pulse announces
-           the emergence of the second 合. */
-
         glow(
           X,Y,
           R*0.8,
@@ -1569,6 +1650,45 @@ function EnergyField({clock}) {
         drawDescendingAi(
           X,Y,trans
         );
+      }
+
+      /* =================================================
+         COLLECTIVE MANIFESTATION
+
+         As the sphere encompasses the original
+         fields, the entire sacred space gently
+         illuminates in synchronization with the
+         manifestation of the institutional title.
+
+         No new sphere.
+         No interruption of the original Ki.
+      ================================================= */
+
+      if (collective) {
+        const pulse=
+          collective.manifestationPulse;
+
+        if (pulse>0.001) {
+          c.globalCompositeOperation=
+            "lighter";
+
+          const radius=
+            sphereRadius(R,growth);
+
+          glow(
+            X,Y,
+            radius*1.15,
+            GOLD,
+            pulse*0.14
+          );
+
+          glow(
+            X,Y,
+            radius*0.72,
+            "255,238,170",
+            pulse*0.07
+          );
+        }
       }
 
       c.globalCompositeOperation=
@@ -1655,26 +1775,13 @@ function EnergyField({clock}) {
         return;
       }
 
-      /* STAGE 3 — COLLECTIVE AIKI MUSUBI */
+      /* STAGE 3 — COLLECTIVE MANIFESTATION */
 
       if (stage===3) {
-        const patronElapsed=
-          elapsed-0.6;
-
-        let absorbed=0;
-
-        for (const p of patrons) {
-          const arrival=
-            patronElapsed-
-            p.start-
-            p.duration;
-
-          absorbed+=smooth(arrival/0.35);
-        }
-
-        const growth=state.reduced
-          ? 1
-          : absorbed/patrons.length;
+        const collective=collectivePhase(
+          elapsed,
+          state.reduced
+        );
 
         drawLivingField({
           X,Y,t,
@@ -1682,9 +1789,17 @@ function EnergyField({clock}) {
           harmony:1,
           generativity:1,
           axis:1,
-          growth,
-          patronElapsed,
-          reduced:state.reduced
+
+          growth:
+            collective.growth,
+
+          patronElapsed:
+            collective.patronElapsed,
+
+          reduced:
+            state.reduced,
+
+          collective
         });
       }
     }
@@ -1753,26 +1868,19 @@ function EnergyField({clock}) {
         "Ai descends from Heaven and forms "+
         "the golden Musubi sphere. "+
         "Ai emerges from the sphere. "+
-        "The golden generative field "+
-        "expands through collective participation."
+        "Collective participation expands "+
+        "the golden field into a sacred space."
       }
     />
   );
 }
 
 /* =====================================================
-   SECOND AI — GOLDEN RELAY
+   SECOND AI
 
-   The golden Musubi sphere has already formed.
+   Emerges from the fully formed golden sphere.
 
-   A second 合 emerges from within it,
-   grows to full character size,
-   and travels downward toward 気結び.
-
-   It lands precisely at the beginning
-   of the Japanese title.
-
-   No independent fixed destination.
+   Travels downward into the Japanese title.
 ===================================================== */
 
 function AiRelay({clock,sectionRef}) {
@@ -1788,7 +1896,6 @@ function AiRelay({clock,sectionRef}) {
     function tick() {
       const s=clock.current;
       const root=sectionRef.current;
-
       const C=CHOREOGRAPHY;
 
       if (
@@ -1832,9 +1939,6 @@ function AiRelay({clock,sectionRef}) {
       const targetRect=
         destination.getBoundingClientRect();
 
-      /* Exact center of the existing
-         golden Musubi sphere. */
-
       const startX=
         canvasRect.left-rootRect.left+
         canvasRect.width/2;
@@ -1850,12 +1954,6 @@ function AiRelay({clock,sectionRef}) {
       const endY=
         targetRect.top-rootRect.top+
         targetRect.height/2;
-
-      /* First travel downward.
-
-         Curve gently toward the beginning
-         of the Japanese title near arrival.
-      */
 
       const vertical=trans.relay;
 
@@ -1879,9 +1977,6 @@ function AiRelay({clock,sectionRef}) {
         parseFloat(
           getComputedStyle(destination).fontSize
         )||fullSize;
-
-      /* The second 合 visibly grows
-         FROM the completed sphere. */
 
       const birthSize=
         fullSize*(
@@ -1936,21 +2031,11 @@ function AiRelay({clock,sectionRef}) {
 }
 
 /* =====================================================
-   HORIZONTAL KANJI TRANSFORMATION
+   HORIZONTAL AIKI MUSUBI TRANSFORMATION
 
-   気結び remains unchanged while:
-
-   合 descends from Heaven.
-   The golden Musubi sphere forms.
-
-   Only after formation does
-   the second 合 travel to the title.
-
-   気結び → 合気結び
-
-   Light moves through 気 to 結.
-
-   合気結び → 合気産び
+   気結び
+   合気結び
+   合気産び
 ===================================================== */
 
 function TransformingTitle({elapsed}) {
@@ -1985,12 +2070,6 @@ function TransformingTitle({elapsed}) {
       }
     >
 
-      {/* The actual landing slot.
-
-         The character remains invisible
-         until the relay has arrived.
-      */}
-
       <span
         className="transforming-ai"
         style={{
@@ -2005,10 +2084,6 @@ function TransformingTitle({elapsed}) {
       >
         合
       </span>
-
-      {/* Illumination passes through 気
-         only AFTER 合 has landed.
-      */}
 
       <span
         className="transforming-ki"
@@ -2027,8 +2102,6 @@ function TransformingTitle({elapsed}) {
       >
         気
       </span>
-
-      {/* The eye is guided to 結. */}
 
       <span
         className="transforming-mu"
@@ -2066,12 +2139,6 @@ function TransformingTitle({elapsed}) {
           結
         </span>
 
-        {/* 産 emerges at the same position.
-
-           Temporarily larger and brighter,
-           then settles into the completed word.
-        */}
-
         <span
           className="mu-generation"
           style={{
@@ -2103,11 +2170,165 @@ function TransformingTitle({elapsed}) {
 }
 
 /* =====================================================
-   MUSUBI NARRATIVE
+   COLLECTIVE MANIFESTATION TITLE
+
+   The same golden sphere now encompasses
+   the original Ki fields.
+
+   合気産び becomes:
+
+   聖都合気武道会
+
+   The title is generated by the expansion
+   of the collective field.
+
+   No arbitrary independent crossfade timer.
 ===================================================== */
 
-function Musubi() {
+function ManifestationTitle({
+  phase,
+  manifestation
+}) {
+  const m=phase.emergence;
+  const pulse=phase.manifestationPulse;
+
+  const glyphCount=
+    Array.from(manifestation.jp).length;
+
+  return (
+    <div
+      className="manifestation-title-shell"
+
+      aria-label={
+        m>=0.98
+          ? manifestation.jp
+          : "合気産び"
+      }
+
+      style={{
+        "--manifestation-length":
+          glyphCount
+      }}
+    >
+
+      {/* Original Aiki Musubi title. */}
+
+      <span
+        className="manifestation-title source"
+        aria-hidden="true"
+
+        style={{
+          opacity:1-m,
+
+          transform:
+            `scale(${1+pulse*0.025})`,
+
+          textShadow:
+            `0 0 ${pulse*22}px #ffcf65`
+        }}
+      >
+        合気産び
+      </span>
+
+      {/* The collective fruit emerges. */}
+
+      <span
+        className="manifestation-title result"
+        aria-hidden="true"
+
+        style={{
+          opacity:m,
+
+          transform:
+            `scale(${0.97+0.03*m+pulse*0.025})`,
+
+          textShadow:
+            `0 0 ${pulse*26+phase.fulfillment*8}px #ffca65, `+
+            `0 0 ${pulse*42}px rgba(255,190,70,.35)`
+        }}
+      >
+        {manifestation.jp}
+      </span>
+
+    </div>
+  );
+}
+
+/* =====================================================
+   COLLECTIVE HEADING TRANSFORMATION
+===================================================== */
+
+function ManifestationHeading({
+  phase,
+  manifestation
+}) {
+  const m=phase.emergence;
+
+  return (
+    <div
+      className="collective-heading"
+      aria-label={
+        m>=0.5
+          ? manifestation.en+" "+manifestation.sub
+          : "Collective Aiki Musubi"
+      }
+    >
+
+      <div
+        className="collective-heading-source"
+        aria-hidden="true"
+        style={{
+          opacity:1-m
+        }}
+      >
+        <h1>
+          COLLECTIVE AIKI MUSUBI
+        </h1>
+      </div>
+
+      <div
+        className="collective-heading-result"
+        aria-hidden="true"
+        style={{
+          opacity:m
+        }}
+      >
+
+        <h1>
+          {manifestation.en}
+        </h1>
+
+        <div className="stage-subline">
+          {manifestation.sub}
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
+
+/* =====================================================
+   UNIVERSAL MUSUBI COMPONENT
+
+   One animation engine.
+   Multiple institutional manifestations.
+
+   <Musubi manifestation="seito"/>
+   <Musubi manifestation="seitoryu"/>
+   <Musubi manifestation="budokai"/>
+   <Musubi manifestation="suenaka"/>
+   <Musubi manifestation="patrons"/>
+===================================================== */
+
+function Musubi({
+  manifestation=DEFAULT_MANIFESTATION
+}) {
   const sectionRef=useRef(null);
+
+  const identity=
+    MANIFESTATIONS[manifestation] ||
+    MANIFESTATIONS.seito;
 
   const {
     clock,
@@ -2122,8 +2343,15 @@ function Musubi() {
 
   const current=STAGES[stage];
 
+  const collective=collectivePhase(
+    elapsed,
+    reducedMotion
+  );
+
   let heading=current.en;
   let meaning=current.meaning;
+
+  /* STAGE TWO: approved wording. */
 
   if (stage===2) {
     heading=
@@ -2149,52 +2377,98 @@ function Musubi() {
     }
   }
 
+  /* STAGE THREE: collective emergence. */
+
+  if (stage===3) {
+    if (collective.emergence<0.5) {
+      meaning=STAGES[3].meaning;
+    } else {
+      meaning=identity.meaning;
+    }
+  }
+
   const controls=[
     ["気","KI"],
     ["気結び","MUSUBI"],
     ["合気産び","AIKI MUSUBI"],
-    ["共","COLLECTIVE"]
+    [identity.controlJP,identity.controlEN]
   ];
 
   return (
     <section
       className="musubi"
       ref={sectionRef}
+      data-manifestation={manifestation}
     >
 
       <EnergyField clock={clock}/>
 
       <div className="identity musubi-identity">
 
+        {/* Japanese title */}
+
         {stage===2 ? (
+
           <TransformingTitle
             elapsed={elapsed}
           />
+
+        ) : stage===3 ? (
+
+          <ManifestationTitle
+            phase={collective}
+            manifestation={identity}
+          />
+
         ) : (
+
           <div className="jp gold">
             {current.jp}
           </div>
+
         )}
 
-        {/* Stable heading footprint. */}
+        {/* Stable heading footprint.
+
+           Prevents the canvas changing height
+           when a heading gains a subtitle.
+        */}
 
         <div className="narrative-heading-slot">
 
-          <h1
-            className="narrative-spacer"
+          <div
+            className="narrative-spacer heading-footprint"
             aria-hidden="true"
           >
-            COLLECTIVE AIKI MUSUBI
-          </h1>
 
-          <h1>{heading}</h1>
+            <h1>
+              COLLECTIVE AIKI MUSUBI
+            </h1>
+
+            <div className="stage-subline">
+              {identity.sub || "AIKI MUSUBI"}
+            </div>
+
+          </div>
+
+          {stage===3 ? (
+
+            <ManifestationHeading
+              phase={collective}
+              manifestation={identity}
+            />
+
+          ) : (
+
+            <h1>{heading}</h1>
+
+          )}
 
         </div>
 
-        {/* Stable explanation footprint.
+        {/* Stable caption footprint.
 
-           Prevents changing text length
-           from resizing the energy canvas.
+           All stages reserve the same space.
         */}
 
         <div className="narrative-meaning-slot">
@@ -2206,21 +2480,65 @@ function Musubi() {
             {STAGES[3].meaning}
           </p>
 
-          <p className="motto">
-            {meaning}
+          <p
+            className="motto narrative-spacer"
+            aria-hidden="true"
+          >
+            {identity.meaning}
           </p>
+
+          {stage===3 ? (
+
+            <>
+
+              <p
+                className="motto"
+                aria-hidden="true"
+                style={{
+                  opacity:
+                    1-collective.emergence
+                }}
+              >
+                {STAGES[3].meaning}
+              </p>
+
+              <p
+                className="motto"
+                aria-hidden="true"
+                style={{
+                  opacity:
+                    collective.emergence
+                }}
+              >
+                {identity.meaning}
+              </p>
+
+              <span className="sr-only">
+                {meaning}
+              </span>
+
+            </>
+
+          ) : (
+
+            <p className="motto">
+              {meaning}
+            </p>
+
+          )}
 
         </div>
 
       </div>
 
-      {/* Second 合 travels from the
-          completed golden Musubi sphere. */}
+      {/* Heaven–sphere–title relay. */}
 
       <AiRelay
         clock={clock}
         sectionRef={sectionRef}
       />
+
+      {/* Stage controls */}
 
       <div className="stage-grid">
 
@@ -2280,7 +2598,7 @@ function Musubi() {
 }
 
 /* =====================================================
-   STANDALONE PATRON SOCIETY FIELD
+   STANDALONE COLLECTIVE FIELD
 ===================================================== */
 
 function CollectiveField() {
@@ -2485,7 +2803,10 @@ function PublicHome({
 }) {
   return (
     <>
-      <Musubi/>
+
+      <Musubi
+        manifestation={DEFAULT_MANIFESTATION}
+      />
 
       <OfferingsMenu
         authenticated={false}
@@ -2576,7 +2897,10 @@ function ConnectedControl() {
 function Dashboard({account,onEnter}) {
   return (
     <>
-      <Musubi/>
+
+      <Musubi
+        manifestation={DEFAULT_MANIFESTATION}
+      />
 
       <a
         className="wallet-summary"
@@ -2810,58 +3134,70 @@ function Account({account}) {
 }
 
 /* =====================================================
-   SEITO AIKI BUDŌKAI
+   HOLY CITY BUDŌ SOCIETY
+
+   The Budōkai route always uses
+   the Budōkai manifestation,
+   independently of the homepage setting.
 ===================================================== */
 
 function Budokai() {
   return (
-    <section className="identity budokai">
+    <>
 
-      <div className="jp gold">
-        聖都合気武道会
-      </div>
+      <Musubi manifestation="budokai"/>
 
-      <h1>SEITO AIKI BUDŌKAI</h1>
+      <section className="identity budokai">
 
-      <p>Holy City Budō Society</p>
+        <div className="jp gold">
+          聖都合気武道会
+        </div>
 
-      <img
-        className="feature-image"
-        src="/assets/Charleston-hero.jpg"
-        alt="Charleston"
-      />
+        <h1>
+          SEITO AIKI BUDŌKAI
+        </h1>
 
-      <p>Charleston · South Carolina</p>
+        <p>Holy City Budō Society</p>
 
-      <a
-        className="primary-button"
-        href="#membership"
-      >
-        Founding Membership
-      </a>
+        <img
+          className="feature-image"
+          src="/assets/Charleston-hero.jpg"
+          alt="Charleston"
+        />
 
-      <a
-        className="secondary-button"
-        href="#instructors"
-      >
-        Instructor Registry
-      </a>
+        <p>Charleston · South Carolina</p>
 
-      <a
-        className="secondary-button"
-        href="#patrons"
-      >
-        Ki Patron Society
-      </a>
+        <a
+          className="primary-button"
+          href="#membership"
+        >
+          Founding Membership
+        </a>
 
-      <a
-        className="secondary-button"
-        href="/Budokai.html"
-      >
-        About the Budōkai
-      </a>
+        <a
+          className="secondary-button"
+          href="#instructors"
+        >
+          Instructor Registry
+        </a>
 
-    </section>
+        <a
+          className="secondary-button"
+          href="#patrons"
+        >
+          Ki Patron Society
+        </a>
+
+        <a
+          className="secondary-button"
+          href="/Budokai.html"
+        >
+          About the Budōkai
+        </a>
+
+      </section>
+
+    </>
   );
 }
 
@@ -2875,7 +3211,9 @@ function Patrons() {
 
       <div className="identity">
 
-        <div className="jp gold">後援</div>
+        <div className="jp gold">
+          後援
+        </div>
 
         <PatronTitle society/>
 
@@ -2939,7 +3277,9 @@ function Membership() {
   return (
     <section className="identity">
 
-      <div className="jp gold">門人会</div>
+      <div className="jp gold">
+        門人会
+      </div>
 
       <h1>MONJINKAI</h1>
 
@@ -2998,7 +3338,9 @@ function Instructors() {
   return (
     <section className="identity">
 
-      <div className="jp gold">指導者</div>
+      <div className="jp gold">
+        指導者
+      </div>
 
       <h1>INSTRUCTOR REGISTRY</h1>
 
@@ -3067,7 +3409,9 @@ function Library() {
   return (
     <section className="identity">
 
-      <div className="jp gold">伝書</div>
+      <div className="jp gold">
+        伝書
+      </div>
 
       <h1>LIBRARY</h1>
 
@@ -3109,7 +3453,9 @@ function History() {
   return (
     <section className="identity">
 
-      <div className="jp gold">記録</div>
+      <div className="jp gold">
+        記録
+      </div>
 
       <h1>ACCOUNT HISTORY</h1>
 
@@ -3146,11 +3492,14 @@ function History() {
 function KiMusubi() {
   return (
     <>
-      <Musubi/>
+
+      <Musubi manifestation="seito"/>
 
       <div className="panel participation-panel">
 
-        <div className="jp gold">気結び</div>
+        <div className="jp gold">
+          気結び
+        </div>
 
         <h2>Participation</h2>
 
@@ -3480,6 +3829,7 @@ function App() {
 
         {authenticated ? (
           <ProtectedApplication
+            key={route}
             route={route}
             account={account}
             onEnter={enter}
@@ -3718,6 +4068,11 @@ small {
   user-select: none;
 }
 
+.heading-footprint {
+  width: 100%;
+  text-align: center;
+}
+
 /* =====================================================
    GOLDEN AI RELAY
 ===================================================== */
@@ -3752,7 +4107,7 @@ small {
 }
 
 /* =====================================================
-   SYNCHRONIZED HORIZONTAL KANJI
+   HORIZONTAL AIKI MUSUBI TITLE
 ===================================================== */
 
 .transforming-title {
@@ -3833,6 +4188,86 @@ small {
   transform-origin: center;
 
   opacity: 0;
+}
+
+/* =====================================================
+   COLLECTIVE MANIFESTATION
+
+   Responsive Japanese title.
+
+   Long institutional names fit on one line.
+===================================================== */
+
+.manifestation-title-shell {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  font-family: Georgia,serif;
+  font-size: clamp(32px,9vw,48px);
+
+  line-height: 1.4;
+  min-height: 1.4em;
+}
+
+.manifestation-title {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  text-align: center;
+  transform-origin: center;
+}
+
+.manifestation-title.source {
+  color: var(--gold);
+}
+
+.manifestation-title.result {
+  color: var(--gold);
+
+  font-size: min(
+    1em,
+    calc(
+      (100vw - 48px) /
+      var(--manifestation-length)
+    )
+  );
+
+  letter-spacing: .015em;
+}
+
+.collective-heading {
+  width: 100%;
+
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+
+.collective-heading > div {
+  grid-area: 1 / 1;
+  width: 100%;
+  text-align: center;
+}
+
+.collective-heading-result h1 {
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.stage-subline {
+  color: var(--gold);
+
+  font-size: 11px;
+  letter-spacing: .15em;
+  line-height: 1.4;
+
+  margin: 0 0 6px;
+
+  text-align: center;
 }
 
 .musubi .motto {
@@ -4414,6 +4849,18 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* MOBILE */
 
 @media (max-width:380px) {
@@ -4510,8 +4957,6 @@ a:focus-visible {
 
 /* =====================================================
    COMPACT FULL-SCREEN MOBILE MUSUBI
-
-   Approved layout preserved.
 ===================================================== */
 
 @media (max-width:767px) {
@@ -4553,7 +4998,7 @@ a:focus-visible {
     gap: 6px;
   }
 
-  .energy-field {
+  .musubi .energy-field {
     width: 100%;
     height: 100%;
     min-height: 0;
@@ -4563,17 +5008,19 @@ a:focus-visible {
   .musubi .identity {
     min-height: 0;
     padding: 4px 4px 8px;
-    gap: 6px;
+    gap: 5px;
     justify-content: center;
   }
 
   .musubi .identity > .jp,
-  .transforming-title {
+  .transforming-title,
+  .manifestation-title-shell {
     font-size: clamp(30px,9vw,40px);
     line-height: 1.2;
   }
 
-  .transforming-title {
+  .transforming-title,
+  .manifestation-title-shell {
     min-height: 1.2em;
   }
 
@@ -4603,10 +5050,23 @@ a:focus-visible {
     margin: 4px 0;
   }
 
+  .collective-heading-result h1 {
+    font-size: 14px;
+    letter-spacing: .12em;
+    margin: 4px 0;
+  }
+
+  .stage-subline {
+    font-size: 9px;
+    letter-spacing: .14em;
+    line-height: 1.3;
+    margin: 2px 0 3px;
+  }
+
   .musubi .motto {
     font-size: 16px;
     line-height: 1.4;
-    margin: 6px 0 2px;
+    margin: 4px 0 2px;
     max-width: 340px;
   }
 
