@@ -18,7 +18,7 @@ import { inAppWallet } from "thirdweb/wallets";
 const DEFAULT_MANIFESTATION = "budokai";
 const SEITO = {
   jp: "聖都", en: "SEITO", sub: "HOLY CITY",
-  meaning: "Through collective Aiki Musubi, a sacred space emerges, expands and bears fruit."
+  meaning: "A fruit of Aiki Musubi."
 };
 const MANIFESTATIONS = {
   seito: SEITO,
@@ -59,10 +59,10 @@ const lerp = (a,b,t) => a+(b-a)*t;
 const random = i => { const n = Math.sin(i*127.1+311.7)*43758.5453; return n-Math.floor(n); };
 
 const STAGES = [
-  { jp: "気", en: "KI", meaning: "Created potential.", duration: 5 },
-  { jp: "気結び", en: "KI MUSUBI", meaning: "Distinct energies enter into relationship.", duration: 6 },
-  { jp: "合気産び", en: "AIKI MUSUBI", meaning: "Ai enters, harmonizing energies, which become spontaneously generative.", duration: 14 },
-  { jp: "聖都", en: "COLLECTIVE AIKI MUSUBI", meaning: "As each patron’s Ki enters the generative center, the common field expands, encompassing the whole and bearing ever greater fruit.", duration: 15 }
+  { jp: "気", en: "KI — ENERGY", meaning: "Created potential.", duration: 5 },
+  { jp: "気結び", en: "KI MUSUBI", meaning: "Energies enter into relationship.", duration: 6 },
+  { jp: "合気産び", en: "AIKI MUSUBI", meaning: "Harmonized energies spontaneously generate.", duration: 14 },
+  { jp: "聖都", en: "KI PATRONS", meaning: "Ki Patrons participate in the expansion and radiation of Aiki Musubi.", duration: 15 }
 ];
 const OFFERINGS = [
   { id: "budokai", jp: "武道会", en: "Holy City Budō Society", desc: "Training · Instructors · Founding membership" },
@@ -468,9 +468,9 @@ function CollectiveTitle({phase,manifestation}) {
    All layers are mounted in fixed grid cells; no height change on reveal. */
 function CollectiveHeading({phase,manifestation}) {
   const m=phase.emergence,e=phase.institution;
-  const active=e>=0.5?manifestation:m>=0.5?SEITO:{en:"COLLECTIVE AIKI MUSUBI",sub:""};
+  const active=e>=0.5?manifestation:m>=0.5?SEITO:{en:"KI PATRONS",sub:""};
   return <div className="collective-heading" aria-label={`${active.en} ${active.sub}`}>
-    <div aria-hidden="true" style={{opacity:1-m}}><h1>COLLECTIVE AIKI MUSUBI</h1></div>
+    <div aria-hidden="true" style={{opacity:1-m}}><h1>KI PATRONS</h1></div>
     <div aria-hidden="true" style={{opacity:m*(1-e)}}><h1>SEITO</h1><div className="stage-subline">HOLY CITY</div></div>
     <div aria-hidden="true" style={{opacity:m*e}}><h1>{manifestation.en}</h1><div className="stage-subline">{manifestation.sub}</div></div>
   </div>;
@@ -484,7 +484,7 @@ function Musubi({manifestation=DEFAULT_MANIFESTATION}) {
   let heading=current.en,meaning=current.meaning;
   if(stage===2) {
     heading=elapsed<CHOREOGRAPHY.landingEnd?"KI MUSUBI":"AIKI MUSUBI";
-    meaning=elapsed<CHOREOGRAPHY.transmutationStart?"Ai enters, harmonizing energies.":elapsed<CHOREOGRAPHY.settledEnd?"Mundane joining becomes participation in divine creation.":"Harmonized energies become spontaneously generative.";
+    meaning=elapsed<CHOREOGRAPHY.transmutationStart?"Ai enters, harmonizing energies.":elapsed<CHOREOGRAPHY.settledEnd?"Mundane joining becomes participation in divine creation.":"Harmonized energies spontaneously generate.";
   }
   if(stage===3) meaning=phase.institution>=0.5?identity.meaning:phase.emergence>=0.5?SEITO.meaning:STAGES[3].meaning;
   // The fourth control is always SEITO, regardless of institutional page.
@@ -494,12 +494,12 @@ function Musubi({manifestation=DEFAULT_MANIFESTATION}) {
     <div className="identity musubi-identity">
       {stage===2?<TransformingTitle elapsed={elapsed}/>:stage===3?<CollectiveTitle phase={phase} manifestation={identity}/>:<div className="jp gold">{current.jp}</div>}
       <div className="narrative-heading-slot">
-        <div className="narrative-spacer heading-footprint" aria-hidden="true"><h1>COLLECTIVE AIKI MUSUBI</h1><div className="stage-subline">HOLY CITY</div></div>
+        <div className="narrative-spacer heading-footprint" aria-hidden="true"><h1>KI PATRONS</h1><div className="stage-subline">HOLY CITY</div></div>
         <div className="narrative-spacer heading-footprint" aria-hidden="true"><h1>{identity.en}</h1><div className="stage-subline">{identity.sub||"HOLY CITY"}</div></div>
         {stage===3?<CollectiveHeading phase={phase} manifestation={identity}/>:<h1>{heading}</h1>}
       </div>
       <div className="narrative-meaning-slot">
-        {[STAGES[3].meaning,SEITO.meaning,identity.meaning,"Mundane joining becomes participation in divine creation.","Harmonized energies become spontaneously generative."].map((text,i)=><p key={i} className="motto narrative-spacer" aria-hidden="true">{text}</p>)}
+        {[STAGES[3].meaning,SEITO.meaning,identity.meaning,"Mundane joining becomes participation in divine creation.","Harmonized energies spontaneously generate."].map((text,i)=><p key={i} className="motto narrative-spacer" aria-hidden="true">{text}</p>)}
         {stage===3?<>
           <p className="motto" aria-hidden="true" style={{opacity:1-phase.emergence}}>{STAGES[3].meaning}</p>
           <p className="motto" aria-hidden="true" style={{opacity:phase.emergence*(1-phase.institution)}}>{SEITO.meaning}</p>
