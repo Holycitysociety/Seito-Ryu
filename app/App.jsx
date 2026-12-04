@@ -22,7 +22,12 @@ import { inAppWallet } from "thirdweb/wallets";
 
 /* =====================================================
    SEITO-RYŪ
-   PUBLIC DISCOVERY · AUTHENTICATION · PARTICIPATION
+   聖都流
+
+   PUBLIC DISCOVERY
+   AUTOMATIC AIKI MUSUBI NARRATIVE
+   THIRDWEB AUTHENTICATION
+   KI PATRON WALLET
 ===================================================== */
 
 const CLIENT_ID =
@@ -64,6 +69,19 @@ const STYLE = {
   trails: 1
 };
 
+/* =====================================================
+   AUTOMATIC NARRATIVE SETTINGS
+
+   Total automatic cycle: 30 seconds.
+   Manual selection pauses progression: 15 seconds.
+===================================================== */
+
+const AUTO_PLAY = {
+  enabled: true,
+  durations: [5000, 6000, 10000, 9000],
+  manualPause: 15000
+};
+
 const STAGES = [
   {
     jp: "気",
@@ -73,7 +91,8 @@ const STAGES = [
   {
     jp: "気結び",
     en: "KI MUSUBI",
-    meaning: "Energy entering relationship."
+    meaning:
+      "Energy entering relationship."
   },
   {
     jp: "合気産び",
@@ -133,6 +152,9 @@ const OFFERINGS = [
 
 /* =====================================================
    ORIGINAL AIKI MUSUBI ENERGY FIELD
+
+   Locked visual configuration.
+   Smooth transitions without remounting the canvas.
 ===================================================== */
 
 function EnergyField({ stage = 2 }) {
@@ -364,6 +386,9 @@ function EnergyField({ stage = 2 }) {
         p.x,p.y,r*0.2,ice,0.4
       );
 
+      // The kanji itself is the energy center.
+      // No physical spheres or radial filaments.
+
       c.globalCompositeOperation =
         "source-over";
 
@@ -545,7 +570,7 @@ function EnergyField({ stage = 2 }) {
         };
       }
 
-      // Outer circumference ghost trails.
+      // Outer-circumference ghost trails.
 
       for (let i=0;i<2;i++) {
         const color =
@@ -596,6 +621,7 @@ function EnergyField({ stage = 2 }) {
       }
 
       // Collective formation.
+      // 240 illustrative participants.
 
       if (collective>0.002) {
         const Q = R*2.02;
@@ -800,6 +826,7 @@ function EnergyField({ stage = 2 }) {
         }
 
         // Heaven and Earth.
+        // No Jin marker.
 
         c.globalCompositeOperation =
           "source-over";
@@ -983,8 +1010,6 @@ function PatronTitle({ society=false }) {
 
 /* =====================================================
    HEADER
-
-   Sign-in always visible to signed-out visitors.
 ===================================================== */
 
 function Header({
@@ -1041,17 +1066,134 @@ function Header({
 }
 
 /* =====================================================
-   AIKI MUSUBI
+   AUTOMATIC AIKI MUSUBI NARRATIVE
 
-   Removed:
-   Light / Heat / Power section
-   Separate Divine Love section
-   Interpretive disclaimer
+   NEW:
+   1. Begin at Ki.
+   2. Progress through all four stages.
+   3. Smooth transition between stages.
+   4. Manual selection pauses progression.
+   5. Resume after 15 seconds.
+   6. Loop indefinitely.
+   7. Reduced-motion preference disables autoplay.
+
+   EnergyField remains mounted throughout.
 ===================================================== */
 
 function Musubi() {
   const [stage,setStage] =
-    useState(2);
+    useState(0);
+
+  const [manualUntil,setManualUntil] =
+    useState(0);
+
+  const [paused,setPaused] =
+    useState(false);
+
+  const [reducedMotion,setReducedMotion] =
+    useState(() =>
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    );
+
+  const stageTimer = useRef(null);
+
+  // Track reduced-motion accessibility preference.
+
+  useEffect(()=>{
+    const media = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    function updatePreference(event) {
+      setReducedMotion(event.matches);
+    }
+
+    if (media.addEventListener) {
+      media.addEventListener(
+        "change",
+        updatePreference
+      );
+
+      return ()=>{
+        media.removeEventListener(
+          "change",
+          updatePreference
+        );
+      };
+    }
+
+    media.addListener(updatePreference);
+
+    return ()=>{
+      media.removeListener(updatePreference);
+    };
+  },[]);
+
+  // Automatic stage progression.
+
+  useEffect(()=>{
+    clearTimeout(stageTimer.current);
+
+    if (
+      !AUTO_PLAY.enabled ||
+      reducedMotion ||
+      paused
+    ) {
+      return;
+    }
+
+    const remainingManualPause =
+      Math.max(
+        0,
+        manualUntil-Date.now()
+      );
+
+    const delay =
+      remainingManualPause>0
+        ? remainingManualPause
+        : AUTO_PLAY.durations[stage];
+
+    stageTimer.current =
+      setTimeout(()=>{
+        setManualUntil(0);
+
+        setStage(current =>
+          (current+1)%STAGES.length
+        );
+      },delay);
+
+    return ()=>{
+      clearTimeout(stageTimer.current);
+    };
+
+  },[
+    stage,
+    manualUntil,
+    reducedMotion,
+    paused
+  ]);
+
+  // Manual stage selection.
+
+  function selectStage(index) {
+    clearTimeout(stageTimer.current);
+
+    setManualUntil(
+      Date.now()+AUTO_PLAY.manualPause
+    );
+
+    setStage(index);
+  }
+
+  function togglePlayback() {
+    if (paused) {
+      setManualUntil(0);
+    }
+
+    setPaused(current=>!current);
+  }
 
   return (
     <section className="musubi">
@@ -1085,7 +1227,7 @@ function Musubi() {
                 ? "active"
                 : ""
             }
-            onClick={()=>setStage(i)}
+            onClick={()=>selectStage(i)}
             aria-pressed={stage===i}
           >
             <strong>{jp}</strong>
@@ -1101,6 +1243,62 @@ function Musubi() {
           </button>
         ))}
       </div>
+
+      {!reducedMotion && AUTO_PLAY.enabled && (
+        <div className="playback-control">
+          <button
+            type="button"
+            className="playback-button"
+            onClick={togglePlayback}
+            aria-pressed={paused}
+            aria-label={
+              paused
+                ? "Resume automatic stage progression"
+                : "Pause automatic stage progression"
+            }
+          >
+            {paused ? (
+              <svg
+                width="10"
+                height="12"
+                viewBox="0 0 10 12"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M1 0L10 6L1 12Z"/>
+              </svg>
+            ) : (
+              <svg
+                width="10"
+                height="12"
+                viewBox="0 0 10 12"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <rect
+                  x="1"
+                  y="1"
+                  width="2.5"
+                  height="10"
+                  rx=".5"
+                />
+
+                <rect
+                  x="6.5"
+                  y="1"
+                  width="2.5"
+                  height="10"
+                  rx=".5"
+                />
+              </svg>
+            )}
+
+            <span>
+              {paused ? "PLAY" : "AUTO"}
+            </span>
+          </button>
+        </div>
+      )}
     </section>
   );
 }
@@ -1108,8 +1306,8 @@ function Musubi() {
 /* =====================================================
    OFFERINGS MENU
 
-   Public discovery.
-   Actual sign-on required for entry.
+   Public previews.
+   Authentication required for entry.
 ===================================================== */
 
 function OfferingsMenu({
@@ -1119,7 +1317,6 @@ function OfferingsMenu({
 }) {
   return (
     <section className="offerings">
-
       {OFFERINGS.map(item=>(
         <button
           className="offering-row"
@@ -1152,8 +1349,6 @@ function OfferingsMenu({
 
 /* =====================================================
    PUBLIC LANDING PAGE
-
-   Animation → Offerings → Authentication
 ===================================================== */
 
 function PublicHome({
@@ -1214,7 +1409,7 @@ function PublicHome({
    AUTHENTICATED ACCOUNT CONTROL
 ===================================================== */
 
-function ConnectedControl({ account }) {
+function ConnectedControl() {
   return (
     <section className="connected-bar">
       <a
@@ -1973,6 +2168,7 @@ function BottomNavigation({ route }) {
           }
         >
           <strong>{jp}</strong>
+
           <small>{label}</small>
         </a>
       ))}
@@ -2009,13 +2205,13 @@ function Footer() {
    ROOT APPLICATION
 
    Public:
-   Animation and offering previews.
+   Automatic Musubi narrative and offering previews.
 
-   Private:
-   Authenticated application interface.
+   Authenticated:
+   Application dashboard and Ki Patron Wallet.
 
-   Every offering launches the real Thirdweb
-   sign-on modal when the visitor is signed out.
+   Selecting an offering triggers Thirdweb sign-on
+   and preserves the intended destination.
 ===================================================== */
 
 function App() {
@@ -2114,9 +2310,8 @@ function App() {
 
     signInPending.current = true;
 
-    // Retain the selected destination in the URL.
-    // OAuth redirects and reloads can return here.
-    // The route alone never grants access.
+    // Preserve the requested destination.
+    // The route itself never grants access.
 
     navigate(destination);
 
@@ -2140,8 +2335,8 @@ function App() {
         theme: "dark"
       });
 
-      // Do not set a local logged-in flag.
-      // Thirdweb's active account controls access.
+      // Actual Thirdweb account state
+      // governs application access.
 
     } catch {
       setError(
@@ -2180,9 +2375,7 @@ function App() {
       />
 
       {authenticated && (
-        <ConnectedControl
-          account={account}
-        />
+        <ConnectedControl/>
       )}
 
       <main>
@@ -2213,7 +2406,7 @@ function App() {
 }
 
 /* =====================================================
-   VISUAL SYSTEM
+   COMPLETE VISUAL SYSTEM
 ===================================================== */
 
 const CSS = `
@@ -2380,7 +2573,19 @@ small {
   color: var(--muted);
 }
 
-/* LOCKED ANIMATION STAGE SELECTOR */
+/* MUSUBI STAGE SELECTOR */
+
+.musubi .identity {
+  min-height: 192px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.musubi .motto {
+  margin: 14px 0;
+}
 
 .stage-grid {
   display: grid;
@@ -2395,6 +2600,9 @@ small {
   border-radius: 6px;
   color: var(--muted);
   padding: 14px 2px;
+  transition:
+    border-color .4s,
+    box-shadow .4s;
 }
 
 .stage-grid button strong {
@@ -2412,6 +2620,34 @@ small {
 .stage-grid button.active {
   border-color: #dab66e;
   box-shadow: 0 0 15px #ffca3820;
+}
+
+/* AUTOMATIC PLAYBACK CONTROL */
+
+.playback-control {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 0;
+}
+
+.playback-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  min-height: 32px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  font-size: 9px;
+  letter-spacing: .17em;
+  opacity: .75;
+}
+
+.playback-button:hover {
+  color: var(--gold);
+  opacity: 1;
 }
 
 /* PUBLIC OFFERINGS */
@@ -2884,7 +3120,8 @@ footer small {
   right: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns:
+    repeat(4,1fr);
   padding:
     12px 8px
     calc(12px + env(safe-area-inset-bottom));
@@ -2964,6 +3201,10 @@ a:focus-visible {
 
   .offering-icons {
     gap: 7px;
+  }
+
+  .musubi .identity {
+    min-height: 210px;
   }
 }
 
