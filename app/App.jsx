@@ -35,7 +35,7 @@ const MANIFESTATIONS = {
     meaning: "Through collective Aiki Musubi, the teachings of a martial lineage are preserved, cultivated and transmitted."
   },
   patrons: {
-    jp: "後援", en: "KI PATRON SOCIETY", sub: "",
+    jp: "気後援会", en: "KI KŌENKAI", sub: "KI PATRON SOCIETY",
     meaning: "Through collective Aiki Musubi, individual contributions become the fruit of a shared undertaking."
   }
 };
@@ -44,7 +44,7 @@ const CLIENT_ID = import.meta.env.VITE_THIRDWEB_CLIENT_ID;
 const client = CLIENT_ID ? createThirdwebClient({ clientId: CLIENT_ID }) : null;
 const wallets = [inAppWallet({ auth: { options: ["email", "google", "passkey"] } })];
 const APP_METADATA = {
-  name: "Seito-ryū", description: "Ki Musubi · Ki Patron Wallet",
+  name: "Seito-ryū", description: "Ki Musubi · Ki Kōen Wallet",
   url: window.location.origin, logoUrl: window.location.origin + "/assets/seito-mon.png"
 };
 
@@ -62,14 +62,14 @@ const STAGES = [
   { jp: "気", en: "KI — ENERGY", meaning: "Created potential.", duration: 5 },
   { jp: "気結び", en: "KI MUSUBI", meaning: "Energies enter into relationship.", duration: 6 },
   { jp: "合気産び", en: "AIKI MUSUBI", meaning: "Harmonized energies spontaneously generate.", duration: 14 },
-  { jp: "聖都", en: "KI PATRONS", meaning: "Ki Patrons participate in the expansion and radiation of Aiki Musubi.", duration: 15 }
+  { jp: "聖都", en: "KI KŌEN", meaning: "Ki Kōen nourish the generative works of Aiki Musubi.", duration: 15 }
 ];
 const OFFERINGS = [
   { id: "budokai", jp: "武道会", en: "Holy City Budō Society", desc: "Training · Instructors · Founding membership" },
-  { id: "patrons", jp: "後援", en: "Ki Patron Society", desc: "Support the founding of a living tradition" },
+  { id: "patrons", jp: "気後援会", en: "Ki Kōenkai", desc: "Ki Patron Society · Support a living tradition" },
   { id: "kimusubi", jp: "気結び", en: "Ki Musubi", desc: "Relationships · Projects · Participation" },
   { id: "library", jp: "伝書", en: "Library", desc: "Educational content · Illustrated technical folios" },
-  { id: "account", jp: "気両", en: "Ki Patron Wallet", desc: "KIRYŌ · Contributions · Entitlements" }
+  { id: "account", jp: "気両", en: "Ki Kōen Wallet", desc: "KIRYŌ · Contributions · Entitlements" }
 ];
 
 /* APPROVED HEAVEN → SPHERE → TITLE CHOREOGRAPHY */
@@ -123,6 +123,7 @@ function collectivePhase(elapsed,reduced=false,hasEpilogue=false) {
     ? (reduced?1:smooth((elapsed-EPILOGUE.start)/EPILOGUE.revealDuration)) : 0;
   return {
     patronElapsed, absorbed, growth, emergence, institution,
+    koenReveal:reduced?1:smooth(elapsed/COLLECTIVE.entryDelay),
     manifestationPulse:Math.sin(emergence*Math.PI),
     fulfillment:smooth((growth-0.97)/0.03)
   };
@@ -449,10 +450,11 @@ function CollectiveTitle({phase,manifestation}) {
   const suffix=isPrefix?Array.from(manifestation.jp.slice(SEITO.jp.length)):[];
   const suffixProgress=e*suffix.length;
   // Reserve the same height across all stages, including the long title.
-  const label=e>=0.98?manifestation.jp:m>=0.98?SEITO.jp:"合気産び";
+  const label=e>=0.98?manifestation.jp:m>=0.98?SEITO.jp:phase.koenReveal>=0.5?"気後援":"合気産び";
   const prefixOpacity=m*(isPrefix?1:1-e);
   return <div className="manifestation-title-shell" aria-label={label}>
-    <span className="manifestation-title source" aria-hidden="true" style={{opacity:1-m,transform:`scale(${1+pulse*0.025})`,textShadow:`0 0 ${pulse*22}px #ffcf65`}}>合気産び</span>
+    <span className="manifestation-title source" aria-hidden="true" style={{opacity:(1-m)*(1-phase.koenReveal),transform:`scale(${1+pulse*0.025})`,textShadow:`0 0 ${pulse*22}px #ffcf65`}}>合気産び</span>
+    <span className="manifestation-title source" aria-hidden="true" style={{opacity:(1-m)*phase.koenReveal,textShadow:`0 0 ${pulse*22}px #ffcf65`}}>気後援</span>
     <span className="manifestation-title seito-word" aria-hidden="true" style={{opacity:prefixOpacity,textShadow:`0 0 ${pulse*26+phase.fulfillment*8}px #ffca65`}}>
       <span className="seito-prefix">聖都</span>
       {suffix.map((character,i)=>{
@@ -468,9 +470,9 @@ function CollectiveTitle({phase,manifestation}) {
    All layers are mounted in fixed grid cells; no height change on reveal. */
 function CollectiveHeading({phase,manifestation}) {
   const m=phase.emergence,e=phase.institution;
-  const active=e>=0.5?manifestation:m>=0.5?SEITO:{en:"KI PATRONS",sub:""};
+  const active=e>=0.5?manifestation:m>=0.5?SEITO:{en:"KI KŌEN",sub:"KI PATRONAGE"};
   return <div className="collective-heading" aria-label={`${active.en} ${active.sub}`}>
-    <div aria-hidden="true" style={{opacity:1-m}}><h1>KI PATRONS</h1></div>
+    <div aria-hidden="true" style={{opacity:1-m}}><h1>KI KŌEN</h1><div className="stage-subline">KI PATRONAGE</div></div>
     <div aria-hidden="true" style={{opacity:m*(1-e)}}><h1>SEITO</h1><div className="stage-subline">HOLY CITY</div></div>
     <div aria-hidden="true" style={{opacity:m*e}}><h1>{manifestation.en}</h1><div className="stage-subline">{manifestation.sub}</div></div>
   </div>;
@@ -494,7 +496,7 @@ function Musubi({manifestation=DEFAULT_MANIFESTATION}) {
     <div className="identity musubi-identity">
       {stage===2?<TransformingTitle elapsed={elapsed}/>:stage===3?<CollectiveTitle phase={phase} manifestation={identity}/>:<div className="jp gold">{current.jp}</div>}
       <div className="narrative-heading-slot">
-        <div className="narrative-spacer heading-footprint" aria-hidden="true"><h1>KI PATRONS</h1><div className="stage-subline">HOLY CITY</div></div>
+        <div className="narrative-spacer heading-footprint" aria-hidden="true"><h1>KI KŌEN</h1><div className="stage-subline">KI PATRONAGE</div></div>
         <div className="narrative-spacer heading-footprint" aria-hidden="true"><h1>{identity.en}</h1><div className="stage-subline">{identity.sub||"HOLY CITY"}</div></div>
         {stage===3?<CollectiveHeading phase={phase} manifestation={identity}/>:<h1>{heading}</h1>}
       </div>
@@ -523,7 +525,7 @@ function CollectiveField() { const {clock}=useNarrative({initialStage:3,sequence
 ===================================================== */
 function LockIcon() { return <svg width="15" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/><path d="M12 14v3"/></svg>; }
 function Chevron() { return <svg width="9" height="16" viewBox="0 0 9 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M1 1l6 7-6 7"/></svg>; }
-function PatronTitle({society=false}) { return <div className="patron-title"><span>KI</span><span className="patron-word">PATRON<small><span>パ</span><span>ト</span><span>ロ</span><span>ン</span></small></span><span>{society?"SOCIETY":"WALLET"}</span></div>; }
+function PatronTitle({society=false}) { return <div className="patron-title"><span>KI</span><span className="patron-word">{society?"KŌENKAI":"KŌEN"}<small className="koen-gloss">{society?"PATRON SOCIETY":"PATRONAGE"}</small></span>{!society && <span>WALLET</span>}</div>; }
 function Header({authenticated,onSignIn,busy}) {
   return <header className="header"><a href="#" className="brand"><img src="/assets/seito-mon.png" alt="Seito-ryū crest"/><div><div className="brand-jp">聖都流</div><div className="brand-en">SEITO-RYŪ</div></div></a><nav className="header-nav"><a href="/Seito.html" className="engi-link">縁起 · ENGI</a>{authenticated?<a href="#account" className="header-signin">WALLET</a>:<button className="header-signin" onClick={onSignIn} disabled={busy}>SIGN IN</button>}</nav></header>;
 }
@@ -534,10 +536,10 @@ function PublicHome({onEnter,onSignIn,busy,reconnecting,error}) {
   return <><Musubi manifestation={DEFAULT_MANIFESTATION}/><OfferingsMenu authenticated={false} onEnter={onEnter} busy={busy}/><div className="join-area"><button className="join-button" onClick={onSignIn} disabled={busy}>{busy?"CONNECTING…":"JOIN · SIGN IN"}</button><div className="auth-methods">EMAIL · GOOGLE · PASSKEY</div>{reconnecting && <p className="fine" role="status">Restoring your account…</p>}{error && <p className="auth-error" role="alert">{error}</p>}{!client && <p className="auth-error" role="alert">Sign-in requires Thirdweb configuration.</p>}</div></>;
 }
 function ConnectedControl() {
-  return <section className="connected-bar"><a className="account-indicator" href="#account"><span className="status-dot"/><span>KI PATRON WALLET</span></a>{client && <ConnectButton client={client} wallets={wallets} appMetadata={APP_METADATA} showAllWallets={false} autoConnect={false} theme="dark"/>}</section>;
+  return <section className="connected-bar"><a className="account-indicator" href="#account"><span className="status-dot"/><span>KI KŌEN WALLET</span></a>{client && <ConnectButton client={client} wallets={wallets} appMetadata={APP_METADATA} showAllWallets={false} autoConnect={false} theme="dark"/>}</section>;
 }
 function Dashboard({account,onEnter}) {
-  return <><Musubi manifestation={DEFAULT_MANIFESTATION}/><a className="wallet-summary" href="#account"><div className="jp gold">気後援ウォレット</div><PatronTitle/><div className="wallet-status"><span className="status-dot"/>Connected</div><p className="address">{account.address}</p><div className="summary-divider"/><div className="balance-row"><div><small>ECONOMIC ACCOUNT</small><h2 className="gold">気両 · KIRYŌ</h2></div><div className="balance">—</div></div><small>Open Ki Patron Wallet</small></a><OfferingsMenu authenticated={true} onEnter={onEnter} busy={false}/></>;
+  return <><Musubi manifestation={DEFAULT_MANIFESTATION}/><a className="wallet-summary" href="#account"><div className="jp gold">気後援ウォレット</div><PatronTitle/><div className="wallet-status"><span className="status-dot"/>Connected</div><p className="address">{account.address}</p><div className="summary-divider"/><div className="balance-row"><div><small>ECONOMIC ACCOUNT</small><h2 className="gold">気両 · KIRYŌ</h2></div><div className="balance">—</div></div><small>Open Ki Kōen Wallet</small></a><OfferingsMenu authenticated={true} onEnter={onEnter} busy={false}/></>;
 }
 function AccountRow({jp,en,desc,href}) { return <a className="account-row" href={href}><span className="row-jp">{jp}</span><span className="account-copy"><strong>{en}</strong><small>{desc}</small></span><span className="account-chevron"><Chevron/></span></a>; }
 function Account({account}) {
@@ -548,21 +550,21 @@ function Account({account}) {
     <div className="panel gold-panel"><small className="section-label">ECONOMIC ACCOUNT</small><h2 className="gold">気両 · KIRYŌ</h2><div className="balance">—</div><div className="balance-row"><span>USDC balance</span><span>—</span></div></div>
     <section className="account-menu">
       <AccountRow jp="気結び" en="Ki Musubi" desc="Relationships and participation" href="#kimusubi"/>
-      <AccountRow jp="後援" en="Patronage" desc="Supported projects and commitments" href="#patrons"/>
+      <AccountRow jp="気後援" en="Ki Kōen · Patronage" desc="Supported projects and commitments" href="#patrons"/>
       <AccountRow jp="門人会" en="Membership" desc="Enrollment and institutional status" href="#membership"/>
       <AccountRow jp="伝書" en="Library" desc="Authorized educational content" href="#library"/>
       <AccountRow jp="記録" en="History" desc="Payments, receipts and entitlements" href="#history"/>
     </section>
-    <div className="panel wallet-details"><small className="section-label">KI PATRON IDENTITY</small><div className="wallet-status"><span className="status-dot"/>Connected</div><p className="address">{account.address}</p><button className="secondary-button full-width" onClick={copyAddress}>Copy wallet address</button>{copyStatus && <p className="fine" role="status">{copyStatus}</p>}</div>
+    <div className="panel wallet-details"><small className="section-label">KI KŌENSHA IDENTITY</small><div className="wallet-status"><span className="status-dot"/>Connected</div><p className="address">{account.address}</p><button className="secondary-button full-width" onClick={copyAddress}>Copy wallet address</button>{copyStatus && <p className="fine" role="status">{copyStatus}</p>}</div>
     <div className="denominations"><div><strong>1</strong><small>KIRYŌ</small><p>10 mg</p></div><div><strong>100</strong><small>KIRYŌ</small><p>1 gram</p></div><div><strong>1,600</strong><small>KIRYŌ</small><p>16 grams</p></div></div>
     <p className="fine">Gold-denominated unit of account. KIRYŌ balance and settlement services are not yet enabled.</p>
   </section>;
 }
 function Budokai() {
-  return <><Musubi manifestation="budokai"/><section className="identity budokai"><div className="jp gold">聖都合気武道会</div><h1>SEITO AIKI BUDŌKAI</h1><p>Holy City Budō Society</p><img className="feature-image" src="/assets/Charleston-hero.jpg" alt="Charleston"/><p>Charleston · South Carolina</p><a className="primary-button" href="#membership">Founding Membership</a><a className="secondary-button" href="#instructors">Instructor Registry</a><a className="secondary-button" href="#patrons">Ki Patron Society</a><a className="secondary-button" href="/Budokai.html">About the Budōkai</a></section></>;
+  return <><Musubi manifestation="budokai"/><section className="identity budokai"><div className="jp gold">聖都合気武道会</div><h1>SEITO AIKI BUDŌKAI</h1><p>Holy City Budō Society</p><img className="feature-image" src="/assets/Charleston-hero.jpg" alt="Charleston"/><p>Charleston · South Carolina</p><a className="primary-button" href="#membership">Founding Membership</a><a className="secondary-button" href="#instructors">Instructor Registry</a><a className="secondary-button" href="#patrons">Ki Kōenkai · Patron Society</a><a className="secondary-button" href="/Budokai.html">About the Budōkai</a></section></>;
 }
 function Patrons() {
-  return <section className="patrons"><div className="identity"><div className="jp gold">後援</div><PatronTitle society/><p className="motto">{STAGES[3].meaning}</p></div><CollectiveField/><div className="panel patron-panel"><small className="section-label">FOUNDING PATRONAGE</small><h2>Participate in the Founding Days</h2><p>Support the establishment and development of the Seito Aiki Budōkai and its educational activities.</p><div className="patron-goal">$2,500</div><small>Initial founding objective</small><button className="primary-button full-width" disabled>Patronage checkout not yet enabled</button></div><a className="secondary-button" href="#account">Ki Patron Wallet</a></section>;
+  return <section className="patrons"><div className="identity"><div className="jp gold">気後援会</div><PatronTitle society/><p className="motto">{STAGES[3].meaning}</p></div><CollectiveField/><div className="panel patron-panel"><small className="section-label">FOUNDING PATRONAGE</small><h2>Participate in the Founding Days</h2><p>Support the establishment and development of the Seito Aiki Budōkai and its educational activities.</p><div className="patron-goal">$2,500</div><small>Initial founding objective</small><button className="primary-button full-width" disabled>Patronage checkout not yet enabled</button></div><a className="secondary-button" href="#account">Ki Kōen Wallet</a></section>;
 }
 function Membership() {
   return <section className="identity"><div className="jp gold">門人会</div><h1>MONJINKAI</h1><p className="motto">Founding Membership</p><div className="panel"><small className="section-label">FOUNDING COHORT</small><h2>10–15 members</h2><div className="membership-price">$150<small> / month</small></div><p>Admission is by individual application and approval.</p><button className="primary-button full-width" disabled>Enrollment not yet enabled</button></div><p className="fine">Account creation does not confer membership, rank or teaching authority.</p><a className="secondary-button" href="#budokai">Return to Budōkai</a></section>;
@@ -575,7 +577,7 @@ function Library() {
   return <section className="identity"><div className="jp gold">伝書</div><h1>LIBRARY</h1>{sections.map(item=><div className="panel library-panel" key={item.en}><div className="jp gold">{item.jp}</div><h2>{item.en}</h2><p>{item.desc}</p><small>Content access not yet enabled.</small></div>)}<a className="secondary-button" href="#account">Return to Wallet</a></section>;
 }
 function History() { return <section className="identity"><div className="jp gold">記録</div><h1>ACCOUNT HISTORY</h1><div className="panel"><p>Payment receipts, institutional relationships and entitlements will appear here.</p><small>Transaction history services are not yet enabled.</small></div><a className="secondary-button" href="#account">Return to Wallet</a></section>; }
-function KiMusubi() { return <><Musubi manifestation="seito"/><div className="panel participation-panel"><div className="jp gold">気結び</div><h2>Participation</h2><p>Relationships, projects and contributions throughout the Seito-ryū community.</p><a className="secondary-button" href="#budokai">Holy City Budō Society</a><a className="secondary-button" href="#patrons">Ki Patron Society</a></div></>; }
+function KiMusubi() { return <><Musubi manifestation="seito"/><div className="panel participation-panel"><div className="jp gold">気結び</div><h2>Participation</h2><p>Relationships, projects and contributions throughout the Seito-ryū community.</p><a className="secondary-button" href="#budokai">Holy City Budō Society</a><a className="secondary-button" href="#patrons">Ki Kōenkai · Patron Society</a></div></>; }
 
 const VALID_ROUTES=new Set(["","account","kimusubi","budokai","patrons","membership","instructors","library","history"]);
 function getRoute() { const route=window.location.hash.slice(1); return VALID_ROUTES.has(route)?route:""; }
@@ -725,6 +727,7 @@ small {color:var(--muted);}
 .patron-title {display:flex;align-items:flex-start;justify-content:center;gap:.35em;font-size:clamp(14px,4vw,25px);letter-spacing:.05em;margin:14px auto 0;}
 .patron-word {display:flex;flex-direction:column;}
 .patron-word small {display:flex;justify-content:space-between;font-size:.48em;width:100%;margin-top:4px;}
+.patron-word .koen-gloss {display:block;text-align:center;letter-spacing:.06em;white-space:nowrap;font-size:.44em;}
 .wallet-summary {display:block;margin-top:24px;text-align:center;border:1px solid #7c663a;border-radius:8px;padding:26px 20px;background:radial-gradient(ellipse at top,#15213c,#090f23 70%);}
 .wallet-summary > .jp {font-size:24px;}
 .summary-divider {height:1px;background:var(--line);margin:22px 0;}
