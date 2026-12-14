@@ -169,10 +169,13 @@ const sections = [
       text: "“Charleston, South Carolina. Ah, lineage,” I said. “Do you know Aikidō? I’m thinking about where to train.”"
     },
     {
-      text: "“The Holy City? I’ve been years ago, with its narrow silver bridge named Grace… Well, a lot of people say it all began with Shinra Saburō Minamoto no Yoshimitsu.”"
+      text: "“The Holy City...with that narrow silver bridge...I've been years ago. 
+      
+      
+      Well, so a lot of people say aiki all began with Shinra Saburō Minamoto no Yoshimitsu.”"
     },
     {
-      text: "“What? I know the name,” I said. “Not much more than that.”"
+      text: "“I know the name,” I said. “Not much more than that.”"
     },
     {
       text: "“That is where the old jūjutsu inheritance begins. The Daitō-ryū tradition traces its name itself to Yoshimitsu, remembered as Daitō Saburō. But that is only one half of the story.”"
