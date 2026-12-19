@@ -1,0 +1,337 @@
+
+/* =====================================================
+   SEITO — SHARED AIKI MUSUBI VISUALIZATION
+   Version 1.0
+   All selectors are isolated within the shadow root.
+   ===================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* =====================================================
+   VISUALIZATION CONTAINER
+   ===================================================== */
+
+.am-shell {
+  background: #02040e;
+  color: #eef5ff;
+  font-family: Arial, sans-serif;
+  line-height: 1.4;
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#scene {
+  position: relative;
+}
+
+#field {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 90vw, 470px);
+}
+
+
+/* =====================================================
+   BILINGUAL IDENTITY
+   ===================================================== */
+
+#identity {
+  min-height: 148px;
+  padding: 6px 4px 12px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
+
+#jp {
+  color: #ffe3a0;
+
+  font:
+    clamp(30px, 9vw, 46px) / 1.25
+    Georgia,
+    "Hiragino Mincho ProN",
+    "Yu Mincho",
+    serif;
+
+  white-space: nowrap;
+  min-height: 1.25em;
+  max-width: 100%;
+}
+
+#jp span {
+  display: inline-block;
+}
+
+#heading {
+  font-size: 17px;
+  letter-spacing: .08em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+#meaning {
+  font: italic 17px/1.4 Georgia, serif;
+  color: #ffe3a0;
+  min-height: 48px;
+  margin: 0;
+  max-width: 540px;
+}
+
+
+/* =====================================================
+   AI DESCENT AND MUSUBI TRANSMUTATION
+   ===================================================== */
+
+#ai {
+  text-align: center;
+  overflow: visible;
+}
+
+#mu {
+  position: relative;
+  width: 1em;
+}
+
+#new {
+  position: absolute;
+  inset: 0;
+}
+
+#relay {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  opacity: 0;
+  pointer-events: none;
+
+  color: #ffe3a0;
+  font-family: Georgia, serif;
+  text-shadow: 0 0 18px #ffcf65;
+
+  z-index: 2;
+}
+
+
+/* =====================================================
+   STAGE CONTROLS
+   ===================================================== */
+
+.am-controls {
+  padding: 0 2px 4px;
+}
+
+.am-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+
+  color: #91a8cf;
+  background: #090f23;
+  border: 1px solid #263658;
+  border-radius: 5px;
+}
+
+.am-stages button {
+  min-width: 0;
+  min-height: 126px;
+  padding: 8px 2px 9px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+
+/* Vertical Japanese labels */
+
+.am-stages button b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  white-space: nowrap;
+
+  min-height: 88px;
+
+  font:
+    400 20px/1
+    Georgia,
+    "Hiragino Mincho ProN",
+    "Yu Mincho",
+    serif;
+
+  letter-spacing: .05em;
+  color: #eef5ff;
+}
+
+
+/* Horizontal English labels */
+
+.am-stages button small {
+  display: block;
+
+  font-size: 10px;
+  line-height: 1.2;
+
+  color: #aebbd3;
+  text-align: center;
+
+  min-height: 24px;
+  align-content: center;
+}
+
+
+/* Active stage — golden illumination */
+
+.am-stages button.active {
+  border-color: #ffe3a0;
+  background: #171c2c;
+  box-shadow: 0 0 12px #ffd66416;
+}
+
+.am-stages button.active b {
+  color: #ffe3a0;
+  text-shadow: 0 0 8px #ffd66455;
+}
+
+.am-stages button.active small {
+  color: #ffe3a0;
+}
+
+
+/* =====================================================
+   PLAYBACK CONTROLS
+   ===================================================== */
+
+.am-play {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+
+  margin: 10px 0 5px;
+}
+
+.am-play button {
+  padding: 8px 12px;
+  min-height: 36px;
+  font-size: 11px;
+}
+
+input[type=range] {
+  display: block;
+  width: 100%;
+  margin: 7px 0;
+  accent-color: #ffe3a0;
+}
+
+.am-time,
+.am-foot {
+  font-size: 10px;
+  color: #91a8cf;
+  letter-spacing: .04em;
+  line-height: 1.5;
+}
+
+.am-foot {
+  margin: 6px 4px 2px;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #cbefff;
+  outline-offset: 2px;
+}
+
+
+/* =====================================================
+   FIELD-ONLY MODE
+   ===================================================== */
+
+.am-field-only #field {
+  height: clamp(280px, 90vw, 420px);
+}
+
+
+/* =====================================================
+   MOBILE PRESENTATION
+   ===================================================== */
+
+@media (max-width: 390px) {
+
+  #field {
+    height: clamp(265px, 85vw, 330px);
+  }
+
+  #identity {
+    min-height: 132px;
+    gap: 5px;
+  }
+
+  #heading {
+    font-size: 15px;
+  }
+
+  #meaning {
+    font-size: 16px;
+  }
+
+  .am-stages button {
+    min-height: 118px;
+  }
+
+  .am-stages button b {
+    font-size: 19px;
+    min-height: 84px;
+  }
+
+  .am-stages button small {
+    font-size: 9px;
+  }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+}
