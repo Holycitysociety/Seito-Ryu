@@ -1,0 +1,1340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+ content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3eddf">
+<title>稽古帳 — Keikochō</title>
+
+<style>
+:root {
+  --paper:#f3eddf;
+  --ink:#29251f;
+  --muted:#756b5d;
+  --line:#cbbfa9;
+  --seal:#a12d25;
+  --panel:#ece4d4;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Georgia,"Yu Mincho",serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+a,button,input,select,textarea {
+  font:inherit;
+  color:inherit;
+}
+
+a {text-decoration:none}
+button {cursor:pointer}
+
+#app {
+  max-width:760px;
+  margin:auto;
+  min-height:100vh;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:24px 22px;
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.brand-jp {
+  font-size:33px;
+  letter-spacing:.08em;
+}
+
+.brand-en {
+  font-size:10px;
+  letter-spacing:.23em;
+  color:var(--muted);
+}
+
+.seal {
+  border:2px solid var(--seal);
+  color:var(--seal);
+  padding:6px;
+  font-size:17px;
+  line-height:1.1;
+}
+
+main {
+  padding:0 22px 115px;
+}
+
+section {
+  padding:30px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.hero {
+  text-align:center;
+  padding:45px 8px;
+}
+
+.hero .kanji {
+  font-size:76px;
+  letter-spacing:.1em;
+  font-weight:normal;
+  margin:15px 0;
+}
+
+h1,h2,h3 {
+  font-weight:normal;
+  line-height:1.4;
+}
+
+h1 {font-size:29px}
+h2 {font-size:23px}
+h3 {font-size:18px}
+
+p {
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+}
+
+.eyebrow {
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--seal);
+  margin-bottom:12px;
+}
+
+.primary,.secondary {
+  display:block;
+  width:100%;
+  padding:15px;
+  margin:12px 0;
+  border:1px solid var(--seal);
+  text-align:center;
+  background:var(--seal);
+  color:var(--paper);
+  font-size:13px;
+  letter-spacing:.06em;
+}
+
+.secondary {
+  background:transparent;
+  color:var(--seal);
+}
+
+.panel {
+  border:1px solid var(--line);
+  background:var(--panel);
+  padding:20px;
+  margin:18px 0;
+}
+
+.panel h2,.panel h3 {
+  margin:6px 0 12px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.stat {
+  padding:24px 10px;
+}
+
+.stat + .stat {
+  border-left:1px solid var(--line);
+  padding-left:22px;
+}
+
+.number {
+  font-size:43px;
+  line-height:1.2;
+}
+
+.small {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.progress {
+  height:5px;
+  background:#dcd1be;
+  margin:20px 0 8px;
+}
+
+.progress span {
+  display:block;
+  height:100%;
+  background:var(--seal);
+}
+
+.calendar {
+  display:grid;
+  grid-template-rows:repeat(7,1fr);
+  grid-auto-flow:column;
+  grid-template-columns:repeat(26,1fr);
+  gap:3px;
+  margin:22px 0 10px;
+}
+
+.day {
+  aspect-ratio:1;
+  background:#ded4c3;
+  border-radius:1px;
+}
+
+.day.active {
+  background:var(--seal);
+}
+
+.row {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.row .jp {
+  min-width:60px;
+  color:var(--seal);
+  font-size:23px;
+}
+
+.row strong {
+  display:block;
+  font-weight:normal;
+  font-size:17px;
+}
+
+.row small {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+  line-height:1.6;
+}
+
+.arrow {
+  margin-left:auto;
+  color:var(--seal);
+  font-size:24px;
+}
+
+label {
+  display:block;
+  margin:18px 0 7px;
+  font-size:13px;
+}
+
+input,select,textarea {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:0;
+  padding:12px;
+  background:#faf5eb;
+  font-size:16px;
+}
+
+textarea {
+  min-height:105px;
+  resize:vertical;
+}
+
+.fields {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.entry {
+  padding:19px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.entry h3 {
+  margin:8px 0;
+}
+
+.entry p {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin:8px 0;
+}
+
+.entry-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.text-button {
+  background:none;
+  border:0;
+  color:var(--seal);
+  font-size:12px;
+  padding:10px 4px;
+}
+
+nav {
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:760px;
+  background:#eee5d5;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+  z-index:100;
+}
+
+nav a {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+}
+
+nav span {
+  display:block;
+  font-size:24px;
+  margin-bottom:4px;
+}
+
+nav a.active {color:var(--seal)}
+
+.notice {
+  font:11px/1.6 system-ui,sans-serif;
+  color:var(--muted);
+  text-align:center;
+  padding:12px 8px;
+}
+
+.warning {
+  color:var(--seal);
+  background:#f4ded6;
+  padding:12px;
+  margin:12px 0;
+  font-size:13px;
+}
+
+footer {
+  padding:32px 4px;
+  color:var(--muted);
+  text-align:center;
+  font-size:11px;
+  line-height:1.9;
+}
+
+a:focus-visible,button:focus-visible,
+input:focus-visible,textarea:focus-visible {
+  outline:2px solid var(--seal);
+  outline-offset:3px;
+}
+
+@media(max-width:380px) {
+  main {padding-left:16px;padding-right:16px}
+  .hero .kanji {font-size:60px}
+  .calendar {gap:2px}
+}
+</style>
+</head>
+
+<body>
+<div id="app"></div>
+
+<script>
+"use strict";
+
+const STORAGE = "keikocho-local-v1";
+
+const WALLET =
+  "/app/experience.html#account";
+
+const ACCOUNT =
+  "/app/";
+
+const fresh = () => ({
+  version:1,
+  started:false,
+  profile:{
+    name:"",
+    art:"",
+    dojo:"",
+    goal:100
+  },
+  entries:[]
+});
+
+let state = fresh();
+let storageWarning = "";
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE);
+
+    if (!raw) return;
+
+    const saved = JSON.parse(raw);
+
+    if (
+      saved.version !== 1 ||
+      !Array.isArray(saved.entries)
+    ) {
+      throw new Error("Invalid notebook");
+    }
+
+    state = {
+      ...fresh(),
+      ...saved,
+      profile:{
+        ...fresh().profile,
+        ...saved.profile
+      }
+    };
+  }
+  catch(error) {
+    storageWarning =
+      "Previous local records could not be read.";
+  }
+}
+
+function save() {
+  try {
+    localStorage.setItem(
+      STORAGE, JSON.stringify(state)
+    );
+    storageWarning = "";
+    return true;
+  }
+  catch(error) {
+    storageWarning =
+      "Browser storage is unavailable. " +
+      "Export your records before leaving.";
+    return false;
+  }
+}
+
+function esc(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    c => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    })[c]
+  );
+}
+
+function dateString(date = new Date()) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth()+1).padStart(2,"0"),
+    String(date.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+function displayDate(value) {
+  const date = new Date(value + "T12:00:00");
+
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleDateString(undefined,{
+        year:"numeric",
+        month:"long",
+        day:"numeric"
+      });
+}
+
+function stats() {
+  const days = new Set(
+    state.entries.map(entry => entry.date)
+  );
+
+  const minutes = state.entries.reduce(
+    (total,entry) =>
+      total + (Number(entry.minutes) || 0),
+    0
+  );
+
+  return {
+    days:days.size,
+    minutes,
+    hours:Math.round(minutes/60*10)/10,
+    dates:days
+  };
+}
+
+function goal() {
+  return Math.max(
+    1,Number(state.profile.goal) || 100
+  );
+}
+
+function heading(jp,en,desc="") {
+  return `
+    <div class="eyebrow">${jp}</div>
+    <h1>${en}</h1>
+    ${desc ? `<p>${desc}</p>` : ""}
+  `;
+}
+
+function row(jp,en,desc,href) {
+  return `
+    <a class="row" href="${href}">
+      <span class="jp">${jp}</span>
+      <span>
+        <strong>${en}</strong>
+        <small>${desc}</small>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+  `;
+}
+
+function calendar() {
+  const dates = stats().dates;
+  let result = "";
+
+  for(let i=181;i>=0;i--) {
+    const date = new Date();
+    date.setDate(date.getDate()-i);
+
+    const key = dateString(date);
+    const active = dates.has(key);
+
+    result += `
+      <span class="day ${active?"active":""}"
+        title="${key}: ${active?"Practice":"No entry"}">
+      </span>
+    `;
+  }
+
+  return `
+    <div class="calendar"
+      aria-label="Practice calendar, previous 182 days">
+      ${result}
+    </div>
+    <div class="small">Previous 26 weeks</div>
+  `;
+}
+
+function introduction() {
+  return `
+    <section class="hero">
+      <div class="eyebrow">
+        A personal notebook for the budō community
+      </div>
+
+      <div class="kanji">稽古帳</div>
+
+      <h1>Keikochō</h1>
+
+      <p style="font-style:italic">
+        Record what you practice.<br>
+        Study what you record.
+      </p>
+
+      <p>
+        Your tradition. Your teachers.
+        Your personal journey.
+      </p>
+
+      <button class="primary" data-start>
+        BEGIN YOUR KEIKOCHŌ
+      </button>
+
+      <p class="small">
+        Free local notebook preview.
+        No membership or account required.
+      </p>
+    </section>
+
+    <section>
+      ${heading(
+        "稽古",
+        "A Lifetime of Practice",
+        "A personal record that belongs to you."
+      )}
+
+      ${row(
+        "日誌","Record Your Practice",
+        "Preserve sessions, study and reflections.",
+        "#journal"
+      )}
+
+      ${row(
+        "履歴","Follow Your Progress",
+        "Track practice days and training hours.",
+        "#history"
+      )}
+
+      ${row(
+        "記録","Share Your Journey",
+        "Create a commemorative progress graphic.",
+        "#journal"
+      )}
+    </section>
+
+    <section>
+      ${heading(
+        "門流",
+        "Many Traditions",
+        "Open to practitioners of any school or affiliation."
+      )}
+
+      <p>
+        Keikochō is independent of your
+        martial rank, institutional membership
+        and teaching relationships.
+      </p>
+
+      <p>
+        Practice records document your journey.
+        They do not award rank or certification.
+      </p>
+
+      <button class="primary" data-start>
+        START YOUR PERSONAL RECORD
+      </button>
+    </section>
+
+    <section>
+      ${heading("合気産び","One Fruit of Aiki Musubi")}
+
+      <p>
+        Developed within a wider ecosystem
+        of martial, educational and cultural works.
+      </p>
+
+      ${row(
+        "気後援","Ki Kōen Wallet",
+        "Explore the shared economic account.",
+        WALLET
+      )}
+    </section>
+  `;
+}
+
+function journal() {
+  const s = stats();
+  const percent = Math.min(
+    100,s.days/goal()*100
+  );
+
+  const name = state.profile.name
+    ? esc(state.profile.name)
+    : "My Training Journey";
+
+  return `
+    <section>
+      ${heading("稽古帳",name)}
+
+      <div class="small">
+        ${esc(state.profile.art || "Personal budō record")}
+        ${state.profile.dojo
+          ? " · " + esc(state.profile.dojo)
+          : ""}
+      </div>
+
+      <div class="stats" style="margin-top:22px">
+        <div class="stat">
+          <div class="number">${s.days}</div>
+          <div class="small">Practice days</div>
+        </div>
+        <div class="stat">
+          <div class="number">${s.hours}</div>
+          <div class="small">Training hours</div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <span style="width:${percent}%"></span>
+      </div>
+
+      <div class="small">
+        ${s.days} of ${goal()} practice days
+        · Personal goal
+      </div>
+
+      ${calendar()}
+
+      <button class="primary" data-share>
+        SHARE MY TRAINING JOURNEY
+      </button>
+    </section>
+
+    <section id="record">
+      ${heading("日誌","Record Practice")}
+
+      <form id="practice-form">
+
+        <div class="fields">
+
+          <div>
+            <label for="date">Date</label>
+            <input id="date" name="date"
+              type="date" required
+              max="${dateString()}"
+              value="${dateString()}">
+          </div>
+
+          <div>
+            <label for="minutes">Minutes</label>
+            <input id="minutes" name="minutes"
+              type="number" min="1" max="1440"
+              value="60" required>
+          </div>
+
+        </div>
+
+        <label for="type">Practice type</label>
+
+        <select name="type" id="type">
+          <option>Dōjō class</option>
+          <option>Solo practice</option>
+          <option>Seminar</option>
+          <option>Ukemi</option>
+          <option>Reihō</option>
+          <option>Study</option>
+          <option>Other</option>
+        </select>
+
+        <label for="art">Martial art</label>
+
+        <input id="art" name="art"
+          maxlength="100"
+          value="${esc(state.profile.art)}"
+          placeholder="Your art or tradition">
+
+        <label for="topic">Subject of practice</label>
+
+        <input id="topic" name="topic"
+          maxlength="180"
+          placeholder="Class theme or subject">
+
+        <label for="notes">Reflections</label>
+
+        <textarea id="notes" name="notes"
+          maxlength="5000"
+          placeholder="What did you study or learn?"></textarea>
+
+        <button class="primary" type="submit">
+          PRESERVE THIS RECORD
+        </button>
+
+      </form>
+    </section>
+
+    <section>
+      ${row(
+        "履歴","Practice History",
+        "Review your recorded sessions.",
+        "#history"
+      )}
+
+      ${row(
+        "門人","Practitioner Profile",
+        "Your identity, affiliation and goals.",
+        "#profile"
+      )}
+    </section>
+  `;
+}
+
+function historyPage() {
+  const s = stats();
+
+  const entries = [...state.entries].sort(
+    (a,b)=>
+      b.date.localeCompare(a.date) ||
+      b.created-a.created
+  );
+
+  return `
+    <section>
+      ${heading(
+        "履歴","Practice History",
+        `${s.days} practice days · ${s.hours} hours`
+      )}
+
+      ${
+        entries.length
+        ? entries.map(entry=>`
+          <article class="entry">
+
+            <div class="entry-header">
+              <span class="eyebrow">
+                ${esc(displayDate(entry.date))}
+              </span>
+
+              <button class="text-button"
+                data-delete="${esc(entry.id)}">
+                Remove
+              </button>
+            </div>
+
+            <h3>${esc(entry.topic || entry.type)}</h3>
+
+            <div class="small">
+              ${esc(entry.type)}
+              · ${esc(entry.minutes)} min
+              ${entry.art ? " · "+esc(entry.art) : ""}
+            </div>
+
+            ${entry.notes
+              ? `<p>${esc(entry.notes)}</p>`
+              : ""}
+
+          </article>
+        `).join("")
+        : `<p>No practice records yet.</p>`
+      }
+
+      <a class="primary" href="#journal">
+        RECORD PRACTICE
+      </a>
+
+      <button class="secondary" data-export>
+        EXPORT MY RECORDS
+      </button>
+
+      <p class="small">
+        Export creates a JSON backup.
+        Online synchronization is not yet connected.
+      </p>
+
+    </section>
+  `;
+}
+
+function profilePage() {
+  const p = state.profile;
+
+  return `
+    <section>
+      ${heading(
+        "個人","Practitioner Profile",
+        "Your identity and personal training objectives."
+      )}
+
+      <form id="profile-form">
+
+        <label for="name">Preferred name</label>
+
+        <input id="name" name="name"
+          maxlength="80"
+          value="${esc(p.name)}"
+          placeholder="Your preferred name">
+
+        <label for="profile-art">
+          Martial art or tradition
+        </label>
+
+        <input id="profile-art" name="art"
+          maxlength="100"
+          value="${esc(p.art)}"
+          placeholder="Any martial affiliation">
+
+        <label for="dojo">Dōjō or school</label>
+
+        <input id="dojo" name="dojo"
+          maxlength="120"
+          value="${esc(p.dojo)}"
+          placeholder="Optional">
+
+        <label for="goal">Practice-day goal</label>
+
+        <input id="goal" name="goal"
+          type="number" required
+          min="1" max="10000"
+          value="${goal()}">
+
+        <button class="primary" type="submit">
+          SAVE PERSONAL PROFILE
+        </button>
+
+      </form>
+
+      <p>
+        Your profile is stored on this browser.
+        It is not a verified institutional credential.
+      </p>
+
+    </section>
+
+    <section>
+      ${heading(
+        "気結び","Your Online Account",
+        "Future shared identity across participating institutions."
+      )}
+
+      <p>
+        You may open the existing account application.
+        Your local notebook is not yet linked
+        to that account.
+      </p>
+
+      <a class="secondary" href="${ACCOUNT}">
+        OPEN ACCOUNT APPLICATION
+      </a>
+
+      <button class="secondary" data-export>
+        BACK UP MY NOTEBOOK
+      </button>
+
+    </section>
+  `;
+}
+
+function studyPage() {
+  return `
+    <section>
+      ${heading(
+        "学","Personal Study",
+        "Your future study library."
+      )}
+
+      <div class="panel">
+        <div class="eyebrow">伝書</div>
+        <h2>Densho</h2>
+        <p>
+          Illustrated educational folios
+          and transmission documents.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow">映像</div>
+        <h2>Eizō</h2>
+        <p>
+          Educational moving images and
+          visual archives.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow">課程</div>
+        <h2>Curriculum</h2>
+        <p>
+          Future school-specific study
+          and formation records.
+        </p>
+      </div>
+
+      <p>
+        The study library is currently
+        under development. Educational access
+        and entitlements are not connected.
+      </p>
+    </section>
+  `;
+}
+
+function currentPage() {
+  const hash = location.hash.slice(1);
+
+  const allowed = [
+    "home","journal","history","study","profile"
+  ];
+
+  if(allowed.includes(hash)) return hash;
+
+  return state.started ? "journal" : "home";
+}
+
+function render() {
+  const page = currentPage();
+
+  const screens = {
+    home:introduction,
+    journal,
+    history:historyPage,
+    profile:profilePage,
+    study:studyPage
+  };
+
+  const nav = [
+    ["journal","帳","Journal","#journal"],
+    ["history","履","History","#history"],
+    ["study","学","Study","#study"],
+    ["wallet","両","Wallet",WALLET]
+  ];
+
+  document.getElementById("app").innerHTML = `
+
+    <header>
+
+      <a class="brand" href="#home">
+        <div>
+          <div class="brand-jp">稽古帳</div>
+          <div class="brand-en">KEIKOCHŌ</div>
+        </div>
+      </a>
+
+      <a class="seal" href="#profile"
+        aria-label="Personal profile">
+        稽古<br>記録
+      </a>
+
+    </header>
+
+    <main>
+
+      <div class="notice">
+        DEVELOPMENT PREVIEW · LOCAL NOTEBOOK
+      </div>
+
+      ${storageWarning
+        ? `<div class="warning" role="alert">
+            ${esc(storageWarning)}
+          </div>`
+        : ""}
+
+      <div id="status" class="small"
+        role="status" aria-live="polite"></div>
+
+      ${screens[page]()}
+
+      <footer>
+        稽古帳 · Keikochō<br>
+        One fruit of Aiki Musubi.<br>
+        <a href="#profile">Personal profile</a>
+      </footer>
+
+    </main>
+
+    <nav aria-label="Notebook navigation">
+
+      ${nav.map(([id,jp,en,href])=>`
+        <a href="${href}"
+          class="${page===id?"active":""}"
+          ${page===id?'aria-current="page"':""}>
+          <span>${jp}</span>
+          ${en}
+        </a>
+      `).join("")}
+
+    </nav>
+  `;
+
+  bindEvents();
+  window.scrollTo(0,0);
+}
+
+function status(message) {
+  const element = document.getElementById("status");
+  if(element) element.textContent = message;
+}
+
+function bindEvents() {
+  document.querySelectorAll("[data-start]")
+    .forEach(button=>{
+      button.addEventListener("click",()=>{
+        state.started = true;
+        save();
+        location.hash = "journal";
+      });
+    });
+
+  const practice = document.getElementById(
+    "practice-form"
+  );
+
+  if(practice) {
+    practice.addEventListener("submit",event=>{
+      event.preventDefault();
+
+      const data = new FormData(practice);
+      const date = String(data.get("date"));
+      const minutes = Number(data.get("minutes"));
+
+      if(
+        !date ||
+        date > dateString() ||
+        !Number.isInteger(minutes) ||
+        minutes < 1 ||
+        minutes > 1440
+      ) {
+        status("Please check the date and duration.");
+        return;
+      }
+
+      state.entries.push({
+        id:Date.now().toString(36) +
+          Math.random().toString(36).slice(2),
+        created:Date.now(),
+        date,
+        minutes,
+        type:String(data.get("type")),
+        art:String(data.get("art")).trim(),
+        topic:String(data.get("topic")).trim(),
+        notes:String(data.get("notes")).trim()
+      });
+
+      state.started = true;
+
+      const saved = save();
+
+      render();
+
+      status(saved
+        ? "Practice recorded on this device."
+        : "Recorded temporarily. Export before leaving."
+      );
+    });
+  }
+
+  const profile = document.getElementById(
+    "profile-form"
+  );
+
+  if(profile) {
+    profile.addEventListener("submit",event=>{
+      event.preventDefault();
+
+      const data = new FormData(profile);
+
+      state.profile = {
+        name:String(data.get("name")).trim(),
+        art:String(data.get("art")).trim(),
+        dojo:String(data.get("dojo")).trim(),
+        goal:Number(data.get("goal"))
+      };
+
+      const saved = save();
+
+      render();
+
+      status(saved
+        ? "Personal profile saved on this device."
+        : "Profile is temporary. Export before leaving."
+      );
+    });
+  }
+
+  document.querySelectorAll("[data-delete]")
+    .forEach(button=>{
+      button.addEventListener("click",()=>{
+        if(!confirm("Remove this practice record?"))
+          return;
+
+        state.entries = state.entries.filter(
+          entry=>entry.id!==button.dataset.delete
+        );
+
+        save();
+        render();
+      });
+    });
+
+  document.querySelectorAll("[data-export]")
+    .forEach(button=>{
+      button.addEventListener("click",exportRecords);
+    });
+
+  document.querySelectorAll("[data-share]")
+    .forEach(button=>{
+      button.addEventListener("click",shareProgress);
+    });
+}
+
+function download(blob,name) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = name;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+
+function exportRecords() {
+  const blob = new Blob(
+    [JSON.stringify(state,null,2)],
+    {type:"application/json"}
+  );
+
+  download(
+    blob,
+    "keikocho-"+dateString()+".json"
+  );
+}
+
+function progressGraphic() {
+  const canvas = document.createElement("canvas");
+
+  canvas.width = 1080;
+  canvas.height = 1080;
+
+  const ctx = canvas.getContext("2d");
+  const s = stats();
+
+  ctx.fillStyle = "#f3eddf";
+  ctx.fillRect(0,0,1080,1080);
+
+  ctx.strokeStyle = "#b7aa91";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(45,45,990,990);
+  ctx.strokeRect(55,55,970,970);
+
+  ctx.textAlign = "center";
+
+  ctx.fillStyle = "#29251f";
+  ctx.font = '88px "Yu Mincho",serif';
+  ctx.fillText("稽古帳",540,195);
+
+  ctx.fillStyle = "#756b5d";
+  ctx.font = "24px Georgia";
+  ctx.fillText("K E I K O C H Ō",540,245);
+
+  ctx.fillStyle = "#29251f";
+  ctx.font = "39px Georgia";
+  ctx.fillText("My Training Journey",540,335);
+
+  ctx.font = "110px Georgia";
+  ctx.fillText(String(s.days),300,505);
+  ctx.fillText(String(s.hours),780,505);
+
+  ctx.fillStyle = "#756b5d";
+  ctx.font = "29px Georgia";
+  ctx.fillText("Practice days",300,557);
+  ctx.fillText("Training hours",780,557);
+
+  ctx.fillStyle = "#dcd1be";
+  ctx.fillRect(140,620,800,8);
+
+  ctx.fillStyle = "#a12d25";
+  ctx.fillRect(
+    140,620,
+    Math.min(800,800*s.days/goal()),8
+  );
+
+  ctx.fillStyle = "#756b5d";
+  ctx.font = "25px Georgia";
+  ctx.fillText(
+    s.days+" of "+goal()+" practice days",
+    540,675
+  );
+
+  ctx.fillStyle = "#a12d25";
+  ctx.strokeStyle = "#a12d25";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(490,720,100,100);
+
+  ctx.font = '38px "Yu Mincho",serif';
+  ctx.fillText("稽古",540,760);
+  ctx.fillText("記録",540,803);
+
+  ctx.fillStyle = "#29251f";
+  ctx.font = "italic 27px Georgia";
+
+  ctx.fillText(
+    "Record what you practice.",
+    540,882
+  );
+
+  ctx.fillText(
+    "Study what you record.",
+    540,918
+  );
+
+  ctx.fillStyle = "#756b5d";
+  ctx.font = "18px Georgia";
+
+  ctx.fillText(
+    "Personal practice record · "+dateString(),
+    540,966
+  );
+
+  ctx.fillText(
+    location.host+"/app/keikocho.html",
+    540,1000
+  );
+
+  return canvas;
+}
+
+async function shareProgress() {
+  const canvas = progressGraphic();
+
+  const blob = await new Promise(resolve=>
+    canvas.toBlob(resolve,"image/png")
+  );
+
+  if(!blob) {
+    status("Could not create the graphic.");
+    return;
+  }
+
+  const filename = "my-keikocho.png";
+
+  try {
+    if(typeof File !== "undefined") {
+      const file = new File(
+        [blob],filename,{type:"image/png"}
+      );
+
+      if(
+        navigator.share &&
+        navigator.canShare &&
+        navigator.canShare({files:[file]})
+      ) {
+        await navigator.share({
+          title:"My Keikochō",
+          text:"My personal budō training journey.",
+          files:[file]
+        });
+
+        return;
+      }
+    }
+  }
+  catch(error) {
+    if(error.name==="AbortError") return;
+  }
+
+  download(blob,filename);
+
+  status(
+    "Progress graphic prepared for sharing."
+  );
+}
+
+load();
+
+window.addEventListener(
+  "hashchange",render
+);
+
+render();
+</script>
+</body>
+</html>

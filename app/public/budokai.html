@@ -1,0 +1,1295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+ content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071024">
+
+<title>聖都合気武道会 — Holy City Budōkai</title>
+
+<script type="module"
+ src="/shared/aiki-musubi.js"></script>
+
+<style>
+:root {
+  --night:#071024;
+  --panel:#101b30;
+  --gold:#c8a96b;
+  --light:#ffe3a0;
+  --ivory:#eee7d8;
+  --muted:#a8b2c6;
+  --line:#303b50;
+}
+
+* {box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  background:var(--night);
+  color:var(--ivory);
+  font-family:Georgia,"Yu Mincho",serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+button,a {
+  color:inherit;
+  font:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+
+a {text-decoration:none}
+button {cursor:pointer}
+
+#app {
+  max-width:1000px;
+  margin:auto;
+  min-height:100dvh;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:20px;
+  border-bottom:1px solid var(--line);
+}
+
+.brand-jp {
+  color:var(--light);
+  font-size:21px;
+}
+
+.brand-en {
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:.16em;
+  margin-top:7px;
+}
+
+.header-actions {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.language,.account {
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  padding:9px;
+  font-size:11px;
+}
+
+.hero {
+  position:relative;
+  min-height:420px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:45px 24px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #07102465,
+      #071024b0 65%,
+      #071024
+    ),
+    url("/assets/Charleston-hero.jpg")
+    center center / cover no-repeat,
+    #142644;
+}
+
+.hero-content {
+  max-width:740px;
+}
+
+.hero .kanji {
+  font-size:clamp(30px,7vw,57px);
+  letter-spacing:.07em;
+  color:var(--light);
+  text-shadow:0 2px 20px #000;
+}
+
+.hero h1 {
+  font-size:clamp(24px,5vw,36px);
+  letter-spacing:.09em;
+  margin:18px 0;
+}
+
+.hero p {
+  color:var(--ivory);
+  max-width:550px;
+  margin:15px auto;
+}
+
+.eyebrow {
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  line-height:1.7;
+}
+
+.invitation {
+  color:var(--light);
+  font-style:italic;
+  font-size:19px;
+  margin:28px 0;
+}
+
+main {
+  padding-bottom:115px;
+}
+
+.section {
+  padding:35px 24px;
+  border-bottom:1px solid var(--line);
+}
+
+.heading {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.heading .jp {
+  font-size:35px;
+  color:var(--light);
+}
+
+h1,h2,h3 {
+  font-weight:normal;
+  line-height:1.4;
+}
+
+h1 {font-size:28px}
+h2 {font-size:23px}
+h3 {font-size:19px}
+
+.heading h1,.heading h2 {
+  color:var(--light);
+  margin:10px 0;
+}
+
+p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.panel {
+  background:
+    linear-gradient(140deg,#162139,#0c1425);
+  border:1px solid var(--line);
+  padding:24px;
+  margin:18px 0;
+}
+
+.panel h2,.panel h3 {
+  color:var(--light);
+  margin:10px 0;
+}
+
+.panel .jp {
+  font-size:29px;
+  color:var(--gold);
+}
+
+.opportunity {
+  padding:28px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.opportunity:last-child {
+  border-bottom:0;
+}
+
+.opportunity .jp {
+  color:var(--gold);
+  font-size:30px;
+}
+
+.opportunity h2 {
+  color:var(--light);
+  margin:12px 0;
+}
+
+.action {
+  display:inline-block;
+  padding:14px 20px;
+  color:var(--light);
+  border:1px solid var(--gold);
+  background:transparent;
+  font-size:12px;
+  letter-spacing:.05em;
+  line-height:1.5;
+  text-align:center;
+  margin:10px 0;
+}
+
+.action.gold {
+  background:var(--gold);
+  color:var(--night);
+}
+
+.action.full {
+  display:block;
+  width:100%;
+}
+
+.pathways {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:1px solid var(--line);
+}
+
+.path {
+  padding:24px 16px;
+  text-align:center;
+  min-width:0;
+}
+
+.path:nth-child(even) {
+  border-left:1px solid var(--line);
+}
+
+.path:nth-child(n+3) {
+  border-top:1px solid var(--line);
+}
+
+.path .jp {
+  color:var(--light);
+  font-size:33px;
+}
+
+.path h3 {
+  color:var(--ivory);
+  margin:12px 0;
+}
+
+.path p {
+  font-size:12px;
+}
+
+.row {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:20px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom:0;
+}
+
+.row .jp {
+  flex:0 0 68px;
+  color:var(--gold);
+  font-size:23px;
+}
+
+.row strong {
+  display:block;
+  font-weight:normal;
+  font-size:17px;
+}
+
+.row small {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:6px;
+  line-height:1.6;
+}
+
+.arrow {
+  margin-left:auto;
+  color:var(--gold);
+  font-size:24px;
+}
+
+.metrics {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin:24px 0;
+}
+
+.metric {
+  padding:22px 12px;
+}
+
+.metric + .metric {
+  border-left:1px solid var(--line);
+}
+
+.metric .value {
+  color:var(--light);
+  font-size:32px;
+}
+
+.metric .label {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:8px;
+  line-height:1.5;
+}
+
+.progress {
+  height:4px;
+  background:var(--line);
+  margin:20px 0;
+}
+
+.note {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.back {
+  display:block;
+  color:var(--gold);
+  font-size:12px;
+  padding:20px 24px 0;
+}
+
+.notice {
+  text-align:center;
+  font:9px/1.6 system-ui,sans-serif;
+  letter-spacing:.12em;
+  color:var(--muted);
+  padding:10px;
+}
+
+nav {
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:1000px;
+  z-index:100;
+  background:rgba(7,16,36,.98);
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:12px 0
+    calc(12px + env(safe-area-inset-bottom));
+}
+
+nav a {
+  color:var(--muted);
+  text-align:center;
+  font-size:10px;
+}
+
+nav span {
+  display:block;
+  font-size:25px;
+  margin-bottom:5px;
+}
+
+nav a.active {
+  color:var(--light);
+}
+
+footer {
+  padding:36px 24px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+
+body.japanese .hero .kanji {
+  writing-mode:vertical-rl;
+  text-orientation:upright;
+  margin:10px auto 25px;
+  font-size:34px;
+}
+
+body.japanese .hero h1 {
+  font-size:24px;
+  letter-spacing:.05em;
+}
+
+a:focus-visible,button:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+@media(min-width:700px) {
+  .recruitment {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+
+  .opportunity {
+    border:1px solid var(--line);
+    padding:24px;
+  }
+
+  .opportunity .action {
+    display:block;
+  }
+
+  .pathways {
+    grid-template-columns:repeat(4,1fr);
+  }
+
+  .path:nth-child(n+2) {
+    border-left:1px solid var(--line);
+    border-top:0;
+  }
+}
+
+@media(max-width:380px) {
+  .section {padding:30px 16px}
+  .brand-jp {font-size:18px}
+  .header-actions {gap:5px}
+}
+</style>
+</head>
+
+<body>
+<div id="app"></div>
+
+<script>
+"use strict";
+
+const KEIKOCHO = "/app/keikocho.html";
+const WALLET = "/app/wallet.html";
+const ACCOUNT = "/app/";
+const INSTITUTION = "/Budokai.html";
+
+let lang = "en";
+
+function t(en,ja) {
+  return lang==="ja" ? ja : en;
+}
+
+function heading(jp,en,ja,description="") {
+  return `
+    <div class="heading">
+      <div class="jp">${jp}</div>
+      <h1>${t(en,ja)}</h1>
+      ${description ? `<p>${description}</p>` : ""}
+    </div>
+  `;
+}
+
+function action(en,ja,href,style="") {
+  return `
+    <a class="action ${style}" href="${href}">
+      ${t(en,ja)}
+    </a>
+  `;
+}
+
+function row(jp,en,ja,desc,href) {
+  return `
+    <a class="row" href="${href}">
+      <span class="jp">${jp}</span>
+      <span>
+        <strong>${t(en,ja)}</strong>
+        <small>${desc}</small>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+  `;
+}
+
+function pathways() {
+
+  const items = [
+    {
+      jp:"稽古",
+      en:"Train",
+      ja:"稽古",
+      desc:t(
+        "Practice Japanese martial traditions within a community of disciplined study.",
+        "日本武道を学び、日々の稽古を通して研鑽を重ねる。"
+      )
+    },
+    {
+      jp:"奉仕",
+      en:"Serve",
+      ja:"奉仕",
+      desc:t(
+        "Contribute knowledge, experience and service to the wider community.",
+        "知識と経験を生かし、地域社会に奉仕する。"
+      )
+    },
+    {
+      jp:"交流",
+      en:"Exchange",
+      ja:"交流",
+      desc:t(
+        "Cultivate relationships between Charleston and Japan.",
+        "チャールストンと日本との文化交流を育む。"
+      )
+    },
+    {
+      jp:"継承",
+      en:"Preserve",
+      ja:"継承",
+      desc:t(
+        "Preserve and transmit martial traditions and Japanese cultural arts.",
+        "武道の伝統と日本文化を守り、次代へ伝える。"
+      )
+    }
+  ];
+
+  return `
+    <div class="pathways">
+      ${items.map(i=>`
+        <div class="path">
+          <div class="jp">${i.jp}</div>
+          <h3>${t(i.en,i.ja)}</h3>
+          <p>${i.desc}</p>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function home() {
+  return `
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          CHARLESTON · SOUTH CAROLINA
+        </div>
+
+        <div class="kanji">聖都合気武道会</div>
+
+        <h1>HOLY CITY BUDŌKAI</h1>
+
+        <p>
+          ${t(
+            "Charleston’s Japanese Martial Arts Teachers’ Guild and Budō Society",
+            "チャールストンにおける日本武道の指導者と修行者の文化共同体"
+          )}
+        </p>
+
+        <div class="invitation">
+          ${t(
+            "Participate in the Founding Days.",
+            "創立の日々に参画する。"
+          )}
+        </div>
+
+        ${action(
+          "DISCOVER YOUR OPPORTUNITY",
+          "参画のご案内",
+          "#join",
+          "gold"
+        )}
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      ${heading(
+        "創立",
+        "The Founding Community",
+        "創立への参画",
+        t(
+          "A new martial and cultural society in formation.",
+          "新たな武道文化共同体の創立。"
+        )
+      )}
+
+      ${recruitment()}
+
+    </section>
+
+    <section class="section">
+
+      ${heading(
+        "武道",
+        "Our Cultural Mission",
+        "文化的使命"
+      )}
+
+      ${pathways()}
+
+      <p>
+        ${t(
+          "The Budōkai is conceived as a cultural society bringing together instructors and practitioners of Japanese martial traditions, while respecting their individual schools and affiliations.",
+          "本会は、それぞれの流派と所属を尊重しながら、日本武道の指導者と修行者が集う文化共同体を目指す。"
+        )}
+      </p>
+
+      ${action(
+        "ABOUT THE BUDŌKAI",
+        "武道会について",
+        "#about",
+        "full"
+      )}
+
+    </section>
+
+    <section class="section">
+
+      ${heading(
+        "気結び",
+        "Many Traditions. One Community.",
+        "多様な伝統を結ぶ共同体"
+      )}
+
+      <aiki-musubi
+        manifestation="budokai"
+        start="25"
+        mode="field"
+        autoplay="true"
+        controls="false">
+      </aiki-musubi>
+
+      <p style="text-align:center;font-style:italic">
+        ${t(
+          "One fruit of Aiki Musubi.",
+          "合気産びの一つの実り。"
+        )}
+      </p>
+
+    </section>
+
+    <section class="section">
+
+      ${heading(
+        "稽古帳",
+        "Your Personal Formation",
+        "個人の修行記録"
+      )}
+
+      ${row(
+        "稽古帳",
+        "Keikochō",
+        "稽古帳",
+        t(
+          "Your portable personal training notebook.",
+          "所属を越えて利用できる個人の稽古記録。"
+        ),
+        KEIKOCHO
+      )}
+
+      ${row(
+        "気後援",
+        "Ki Kōen Wallet",
+        "気後援ウォレット",
+        t(
+          "Your economic participation and relationships.",
+          "経済的な参画と所属関係の記録。"
+        ),
+        WALLET
+      )}
+
+    </section>
+  `;
+}
+
+function recruitment() {
+  return `
+    <div class="recruitment">
+
+      <div class="opportunity">
+
+        <div class="jp">創立会員</div>
+
+        <h2>${t(
+          "Founding Membership",
+          "創立会員"
+        )}</h2>
+
+        <p>
+          ${t(
+            "Become part of the founding training community of the Holy City Budōkai.",
+            "聖都合気武道会の創立稽古共同体に参画する。"
+          )}
+        </p>
+
+        ${action(
+          "EXPLORE MEMBERSHIP",
+          "入会のご案内",
+          "#membership"
+        )}
+
+      </div>
+
+      <div class="opportunity">
+
+        <div class="jp">指導者</div>
+
+        <h2>${t(
+          "Instructor Registry",
+          "指導者登録"
+        )}</h2>
+
+        <p>
+          ${t(
+            "Bring your experience and tradition to the formation of Charleston's budō community.",
+            "経験と伝統を生かし、地域の武道共同体の形成に参画する。"
+          )}
+        </p>
+
+        ${action(
+          "INSTRUCTOR OPPORTUNITIES",
+          "指導者のご案内",
+          "#instructors"
+        )}
+
+      </div>
+
+      <div class="opportunity">
+
+        <div class="jp">気後援</div>
+
+        <h2>${t(
+          "Founding Patronage",
+          "創立後援"
+        )}</h2>
+
+        <p>
+          ${t(
+            "Help bring new martial, educational and cultural works into existence.",
+            "新たな武道・教育・文化活動の実現を後援する。"
+          )}
+        </p>
+
+        ${action(
+          "BECOME A PATRON",
+          "後援のご案内",
+          "#patronage"
+        )}
+
+      </div>
+
+    </div>
+  `;
+}
+
+function join() {
+  return `
+    <section class="section">
+
+      ${heading(
+        "気結び",
+        "Participate in the Founding Days",
+        "創立への参画"
+      )}
+
+      ${recruitment()}
+
+    </section>
+  `;
+}
+
+function membership() {
+  return `
+    <section class="section">
+
+      ${heading(
+        "創立会員",
+        "Founding Membership",
+        "創立会員募集",
+        t(
+          "Become part of the founding community.",
+          "創立共同体の一員となる。"
+        )
+      )}
+
+      <div class="panel">
+
+        <div class="eyebrow">
+          ${t("Proposed Founding Cohort","創立会員構想")}
+        </div>
+
+        <div class="metrics">
+
+          <div class="metric">
+            <div class="value">10–15</div>
+            <div class="label">
+              ${t("Founding participants","創立会員予定数")}
+            </div>
+          </div>
+
+          <div class="metric">
+            <div class="value">$150</div>
+            <div class="label">
+              ${t("Proposed monthly fee","月会費案")}
+            </div>
+          </div>
+
+        </div>
+
+        <p>
+          ${t(
+            "A founding community centered on disciplined study, personal formation, cultural fellowship and responsible practice.",
+            "規律ある学び、自己形成、文化交流、安全に配慮した稽古を中心とする創立共同体。"
+          )}
+        </p>
+
+        <p class="note">
+          ${t(
+            "Admission, schedule, facilities, instructors and membership terms remain subject to confirmation.",
+            "入会条件、稽古日程、施設、指導者および会費は今後確定する。"
+          )}
+        </p>
+
+        ${action(
+          "OPEN MEMBERSHIP ACCOUNT",
+          "入会アカウントを開く",
+          ACCOUNT+"#membership",
+          "gold full"
+        )}
+
+      </div>
+
+      ${row(
+        "稽古帳",
+        "Begin Your Personal Record",
+        "個人の稽古記録",
+        t(
+          "Start your Keikochō before formal enrollment.",
+          "正式入会前から稽古記録を始める。"
+        ),
+        KEIKOCHO
+      )}
+
+    </section>
+  `;
+}
+
+function instructors() {
+  return `
+    <section class="section">
+
+      ${heading(
+        "指導者",
+        "Instructor Registry",
+        "指導者登録",
+        t(
+          "Your tradition. Your experience. Your contribution.",
+          "伝統と経験を生かした参画。"
+        )
+      )}
+
+      <div class="panel">
+
+        <div class="eyebrow">
+          ${t("Teachers' Guild in Formation","指導者共同体の形成")}
+        </div>
+
+        <h2>${t(
+          "A Community of Instructors",
+          "指導者の共同体"
+        )}</h2>
+
+        <p>
+          ${t(
+            "Qualified instructors of Japanese martial traditions are invited to explore participation in the Holy City Budōkai.",
+            "日本武道の指導資格を有する方々に、本会への参画の機会を提供する。"
+          )}
+        </p>
+
+        <p>
+          ${t(
+            "Instructors retain their existing school identity, lineage and affiliation. Credentials and proposed teaching responsibilities will be reviewed individually.",
+            "各指導者の流派、系譜、所属を尊重し、資格と指導内容について個別に確認する。"
+          )}
+        </p>
+
+        ${action(
+          "OPEN INSTRUCTOR ACCOUNT",
+          "指導者アカウントを開く",
+          ACCOUNT+"#instructors",
+          "gold full"
+        )}
+
+      </div>
+
+      <div class="panel">
+
+        <h3>${t(
+          "Proposed Opportunities",
+          "参画の構想"
+        )}</h3>
+
+        <p>${t(
+          "Regular classes and seminars.",
+          "定期稽古および講習会。"
+        )}</p>
+
+        <p>${t(
+          "Shared training facilities.",
+          "共同稽古施設。"
+        )}</p>
+
+        <p>${t(
+          "Instructor formation and apprenticeship.",
+          "指導者の育成と研修。"
+        )}</p>
+
+        <p>${t(
+          "Cultural education and community service.",
+          "文化教育および地域社会への奉仕。"
+        )}</p>
+
+      </div>
+
+      ${row(
+        "稽古帳",
+        "Personal Training Records",
+        "個人稽古記録",
+        t(
+          "Discover the independent Keikochō notebook.",
+          "所属に依存しない稽古帳を利用する。"
+        ),
+        KEIKOCHO
+      )}
+
+    </section>
+  `;
+}
+
+function patronage() {
+  return `
+    <section class="section">
+
+      ${heading(
+        "気後援",
+        "Founding Patronage",
+        "創立後援"
+      )}
+
+      <aiki-musubi
+        manifestation="patrons"
+        mode="field"
+        start="25"
+        autoplay="true"
+        controls="false">
+      </aiki-musubi>
+
+      <p style="text-align:center;
+        font-style:italic;color:var(--gold)">
+        ${t(
+          "Ki Kōen nourish the generative works of Aiki Musubi.",
+          "気後援は合気産びの創造的な営みを育む。"
+        )}
+      </p>
+
+      <div class="panel">
+
+        <div class="eyebrow">
+          ${t("Initial Founding Objective","創立後援目標案")}
+        </div>
+
+        <div style="font-size:43px;color:var(--light);
+          margin:14px 0">$2,500</div>
+
+        <div class="progress"></div>
+
+        <p class="note">
+          ${t(
+            "Proposed fundraising objective. Live contribution totals are not connected.",
+            "後援目標案。現在の後援金額は未接続。"
+          )}
+        </p>
+
+        <p>
+          ${t(
+            "Support the establishment of training infrastructure and the development of educational and cultural activities.",
+            "稽古環境の整備と教育・文化活動の発展を後援する。"
+          )}
+        </p>
+
+        ${action(
+          "OPEN KI KŌEN WALLET",
+          "気後援ウォレットを開く",
+          WALLET+"#patronage",
+          "gold full"
+        )}
+
+      </div>
+
+      <div class="panel">
+
+        <div class="jp">実結び</div>
+
+        <h2>Mi musubi</h2>
+
+        <p>
+          ${t(
+            "Sustain and cultivate existing initiatives.",
+            "既存の活動を支え、育てる。"
+          )}
+        </p>
+
+      </div>
+
+      <div class="panel">
+
+        <div class="jp">実産び</div>
+
+        <h2>Mi Musubi</h2>
+
+        <p>
+          ${t(
+            "Participate in bringing new initiatives into existence.",
+            "新たな活動の実現に参画する。"
+          )}
+        </p>
+
+      </div>
+
+    </section>
+  `;
+}
+
+function about() {
+  return `
+    <section class="section">
+
+      ${heading(
+        "聖都合気武道会",
+        "Holy City Budōkai",
+        "聖都合気武道会",
+        "Charleston · South Carolina · 2026"
+      )}
+
+      <p>
+        ${t(
+          "The Holy City Budōkai is a Japanese martial and cultural society in formation, conceived to bring together practitioners, instructors and supporters through the study and preservation of Japanese budō.",
+          "聖都合気武道会は、日本武道の学習と継承を通して、修行者、指導者および後援者を結ぶことを目指す設立準備中の文化共同体である。"
+        )}
+      </p>
+
+      ${pathways()}
+
+      <div class="panel">
+
+        <div class="jp">銀の橋</div>
+
+        <h2>Gin no Hashi · Silver Bridge</h2>
+
+        <p>
+          ${t(
+            "An emerging vision of cultural fellowship and exchange between Charleston and Japan.",
+            "チャールストンと日本を結ぶ文化交流の構想。"
+          )}
+        </p>
+
+        <p class="note">
+          ${t(
+            "This is a grassroots initiative, not a claim of official municipal or diplomatic endorsement.",
+            "市当局や外交機関の公式な承認を示すものではない。"
+          )}
+        </p>
+
+      </div>
+
+      ${row(
+        "武道会",
+        "Institutional Presentation",
+        "武道会の構想",
+        t(
+          "Explore the original cultural society presentation.",
+          "文化共同体としての武道会の構想を読む。"
+        ),
+        INSTITUTION
+      )}
+
+      ${row(
+        "聖都流",
+        "Seito-ryū",
+        "聖都流",
+        t(
+          "A distinct martial tradition within the wider ecosystem.",
+          "共同体と関係する独自の武道流派。"
+        ),
+        "/"
+      )}
+
+    </section>
+  `;
+}
+
+const screens = {
+  home,
+  join,
+  membership,
+  instructors,
+  patronage,
+  about
+};
+
+function currentPage() {
+
+  const id = location.hash.slice(1);
+
+  return Object.prototype.hasOwnProperty.call(
+    screens,id
+  ) ? id : "home";
+}
+
+function render() {
+
+  const page = currentPage();
+
+  document.documentElement.lang = lang;
+
+  document.body.classList.toggle(
+    "japanese",lang==="ja"
+  );
+
+  const navigation = [
+    [
+      "home","会",
+      t("Budōkai","武道会"),
+      "#home"
+    ],
+    [
+      "join","門",
+      t("Participate","参画"),
+      "#join"
+    ],
+    [
+      "keikocho","稽",
+      t("Keikochō","稽古帳"),
+      KEIKOCHO
+    ],
+    [
+      "wallet","両",
+      t("Wallet","後援"),
+      WALLET
+    ]
+  ];
+
+  document.getElementById("app").innerHTML = `
+
+    <header>
+
+      <a href="#home">
+
+        <div class="brand-jp">
+          聖都合気武道会
+        </div>
+
+        <div class="brand-en">
+          HOLY CITY BUDŌKAI
+        </div>
+
+      </a>
+
+      <div class="header-actions">
+
+        <button class="language" id="language">
+          ${lang==="en"?"日本語":"EN"}
+        </button>
+
+        <a class="account" href="${ACCOUNT}">
+          ${t("ACCOUNT","会員")}
+        </a>
+
+      </div>
+
+    </header>
+
+    <div class="notice">
+      ${t(
+        "DEVELOPMENT PREVIEW · SOCIETY IN FORMATION",
+        "開発プレビュー・設立準備中"
+      )}
+    </div>
+
+    <main>
+
+      ${page!=="home" ? `
+        <a class="back" href="#home">
+          ${t("‹ RETURN TO BUDŌKAI","‹ 武道会へ戻る")}
+        </a>
+      ` : ""}
+
+      ${screens[page]()}
+
+      <footer>
+
+        聖都合気武道会<br>
+        HOLY CITY BUDŌKAI<br><br>
+
+        Charleston · South Carolina<br>
+        ${t("Established in concept · 2026","創立構想・2026年")}
+        <br><br>
+
+        ${t(
+          "One fruit of Aiki Musubi.",
+          "合気産びの一つの実り。"
+        )}
+
+        <br><br>
+
+        ${t(
+          "Preview only. Applications and payments are not yet operational.",
+          "プレビュー版。入会申請および決済は準備中。"
+        )}
+
+      </footer>
+
+    </main>
+
+    <nav aria-label="${t("Navigation","メニュー")}">
+
+      ${navigation.map(([id,jp,en,href])=>`
+        <a href="${href}"
+          class="${
+            id===page ||
+            (
+              id==="join" &&
+              ["membership","instructors","patronage"]
+                .includes(page)
+            )
+            ?"active":""
+          }">
+
+          <span>${jp}</span>
+
+          ${en}
+
+        </a>
+      `).join("")}
+
+    </nav>
+  `;
+
+  document.getElementById("language")
+    .addEventListener("click",()=>{
+
+      lang = lang==="en" ? "ja" : "en";
+
+      render();
+    });
+
+  window.scrollTo(0,0);
+}
+
+window.addEventListener("hashchange",render);
+
+render();
+</script>
+</body>
+</html>

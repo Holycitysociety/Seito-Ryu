@@ -1,0 +1,1010 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+ content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050918">
+<title>気後援 — Ki Kōen Wallet</title>
+
+<script type="module"
+ src="/shared/aiki-musubi.js"></script>
+
+<style>
+:root {
+  --night:#050918;
+  --panel:#0e172a;
+  --gold:#c8a96b;
+  --light:#ffe3a0;
+  --muted:#9ba8be;
+  --line:#29354a;
+  --ivory:#eee9df;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at 50% 0%,
+      #111c36,transparent 550px),
+    var(--night);
+  color:var(--ivory);
+  font-family:Georgia,"Yu Mincho",serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+a,button {
+  color:inherit;
+  font:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+
+a {text-decoration:none}
+button {cursor:pointer}
+
+#app {
+  max-width:760px;
+  margin:auto;
+  min-height:100dvh;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px;
+  border-bottom:1px solid var(--line);
+}
+
+.brand-jp {
+  font-size:30px;
+  color:var(--light);
+}
+
+.brand-en {
+  font-size:10px;
+  color:var(--gold);
+  letter-spacing:.22em;
+  margin-top:5px;
+}
+
+.profile {
+  width:42px;
+  height:42px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--light);
+  font-size:20px;
+}
+
+main {
+  padding:0 22px 115px;
+}
+
+.notice {
+  text-align:center;
+  font:9px/1.6 system-ui,sans-serif;
+  letter-spacing:.14em;
+  color:var(--muted);
+  padding:14px 0;
+}
+
+section {
+  padding:28px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.heading {
+  text-align:center;
+  padding:14px 0 25px;
+}
+
+.heading .jp {
+  color:var(--light);
+  font-size:34px;
+}
+
+h1,h2,h3 {
+  font-weight:normal;
+  line-height:1.4;
+}
+
+h1 {font-size:27px}
+h2 {font-size:23px}
+h3 {font-size:18px}
+
+p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.eyebrow {
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+
+.treasury {
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 100% 0%,
+      #69572a33,transparent 60%),
+    linear-gradient(145deg,#142039,#0a1122);
+  border:1px solid #887144;
+  padding:28px 23px;
+  box-shadow:inset 0 0 45px #0003;
+}
+
+.treasury:before {
+  content:"気";
+  position:absolute;
+  right:-6px;
+  top:-26px;
+  font-size:180px;
+  color:#c8a96b08;
+  pointer-events:none;
+}
+
+.currency {
+  font-size:23px;
+  color:var(--gold);
+  margin-top:22px;
+}
+
+.balance {
+  font-size:56px;
+  color:var(--light);
+  padding:10px 0;
+  line-height:1.2;
+}
+
+.small {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.rule {
+  height:1px;
+  background:var(--line);
+  margin:24px 0;
+}
+
+.actions {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+}
+
+.actions a {
+  text-align:center;
+  color:var(--gold);
+  font-size:12px;
+  padding:10px 0;
+}
+
+.actions a+a {
+  border-left:1px solid var(--line);
+}
+
+.actions b {
+  display:block;
+  font-size:28px;
+  font-weight:normal;
+  color:var(--light);
+  margin-bottom:8px;
+}
+
+.panel {
+  padding:22px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  margin:15px 0;
+}
+
+.panel h2,.panel h3 {
+  color:var(--light);
+  margin:10px 0;
+}
+
+.panel .jp {
+  font-size:26px;
+  color:var(--gold);
+}
+
+.row {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:21px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.row:last-child {border-bottom:0}
+
+.row .jp {
+  flex:0 0 64px;
+  font-size:23px;
+  color:var(--gold);
+}
+
+.row strong {
+  display:block;
+  font-size:17px;
+  font-weight:normal;
+}
+
+.row small {
+  display:block;
+  font-size:12px;
+  line-height:1.5;
+  margin-top:6px;
+  color:var(--muted);
+}
+
+.arrow {
+  margin-left:auto;
+  color:var(--gold);
+  font-size:24px;
+}
+
+.action {
+  display:block;
+  width:100%;
+  padding:15px;
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--light);
+  font-size:12px;
+  text-align:center;
+  letter-spacing:.08em;
+  margin:18px 0;
+}
+
+.action.gold {
+  background:var(--gold);
+  color:var(--night);
+}
+
+.metric {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
+}
+
+.metric span:last-child {
+  color:var(--light);
+  text-align:right;
+}
+
+.empty {
+  border:1px solid var(--line);
+  padding:35px 20px;
+  text-align:center;
+}
+
+.empty .jp {
+  font-size:35px;
+  color:var(--gold);
+}
+
+.back {
+  display:block;
+  color:var(--gold);
+  padding:15px 0 0;
+  font-size:12px;
+}
+
+nav {
+  position:fixed;
+  z-index:100;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:760px;
+  width:100%;
+  background:rgba(5,9,24,.98);
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:12px 0
+    calc(12px + env(safe-area-inset-bottom));
+}
+
+nav a {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+}
+
+nav span {
+  display:block;
+  font-size:25px;
+  margin-bottom:5px;
+}
+
+nav .active {color:var(--light)}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+  padding:32px 5px;
+}
+
+a:focus-visible,button:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+@media(max-width:380px) {
+  main {padding-left:16px;padding-right:16px}
+  .treasury {padding:24px 18px}
+}
+</style>
+</head>
+
+<body>
+<div id="app"></div>
+
+<script>
+"use strict";
+
+const KEIKOCHO = "/app/keikocho.html";
+const ACCOUNT = "/app/";
+const EXPERIENCE = "/app/experience.html";
+
+const institutions = [
+  {
+    jp:"聖都流",
+    en:"Seito-ryū",
+    desc:"Martial tradition and transmission",
+    href:EXPERIENCE+"#seitoryu"
+  },
+  {
+    jp:"武道会",
+    en:"Holy City Aiki Budōkai",
+    desc:"Martial and cultural society",
+    href:EXPERIENCE+"#budokai"
+  },
+  {
+    jp:"実験場",
+    en:"Aiki Musubi Jikkenjō",
+    desc:"Research and experimentation",
+    href:EXPERIENCE+"#jikkenjo"
+  },
+  {
+    jp:"武道工房",
+    en:"Musubi no Budō Kōbō",
+    desc:"Educational and creative works",
+    href:EXPERIENCE+"#kobo"
+  }
+];
+
+function heading(jp,en,desc="") {
+  return `
+    <div class="heading">
+      <div class="jp">${jp}</div>
+      <h1>${en}</h1>
+      ${desc ? `<p>${desc}</p>` : ""}
+    </div>
+  `;
+}
+
+function row(jp,en,desc,href) {
+  return `
+    <a class="row" href="${href}">
+      <span class="jp">${jp}</span>
+      <span>
+        <strong>${en}</strong>
+        <small>${desc}</small>
+      </span>
+      <span class="arrow">›</span>
+    </a>
+  `;
+}
+
+function metric(label,value) {
+  return `
+    <div class="metric">
+      <span>${label}</span>
+      <span>${value}</span>
+    </div>
+  `;
+}
+
+function empty(jp,title,description) {
+  return `
+    <div class="empty">
+      <div class="jp">${jp}</div>
+      <h3>${title}</h3>
+      <p>${description}</p>
+    </div>
+  `;
+}
+
+function wallet() {
+  return `
+    <section>
+
+      <div class="treasury">
+
+        <div class="eyebrow">
+          Personal Treasury
+        </div>
+
+        <div class="currency">
+          気両 · KIRYŌ
+        </div>
+
+        <div class="balance">—</div>
+
+        <div class="small">
+          No live account balance connected
+        </div>
+
+        <div class="rule"></div>
+
+        ${metric("Settlement balance","—")}
+        ${metric("Account status","Preview")}
+
+        <div class="actions">
+
+          <a href="#fund">
+            <b>＋</b>Fund
+          </a>
+
+          <a href="#pay">
+            <b>↗</b>Pay
+          </a>
+
+          <a href="#patronage">
+            <b>産</b>Patronage
+          </a>
+
+        </div>
+
+      </div>
+
+      <a class="action" href="${ACCOUNT}">
+        CONNECT TO THE ACCOUNT APPLICATION
+      </a>
+
+    </section>
+
+    <section>
+
+      <div class="eyebrow">
+        Your Participation
+      </div>
+
+      ${row(
+        "気後援","My Patronage",
+        "The works you nourish",
+        "#patronage"
+      )}
+
+      ${row(
+        "会員","My Memberships",
+        "Your institutional relationships",
+        "#memberships"
+      )}
+
+      ${row(
+        "伝書","My Library",
+        "Educational works and access",
+        "#library"
+      )}
+
+      ${row(
+        "記録","My Ledger",
+        "Payments and contributions",
+        "#ledger"
+      )}
+
+      ${row(
+        "気両","About KIRYŌ",
+        "Our proposed common unit of account",
+        "#kiryo"
+      )}
+
+    </section>
+
+    <section>
+
+      ${heading(
+        "稽古帳","Your Personal Formation",
+        "The companion to your economic participation."
+      )}
+
+      <a class="action" href="${KEIKOCHO}">
+        OPEN MY KEIKOCHŌ
+      </a>
+
+    </section>
+  `;
+}
+
+function patronage() {
+  return `
+    <section>
+
+      ${heading(
+        "気後援","Ki Kōen",
+        "Patronage and generative participation."
+      )}
+
+      <aiki-musubi
+        manifestation="patrons"
+        mode="field"
+        start="25"
+        autoplay="true"
+        controls="false">
+      </aiki-musubi>
+
+      <p style="text-align:center;
+        font-style:italic;color:var(--gold)">
+        Ki Kōen nourish the generative
+        works of Aiki Musubi.
+      </p>
+
+    </section>
+
+    <section>
+
+      <div class="panel">
+
+        <div class="eyebrow">
+          Existing Initiatives
+        </div>
+
+        <div class="jp">実結び</div>
+
+        <h2>Mi musubi</h2>
+
+        <p>
+          Sustain, nourish and cultivate
+          existing works.
+        </p>
+
+        ${row(
+          "伝書","Educational Folios",
+          "Explore illustrated educational works",
+          EXPERIENCE+"#densho"
+        )}
+
+        ${row(
+          "映像","Educational Archives",
+          "Explore visual and moving-image works",
+          EXPERIENCE+"#eizo"
+        )}
+
+      </div>
+
+      <div class="panel">
+
+        <div class="eyebrow">
+          Startup Initiatives
+        </div>
+
+        <div class="jp">実産び</div>
+
+        <h2>Mi Musubi</h2>
+
+        <p>
+          Participate in bringing new
+          works into existence.
+        </p>
+
+        ${row(
+          "稽古場","Founding Keikojō",
+          "Physical training infrastructure",
+          EXPERIENCE+"#budokai"
+        )}
+
+        ${row(
+          "稽古帳","Keikochō",
+          "Personal training infrastructure",
+          KEIKOCHO
+        )}
+
+      </div>
+
+      <a class="action" href="${EXPERIENCE}#patrons">
+        EXPLORE KI KŌENKAI
+      </a>
+
+    </section>
+
+    <section>
+
+      ${heading("記録","My Contributions")}
+
+      ${empty(
+        "気後援",
+        "Your patronage record",
+        "No contribution history is connected."
+      )}
+
+    </section>
+  `;
+}
+
+function memberships() {
+  return `
+    <section>
+
+      ${heading(
+        "会員","My Memberships",
+        "One identity. Many relationships."
+      )}
+
+      ${empty(
+        "会",
+        "Institutional relationships",
+        "No verified memberships connected."
+      )}
+
+    </section>
+
+    <section>
+
+      <div class="eyebrow">
+        Discover communities
+      </div>
+
+      ${row(
+        "武道会","Holy City Aiki Budōkai",
+        "Founding membership and instructor opportunities",
+        EXPERIENCE+"#budokai"
+      )}
+
+      ${row(
+        "気後援会","Ki Kōenkai",
+        "International patron community",
+        EXPERIENCE+"#patrons"
+      )}
+
+      <p>
+        Institutional membership is distinct
+        from creating an account. Martial rank
+        and teaching authority are not
+        purchased through the wallet.
+      </p>
+
+    </section>
+  `;
+}
+
+function library() {
+  return `
+    <section>
+
+      ${heading(
+        "伝書","My Library",
+        "Educational access and participation benefits."
+      )}
+
+      ${empty(
+        "学",
+        "Your educational collection",
+        "No personal access entitlements connected."
+      )}
+
+      ${row(
+        "伝書","Densho",
+        "Illustrated transmission and educational folios",
+        EXPERIENCE+"#densho"
+      )}
+
+      ${row(
+        "映像","Eizō",
+        "Educational video works",
+        EXPERIENCE+"#eizo"
+      )}
+
+      ${row(
+        "稽古帳","Keikochō Study",
+        "Your personal study environment",
+        KEIKOCHO+"#study"
+      )}
+
+    </section>
+  `;
+}
+
+function ledger() {
+  return `
+    <section>
+
+      ${heading(
+        "記録","My Ledger",
+        "A record of your economic participation."
+      )}
+
+      ${metric("Membership payments","—")}
+      ${metric("Instruction payments","—")}
+      ${metric("Patron contributions","—")}
+      ${metric("Educational purchases","—")}
+
+      ${empty(
+        "帳",
+        "Transaction history",
+        "No live transaction records connected."
+      )}
+
+    </section>
+  `;
+}
+
+function identity() {
+  return `
+    <section>
+
+      ${heading(
+        "個人","Personal Identity",
+        "Independent of any individual martial affiliation."
+      )}
+
+      <div class="panel">
+        <div class="eyebrow">Account</div>
+        ${metric("Personal profile","Not connected")}
+        ${metric("Verified identity","Not connected")}
+        ${metric("Associated wallet","Not connected")}
+      </div>
+
+      <a class="action gold" href="${ACCOUNT}">
+        OPEN ACCOUNT APPLICATION
+      </a>
+
+      ${row(
+        "稽古帳","Practitioner Profile",
+        "Open your local training profile",
+        KEIKOCHO+"#profile"
+      )}
+
+      ${row(
+        "会員","Institutional Relationships",
+        "Explore your memberships",
+        "#memberships"
+      )}
+
+      <p>
+        The current Keikochō profile is stored
+        locally and is not yet linked to a
+        verified online identity.
+      </p>
+
+    </section>
+  `;
+}
+
+function kiryo() {
+  return `
+    <section>
+
+      ${heading(
+        "気両","KIRYŌ",
+        "A proposed common economic denomination."
+      )}
+
+      <div class="panel"
+        style="text-align:center;padding:35px 20px">
+
+        <div style="font-size:65px;
+          color:var(--light)">
+          気両
+        </div>
+
+        <h2>KIRYŌ</h2>
+
+        <p>
+          One common unit of account.
+          Many independent communities.
+        </p>
+
+      </div>
+
+      ${metric("1 KIRYŌ","10 mg fine gold")}
+      ${metric("100 KIRYŌ","1 gram")}
+      ${metric("1,600 KIRYŌ","16 grams")}
+
+      <p>
+        KIRYŌ is our proposed gold-denominated
+        accounting unit for services,
+        memberships and patronage.
+      </p>
+
+      <p>
+        These denominations do not represent
+        a claim to physical gold, an issued
+        token, a guaranteed redemption right
+        or an investment product.
+      </p>
+
+    </section>
+
+    <section>
+
+      ${heading(
+        "気結び","Independent Participation"
+      )}
+
+      ${institutions.map(i=>
+        row(i.jp,i.en,i.desc,i.href)
+      ).join("")}
+
+      <p>
+        Independent martial communities
+        retain their own identity, leadership
+        and institutional authority.
+      </p>
+
+    </section>
+  `;
+}
+
+function fund() {
+  return `
+    <section>
+
+      ${heading(
+        "気両","Fund Your Account",
+        "Future settlement and payment infrastructure."
+      )}
+
+      ${empty(
+        "両",
+        "Funding is not available yet",
+        "No deposit address, payment processor or live funding service is connected."
+      )}
+
+      <a class="action" href="#kiryo">
+        ABOUT KIRYŌ
+      </a>
+
+    </section>
+  `;
+}
+
+function pay() {
+  return `
+    <section>
+
+      ${heading(
+        "支払","Payments",
+        "Economic participation across communities."
+      )}
+
+      ${empty(
+        "気両",
+        "Payments are not available yet",
+        "This prototype cannot transfer funds or submit transactions."
+      )}
+
+      ${row(
+        "会員","Memberships",
+        "Explore institutional participation",
+        "#memberships"
+      )}
+
+      ${row(
+        "気後援","Patronage",
+        "Explore existing and startup initiatives",
+        "#patronage"
+      )}
+
+    </section>
+  `;
+}
+
+const screens = {
+  wallet,
+  patronage,
+  memberships,
+  library,
+  ledger,
+  identity,
+  kiryo,
+  fund,
+  pay
+};
+
+function currentPage() {
+  const id = location.hash.slice(1);
+
+  return Object.prototype.hasOwnProperty.call(
+    screens,id
+  ) ? id : "wallet";
+}
+
+function render() {
+
+  const page = currentPage();
+
+  const navigation = [
+    ["wallet","両","Wallet","#wallet"],
+    ["patronage","援","Patronage","#patronage"],
+    ["keikocho","稽","Keikochō",KEIKOCHO],
+    ["identity","人","Identity","#identity"]
+  ];
+
+  document.getElementById("app").innerHTML = `
+
+    <header>
+
+      <a href="#wallet">
+        <div class="brand-jp">気後援</div>
+        <div class="brand-en">
+          KI KŌEN WALLET
+        </div>
+      </a>
+
+      <a class="profile"
+        href="#identity"
+        aria-label="Personal identity">
+        人
+      </a>
+
+    </header>
+
+    <main>
+
+      <div class="notice">
+        DEVELOPMENT PREVIEW · NO LIVE FUNDS
+      </div>
+
+      ${page!=="wallet" ? `
+        <a class="back" href="#wallet">
+          ‹ RETURN TO WALLET
+        </a>
+      ` : ""}
+
+      ${screens[page]()}
+
+      <footer>
+
+        気後援ウォレット<br>
+        Ki Kōen Wallet<br><br>
+
+        One identity. Many relationships.<br>
+        One fruit of Aiki Musubi.
+
+      </footer>
+
+    </main>
+
+    <nav aria-label="Wallet navigation">
+
+      ${navigation.map(([id,jp,en,href])=>`
+        <a href="${href}"
+          class="${id===page?"active":""}"
+          ${id===page?'aria-current="page"':""}>
+          <span>${jp}</span>
+          ${en}
+        </a>
+      `).join("")}
+
+    </nav>
+  `;
+
+  window.scrollTo(0,0);
+}
+
+window.addEventListener("hashchange",render);
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050918">
+<title>聖都 — SEITO</title>
+
+<script type="module" src="/shared/aiki-musubi.js"></script>
+
+<style>
+:root {
+  --night:#050918;
+  --panel:#0b1325;
+  --gold:#c8a96b;
+  --light:#ffe3a0;
+  --ivory:#f3eddf;
+  --muted:#a1acc1;
+  --line:#2b3447;
+  --seal:#a12d25;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--night);
+  color:var(--ivory);
+  font-family:Georgia,"Yu Mincho",serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+a,button {
+  color:inherit;
+  font:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+
+a {text-decoration:none}
+button {cursor:pointer}
+
+#app {
+  max-width:850px;
+  margin:auto;
+  min-height:100dvh;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px;
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.brand-jp {
+  color:var(--light);
+  font-size:34px;
+}
+
+.brand-en {
+  color:var(--gold);
+  letter-spacing:.3em;
+  font-size:12px;
+}
+
+.action {
+  display:inline-block;
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--light);
+  padding:12px 18px;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-align:center;
+}
+
+.action.full {
+  display:block;
+  width:100%;
+  margin-top:20px;
+}
+
+.preview {
+  font:9px system-ui,sans-serif;
+  text-align:center;
+  letter-spacing:.15em;
+  padding:8px;
+  color:var(--muted);
+}
+
+main {padding-bottom:110px}
+
+.section {
+  padding:36px 22px;
+  border-bottom:1px solid var(--line);
+}
+
+.heading {
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.heading .jp {
+  font-size:34px;
+  color:var(--light);
+}
+
+h1,h2,h3 {
+  font-weight:normal;
+  line-height:1.4;
+}
+
+h1 {font-size:28px}
+h2 {font-size:23px}
+h3 {font-size:18px}
+
+.heading h1,.heading h2 {
+  margin:10px 0;
+  color:var(--light);
+}
+
+p {
+  line-height:1.8;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.hero {
+  text-align:center;
+  padding:10px 18px 30px;
+}
+
+.hero p {
+  max-width:560px;
+  margin:14px auto;
+}
+
+.pair {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.half {
+  min-width:0;
+  padding:28px 15px;
+  text-align:center;
+  position:relative;
+  background:linear-gradient(
+    145deg,#10192c55,transparent
+  );
+}
+
+.half + .half {
+  border-left:1px solid var(--line);
+}
+
+.half .kanji {
+  font-size:29px;
+  color:var(--light);
+  line-height:1.5;
+}
+
+.half h3 {
+  margin:16px 0 8px;
+}
+
+.half p {
+  font-size:12px;
+  margin:8px 0 18px;
+}
+
+.group-title {
+  text-align:center;
+  padding:24px 0 16px;
+}
+
+.group-title b {
+  display:block;
+  font-size:26px;
+  font-weight:normal;
+  color:var(--light);
+}
+
+.group-title small {
+  display:block;
+  margin-top:6px;
+  color:var(--gold);
+}
+
+.more {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:.08em;
+}
+
+.row {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:19px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.row:last-child {border-bottom:0}
+
+.row .jp {
+  flex:0 0 72px;
+  font-size:22px;
+  color:var(--gold);
+}
+
+.row strong {
+  display:block;
+  font-size:17px;
+  font-weight:normal;
+}
+
+.row small {
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+
+.arrow {
+  margin-left:auto;
+  color:var(--gold);
+  font-size:24px;
+}
+
+.panel {
+  padding:24px;
+  margin-bottom:16px;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+
+.panel h2,.panel h3 {
+  color:var(--light);
+  margin:8px 0;
+}
+
+.panel .jp {
+  font-size:28px;
+  color:var(--gold);
+}
+
+.panel p {margin:10px 0}
+
+.opportunity {
+  padding:24px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.opportunity:last-child {
+  border-bottom:0;
+}
+
+.opportunity h3 {
+  font-size:21px;
+  color:var(--light);
+  margin:8px 0;
+}
+
+.progress {
+  height:3px;
+  background:var(--line);
+  margin:15px 0;
+}
+
+.progress span {
+  display:block;
+  height:100%;
+  background:var(--gold);
+}
+
+.back {
+  display:block;
+  padding:20px 22px 0;
+  color:var(--gold);
+  font-size:12px;
+}
+
+nav {
+  position:fixed;
+  z-index:100;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:850px;
+  width:100%;
+  background:rgba(5,9,24,.97);
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+}
+
+nav a {
+  text-align:center;
+  font-size:10px;
+  color:var(--muted);
+}
+
+nav span {
+  display:block;
+  font-size:24px;
+  margin-bottom:5px;
+}
+
+nav .active {color:var(--light)}
+
+footer {
+  padding:32px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+
+body.ryu {
+  background:var(--ivory);
+  color:#29251f;
+  --gold:#9b342a;
+  --light:#29251f;
+  --muted:#756c5e;
+  --line:#cfc5b3;
+  --panel:#eae2d3;
+}
+
+body.ryu nav {
+  background:#eee6d8;
+}
+
+body.ryu nav .active {
+  color:var(--seal);
+}
+
+.seal {
+  display:inline-block;
+  border:2px solid var(--seal);
+  color:var(--seal);
+  padding:9px;
+  font-size:19px;
+  line-height:1.1;
+}
+
+a:focus-visible,button:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+@media(max-width:380px) {
+  .section {padding:28px 16px}
+  .half {padding:24px 10px}
+  .half .kanji {font-size:25px}
+  .half h3 {font-size:16px}
+}
+</style>
+</head>
+
+<body>
+<div id="app"></div>
+
+<script>
+const institutions = [
+  {
+    id:"seitoryu",
+    jp:"聖都流",
+    en:"Seito-ryū",
+    desc:"The martial tradition.",
+    items:[
+      ["縁起","Engi","The founding narrative","/"],
+      ["創流期","Founding Days","The formative period"],
+      ["教義","Doctrine","The philosophy of Aiki Musubi"],
+      ["伝書","Densho","Transmission and educational folios","#densho"],
+      ["指導法","Shidōhō","Instructional methodology"]
+    ]
+  },
+  {
+    id:"budokai",
+    jp:"聖都合気武道会",
+    en:"Holy City Aiki Budōkai",
+    desc:"The martial and cultural society.",
+    items:[
+      ["会員","Founding Membership","Apply to participate","#membership"],
+      ["指導者","Instructors","Register your interest","#instructors"],
+      ["稽古場","Training Community","Physical practice and formation"],
+      ["礼法","Reihō","Traditional Japanese etiquette"]
+    ]
+  },
+  {
+    id:"jikkenjo",
+    jp:"合気産び実験場",
+    en:"Aiki Musubi Jikkenjō",
+    desc:"The experimental laboratory.",
+    items:[
+      ["研究","Research","Inquiry and documented discoveries"],
+      ["稽古帳","Keikochō","Personal training records","#keikocho"],
+      ["気両","KIRYŌ","Economic infrastructure in development","#account"]
+    ]
+  },
+  {
+    id:"kobo",
+    jp:"産びの武道工房",
+    en:"Musubi no Budō Kōbō",
+    desc:"The creative workshop.",
+    items:[
+      ["伝書","Densho","Illustrated educational works","#densho"],
+      ["映像","Eizō","Educational video works","#eizo"],
+      ["工房","Creative Works","Projects in development","#patrons"]
+    ]
+  }
+];
+
+const fruits = [
+  {
+    id:"keikocho",
+    jp:"稽古帳",
+    en:"Keikochō",
+    desc:"Your personal budō training journal."
+  },
+  {
+    id:"densho",
+    jp:"伝書",
+    en:"Densho",
+    desc:"Illustrated transmission and educational folios."
+  },
+  {
+    id:"eizo",
+    jp:"映像",
+    en:"Eizō",
+    desc:"Moving images and educational archives."
+  },
+  {
+    id:"silverbridge",
+    jp:"銀の橋",
+    en:"Gin no Hashi",
+    desc:"Japanese-American cultural exchange."
+  }
+];
+
+const opportunities = [
+  {
+    id:"practice",
+    jp:"稽古",
+    en:"For Practitioners",
+    desc:"Keep your own training record. Study educational works and explore a wider community without changing your martial affiliation.",
+    action:"Begin your journey"
+  },
+  {
+    id:"instructors",
+    jp:"指導者",
+    en:"For Instructors",
+    desc:"Help establish the Holy City Aiki Budōkai or discover future tools supporting independent schools and instructors.",
+    action:"Explore instructor opportunities"
+  },
+  {
+    id:"membership",
+    jp:"創流期",
+    en:"Founding Membership",
+    desc:"Participate in the formative days of a new martial and cultural community in Charleston.",
+    action:"Explore founding membership"
+  },
+  {
+    id:"patrons",
+    jp:"気後援",
+    en:"For Patrons",
+    desc:"Nourish existing works and participate in bringing new martial, educational and cultural initiatives into existence.",
+    action:"Discover patronage"
+  }
+];
+
+const nav = [
+  {id:"home",jp:"聖",en:"Seito"},
+  {id:"seitoryu",jp:"流",en:"Ryū"},
+  {id:"keikocho",jp:"稽",en:"Keikochō"},
+  {id:"account",jp:"両",en:"Wallet"}
+];
+
+let entered = false;
+
+function page() {
+  return location.hash.slice(1) || "home";
+}
+
+function heading(jp,en,desc="") {
+  return `
+    <div class="heading">
+      <div class="jp">${jp}</div>
+      <h1>${en}</h1>
+      ${desc ? `<p>${desc}</p>` : ""}
+    </div>
+  `;
+}
+
+function row(jp,en,desc,href) {
+  return `
+    <${href ? "a" : "div"}
+      class="row" ${href ? `href="${href}"` : ""}>
+      <span class="jp">${jp}</span>
+      <span>
+        <strong>${en}</strong>
+        <small>${desc}</small>
+      </span>
+      ${href ? '<span class="arrow">›</span>' : ""}
+    </${href ? "a" : "div"}>
+  `;
+}
+
+function half(item) {
+  return `
+    <a class="half" href="#${item.id}">
+      <div class="kanji">${item.jp}</div>
+      <h3>${item.en}</h3>
+      <p>${item.desc}</p>
+      <span class="more">EXPLORE ›</span>
+    </a>
+  `;
+}
+
+function group(jp,en,items) {
+  return `
+    <div class="group-title">
+      <b>${jp}</b>
+      <small>${en}</small>
+    </div>
+    <div class="pair">
+      ${items.map(half).join("")}
+    </div>
+  `;
+}
+
+function publicHome() {
+  return `
+    <section class="hero">
+
+      <aiki-musubi
+        manifestation="cycle"
+        start="0"
+        autoplay="true"
+        controls="false">
+      </aiki-musubi>
+
+      <div class="eyebrow">
+        Charleston · International
+      </div>
+
+      <h1>聖都 — SEITO</h1>
+
+      <p>
+        A living ecosystem of martial tradition,
+        cultural fellowship, study, research
+        and generative works.
+      </p>
+
+      <p>
+        Many traditions. One spirit of participation.
+      </p>
+
+      <a class="action" href="#participate">
+        DISCOVER YOUR OPPORTUNITY
+      </a>
+    </section>
+
+    <section class="section">
+
+      ${heading("聖都","The Four Institutions")}
+
+      ${group(
+        "気結び",
+        "Ki musubi",
+        institutions.slice(0,2)
+      )}
+
+      ${group(
+        "合気産び",
+        "Aiki Musubi",
+        institutions.slice(2)
+      )}
+
+    </section>
+
+    <section class="section">
+
+      ${heading(
+        "実り",
+        "Minori · The Living Fruits",
+        "Discover the works emerging from Seito."
+      )}
+
+      ${fruits.map(f =>
+        row(f.jp,f.en,f.desc,"#"+f.id)
+      ).join("")}
+
+      <p style="text-align:center;font-style:italic">
+        One fruit of Aiki Musubi.
+      </p>
+
+    </section>
+
+    <section class="section">
+
+      ${heading(
+        "気結び",
+        "Your Opportunity",
+        "Participate without surrendering your own tradition or affiliation."
+      )}
+
+      ${opportunities.map(o=>`
+        <div class="opportunity">
+          <div class="eyebrow">${o.jp}</div>
+          <h3>${o.en}</h3>
+          <p>${o.desc}</p>
+          <a class="action" href="#${o.id}">
+            ${o.action}
+          </a>
+        </div>
+      `).join("")}
+
+    </section>
+
+    <section class="section">
+
+      ${heading(
+        "会",
+        "Two Communities",
+        "One personal identity. Many relationships."
+      )}
+
+      <div class="panel">
+        <div class="jp">聖都合気武道会</div>
+        <h2>Holy City Aiki Budōkai</h2>
+        <div class="eyebrow">
+          Physical · Local · Cultural
+        </div>
+        <p>
+          A community for training, instruction,
+          fellowship and traditional Japanese culture.
+        </p>
+        <a class="action" href="#budokai">
+          EXPLORE THE BUDŌKAI
+        </a>
+      </div>
+
+      <div class="panel">
+        <div class="jp">気後援会</div>
+        <h2>Ki Kōenkai</h2>
+        <div class="eyebrow">
+          Digital · International
+        </div>
+        <p>
+          Discover educational works, support emerging
+          initiatives and participate in an international
+          community of patrons and practitioners.
+        </p>
+        <a class="action" href="#patrons">
+          EXPLORE KI KŌENKAI
+        </a>
+      </div>
+
+      <button class="action full" data-enter>
+        PREVIEW YOUR PERSONAL KEIKO JŌ
+      </button>
+
+      <a class="action full" href="/app/">
+        OPEN CURRENT SEITO APPLICATION
+      </a>
+
+    </section>
+  `;
+}
+
+function personalHome() {
+  return `
+    <section class="hero">
+
+      <aiki-musubi
+        manifestation="seito"
+        mode="field"
+        start="25"
+        autoplay="true"
+        controls="false">
+      </aiki-musubi>
+
+      ${heading(
+        "稽古場",
+        "Your Personal Keikojō",
+        "Study. Practice. Participate. Create."
+      )}
+
+      <p>
+        Your personal environment, independent
+        of your martial affiliation.
+      </p>
+
+    </section>
+
+    <section class="section">
+
+      <div class="eyebrow">Your communities</div>
+
+      ${row(
+        "武道会",
+        "Holy City Aiki Budōkai",
+        "Physical community and training",
+        "#budokai"
+      )}
+
+      ${row(
+        "気後援会",
+        "Ki Kōenkai",
+        "International patron community",
+        "#patrons"
+      )}
+
+    </section>
+
+    <section class="section">
+
+      <div class="eyebrow">Your study</div>
+
+      ${fruits.map(f =>
+        row(f.jp,f.en,f.desc,"#"+f.id)
+      ).join("")}
+
+    </section>
+
+    <section class="section">
+
+      <div class="eyebrow">Your participation</div>
+
+      ${row(
+        "気後援",
+        "Patron Hall",
+        "Existing and startup initiatives",
+        "#patrons"
+      )}
+
+      ${row(
+        "身元",
+        "Personal Identity",
+        "Your profile and institutional relationships",
+        "#identity"
+      )}
+
+      ${row(
+        "気両",
+        "Ki Kōen Wallet",
+        "Your economic participation",
+        "#account"
+      )}
+
+    </section>
+
+    <section class="section">
+
+      <div class="eyebrow">The institutions</div>
+
+      ${institutions.map(i =>
+        row(i.jp,i.en,i.desc,"#"+i.id)
+      ).join("")}
+
+    </section>
+  `;
+}
+
+function institution(i) {
+  return `
+    <section class="section">
+
+      ${heading(
+        i.id==="seitoryu" ? "聖都流合気柔術" : i.jp,
+        i.en,
+        i.desc
+      )}
+
+      ${i.id==="seitoryu" ? `
+        <div style="text-align:center;padding:10px">
+          <span class="seal">聖都<br>生徒</span>
+          <p>創流期 · Sōryū-ki</p>
+          <p>Charleston · 2026 · Formative Period</p>
+        </div>
+      ` : ""}
+
+      ${i.items.map(r=>row(...r)).join("")}
+
+    </section>
+  `;
+}
+
+function participate() {
+  return `
+    <section class="section">
+
+      ${heading(
+        "気結び",
+        "Participate in Seito",
+        "Find your own point of entry."
+      )}
+
+      ${opportunities.map(o=>`
+        <div class="panel">
+          <div class="jp">${o.jp}</div>
+          <h2>${o.en}</h2>
+          <p>${o.desc}</p>
+          <a class="action" href="#${o.id}">
+            ${o.action}
+          </a>
+        </div>
+      `).join("")}
+
+    </section>
+  `;
+}
+
+function practice() {
+  return `
+    <section class="section">
+
+      ${heading(
+        "稽古",
+        "For Practitioners",
+        "Your tradition. Your journey."
+      )}
+
+      <p>
+        Seito is open to the wider budō community.
+        Your personal training record should travel
+        with you regardless of school or affiliation.
+      </p>
+
+      <div class="panel">
+        <div class="jp">稽古帳</div>
+        <h2>Begin your Keikochō</h2>
+        <p>
+          Record your training, follow your progress,
+          reflect upon your practice and preserve
+          your personal history.
+        </p>
+        <a class="action" href="#keikocho">
+          PREVIEW KEIKOCHŌ
+        </a>
+      </div>
+
+      <button class="action full" data-enter>
+        PREVIEW YOUR PERSONAL ACCOUNT
+      </button>
+
+    </section>
+  `;
+}
+
+function instructors() {
+  return `
+    <section class="section">
+
+      ${heading(
+        "指導者",
+        "For Instructors",
+        "Two pathways for participation."
+      )}
+
+      <div class="panel">
+
+        <div class="eyebrow">Local opportunity</div>
+        <h2>Founding Budōkai Instructors</h2>
+
+        <p>
+          Qualified instructors may express interest
+          in the formation of the Holy City Aiki
+          Budōkai in Charleston.
+        </p>
+
+        <p>
+          Participation is subject to individual
+          review and mutual agreement.
+        </p>
+
+        <a class="action" href="#interest-local">
+          PREVIEW INTEREST APPLICATION
+        </a>
+
+      </div>
+
+      <div class="panel">
+
+        <div class="eyebrow">
+          Independent instructors
+        </div>
+
+        <h2>Your School. Your Identity.</h2>
+
+        <p>
+          Explore future shared infrastructure for
+          independent instructors and dōjō.
+        </p>
+
+        ${row("稽古帳","Training Records",
+          "Portable student practice records")}
+
+        ${row("道場","Digital Dōjō",
+          "Future community and organizational tools")}
+
+        ${row("伝書","Educational Works",
+          "Future publishing opportunities")}
+
+        ${row("気両","Economic Participation",
+          "Future membership and service infrastructure")}
+
+        <a class="action full" href="#interest-independent">
+          PREVIEW INTEREST APPLICATION
+        </a>
+
+      </div>
+
+    </section>
+  `;
+}
+
+function membership() {
+  return `
+    <section class="section">
+
+      ${heading(
+        "創流期",
+        "Founding Membership",
+        "Participate in the Founding Days."
+      )}
+
+      <div class="panel">
+        <div class="eyebrow">
+          Holy City Aiki Budōkai
+        </div>
+
+        <h2>A Founding Community</h2>
+
+        <p>
+          Our proposed initial cohort consists
+          of 10–15 founding participants.
+        </p>
+
+        <h1 style="color:var(--light)">$150</h1>
+
+        <p>Proposed monthly membership.</p>
+
+        <p>
+          Admission by application and approval.
+          Training schedule and terms to be confirmed.
+        </p>
+
+        <a class="action" href="#interest-member">
+          PREVIEW MEMBERSHIP APPLICATION
+        </a>
+
+      </div>
+
+    </section>
+  `;
+}
+
+function patrons() {
+  return `
+    <section class="hero">
+
+      <aiki-musubi
+        manifestation="patrons"
+        mode="field"
+        start="25"
+        autoplay="true"
+        controls="false">
+      </aiki-musubi>
+
+      ${heading("気後援会","Ki Kōenkai")}
+
+      <p style="font-style:italic;color:var(--gold)">
+        Ki Kōen nourish the generative
+        works of Aiki Musubi.
+      </p>
+
+    </section>
+
+    <section class="section">
+
+      <div class="panel">
+        <div class="eyebrow">Existing initiatives</div>
+        <div class="jp">実結び</div>
+        <h2>Mi musubi</h2>
+        <p>
+          Nourish the continuation and refinement
+          of established works.
+        </p>
+
+        ${row("伝書","Educational Folios",
+          "Support continuing educational production",
+          "#densho")}
+
+        ${row("映像","Educational Archives",
+          "Support the development of visual works",
+          "#eizo")}
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow">Startup initiatives</div>
+        <div class="jp">実産び</div>
+        <h2>Mi Musubi</h2>
+        <p>
+          Participate in bringing new works
+          into existence.
+        </p>
+
+        ${row("稽古場","Founding Keikojō",
+          "Development of physical training infrastructure")}
+
+        ${row("稽古帳","Keikochō",
+          "Development of personal training infrastructure",
+          "#keikocho")}
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow">Founding patronage</div>
+        <h2>$2,500</h2>
+        <p>Proposed founding fundraising objective.</p>
+
+        <div class="progress">
+          <span style="width:0%"></span>
+        </div>
+
+        <p>No live contribution data connected.</p>
+
+        <a class="action" href="#interest-patron">
+          PREVIEW PATRON PARTICIPATION
+        </a>
+
+      </div>
+
+    </section>
+  `;
+}
+
+function keikocho() {
+  return `
+    <section class="section">
+
+      ${heading(
+        "稽古帳",
+        "Keikochō",
+        "Record what you practice. Study what you record."
+      )}
+
+      <div class="panel">
+        <div class="eyebrow">
+          Illustrative practitioner record
+        </div>
+
+        <h2>Your Training Journey</h2>
+
+        <div class="pair">
+          <div class="half">
+            <div class="kanji">—</div>
+            <p>Practice days</p>
+          </div>
+          <div class="half">
+            <div class="kanji">—</div>
+            <p>Training hours</p>
+          </div>
+        </div>
+
+        <p>No personal records connected.</p>
+      </div>
+
+      ${row("日誌","Training Journal",
+        "Your daily practice and reflection")}
+
+      ${row("履歴","Practice History",
+        "Your cumulative training record")}
+
+      ${row("課程","Curriculum",
+        "Your school-specific progression")}
+
+      ${row("記録","Personal Milestones",
+        "Future shareable practice records")}
+
+      <p>
+        Designed for practitioners of any school.
+        Personal training records do not confer rank.
+      </p>
+
+      <button class="action full" data-enter>
+        PREVIEW PERSONAL KEIKOJŌ
+      </button>
+
+    </section>
+  `;
+}
+
+function account() {
+  return `
+    <section class="section">
+
+      ${heading(
+        "気後援ウォレット",
+        "Ki Kōen Wallet",
+        "Your economic relationship with Seito."
+      )}
+
+      <div class="panel">
+        <div class="eyebrow">Economic account</div>
+        <h2>気両 · KIRYŌ</h2>
+
+        <div style="font-size:42px;color:var(--light)">
+          —
+        </div>
+
+        <p>No live balance or token connected.</p>
+      </div>
+
+      ${row("身元","Personal Identity",
+        "Your individual account","#identity")}
+
+      ${row("気後援","Patronage",
+        "Supported initiatives","#patrons")}
+
+      ${row("会員","Memberships",
+        "Institutional relationships","#budokai")}
+
+      ${row("記録","Account History",
+        "Future transaction and contribution records")}
+
+      <div class="panel">
+        <h3>KIRYŌ · Unit of Account</h3>
+        <p>
+          1 KIRYŌ = 10 mg fine gold<br>
+          100 KIRYŌ = 1 gram<br>
+          1,600 KIRYŌ = 16 grams
+        </p>
+        <p>
+          Proposed accounting denomination.
+          No token issuance, redemption
+          or live financial services in this prototype.
+        </p>
+      </div>
+
+    </section>
+  `;
+}
+
+function identity() {
+  return `
+    <section class="section">
+
+      ${heading(
+        "身元",
+        "Personal Identity",
+        "One identity. Many relationships."
+      )}
+
+      ${row("個人","Personal Profile",
+        "Name, country and preferences")}
+
+      ${row("門流","Martial Affiliations",
+        "Your schools, traditions and instructors")}
+
+      ${row("稽古","Practitioner Record",
+        "Your personal training history","#keikocho")}
+
+      ${row("会員","Institutional Relationships",
+        "Your memberships and participation")}
+
+      ${row("気両","Associated Wallets",
+        "Future verified wallet relationships","#account")}
+
+      <p>No personal information is collected
+      or stored by this prototype.</p>
+
+    </section>
+  `;
+}
+
+function fruit(f) {
+  return `
+    <section class="section">
+
+      ${heading(f.jp,f.en,f.desc)}
+
+      <div class="panel">
+        <div class="eyebrow">
+          One fruit of Aiki Musubi
+        </div>
+        <h2>Works Under Formation</h2>
+        <p>
+          Discover the development of our
+          martial, educational and cultural works.
+        </p>
+        <a class="action" href="#patrons">
+          EXPLORE PATRONAGE
+        </a>
+      </div>
+
+    </section>
+  `;
+}
+
+function interest(id) {
+
+  const titles = {
+    "interest-local":"Founding Instructor",
+    "interest-independent":"Independent Instructor",
+    "interest-member":"Founding Member",
+    "interest-patron":"Founding Patron"
+  };
+
+  return `
+    <section class="section">
+
+      ${heading(
+        "気結び",
+        titles[id] || "Participation",
+        "Proposed participation pathway."
+      )}
+
+      <div class="panel">
+        <div class="eyebrow">
+          Application preview
+        </div>
+
+        <h2>Your Interest</h2>
+
+        <p>
+          The future application will associate
+          your expression of interest with your
+          verified personal Seito account.
+        </p>
+
+        <p>
+          No application, payment or personal
+          information is submitted here.
+        </p>
+
+        <a class="action full" href="/app/">
+          OPEN CURRENT APPLICATION
+        </a>
+      </div>
+
+      <button class="action full" data-enter>
+        PREVIEW PERSONAL KEIKOJŌ
+      </button>
+
+    </section>
+  `;
+}
+
+function render() {
+
+  const id = page();
+
+  document.body.classList.toggle(
+    "ryu",id==="seitoryu"
+  );
+
+  let content;
+
+  const org = institutions.find(i=>i.id===id);
+  const work = fruits.find(f=>f.id===id);
+
+  if(id==="home"){
+    content=entered ? personalHome() : publicHome();
+  }
+  else if(id==="participate") content=participate();
+  else if(id==="practice") content=practice();
+  else if(id==="instructors") content=instructors();
+  else if(id==="membership") content=membership();
+  else if(id==="patrons") content=patrons();
+  else if(id==="keikocho") content=keikocho();
+  else if(id==="account") content=account();
+  else if(id==="identity") content=identity();
+  else if(id.startsWith("interest-")) content=interest(id);
+  else if(org) content=institution(org);
+  else if(work) content=fruit(work);
+  else content=publicHome();
+
+  document.getElementById("app").innerHTML=`
+
+    <header>
+
+      <a href="#home" class="brand">
+        <span class="brand-jp">聖都</span>
+        <span class="brand-en">SEITO</span>
+      </a>
+
+      <button class="action" data-toggle>
+        ${entered ? "EXIT DEMO" : "ENTER"}
+      </button>
+
+    </header>
+
+    <div class="preview">
+      DEVELOPMENT · EXPERIENCE PROTOTYPE
+    </div>
+
+    <main>
+
+      ${id!=="home" ? `
+        <a class="back" href="#home">
+          ‹ RETURN TO SEITO
+        </a>
+      ` : ""}
+
+      ${content}
+
+      <footer>
+        合気産びの武<br>
+        A Spontaneous Martial Expression
+        of Generative Aiki
+      </footer>
+
+    </main>
+
+    <nav aria-label="Main navigation">
+
+      ${nav.map(n=>`
+        <a href="#${n.id}"
+          class="${id===n.id ? "active" : ""}"
+          ${id===n.id ? 'aria-current="page"' : ""}>
+          <span>${n.jp}</span>
+          ${n.en}
+        </a>
+      `).join("")}
+
+    </nav>
+  `;
+
+  document.querySelectorAll("[data-enter]")
+    .forEach(b=>b.addEventListener("click",()=>{
+      entered=true;
+      if(page()==="home") render();
+      else location.hash="home";
+    }));
+
+  document.querySelectorAll("[data-toggle]")
+    .forEach(b=>b.addEventListener("click",()=>{
+      entered=!entered;
+      if(page()==="home") render();
+      else location.hash="home";
+    }));
+
+  window.scrollTo(0,0);
+}
+
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
