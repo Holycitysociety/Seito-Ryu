@@ -25,8 +25,10 @@ import "../shared/aiki-musubi.js";
 
 /* =========================================
    SEITO — BUDOKAI 2
-   Refinement 01
-   Ravenel arrival / Bridge Torii threshold
+   Refinement 02
+   Ravenel Arrival
+   Ethereal Silver Bridge Torii
+   Horizontal Gate Plane
    ========================================= */
 
 const clientId =
@@ -126,6 +128,7 @@ const paths = [
   }
 ];
 
+
 function readDiscovery() {
   try {
     const stored =
@@ -147,144 +150,368 @@ function readDiscovery() {
 
 
 /* =========================================
-   CHARLESTON BRIDGE TORII
-   Straight pillars
-   Angular lintel
-   Raised crossmember
+   ETHEREAL CHARLESTON BRIDGE TORII
+
+   Flat monumental lintel
+   Angled lower lintel edges
+   Slender rectangular pillars
+   Raised structural crossmember
+   Open central visual field
    ========================================= */
 
 function BridgeTorii() {
   return (
     <svg
       className="bridge-torii"
-      viewBox="0 0 320 265"
+      viewBox="0 0 520 520"
+      preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
     >
       <defs>
 
-        <linearGradient id="bridge-lintel">
+        <linearGradient
+          id="silver-lintel"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="100%"
+        >
           <stop
             offset="0%"
-            stopColor="#8d8c77"
+            stopColor="#bac8e2"
+            stopOpacity=".84"
           />
           <stop
-            offset="50%"
-            stopColor="#cdb38b"
+            offset="30%"
+            stopColor="#f4f8ff"
+            stopOpacity=".94"
+          />
+          <stop
+            offset="54%"
+            stopColor="#e6edf9"
+            stopOpacity=".91"
           />
           <stop
             offset="100%"
-            stopColor="#a77e65"
-          />
-        </linearGradient>
-
-        <linearGradient id="bridge-left">
-          <stop
-            offset="0%"
-            stopColor="#777d70"
-          />
-          <stop
-            offset="100%"
-            stopColor="#b7b29a"
-          />
-        </linearGradient>
-
-        <linearGradient id="bridge-right">
-          <stop
-            offset="0%"
-            stopColor="#bc9980"
-          />
-          <stop
-            offset="100%"
-            stopColor="#89624f"
+            stopColor="#9baac7"
+            stopOpacity=".78"
           />
         </linearGradient>
 
         <linearGradient
-          id="bridge-crossmember"
-          x1="0"
-          y1="0"
-          x2="0"
-          y2="1"
+          id="silver-pillar-left"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="0%"
         >
           <stop
             offset="0%"
-            stopColor="#b9ad92"
+            stopColor="#a4b4d1"
+            stopOpacity=".76"
+          />
+          <stop
+            offset="24%"
+            stopColor="#f0f6ff"
+            stopOpacity=".91"
+          />
+          <stop
+            offset="70%"
+            stopColor="#d7e1f2"
+            stopOpacity=".86"
           />
           <stop
             offset="100%"
-            stopColor="#797a6e"
+            stopColor="#879ab9"
+            stopOpacity=".66"
           />
         </linearGradient>
 
+        <linearGradient
+          id="silver-pillar-right"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="0%"
+        >
+          <stop
+            offset="0%"
+            stopColor="#a4b4d1"
+            stopOpacity=".76"
+          />
+          <stop
+            offset="35%"
+            stopColor="#eaf1ff"
+            stopOpacity=".91"
+          />
+          <stop
+            offset="75%"
+            stopColor="#c5d1e7"
+            stopOpacity=".86"
+          />
+          <stop
+            offset="100%"
+            stopColor="#8194b4"
+            stopOpacity=".66"
+          />
+        </linearGradient>
+
+        <linearGradient
+          id="silver-crossmember"
+          x1="0%"
+          y1="0%"
+          x2="0%"
+          y2="100%"
+        >
+          <stop
+            offset="0%"
+            stopColor="#edf4ff"
+            stopOpacity=".92"
+          />
+          <stop
+            offset="55%"
+            stopColor="#c7d4eb"
+            stopOpacity=".82"
+          />
+          <stop
+            offset="100%"
+            stopColor="#899ab7"
+            stopOpacity=".65"
+          />
+        </linearGradient>
+
+        <linearGradient
+          id="silver-edge"
+          x1="0%"
+          y1="0%"
+          x2="0%"
+          y2="100%"
+        >
+          <stop
+            offset="0%"
+            stopColor="#ffffff"
+            stopOpacity=".95"
+          />
+          <stop
+            offset="65%"
+            stopColor="#d7e6ff"
+            stopOpacity=".65"
+          />
+          <stop
+            offset="100%"
+            stopColor="#b8c9e9"
+            stopOpacity=".15"
+          />
+        </linearGradient>
+
+        <linearGradient
+          id="silver-foot-fade"
+          x1="0%"
+          y1="0%"
+          x2="0%"
+          y2="100%"
+        >
+          <stop
+            offset="0%"
+            stopColor="white"
+          />
+          <stop
+            offset="88%"
+            stopColor="white"
+          />
+          <stop
+            offset="100%"
+            stopColor="white"
+            stopOpacity=".52"
+          />
+        </linearGradient>
+
+        <mask id="silver-gate-mask">
+          <rect
+            width="520"
+            height="520"
+            fill="url(#silver-foot-fade)"
+          />
+        </mask>
+
+        <filter
+          id="silver-gate-halo"
+          x="-35%"
+          y="-35%"
+          width="170%"
+          height="170%"
+        >
+          <feGaussianBlur
+            stdDeviation="5"
+            result="blur"
+          />
+
+          <feColorMatrix
+            in="blur"
+            type="matrix"
+            values="
+              1 0 0 0 0
+              0 1 0 0 0
+              0 0 1 0 0
+              0 0 0 .32 0
+            "
+            result="halo"
+          />
+
+          <feMerge>
+            <feMergeNode in="halo"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+
       </defs>
 
-      {/* Raised horizontal crossmember */}
+      <g
+        mask="url(#silver-gate-mask)"
+        filter="url(#silver-gate-halo)"
+      >
 
-      <rect
-        x="101"
-        y="76"
-        width="118"
-        height="19"
-        fill="url(#bridge-crossmember)"
-      />
+        {/* Raised horizontal crossmember */}
 
-      {/* Straight architectural pillars */}
+        <rect
+          x="145"
+          y="142"
+          width="230"
+          height="28"
+          fill="url(#silver-crossmember)"
+        />
 
-      <path
-        d="M80 43 H101 V250 H80 Z"
-        fill="url(#bridge-left)"
-      />
+        <path
+          d="M145 170 H375 V177 H145 Z"
+          fill="#7184a5"
+          opacity=".46"
+        />
 
-      <path
-        d="M219 43 H240 V250 H219 Z"
-        fill="url(#bridge-right)"
-      />
 
-      {/* Angular bridge lintel */}
+        {/* Left monumental pillar */}
 
-      <path
-        d="
-          M35 22
-          H285
-          V38
-          L240 51
-          H80
-          L35 38
-          Z
-        "
-        fill="url(#bridge-lintel)"
-        stroke="#d5b68c"
-        strokeWidth=".7"
-      />
+        <path
+          d="M110 65 H145 V495 H110 Z"
+          fill="url(#silver-pillar-left)"
+        />
 
-      {/* Architectural shadow */}
+        <path
+          d="M145 72 L152 75 V495 H145 Z"
+          fill="#8294b3"
+          opacity=".34"
+        />
 
-      <path
-        d="M35 38 L80 51 H240 L285 38"
-        fill="none"
-        stroke="#3c352f"
-        strokeWidth="3"
-        opacity=".65"
-      />
 
-      <path
-        d="M101 95 H219"
-        stroke="#37382e"
-        strokeWidth="3"
-        opacity=".7"
-      />
+        {/* Right monumental pillar */}
 
-      {/* Fine illuminated edges */}
+        <path
+          d="M375 65 H410 V495 H375 Z"
+          fill="url(#silver-pillar-right)"
+        />
 
-      <path
-        d="M80 52 V250 M240 52 V250"
-        fill="none"
-        stroke="#e5c78f"
-        strokeWidth=".6"
-        opacity=".65"
-      />
+        <path
+          d="M368 75 L375 72 V495 H368 Z"
+          fill="#8294b3"
+          opacity=".34"
+        />
+
+
+        {/* Flat bridge lintel.
+            Beveled lower corners follow
+            the Charleston reference. */}
+
+        <path
+          d="
+            M40 28
+            H480
+            V49
+            L410 68
+            H110
+            L40 49
+            Z
+          "
+          fill="url(#silver-lintel)"
+          stroke="#edf4ff"
+          strokeWidth=".8"
+          strokeOpacity=".58"
+        />
+
+
+        {/* Lower face of lintel */}
+
+        <path
+          d="
+            M40 49
+            L110 68
+            H410
+            L480 49
+            L475 59
+            L410 79
+            H110
+            L45 59
+            Z
+          "
+          fill="#8294b4"
+          opacity=".45"
+        />
+
+
+        {/* Fine silver edge illumination */}
+
+        <path
+          d="M112 80 V490"
+          fill="none"
+          stroke="url(#silver-edge)"
+          strokeWidth="1.4"
+        />
+
+        <path
+          d="M408 80 V490"
+          fill="none"
+          stroke="url(#silver-edge)"
+          strokeWidth="1.4"
+        />
+
+        <path
+          d="M145 143 H375"
+          fill="none"
+          stroke="#f1f6ff"
+          strokeOpacity=".57"
+          strokeWidth="1.2"
+        />
+
+        <path
+          d="M42 29 H478"
+          fill="none"
+          stroke="#ffffff"
+          strokeOpacity=".68"
+          strokeWidth="1.1"
+        />
+
+      </g>
 
     </svg>
+  );
+}
+
+
+/* =========================================
+   HORIZONTAL GATE PLANE
+
+   Reserved spatial structure for a future
+   carousel of institutional torii.
+   ========================================= */
+
+function GatePlane() {
+  return (
+    <div
+      className="gate-plane"
+      aria-hidden="true"
+    >
+      <div className="plane-horizon"/>
+      <div className="plane-ellipse"/>
+      <div className="plane-glow"/>
+    </div>
   );
 }
 
@@ -303,6 +530,7 @@ const styles = `
     --ivory: #eee7d8;
     --muted: #a8b2c6;
     --line: #303b50;
+    --silver: #dce6f8;
 
     background: var(--night);
     color: var(--ivory);
@@ -450,7 +678,9 @@ const styles = `
   }
 
 
-  /* Registration overlay */
+  /* =======================================
+     REGISTRATION OVERLAY
+     ======================================= */
 
   .journey .gate-overlay {
     position: fixed;
@@ -458,9 +688,11 @@ const styles = `
     z-index: 40;
     overflow-y: auto;
     overscroll-behavior: contain;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     padding: 18px 16px;
 
     background: rgba(3, 7, 17, .88);
@@ -473,13 +705,19 @@ const styles = `
 
   .journey .gate-panel {
     position: relative;
+
     width: 100%;
-    max-width: 450px;
+    max-width: 720px;
     max-height: calc(100svh - 36px);
+
     overflow-y: auto;
+    overflow-x: hidden;
+
     margin: auto;
     text-align: center;
+
     padding: 12px 8px 20px;
+
     animation: gate-rise .9s ease both;
   }
 
@@ -487,42 +725,75 @@ const styles = `
     position: absolute;
     right: 4px;
     top: 4px;
-    z-index: 5;
+    z-index: 10;
+
     border: none;
     font-size: 24px;
     padding: 4px 12px;
+
     color: var(--muted);
   }
 
+
+  /* =======================================
+     GATE SPATIAL COMPOSITION
+     ======================================= */
+
   .journey .gate-visual {
     position: relative;
-    width: 100%;
-    max-width: 340px;
-    height: clamp(220px, 39svh, 330px);
-    margin: 6px auto;
-    overflow: hidden;
+
+    width: min(100%, 640px, 65svh);
+    aspect-ratio: 1 / 1;
+
+    margin: 0 auto 8px;
+
+    overflow: visible;
+    isolation: isolate;
   }
+
+
+  /* Spinning Holy City field.
+     Positioned within the open space below
+     the raised horizontal crossmember. */
 
   .journey .musubi-field {
     position: absolute;
-    inset: 0;
+
+    left: 50%;
+    top: 64%;
+
+    width: 46%;
+    aspect-ratio: 1 / 1;
+
+    transform: translate(-50%, -50%);
+
     display: flex;
     align-items: center;
-    overflow: hidden;
-    opacity: .88;
+    justify-content: center;
+
+    z-index: 1;
+    opacity: .98;
+
+    overflow: visible;
 
     mask-image:
       radial-gradient(
-        ellipse at center,
-        black 35%,
-        transparent 76%
+        circle at center,
+        black 0%,
+        black 48%,
+        rgba(0,0,0,.96) 58%,
+        rgba(0,0,0,.5) 74%,
+        transparent 88%
       );
 
     -webkit-mask-image:
       radial-gradient(
-        ellipse at center,
-        black 35%,
-        transparent 76%
+        circle at center,
+        black 0%,
+        black 48%,
+        rgba(0,0,0,.96) 58%,
+        rgba(0,0,0,.5) 74%,
+        transparent 88%
       );
   }
 
@@ -531,31 +802,136 @@ const styles = `
     width: 100%;
   }
 
-  .journey .bridge-torii {
+
+  /* =======================================
+     HORIZONTAL GATE PLANE
+     ======================================= */
+
+  .journey .gate-plane {
+    position: absolute;
+
+    left: 50%;
+    top: 95.2%;
+
+    width: 115%;
+    height: 12%;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .journey .plane-horizon {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    top: 50%;
+
+    height: 1px;
+
+    background:
+      linear-gradient(
+        90deg,
+        transparent,
+        rgba(151,181,235,.10) 12%,
+        rgba(200,219,249,.42) 32%,
+        rgba(238,245,255,.75) 50%,
+        rgba(200,219,249,.42) 68%,
+        rgba(151,181,235,.10) 88%,
+        transparent
+      );
+
+    box-shadow:
+      0 0 8px rgba(193,216,255,.4),
+      0 0 20px rgba(133,168,238,.16);
+  }
+
+  .journey .plane-ellipse {
+    position: absolute;
+
+    left: 10%;
+    right: 10%;
+    top: 13%;
+    bottom: 13%;
+
+    border: 1px solid
+      rgba(191,213,250,.16);
+
+    border-radius: 50%;
+
+    box-shadow:
+      inset 0 0 18px rgba(167,194,245,.05),
+      0 0 18px rgba(167,194,245,.07);
+  }
+
+  .journey .plane-glow {
     position: absolute;
     inset: 0;
-    margin: auto;
-    width: 91%;
+
+    border-radius: 50%;
+
+    background:
+      radial-gradient(
+        ellipse at center,
+        rgba(221,235,255,.16),
+        rgba(141,177,235,.07) 36%,
+        transparent 72%
+      );
+
+    filter: blur(6px);
+  }
+
+
+  /* =======================================
+     ETHEREAL SILVER TORII
+     ======================================= */
+
+  .journey .bridge-torii {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
     height: 100%;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    opacity: .96;
 
     filter:
       drop-shadow(
-        0 0 15px rgba(211, 174, 110, .22)
+        0 0 9px rgba(214,228,255,.23)
+      )
+      drop-shadow(
+        0 0 28px rgba(143,173,228,.13)
       );
 
-    animation: bridge-appear 1.4s ease both;
+    animation:
+      bridge-appear 1.4s ease both;
   }
+
+
+  /* =======================================
+     THRESHOLD TYPOGRAPHY
+     ======================================= */
 
   .journey .gate-panel h2 {
     margin: 10px auto 14px;
+
     font-size: clamp(25px, 6vw, 34px);
     font-weight: normal;
+
     color: var(--light);
   }
 
   .journey .gate-description {
     max-width: 330px;
     margin: 8px auto 20px;
+
     color: var(--muted);
     line-height: 1.7;
     font-size: 15px;
@@ -564,17 +940,22 @@ const styles = `
   .journey .gate-signin {
     width: 100%;
     max-width: 330px;
+
     background: var(--gold);
     color: var(--night);
+
     padding: 16px;
+
     letter-spacing: .09em;
     font-weight: normal;
   }
 
   .journey .auth-options {
     color: var(--gold);
+
     font-size: 10px;
     letter-spacing: .14em;
+
     margin-top: 15px;
   }
 
@@ -587,10 +968,17 @@ const styles = `
   .journey .public-link {
     display: inline-block;
     margin: 10px;
+
     color: var(--muted);
+
     font-size: 12px;
     text-decoration: underline;
   }
+
+
+  /* =======================================
+     DISCOVERY INTERFACE
+     ======================================= */
 
   .journey .inner {
     padding: 32px 20px 48px;
@@ -609,6 +997,11 @@ const styles = `
   .journey .fine {
     color: var(--muted);
   }
+
+
+  /* =======================================
+     TRANSITIONS
+     ======================================= */
 
   @keyframes gate-reveal {
     from { opacity: 0; }
@@ -629,21 +1022,47 @@ const styles = `
   @keyframes bridge-appear {
     from {
       opacity: 0;
-      transform: scale(.96);
+      transform: scale(.97);
     }
     to {
-      opacity: 1;
+      opacity: .96;
       transform: scale(1);
     }
   }
 
+
+  /* Compact landscape displays */
+
+  @media (max-height: 580px)
+    and (orientation: landscape) {
+
+    .journey .gate-visual {
+      width: min(100%, 310px);
+    }
+
+    .journey .gate-panel h2 {
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .journey .gate-description {
+      margin-bottom: 12px;
+    }
+
+  }
+
+
   @media (prefers-reduced-motion: reduce) {
+
     .journey *,
     .journey *::before,
     .journey *::after {
+
       animation-duration: .01ms !important;
       scroll-behavior: auto !important;
+
     }
+
   }
 
 `;
@@ -718,8 +1137,7 @@ function Journey() {
 
 
   /* =======================================
-     Allow the original page to load fully
-     before enabling the scroll threshold.
+     FULL LANDING PAGE LOAD
      ======================================= */
 
   useEffect(() => {
@@ -729,6 +1147,7 @@ function Journey() {
     const image = new Image();
 
     const pageLoaded = new Promise(resolve => {
+
       if (document.readyState === "complete") {
         resolve();
       } else {
@@ -738,30 +1157,38 @@ function Journey() {
           { once: true }
         );
       }
+
     });
 
     const imageLoaded = new Promise(resolve => {
+
       image.onload = resolve;
       image.onerror = resolve;
       image.src = HERO_IMAGE;
+
     });
 
     Promise.all([
       pageLoaded,
       imageLoaded
     ]).then(() => {
+
       if (active) setReady(true);
+
     });
 
     return () => {
+
       active = false;
+
     };
 
   }, []);
 
 
   /* =======================================
-     Scroll-triggered entrance.
+     SCROLL-TRIGGERED ENTRANCE
+
      No automatic registration popup.
      ======================================= */
 
@@ -808,10 +1235,14 @@ function Journey() {
         armed.current = false;
 
         if (signedIn) {
+
           enterExperience();
+
         } else {
+
           setError("");
           setGateOpen(true);
+
         }
 
       }
@@ -841,8 +1272,7 @@ function Journey() {
 
 
   /* =======================================
-     Enter only when Thirdweb confirms
-     an active personal wallet.
+     VERIFIED WALLET CONNECTION
      ======================================= */
 
   useEffect(() => {
@@ -864,8 +1294,10 @@ function Journey() {
   ]);
 
 
-  /* Keep the landing page stationary
-     while the threshold is open. */
+  /* =======================================
+     STATIONARY LANDING PAGE
+     WHILE OVERLAY IS OPEN
+     ======================================= */
 
   useEffect(() => {
 
@@ -886,7 +1318,9 @@ function Journey() {
         event.key === "Escape" &&
         !pending.current
       ) {
+
         closeGate();
+
       }
 
     }
@@ -914,23 +1348,32 @@ function Journey() {
   useEffect(() => {
 
     if (stage !== "arrival") {
+
       window.scrollTo(0, 0);
+
     }
 
   }, [stage]);
 
+
+  /* =======================================
+     EXPERIENCE ACTIONS
+     ======================================= */
 
   function discover() {
 
     if (!marker.current) return;
 
     marker.current.scrollIntoView({
+
       behavior: window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches
         ? "auto"
         : "smooth",
+
       block: "start"
+
     });
 
   }
@@ -987,11 +1430,17 @@ function Journey() {
   }
 
 
+  /* =======================================
+     THIRDWEB AUTHENTICATION
+     ======================================= */
+
   async function signIn() {
 
     if (signedIn) {
+
       enterExperience();
       return;
+
     }
 
     if (!client) {
@@ -1003,6 +1452,7 @@ function Journey() {
       setGateOpen(true);
 
       return;
+
     }
 
     if (busy || pending.current) return;
@@ -1148,16 +1598,20 @@ function Journey() {
                     )
                   }
                 >
+
                   {language === "en"
                     ? "日本語"
                     : "EN"}
+
                 </button>
 
                 <button
                   onClick={discover}
                   disabled={!ready}
                 >
+
                   {t("ACCOUNT", "会員")}
+
                 </button>
 
               </div>
@@ -1235,17 +1689,21 @@ function Journey() {
           >
 
             <p className="eyebrow">
+
               {t(
                 "Continue your discovery",
                 "参画のご案内"
               )}
+
             </p>
 
             <a href="/app/budokai.html">
+
               {t(
                 "About the Society",
                 "武道会について"
               )}
+
             </a>
 
           </section>
@@ -1264,8 +1722,10 @@ function Journey() {
             <a
               href="/app/budokai2.html"
               onClick={event => {
+
                 event.preventDefault();
                 returnToEntrance();
+
               }}
             >
 
@@ -1296,14 +1756,18 @@ function Journey() {
 
                 <>
 
-                  <h1>Continue your discovery</h1>
+                  <h1>
+                    Continue your discovery
+                  </h1>
 
                   <button
                     className="primary wide"
                     disabled={busy || connecting}
                     onClick={() => {
+
                       setGateOpen(true);
                       signIn();
+
                     }}
                   >
                     Sign in
@@ -1439,7 +1903,9 @@ function Journey() {
                       className="action primary wide"
                       href={selected.link}
                     >
+
                       {selected.action}
+
                     </a>
 
                   )}
@@ -1454,8 +1920,10 @@ function Journey() {
                   </button>
 
                   <p className="fine">
+
                     Your interests do not confer
                     membership or rank.
+
                   </p>
 
                 </>
@@ -1471,7 +1939,9 @@ function Journey() {
       )}
 
 
-      {/* AIKI MUSUBI REGISTRATION OVERLAY */}
+      {/* ===================================
+          AIKI MUSUBI REGISTRATION OVERLAY
+          =================================== */}
 
       {gateOpen && !connecting && (
 
@@ -1497,11 +1967,11 @@ function Journey() {
             </p>
 
 
-            {/* Existing shared Aiki Musubi
-                field with the Charleston
-                bridge torii in the foreground */}
+            {/* ETHEREAL GATE COMPOSITION */}
 
             <div className="gate-visual">
+
+              {/* Shared spinning Holy City */}
 
               <div className="musubi-field">
 
@@ -1514,16 +1984,26 @@ function Journey() {
 
               </div>
 
+
+              {/* Horizontal spatial plane */}
+
+              <GatePlane/>
+
+
+              {/* Charleston silver torii */}
+
               <BridgeTorii/>
 
             </div>
 
 
             <h2 id="gate-title">
+
               {t(
                 "Enter the Holy City",
                 "聖都への参画"
               )}
+
             </h2>
 
             <p className="gate-description">
@@ -1553,7 +2033,9 @@ function Journey() {
             </button>
 
             <div className="auth-options">
+
               EMAIL · GOOGLE · PASSKEY
+
             </div>
 
             {error && (
@@ -1562,20 +2044,26 @@ function Journey() {
                 className="error"
                 role="alert"
               >
+
                 {error}
+
               </p>
 
             )}
 
             <div className="gate-fine">
+
               Free account · No membership commitment
+
             </div>
 
             <a
               className="public-link"
               href="/app/budokai.html"
             >
+
               Public information
+
             </a>
 
           </div>
