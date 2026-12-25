@@ -14,7 +14,21 @@ export default defineConfig({
     outDir: fileURLToPath(
       new URL("../dist/app/", import.meta.url)
     ),
+
     emptyOutDir: true,
+
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(
+          new URL("./index.html", import.meta.url)
+        ),
+
+        budokai2: fileURLToPath(
+          new URL("./budokai2.html", import.meta.url)
+        )
+      }
+    },
+
     assetsDir: "assets",
     sourcemap: false
   }
