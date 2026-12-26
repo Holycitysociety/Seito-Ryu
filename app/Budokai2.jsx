@@ -20,7 +20,7 @@ const appMetadata = {
 };
 
 const HERO = "/assets/Charleston-hero.jpg";
-const GATE_ART = "/assets/budokai-threshold.webp";
+const GATE_ART = "/assets/budokai-threshold.PNG";
 const STORAGE = "seito-budokai2-discovery";
 
 const paths = [
