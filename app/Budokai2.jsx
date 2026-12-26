@@ -1594,7 +1594,7 @@ function Journey(){
             </h1>
 
             <p className="r12-brand-subtitle">
-              Charleston’s Japanese Martial Arts Teachers’ Guild and Budō Society
+              Charleston’s Japanese Martial Arts Teachers’ Guild and Budō Patrons Society
             </p>
 
           </div>
