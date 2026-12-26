@@ -2,19 +2,46 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createThirdwebClient } from "thirdweb";
+
 import {
-  ThirdwebProvider, AutoConnect, useActiveAccount, useActiveWallet,
-  useConnectModal, useIsAutoConnecting, useDisconnect
+  ThirdwebProvider,
+  AutoConnect,
+  useActiveAccount,
+  useActiveWallet,
+  useConnectModal,
+  useIsAutoConnecting,
+  useDisconnect
 } from "thirdweb/react";
+
 import { inAppWallet } from "thirdweb/wallets";
 import "../shared/aiki-musubi.js";
 
-/* SEITO — Budokai 2 / R04: photographic threshold */
+/* =========================================
+   SEITO — BUDOKAI 2
+   R06 — Cinematic registration composition
+
+   Stage 1: Ravenel Bridge
+   Stage 2: Photographic Charleston gate
+   Stage 3: Aiki Musubi and vermilion torii
+   ========================================= */
+
 const clientId = import.meta.env.VITE_THIRDWEB_CLIENT_ID;
-const client = clientId ? createThirdwebClient({ clientId }) : null;
-const wallets = [inAppWallet({ auth: { options: ["email", "google", "passkey"] } })];
+
+const client = clientId
+  ? createThirdwebClient({ clientId })
+  : null;
+
+const wallets = [
+  inAppWallet({
+    auth: {
+      options: ["email", "google", "passkey"]
+    }
+  })
+];
+
 const appMetadata = {
-  name: "Seito-ryū", description: "Ki Musubi · Ki Kōen Wallet",
+  name: "Seito-ryū",
+  description: "Ki Musubi · Ki Kōen Wallet",
   url: window.location.origin,
   logoUrl: window.location.origin + "/assets/seito-mon.png"
 };
@@ -23,66 +50,104 @@ const HERO = "/assets/Charleston-hero.jpg";
 const GATE_ART = "/assets/budokai-threshold.PNG";
 const STORAGE = "seito-budokai2-discovery";
 
+/* =========================================
+   EDITORIAL PATHWAYS
+   ========================================= */
+
 const paths = [
   {
-    label:"I want to learn",
-    jp:"稽古",
-    title:"A different approach to learning",
-    intro:"Martial education begins with a foundation of etiquette, safe practice and understanding.",
-    next:"Discover the founding community",
-    detail:"Our educational undertaking brings together structured learning, small cohorts and personal cultivation.",
-    link:"/app/budokai.html",
-    action:"Explore the Society"
+    label: "I want to learn",
+    jp: "稽古",
+    title: "A different approach to learning",
+    intro:
+      "Martial education begins with a foundation of etiquette, safe practice and understanding.",
+    next: "Discover the founding community",
+    detail:
+      "Our educational undertaking brings together structured learning, small cohorts and personal cultivation.",
+    link: "/app/budokai.html",
+    action: "Explore the Society"
   },
   {
-    label:"I already practise",
-    jp:"稽古帳",
-    title:"Record what you practice",
-    intro:"How much of what you learn in a class remains with you years later?",
-    next:"A lifetime of learning",
-    detail:"Begin a personal journal of practice and reflection with Keikochō, irrespective of your school or affiliation.",
-    link:"/app/keikocho.html",
-    action:"Open Keikochō"
+    label: "I already practise",
+    jp: "稽古帳",
+    title: "Record what you practice",
+    intro:
+      "How much of what you learn in a class remains with you years later?",
+    next: "A lifetime of learning",
+    detail:
+      "Begin a personal journal of practice and reflection with Keikochō, irrespective of your school or affiliation.",
+    link: "/app/keikocho.html",
+    action: "Open Keikochō"
   },
   {
-    label:"I teach",
-    jp:"指導",
-    title:"Cultivating martial education",
-    intro:"What might become possible if teachers could share their knowledge without abandoning their traditions?",
-    next:"The founding community",
-    detail:"Explore educational collaboration and the formation of the Holy City Budō Society.",
-    link:"/app/#instructors",
-    action:"Explore instructor participation"
+    label: "I teach",
+    jp: "指導",
+    title: "Cultivating martial education",
+    intro:
+      "What might become possible if teachers could share their knowledge without abandoning their traditions?",
+    next: "The founding community",
+    detail:
+      "Explore educational collaboration and the formation of the Holy City Budō Society.",
+    link: "/app/#instructors",
+    action: "Explore instructor participation"
   },
   {
-    label:"I am interested in research",
-    jp:"実験場",
-    title:"The Jikkenjō",
-    intro:"What knowledge might be recovered through comparative study of Japanese martial traditions?",
-    next:"A continuing inquiry",
-    detail:"Explore collaborative research, documentation and inquiry across Japanese martial traditions.",
-    link:"/app/experience.html#jikkenjo",
-    action:"Explore the Jikkenjō"
+    label: "I am interested in research",
+    jp: "実験場",
+    title: "The Jikkenjō",
+    intro:
+      "What knowledge might be recovered through comparative study of Japanese martial traditions?",
+    next: "A continuing inquiry",
+    detail:
+      "Explore collaborative research, documentation and inquiry across Japanese martial traditions.",
+    link: "/app/experience.html#jikkenjo",
+    action: "Explore the Jikkenjō"
   },
   {
-    label:"I wish to support the undertaking",
-    jp:"気後援",
-    title:"The Founding Days",
-    intro:"What does it take to establish a living institution of martial education and culture?",
-    next:"The fruits of patronage",
-    detail:"Discover the community and educational undertaking that founding patronage could help sustain.",
-    link:"/app/#patrons",
-    action:"Explore patronage"
+    label: "I wish to support the undertaking",
+    jp: "気後援",
+    title: "The Founding Days",
+    intro:
+      "What does it take to establish a living institution of martial education and culture?",
+    next: "The fruits of patronage",
+    detail:
+      "Discover the community and educational undertaking that founding patronage could help sustain.",
+    link: "/app/#patrons",
+    action: "Explore patronage"
   }
 ];
 
 const gates = [
-  {jp:"武道会", en:"Budōkai", options:[0,2]},
-  {jp:"聖都流", en:"Seito-ryū", href:"/app/experience.html#seitoryu"},
-  {jp:"実験場", en:"Jikkenjō", options:[3]},
-  {jp:"武道工房", en:"Kōbō", href:"/app/experience.html#kobo"},
-  {jp:"稽古帳", en:"Keikochō", options:[1]},
-  {jp:"気後援会", en:"Ki Kōenkai", options:[4]}
+  {
+    jp: "武道会",
+    en: "Budōkai",
+    options: [0, 2]
+  },
+  {
+    jp: "聖都流",
+    en: "Seito-ryū",
+    href: "/app/experience.html#seitoryu"
+  },
+  {
+    jp: "実験場",
+    en: "Jikkenjō",
+    options: [3]
+  },
+  {
+    jp: "武道工房",
+    en: "Kōbō",
+    href: "/app/experience.html#kobo"
+  },
+  {
+    jp: "稽古帳",
+    en: "Keikochō",
+    options: [1]
+  },
+  {
+    jp: "気後援会",
+    en: "Ki Kōenkai",
+    options: [4]
+  }
 ];
 
 function readDiscovery() {
@@ -95,35 +160,77 @@ function readDiscovery() {
       n >= 0 &&
       n < paths.length
       ? n : null;
-
   } catch {
     return null;
   }
 }
 
-
 /* =========================================
-   STAGE 2
-   Original photographic artwork.
-   No SVG recreation of Charleston gate.
+   SIGN-IN ICONS
    ========================================= */
 
-function ThresholdArtwork() {
+function EmailIcon() {
   return (
-    <img
-      className="threshold-art"
-      src={GATE_ART}
-      width="864"
-      height="830"
-      alt="Holy City Budōkai: the Charleston bridge-inspired gate at dusk, with a tree-lined approach."
-    />
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect
+        x="3"
+        y="6"
+        width="26"
+        height="20"
+        rx="2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <path
+        d="M4 8 L16 18 L28 8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
+function GoogleIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path
+        d="M27 16 H16 M25 8 A11 11 0 1 0 27 16 V13"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="4.5"
+      />
+    </svg>
+  );
+}
+
+function PasskeyIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <circle
+        cx="21"
+        cy="10"
+        r="7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+      />
+      <path
+        d="M16 15 L4 27 V30 H9 L12 27 L10 25 L14 21"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 /* =========================================
-   STAGE 3
-   Traditional vermilion torii.
+   TRADITIONAL VERMILION TORII
+   Stage 3 only
    ========================================= */
 
 function RedTorii() {
@@ -171,9 +278,8 @@ function RedTorii() {
   );
 }
 
-
 /* =========================================
-   STYLES
+   VISUAL STYLES
    ========================================= */
 
 const styles = `
@@ -191,8 +297,9 @@ const styles = `
   font-family:Georgia,"Yu Mincho",serif;
 }
 
-
-/* STAGE 1 — RAVENEL ARRIVAL */
+/* =======================================
+   STAGE 1 — RAVENEL LANDING
+   ======================================= */
 
 .journey .arrival {
   min-height:100svh;
@@ -327,106 +434,546 @@ const styles = `
   background:var(--night);
 }
 
-.journey .threshold-marker a,
-.journey .public-link {
+.journey .threshold-marker a {
   color:var(--muted);
   font-size:12px;
 }
 
-
-/* STAGE 2 — PHOTOGRAPHIC THRESHOLD */
+/* =======================================
+   STAGE 2 — PHOTOGRAPHIC THRESHOLD
+   ======================================= */
 
 .journey .gate-overlay {
   position:fixed;
   inset:0;
   z-index:40;
-  overflow:auto;
+
+  overflow-y:auto;
+  overflow-x:hidden;
   overscroll-behavior:contain;
-  display:flex;
-  padding:18px 16px;
 
-  background:rgba(3,7,17,.88);
+  background:#0b192b;
 
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-
-  animation:reveal .8s ease both;
+  isolation:isolate;
+  animation:threshold-reveal .85s ease both;
 }
 
-.journey .gate-panel {
+/* Atmospheric extensions for wide screens */
+
+.journey .threshold-atmosphere {
+  position:fixed;
+  inset:-30px;
+
+  z-index:-2;
+
+  background-image:
+    url('/assets/budokai-threshold.PNG');
+
+  background-size:cover;
+  background-position:center;
+
+  filter:blur(35px) brightness(.45);
+  transform:scale(1.08);
+
+  pointer-events:none;
+}
+
+/* Full-height portrait composition */
+
+.journey .threshold-scene {
   position:relative;
-  width:100%;
-  max-width:560px;
-  margin:auto;
-  text-align:center;
-  padding:12px 12px 20px;
-  animation:rise .8s ease both;
-}
 
-.journey .gate-close {
-  position:absolute;
-  top:12px;
-  right:12px;
-  z-index:2;
-  padding:4px 12px;
-  border:0;
-  color:#e5eaf3;
-  font-size:24px;
-  background:#071024b0;
-}
+  width:min(100%,max(427.5px,56.25svh));
 
-.journey .threshold-art {
-  display:block;
-  width:min(100%,480px);
-  height:auto;
+  min-height:760px;
+  height:100svh;
+
   margin:0 auto;
-  border-radius:10px;
+
+  text-align:center;
+  isolation:isolate;
 }
 
-.journey .gate-panel h2 {
-  color:var(--light);
-  font-size:clamp(25px,6vw,34px);
+/* Entire photograph, without rounded corners */
+
+.journey .threshold-picture {
+  position:absolute;
+  inset:0;
+
+  z-index:-2;
+
+  background-image:
+    url('/assets/budokai-threshold.PNG');
+
+  background-size:cover;
+  background-position:center;
+
+  background-repeat:no-repeat;
+
+  pointer-events:none;
+}
+
+/* Gentle shading only where text needs it */
+
+.journey .threshold-shading {
+  position:absolute;
+  inset:0;
+
+  z-index:-1;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(4,10,21,.12) 0%,
+      transparent 19%,
+      transparent 41%,
+      rgba(5,13,25,.12) 51%,
+      rgba(5,13,25,.28) 74%,
+      rgba(5,13,25,.42) 100%
+    );
+
+  pointer-events:none;
+}
+
+/* =======================================
+   UPPER BRANDING — OPEN SKY
+   ======================================= */
+
+.journey .threshold-brand {
+  position:absolute;
+
+  top:3.5%;
+  left:5%;
+  right:5%;
+
+  text-shadow:0 2px 15px #0007;
+}
+
+.journey .brand-ornament {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+}
+
+.journey .brand-ornament::before,
+.journey .brand-ornament::after {
+  content:"";
+
+  height:1px;
+  width:15%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #e3c58d
+    );
+}
+
+.journey .brand-ornament::after {
+  transform:rotate(180deg);
+}
+
+.journey .threshold-brand-jp {
+  color:#e8c98c;
+
+  font-family:
+    "Yu Mincho",
+    "Hiragino Mincho ProN",
+    Georgia,
+    serif;
+
+  font-size:clamp(20px,4.8vw,32px);
+  letter-spacing:.1em;
+  line-height:1.4;
+}
+
+.journey .threshold-brand-en {
+  margin:5px 0 0;
+
+  color:#e7c994;
+
+  font-family:system-ui,sans-serif;
+
+  font-size:11px;
+  letter-spacing:.4em;
+}
+
+.journey .threshold-brand h1 {
+  margin:9px 0 7px;
+
+  color:#f2eadc;
+
+  font-family:Georgia,serif;
+  font-weight:normal;
+
+  font-size:clamp(27px,6vw,42px);
+  line-height:1.12;
+}
+
+.journey .threshold-motto {
+  color:#dfc79d;
+
+  font-family:system-ui,sans-serif;
+
+  font-size:clamp(8px,1.9vw,10px);
+  letter-spacing:.2em;
+}
+
+/* =======================================
+   MIDDLE PROPOSITION — ROADWAY
+
+   The photographic gate occupies
+   the unobstructed space above this.
+   ======================================= */
+
+.journey .threshold-proposition {
+  position:absolute;
+
+  top:43%;
+  left:7%;
+  right:7%;
+
+  color:#f4e8d4;
+
+  text-shadow:0 2px 15px #0009;
+}
+
+.journey .threshold-proposition h2 {
+  margin:0;
+
+  font-family:Georgia,serif;
+  font-style:italic;
+  font-weight:normal;
+
+  font-size:clamp(23px,5vw,34px);
+  line-height:1.16;
+}
+
+.journey .threshold-rule {
+  width:44px;
+  height:1px;
+
   margin:12px auto;
+
+  background:#dfbe80;
+
+  box-shadow:
+    0 0 10px #d6b77d44;
+}
+
+.journey .threshold-study {
+  color:#eadbc1;
+
+  font-family:system-ui,sans-serif;
+
+  font-size:10px;
+  letter-spacing:.29em;
+}
+
+/* =======================================
+   LOWER REGISTRATION — MIST
+
+   Real authentication buttons.
+   ======================================= */
+
+.journey .threshold-registration {
+  position:absolute;
+
+  top:57%;
+  left:10%;
+  right:10%;
+
+  max-width:420px;
+
+  margin:auto;
+
+  text-shadow:0 2px 12px #0008;
+
+  animation:
+    threshold-content 1s ease both;
+}
+
+.journey .threshold-registration h2 {
+  margin:0 0 8px;
+
+  color:#f2d8a6;
+
+  font-family:Georgia,serif;
+  font-weight:normal;
+
+  font-size:clamp(24px,5vw,34px);
+  line-height:1.15;
 }
 
 .journey .gate-description {
   max-width:330px;
-  margin:8px auto 20px;
-  color:var(--muted);
-  font-size:15px;
+
+  margin:0 auto 13px;
+
+  color:#eeeaf0;
+
+  font-family:system-ui,sans-serif;
+
+  font-size:12px;
+  letter-spacing:.035em;
+  line-height:1.55;
 }
 
-.journey .gate-signin {
+.journey .auth-buttons {
+  display:grid;
+
   width:100%;
-  max-width:330px;
-  background:var(--gold);
-  color:var(--night);
-  padding:16px;
-  letter-spacing:.09em;
+  max-width:370px;
+
+  gap:10px;
+
+  margin:0 auto;
 }
 
-.journey .auth-options {
-  color:var(--gold);
+.journey .auth-button {
+  position:relative;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:100%;
+  min-height:43px;
+
+  padding:11px 12px 11px 44px;
+
+  border:1px solid #e1c18a;
+  border-radius:8px;
+
+  background:rgba(14,27,44,.66);
+
+  color:#f3eee8;
+
+  font-family:system-ui,sans-serif;
+
   font-size:10px;
-  letter-spacing:.14em;
-  margin-top:15px;
+  font-weight:500;
+  letter-spacing:.15em;
+
+  box-shadow:
+    0 4px 18px #0002;
+
+  transition:
+    background .2s,
+    box-shadow .2s;
+}
+
+.journey .auth-button svg {
+  position:absolute;
+
+  left:15px;
+
+  width:21px;
+  height:21px;
+
+  color:#e4c18a;
+}
+
+.journey .auth-button.email {
+  background:
+    linear-gradient(
+      180deg,
+      #e5c58d,
+      #bd985e
+    );
+
+  color:#111c2b;
+
+  font-weight:650;
+
+  box-shadow:
+    inset 0 1px 0 #ffffff50,
+    0 4px 18px #0003;
+}
+
+.journey .auth-button.email svg {
+  color:#111c2b;
+}
+
+.journey .auth-button:hover {
+  background:rgba(36,51,73,.88);
+
+  box-shadow:
+    0 0 18px #d5b47720;
+}
+
+.journey .auth-button.email:hover {
+  background:
+    linear-gradient(
+      180deg,
+      #f0d49e,
+      #cba56d
+    );
+}
+
+.journey .auth-button:disabled {
+  opacity:.65;
 }
 
 .journey .gate-fine {
-  color:var(--muted);
-  font-size:11px;
-  margin:15px 0 8px;
+  color:#d0d7e2;
+  font-family:system-ui,sans-serif;
+  font-size:9px;
+  margin:11px 0 5px;
 }
 
+.journey .public-link {
+  color:#c5cfde;
+  font-size:10px;
+  text-decoration:underline;
+}
 
-/* STAGE 3 — DIGITAL HOLY CITY */
+.journey .threshold-registration .error {
+  margin:8px 0;
+  color:#ffd0bd;
+  font-size:12px;
+}
+
+/* Threshold close control */
+
+.journey .gate-close {
+  position:fixed;
+
+  top:max(10px,env(safe-area-inset-top));
+  right:14px;
+
+  z-index:5;
+
+  padding:4px 12px;
+
+  border:0;
+  background:transparent;
+
+  color:#e8eaf1;
+
+  font-size:26px;
+
+  text-shadow:0 2px 10px #000;
+}
+
+/* =======================================
+   RESPONSIVE PHOTOGRAPHIC PRESENTATION
+
+   Preserve the vertical composition
+   while extending the atmosphere
+   across tablets and desktop screens.
+   ======================================= */
+
+@media (min-aspect-ratio:3/4) {
+
+  .journey .threshold-picture {
+    mask-image:
+      linear-gradient(
+        90deg,
+        transparent,
+        black 7%,
+        black 93%,
+        transparent
+      );
+
+    -webkit-mask-image:
+      linear-gradient(
+        90deg,
+        transparent,
+        black 7%,
+        black 93%,
+        transparent
+      );
+  }
+
+}
+
+@media (min-height:950px) {
+
+  .journey .threshold-brand h1 {
+    font-size:44px;
+  }
+
+  .journey .threshold-brand-jp {
+    font-size:33px;
+  }
+
+  .journey .threshold-brand-en {
+    font-size:12px;
+    margin-top:8px;
+  }
+
+  .journey .threshold-motto {
+    font-size:11px;
+  }
+
+  .journey .threshold-proposition h2 {
+    font-size:36px;
+  }
+
+  .journey .threshold-registration h2 {
+    font-size:36px;
+  }
+
+  .journey .gate-description {
+    font-size:14px;
+    margin-bottom:16px;
+  }
+
+  .journey .auth-buttons {
+    gap:12px;
+  }
+
+  .journey .auth-button {
+    min-height:52px;
+    font-size:12px;
+  }
+
+  .journey .gate-fine {
+    font-size:10px;
+  }
+
+}
+
+/* Compact phones */
+
+@media (max-width:380px) {
+
+  .journey .threshold-brand h1 {
+    font-size:26px;
+  }
+
+  .journey .threshold-brand-jp {
+    font-size:22px;
+  }
+
+  .journey .threshold-registration {
+    left:8%;
+    right:8%;
+  }
+
+  .journey .auth-button {
+    letter-spacing:.1em;
+  }
+
+}
+
+/* =======================================
+   STAGE 3 — DIGITAL HOLY CITY
+   ======================================= */
 
 .journey .city {
   max-width:960px;
+
   margin:auto;
   padding:22px 16px 38px;
+
   text-align:center;
-  animation:reveal 1s ease both;
+
+  animation:
+    threshold-reveal 1s ease both;
 }
 
 .journey .city h1 {
@@ -443,6 +990,8 @@ const styles = `
   width:100%;
 }
 
+/* Traditional red torii carousel */
+
 .journey .gate-rail {
   position:relative;
   max-width:760px;
@@ -451,10 +1000,13 @@ const styles = `
 
 .journey .gate-rail::before {
   content:"";
+
   position:absolute;
+
   bottom:45px;
   left:0;
   right:0;
+
   height:1px;
 
   background:
@@ -470,22 +1022,33 @@ const styles = `
 
 .journey .gate-track {
   position:relative;
+
   display:flex;
   gap:10px;
+
   overflow-x:auto;
+
   scroll-snap-type:x mandatory;
+
   padding:8px 2px 12px;
+
   scrollbar-width:thin;
 }
 
 .journey .gate-card {
   flex:0 0 clamp(115px,23vw,155px);
+
   min-width:0;
+
   scroll-snap-align:start;
+
   padding:8px 5px;
+
   border:1px solid transparent;
-  background:transparent;
   border-radius:10px;
+
+  background:transparent;
+
   color:var(--muted);
 }
 
@@ -497,14 +1060,20 @@ const styles = `
 
 .journey .red-gate {
   display:block;
+
   width:90%;
   max-width:115px;
+
   margin:0 auto 4px;
-  filter:drop-shadow(0 0 8px #d04f3826);
+
+  filter:
+    drop-shadow(0 0 8px #d04f3826);
 }
 
-.journey .gate-card[aria-pressed="true"] .red-gate {
-  filter:drop-shadow(0 0 12px #ef675e70);
+.journey .gate-card[aria-pressed="true"]
+.red-gate {
+  filter:
+    drop-shadow(0 0 12px #ef675e70);
 }
 
 .journey .gate-card span {
@@ -521,6 +1090,7 @@ const styles = `
   display:flex;
   justify-content:center;
   align-items:center;
+
   gap:18px;
 }
 
@@ -540,6 +1110,10 @@ const styles = `
   margin-top:8px;
 }
 
+/* =======================================
+   EDITORIAL DISCOVERY
+   ======================================= */
+
 .journey .inner {
   padding:32px 20px 48px;
 }
@@ -553,38 +1127,41 @@ const styles = `
   color:var(--muted);
 }
 
+/* =======================================
+   TRANSITIONS
+   ======================================= */
 
-/* TRANSITIONS */
-
-@keyframes reveal {
-  from { opacity:0; }
-  to { opacity:1; }
+@keyframes threshold-reveal {
+  from {opacity:0;}
+  to {opacity:1;}
 }
 
-@keyframes rise {
+@keyframes threshold-content {
   from {
     opacity:0;
-    transform:translateY(25px);
+    transform:translateY(8px);
   }
+
   to {
     opacity:1;
     transform:translateY(0);
   }
 }
 
-@media(prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion:reduce) {
 
   .journey *,
   .journey *::before,
   .journey *::after {
+
     animation-duration:.01ms!important;
     scroll-behavior:auto!important;
+
   }
 
 }
 
 `;
-
 
 /* =========================================
    APPLICATION
@@ -594,6 +1171,7 @@ function Journey() {
 
   const account = useActiveAccount();
   const wallet = useActiveWallet();
+
   const reconnecting = useIsAutoConnecting();
 
   const {
@@ -601,7 +1179,7 @@ function Journey() {
     isConnecting
   } = useConnectModal();
 
-  const {disconnect} = useDisconnect();
+  const { disconnect } = useDisconnect();
 
   const signedIn = Boolean(
     client &&
@@ -637,8 +1215,9 @@ function Journey() {
   const t = (en,ja) =>
     language === "en" ? en : ja;
 
-
-  /* Wait for original landing to load */
+  /* =======================================
+     LOAD LANDING FIRST
+     ======================================= */
 
   useEffect(() => {
 
@@ -648,7 +1227,7 @@ function Journey() {
 
     const pageLoaded = new Promise(resolve => {
 
-      if(document.readyState === "complete") {
+      if (document.readyState === "complete") {
         resolve();
       } else {
         window.addEventListener(
@@ -673,18 +1252,21 @@ function Journey() {
       imageLoaded
     ]).then(() => {
 
-      if(active) setReady(true);
+      if (!active) return;
+
+      setReady(true);
+
+      const thresholdImage = new Image();
+
+      thresholdImage.src = GATE_ART;
 
     });
 
     return () => {
-
       active = false;
-
     };
 
   },[]);
-
 
   function enterCity() {
 
@@ -694,32 +1276,28 @@ function Journey() {
 
   }
 
-
   function requestEntry() {
 
-    if(!ready) return;
+    if (!ready) return;
 
     armed.current = false;
 
-    if(signedIn) {
-
+    if (signedIn) {
       enterCity();
-
     } else {
-
       setError("");
       setGateOpen(true);
-
     }
 
   }
 
-
-  /* Scroll-triggered threshold */
+  /* =======================================
+     SCROLL-TRIGGERED THRESHOLD
+     ======================================= */
 
   useEffect(() => {
 
-    if(
+    if (
       !ready ||
       stage !== "arrival" ||
       gateOpen ||
@@ -735,9 +1313,11 @@ function Journey() {
 
       previousY = y;
 
-      if(y < 5) armed.current = true;
+      if (y < 5) {
+        armed.current = true;
+      }
 
-      if(
+      if (
         down &&
         armed.current &&
         !pending.current &&
@@ -745,9 +1325,7 @@ function Journey() {
         marker.current.getBoundingClientRect().top
           <= window.innerHeight - 20
       ) {
-
         requestEntry();
-
       }
 
     }
@@ -759,12 +1337,10 @@ function Journey() {
     );
 
     return () => {
-
       window.removeEventListener(
         "scroll",
         onScroll
       );
-
     };
 
   },[
@@ -775,36 +1351,29 @@ function Journey() {
     signedIn
   ]);
 
-
   /* Successful Thirdweb connection */
 
   useEffect(() => {
 
-    if(gateOpen && signedIn) {
-
+    if (gateOpen && signedIn) {
       enterCity();
-
     }
 
   },[gateOpen,signedIn]);
 
-
   useEffect(() => {
 
-    if(stage !== "arrival") {
-
+    if (stage !== "arrival") {
       window.scrollTo(0,0);
-
     }
 
   },[stage]);
 
-
-  /* Lock landing behind threshold */
+  /* Lock background while overlay is open */
 
   useEffect(() => {
 
-    if(!gateOpen || connecting) return;
+    if (!gateOpen || connecting) return;
 
     const old = document.body.style.overflow;
 
@@ -816,7 +1385,9 @@ function Journey() {
 
     function key(e) {
 
-      if(e.key === "Escape") closeGate();
+      if (e.key === "Escape") {
+        closeGate();
+      }
 
     }
 
@@ -835,10 +1406,9 @@ function Journey() {
 
   },[gateOpen,connecting]);
 
-
   function closeGate() {
 
-    if(pending.current) return;
+    if (pending.current) return;
 
     setGateOpen(false);
     setError("");
@@ -853,7 +1423,6 @@ function Journey() {
 
   }
 
-
   function returnToEntrance() {
 
     setStage("arrival");
@@ -865,7 +1434,6 @@ function Journey() {
     window.scrollTo(0,0);
 
   }
-
 
   function choose(index) {
 
@@ -884,29 +1452,27 @@ function Journey() {
 
   }
 
+  /* =======================================
+     THIRDWEB — INDIVIDUAL AUTH METHODS
+     ======================================= */
 
-  /* Real Thirdweb authentication */
+  async function signIn(method) {
 
-  async function signIn() {
-
-    if(signedIn) {
-
+    if (signedIn) {
       enterCity();
       return;
-
     }
 
-    if(!client) {
+    if (!client) {
 
       setError(
         "Sign-in is temporarily unavailable."
       );
 
       return;
-
     }
 
-    if(busy || pending.current) return;
+    if (busy || pending.current) return;
 
     pending.current = true;
 
@@ -915,10 +1481,20 @@ function Journey() {
 
     try {
 
+      const selectedWallet = inAppWallet({
+
+        auth: {
+          options:[method]
+        }
+
+      });
+
       await connect({
 
         client,
-        wallets,
+
+        wallets:[selectedWallet],
+
         appMetadata,
 
         showAllWallets:false,
@@ -943,16 +1519,18 @@ function Journey() {
     } finally {
 
       pending.current = false;
+
       setConnecting(false);
 
     }
 
   }
 
-
   function signOut() {
 
-    if(wallet) disconnect(wallet);
+    if (wallet) {
+      disconnect(wallet);
+    }
 
     setChoice(null);
     setArticle(0);
@@ -968,13 +1546,9 @@ function Journey() {
 
   }
 
-
   function selectGate(i) {
-
     setGateIndex(i);
-
   }
-
 
   function moveRail(direction) {
 
@@ -991,7 +1565,6 @@ function Journey() {
     });
 
   }
-
 
   function header(arrival) {
 
@@ -1030,18 +1603,14 @@ function Journey() {
                 )
               }
             >
-
               {language==="en"?"日本語":"EN"}
-
             </button>
 
             <button
               onClick={requestEntry}
               disabled={!ready}
             >
-
               {t("ACCOUNT","会員")}
-
             </button>
 
           </div>
@@ -1052,9 +1621,7 @@ function Journey() {
             className="quiet"
             onClick={signOut}
           >
-
             Sign out
-
           </button>
 
         )}
@@ -1064,7 +1631,6 @@ function Journey() {
     );
 
   }
-
 
   /* =======================================
      RENDER
@@ -1087,12 +1653,11 @@ function Journey() {
 
       )}
 
-
       {stage === "arrival" ? (
 
         <>
 
-          {/* STAGE 1: ORIGINAL RAVENEL LANDING */}
+          {/* STAGE 1 — RAVENEL BRIDGE */}
 
           <div className="arrival">
 
@@ -1103,21 +1668,15 @@ function Journey() {
               <div className="hero-content">
 
                 <div className="eyebrow">
-
                   CHARLESTON · SOUTH CAROLINA
-
                 </div>
 
                 <div className="kanji">
-
                   聖都合気武道会
-
                 </div>
 
                 <h1>
-
                   HOLY CITY BUDŌKAI
-
                 </h1>
 
                 <p>
@@ -1160,9 +1719,7 @@ function Journey() {
               className="scroll-hint"
               aria-hidden="true"
             >
-
               ﹀
-
             </div>
 
           </div>
@@ -1207,18 +1764,14 @@ function Journey() {
               <section className="panel">
 
                 <h1>
-
                   Continue your discovery
-
                 </h1>
 
                 <button
                   className="primary wide"
                   onClick={()=>setGateOpen(true)}
                 >
-
                   Sign in
-
                 </button>
 
               </section>
@@ -1227,18 +1780,13 @@ function Journey() {
 
           ) : stage === "city" ? (
 
-            /* STAGE 3: DIGITAL HOLY CITY */
+            /* STAGE 3 — DIGITAL HOLY CITY */
 
             <main className="city">
 
               <p className="eyebrow">
-
                 聖都 · HOLY CITY
-
               </p>
-
-
-              {/* Original shared visualization */}
 
               <div className="city-field">
 
@@ -1252,19 +1800,12 @@ function Journey() {
               </div>
 
               <h1>
-
                 Discover the Holy City
-
               </h1>
 
               <p className="fine">
-
                 Choose where you wish to begin.
-
               </p>
-
-
-              {/* Traditional red torii carousel */}
 
               <div className="gate-rail">
 
@@ -1307,24 +1848,18 @@ function Journey() {
                   onClick={()=>moveRail(-1)}
                   aria-label="Scroll gates left"
                 >
-
                   ‹
-
                 </button>
 
                 <span className="fine">
-
                   Explore the entrances
-
                 </span>
 
                 <button
                   onClick={()=>moveRail(1)}
                   aria-label="Scroll gates right"
                 >
-
                   ›
-
                 </button>
 
               </div>
@@ -1332,9 +1867,7 @@ function Journey() {
               <div className="city-actions">
 
                 <p className="eyebrow">
-
                   {gate.jp} · {gate.en}
-
                 </p>
 
                 {gate.options?.map(i=>(
@@ -1343,9 +1876,7 @@ function Journey() {
                     key={i}
                     onClick={()=>choose(i)}
                   >
-
                     {paths[i].label} ›
-
                   </button>
 
                 ))}
@@ -1356,9 +1887,7 @@ function Journey() {
                     className="action"
                     href={gate.href}
                   >
-
                     Explore {gate.en}
-
                   </a>
 
                 )}
@@ -1369,9 +1898,7 @@ function Journey() {
                     className="quiet"
                     onClick={()=>setStage("post")}
                   >
-
                     Resume my discovery
-
                   </button>
 
                 )}
@@ -1380,9 +1907,7 @@ function Journey() {
                   className="quiet"
                   onClick={returnToEntrance}
                 >
-
                   Return to the entrance
-
                 </button>
 
               </div>
@@ -1398,9 +1923,7 @@ function Journey() {
               <section className="panel">
 
                 <p className="eyebrow">
-
                   Your discovery
-
                 </p>
 
                 <article
@@ -1409,9 +1932,7 @@ function Journey() {
                 >
 
                   <div className="jp">
-
                     {selected.jp}
-
                   </div>
 
                   <h1>
@@ -1439,15 +1960,11 @@ function Journey() {
                     disabled={article===0}
                     onClick={()=>setArticle(0)}
                   >
-
                     ‹
-
                   </button>
 
                   <span className="fine">
-
                     {article+1} / 2
-
                   </span>
 
                   <button
@@ -1455,9 +1972,7 @@ function Journey() {
                     disabled={article===1}
                     onClick={()=>setArticle(1)}
                   >
-
                     ›
-
                   </button>
 
                 </div>
@@ -1468,9 +1983,7 @@ function Journey() {
                     className="primary wide"
                     onClick={()=>setArticle(1)}
                   >
-
                     Continue your discovery
-
                   </button>
 
                 ) : (
@@ -1479,9 +1992,7 @@ function Journey() {
                     className="action primary wide"
                     href={selected.link}
                   >
-
                     {selected.action}
-
                   </a>
 
                 )}
@@ -1490,16 +2001,12 @@ function Journey() {
                   className="quiet"
                   onClick={()=>setStage("city")}
                 >
-
                   Discover another interest
-
                 </button>
 
                 <p className="fine">
-
                   Your interests do not confer
                   membership or rank.
-
                 </p>
 
               </section>
@@ -1512,14 +2019,11 @@ function Journey() {
 
       )}
 
-
       {/* ===================================
-          STAGE 2
-          PHOTOGRAPHIC SIGN-IN THRESHOLD
+          STAGE 2 — PHOTOGRAPHIC THRESHOLD
 
-          Uses the supplied artwork.
-          No silver SVG.
-          No plasma visualization.
+          All typography and buttons
+          are rendered over the artwork.
           =================================== */}
 
       {gateOpen && !connecting && (
@@ -1531,90 +2035,207 @@ function Journey() {
           aria-labelledby="gate-title"
         >
 
-          <div className="gate-panel">
+          <div
+            className="threshold-atmosphere"
+            aria-hidden="true"
+          />
 
-            <button
-              className="gate-close"
-              aria-label="Close registration"
-              onClick={closeGate}
-            >
+          <button
+            className="gate-close"
+            aria-label="Close registration"
+            onClick={closeGate}
+          >
+            ×
+          </button>
 
-              ×
+          <div className="threshold-scene">
 
-            </button>
+            <div
+              className="threshold-picture"
+              aria-hidden="true"
+            />
 
+            <div
+              className="threshold-shading"
+              aria-hidden="true"
+            />
 
-            {/* APPROVED PHOTOGRAPHIC ARTWORK */}
+            {/* BRANDING — OPEN SKY */}
 
-            <ThresholdArtwork/>
+            <div className="threshold-brand">
 
+              <div className="brand-ornament">
 
-            {/* FUNCTIONAL REGISTRATION */}
+                <div className="threshold-brand-jp">
+                  聖都合気武道会
+                </div>
 
-            <h2 id="gate-title">
+              </div>
 
-              {t(
-                "Enter the Holy City",
-                "聖都への参画"
-              )}
+              <div className="threshold-brand-en">
+                SEITO-RYŪ
+              </div>
 
-            </h2>
+              <h1>
+                Holy City Budōkai
+              </h1>
 
-            <p className="gate-description">
+              <div className="threshold-motto">
 
-              {t(
-                "Sign in to continue your discovery.",
-                "参画を続けるにはサインインしてください。"
-              )}
+                {t(
+                  "TRADITION · DISCIPLINE · COMMUNITY",
+                  "伝統 · 修養 · 共同体"
+                )}
 
-            </p>
-
-            <button
-              ref={gateButton}
-              className="gate-signin"
-              disabled={busy}
-              onClick={signIn}
-            >
-
-              {busy
-                ? "Connecting…"
-                : "CONTINUE · 結び"}
-
-            </button>
-
-            <div className="auth-options">
-
-              EMAIL · GOOGLE · PASSKEY
+              </div>
 
             </div>
 
-            {error && (
+            {/* PHOTOGRAPHIC GATE
+                Left entirely unobstructed */}
 
-              <p
-                className="error"
-                role="alert"
-              >
+            {/* PROPOSITION — ROADWAY */}
 
-                {error}
+            <div className="threshold-proposition">
+
+              <h2>
+
+                {language==="en" ? (
+
+                  <>
+                    A Budōkai for
+                    <br/>
+                    Modern Tradition
+                  </>
+
+                ) : (
+
+                  "現代に生きる伝統の武道会"
+
+                )}
+
+              </h2>
+
+              <div className="threshold-rule"/>
+
+              <div className="threshold-study">
+
+                {t(
+                  "STUDY · TRAIN · BELONG",
+                  "学び · 稽古 · 結び"
+                )}
+
+              </div>
+
+            </div>
+
+            {/* REGISTRATION — MIST */}
+
+            <section className="threshold-registration">
+
+              <h2 id="gate-title">
+
+                {t(
+                  "Enter through the gate",
+                  "聖都への参画"
+                )}
+
+              </h2>
+
+              <p className="gate-description">
+
+                {t(
+                  "You’ve reached the threshold. Sign in to continue exploring the Holy City Budōkai.",
+                  "聖都合気武道会への参画を続けるにはサインインしてください。"
+                )}
 
               </p>
 
-            )}
+              <div className="auth-buttons">
 
-            <div className="gate-fine">
+                <button
+                  ref={gateButton}
+                  className="auth-button email"
+                  disabled={busy}
+                  onClick={()=>signIn("email")}
+                >
 
-              Free account · No membership commitment
+                  <EmailIcon/>
 
-            </div>
+                  {busy
+                    ? "CONNECTING…"
+                    : t(
+                        "SIGN IN WITH EMAIL",
+                        "メールでサインイン"
+                      )}
 
-            <a
-              className="public-link"
-              href="/app/budokai.html"
-            >
+                </button>
 
-              Public information
+                <button
+                  className="auth-button"
+                  disabled={busy}
+                  onClick={()=>signIn("google")}
+                >
 
-            </a>
+                  <GoogleIcon/>
+
+                  {t(
+                    "CONTINUE WITH GOOGLE",
+                    "Googleで続ける"
+                  )}
+
+                </button>
+
+                <button
+                  className="auth-button"
+                  disabled={busy}
+                  onClick={()=>signIn("passkey")}
+                >
+
+                  <PasskeyIcon/>
+
+                  {t(
+                    "SIGN IN WITH PASSKEY",
+                    "パスキーでサインイン"
+                  )}
+
+                </button>
+
+              </div>
+
+              {error && (
+
+                <p
+                  className="error"
+                  role="alert"
+                >
+                  {error}
+                </p>
+
+              )}
+
+              <div className="gate-fine">
+
+                {t(
+                  "Free account · No membership commitment",
+                  "無料アカウント · 入会義務なし"
+                )}
+
+              </div>
+
+              <a
+                className="public-link"
+                href="/app/budokai.html"
+              >
+
+                {t(
+                  "Public information",
+                  "武道会について"
+                )}
+
+              </a>
+
+            </section>
 
           </div>
 
@@ -1628,8 +2249,9 @@ function Journey() {
 
 }
 
-
-/* APPLICATION MOUNT */
+/* =========================================
+   APPLICATION MOUNT
+   ========================================= */
 
 createRoot(
   document.getElementById("root")
