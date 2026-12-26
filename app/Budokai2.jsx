@@ -1,4 +1,3 @@
-
 import React, {
   useEffect,
   useLayoutEffect,
@@ -27,8 +26,9 @@ import "../shared/aiki-musubi.js";
 
 /* =========================================
    SEITO — BUDOKAI 2
-   R10 — HOLY CITY GATE
+   R11 — UNIFIED HOLY CITY GATE THRESHOLD
 
+   Email authentication is embedded in the photographic gate.
    Registration unlocks the original page.
    My Gate opens the personal dashboard.
    Original institutional source preserved.
@@ -364,30 +364,6 @@ function motionBehavior() {
    ICONS
    ========================================= */
 
-function EmailIcon() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <rect
-        x="3"
-        y="6"
-        width="26"
-        height="20"
-        rx="2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-      <path
-        d="M4 8 L16 18 L28 8"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 function BridgeGateIcon() {
   return (
     <svg viewBox="0 0 100 85" aria-hidden="true">
@@ -555,7 +531,7 @@ const experienceStyles = `
 /* =======================================
    STAGE 2 — PHOTOGRAPHIC THRESHOLD
 
-   R09 composition retained.
+   R11: original photograph with embedded email verification.
    No blur, image masks or feathered edges.
    ======================================= */
 
@@ -587,7 +563,10 @@ const experienceStyles = `
     calc(var(--scene-height) * .5625)
   );
 
-  height:var(--scene-height);
+  min-height:var(--scene-height);
+  height:auto;
+  box-sizing:border-box;
+  padding:calc(var(--scene-height) * .57) 0 max(24px,env(safe-area-inset-bottom));
 
   margin:0 auto;
 
@@ -600,7 +579,8 @@ const experienceStyles = `
 
 .r07-picture {
   position:absolute;
-  inset:0;
+  inset:0 0 auto;
+  height:var(--scene-height);
 
   z-index:-2;
 
@@ -623,7 +603,8 @@ const experienceStyles = `
 
 .r07-shading {
   position:absolute;
-  inset:0;
+  inset:0 0 auto;
+  height:var(--scene-height);
 
   z-index:-1;
 
@@ -669,7 +650,7 @@ const experienceStyles = `
 .r07-brand {
   position:absolute;
 
-  top:3.5%;
+  top:calc(var(--scene-height) * .035);
   left:5%;
   right:5%;
 
@@ -762,7 +743,7 @@ const experienceStyles = `
 .r07-proposition {
   position:absolute;
 
-  top:43%;
+  top:calc(var(--scene-height) * .43);
   left:6%;
   right:6%;
 
@@ -811,12 +792,9 @@ const experienceStyles = `
 /* EMAIL REGISTRATION */
 
 .r07-registration {
-  position:absolute;
+  position:relative;
 
-  top:57%;
-  left:9%;
-  right:9%;
-
+  width:82%;
   max-width:420px;
 
   margin:0 auto;
@@ -824,6 +802,14 @@ const experienceStyles = `
   text-shadow:0 2px 12px #0009;
 
   animation:r07-content 1s ease both;
+}
+
+.r11-gate-kanji {
+  margin:0 0 5px;
+  color:#e8c98c;
+  font-family:"Yuji Syuku","Yu Mincho",serif;
+  font-size:clamp(19px,4vw,26px);
+  letter-spacing:.14em;
 }
 
 .r07-registration h2 {
@@ -858,74 +844,6 @@ const experienceStyles = `
   letter-spacing:.025em;
 }
 
-.r07-auth-buttons {
-  display:grid;
-
-  width:100%;
-  max-width:370px;
-
-  margin:0 auto;
-}
-
-.r07-auth-button {
-  position:relative;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  width:100%;
-  min-height:49px;
-
-  padding:13px 12px 13px 40px;
-
-  border:1px solid #e1c18a;
-  border-radius:8px;
-
-  background:
-    linear-gradient(
-      180deg,
-      #e5c58d,
-      #bd985e
-    );
-
-  color:#111c2b;
-
-  font-family:system-ui,sans-serif;
-
-  font-size:11px;
-  font-weight:650;
-  letter-spacing:.13em;
-
-  box-shadow:
-    inset 0 1px 0 #ffffff50,
-    0 4px 18px #0003;
-}
-
-.r07-auth-button svg {
-  position:absolute;
-
-  left:15px;
-
-  width:22px;
-  height:22px;
-
-  color:#111c2b;
-}
-
-.r07-auth-button:hover {
-  background:
-    linear-gradient(
-      180deg,
-      #f0d49e,
-      #cba56d
-    );
-}
-
-.r07-auth-button:disabled {
-  opacity:.65;
-}
-
 .r07-fine {
   color:#d0d7e2;
 
@@ -954,196 +872,37 @@ const experienceStyles = `
 }
 
 /* =======================================
-   CUSTOM THIRDWEB EMAIL DIALOG
+   R11 — INLINE THIRDWEB EMAIL VERIFICATION
    ======================================= */
 
-.r09-auth-layer {
-  position:fixed;
-  inset:0;
-
-  z-index:2000;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  overflow-y:auto;
-  overscroll-behavior:contain;
-
-  padding:
-    max(20px,env(safe-area-inset-top))
-    18px
-    max(20px,env(safe-area-inset-bottom));
-
-  background:rgba(5,9,20,.94);
-
-  backdrop-filter:none;
-  -webkit-backdrop-filter:none;
-
-  animation:r07-reveal .35s ease both;
-}
-
-.r09-auth-panel {
-  position:relative;
-
-  width:100%;
-  max-width:410px;
-
-  margin:auto;
-
-  padding:30px 22px 20px;
-
-  border:1px solid #806c4c;
-  border-radius:13px;
-
-  background:
-    linear-gradient(
-      160deg,
-      #111e33,
-      #0b1527 45%,
-      #080f1f
-    );
-
-  color:#f2eadc;
-
-  text-align:center;
-
-  box-shadow:0 18px 70px rgba(0,0,0,.32);
-
-  animation:r07-content .4s ease both;
-}
-
-.r09-auth-close {
-  position:absolute;
-
-  top:8px;
-  right:10px;
-
-  width:38px;
-  height:38px;
-
-  border:0;
-  background:transparent;
-
-  color:#a8b2c6;
-  font-size:26px;
-}
-
-.r09-auth-mon {
-  display:block;
-
-  width:60px;
-  height:auto;
-
-  margin:0 auto 10px;
-}
-
-.r09-auth-kanji {
-  color:#dec18a;
-
-  font-family:
-    "Yuji Syuku",
-    "Yu Mincho",
-    serif;
-
-  font-size:30px;
-  line-height:1.3;
-}
-
-.r09-auth-eyebrow {
-  margin:5px 0 16px;
-
-  color:#c8a96b;
-
-  font-family:system-ui,sans-serif;
-
-  font-size:9px;
-  letter-spacing:.35em;
-}
-
-.r09-auth-panel h2 {
-  margin:0 0 10px;
-
-  color:#f2eadc;
-
-  font-family:
-    "Bodoni 72",
-    Baskerville,
-    Georgia,
-    serif;
-
-  font-weight:400;
-  font-size:31px;
-  line-height:1.15;
-}
-
-.r09-auth-subtitle {
-  max-width:280px;
-
-  margin:0 auto 15px;
-
-  color:#a8b2c6;
-
-  font-family:system-ui,sans-serif;
-
-  font-size:12px;
-  line-height:1.65;
-}
-
-.r09-auth-divider {
-  width:42px;
-  height:1px;
-
-  margin:16px auto;
-
-  background:#a88c57;
-}
-
-.r09-embed-wrapper {
+.r11-embed-wrapper {
   width:100%;
   min-width:0;
-
+  box-sizing:border-box;
   margin:0 auto;
-
+  padding:8px 10px;
+  border:1px solid #806c4c;
+  border-radius:10px;
+  background:#0b1527;
   text-align:left;
+  text-shadow:none;
 }
 
-.r09-embed-wrapper > div {
+.r11-embed-wrapper > div {
   width:100% !important;
   max-width:100% !important;
   min-width:0 !important;
 }
 
-.r09-embed-wrapper input {
+.r11-embed-wrapper input {
   font-size:16px !important;
 }
 
-.r09-auth-security {
-  margin:14px 0 0;
-
-  color:#a8b2c6;
-
+.r11-auth-status {
+  margin:12px 0;
+  color:#e7c994;
   font-family:system-ui,sans-serif;
-
-  font-size:10px;
-  line-height:1.6;
-}
-
-.r09-auth-return {
-  display:inline-block;
-
-  margin:13px auto 0;
-  padding:8px;
-
-  border:0;
-  background:transparent;
-
-  color:#c8a96b;
-
   font-size:12px;
-
-  text-decoration:underline;
-  text-underline-offset:3px;
 }
 
 /* =======================================
@@ -1719,11 +1478,6 @@ const experienceStyles = `
     font-size:14px;
   }
 
-  .r07-auth-button {
-    min-height:54px;
-    font-size:12px;
-  }
-
 }
 
 @media(max-width:380px) {
@@ -1746,20 +1500,11 @@ const experienceStyles = `
   }
 
   .r07-registration {
-    left:7%;
-    right:7%;
+    width:86%;
   }
 
-  .r07-auth-button {
-    letter-spacing:.08em;
-  }
-
-  .r09-auth-panel {
-    padding:25px 14px 18px;
-  }
-
-  .r09-auth-panel h2 {
-    font-size:27px;
+  .r11-embed-wrapper {
+    padding:6px;
   }
 
   .r10-header-en {
@@ -1857,9 +1602,6 @@ function Journey() {
   const [gateOpen,setGateOpen] =
     useState(false);
 
-  const [emailOpen,setEmailOpen] =
-    useState(false);
-
   const [ready,setReady] =
     useState(false);
 
@@ -1884,10 +1626,7 @@ function Journey() {
   const originalRef = useRef(null);
   const digitalRef = useRef(null);
   const thresholdRef = useRef(null);
-  const authRef = useRef(null);
-
-  const authCloseRef = useRef(null);
-  const gateButton = useRef(null);
+  const gateCloseRef = useRef(null);
 
   const rail = useRef(null);
   const dashboardPanelRef = useRef(null);
@@ -2192,7 +1931,6 @@ function Journey() {
       scrollY:position ?? landingPosition.current
     };
 
-    setEmailOpen(false);
     setGateOpen(false);
     setError("");
 
@@ -2208,7 +1946,6 @@ function Journey() {
       landingPosition.current = window.scrollY;
     }
 
-    setEmailOpen(false);
     setGateOpen(false);
     setError("");
 
@@ -2255,7 +1992,6 @@ function Journey() {
     }
 
     setError("");
-    setEmailOpen(false);
     setGateOpen(true);
 
   }
@@ -2517,31 +2253,13 @@ function Journey() {
 
     if (!gateOpen) return;
 
-    const threshold = thresholdRef.current;
-
-    if (threshold) {
-      threshold.inert = emailOpen;
-    }
-
-    const currentDialog = emailOpen
-      ? authRef.current
-      : threshold;
+    const currentDialog = thresholdRef.current;
 
     const frame = requestAnimationFrame(() => {
 
-      if (emailOpen) {
-
-        authCloseRef.current?.focus({
-          preventScroll:true
-        });
-
-      } else {
-
-        gateButton.current?.focus({
-          preventScroll:true
-        });
-
-      }
+      gateCloseRef.current?.focus({
+        preventScroll:true
+      });
 
     });
 
@@ -2551,11 +2269,7 @@ function Journey() {
 
         event.preventDefault();
 
-        if (emailOpen) {
-          setEmailOpen(false);
-        } else {
-          closeGate();
-        }
+        closeGate();
 
         return;
       }
@@ -2611,8 +2325,6 @@ function Journey() {
 
       cancelAnimationFrame(frame);
 
-      if (threshold) threshold.inert = false;
-
       window.removeEventListener(
         "keydown",
         handleKey
@@ -2620,11 +2332,10 @@ function Journey() {
 
     };
 
-  },[gateOpen,emailOpen]);
+  },[gateOpen,stage]);
 
   function closeGate() {
 
-    setEmailOpen(false);
     setGateOpen(false);
 
     setError("");
@@ -2645,43 +2356,6 @@ function Journey() {
       });
 
     });
-
-  }
-
-  /* EMAIL AUTHENTICATION */
-
-  function openEmailSignIn() {
-
-    if (signedIn) {
-
-      const intent = entryIntent.current;
-
-      if (intent.destination === "city") {
-        enterMyGate();
-      } else {
-        returnToBudokai(
-          intent.section,
-          intent.scrollY
-        );
-      }
-
-      return;
-    }
-
-    if (!client) {
-
-      setError(
-        "Sign-in is temporarily unavailable."
-      );
-
-      return;
-    }
-
-    if (reconnecting) return;
-
-    setError("");
-
-    setEmailOpen(true);
 
   }
 
@@ -3387,7 +3061,7 @@ function Journey() {
       {/* ===================================
           PHOTOGRAPHIC THRESHOLD
 
-          Original R09 design retained.
+          R11: embedded email authentication.
           =================================== */}
 
       {gateOpen && (
@@ -3396,12 +3070,12 @@ function Journey() {
           ref={thresholdRef}
           className="r07-threshold"
           role="dialog"
-          aria-modal={!emailOpen}
-          aria-hidden={emailOpen}
+          aria-modal="true"
           aria-labelledby="r07-gate-title"
         >
 
           <button
+            ref={gateCloseRef}
             className="r07-close"
             aria-label="Close registration"
             onClick={closeGate}
@@ -3466,38 +3140,55 @@ function Journey() {
 
             <section className="r07-registration">
 
+              <div className="r11-gate-kanji" lang="ja">
+                聖都門
+              </div>
+
               <h2 id="r07-gate-title">
-                Enter through the gate
+                Enter through the Holy City Gate
               </h2>
 
               <p className="r07-description">
-
-                You’ve reached the threshold.
-                <br/>
-                Sign in to continue exploring
-                <br/>
-                the Holy City Budōkai.
-
+                Sign in or create your account.
               </p>
 
-              <div className="r07-auth-buttons">
+              {!client ? (
 
-                <button
-                  ref={gateButton}
-                  className="r07-auth-button"
-                  disabled={reconnecting}
-                  onClick={openEmailSignIn}
-                >
+                <p className="r07-error" role="alert">
+                  Sign-in is temporarily unavailable.
+                </p>
 
-                  <EmailIcon/>
+              ) : reconnecting ? (
 
-                  {reconnecting
-                    ? "CONNECTING…"
-                    : "SIGN IN WITH EMAIL"}
+                <p className="r11-auth-status" role="status">
+                  Connecting…
+                </p>
 
-                </button>
+              ) : !signedIn ? (
 
-              </div>
+                <div className="r11-embed-wrapper">
+
+                  <ConnectEmbed
+                    client={client}
+                    wallets={wallets}
+                    appMetadata={appMetadata}
+                    theme={seitoTheme}
+                    autoConnect={false}
+                    showAllWallets={false}
+                    showThirdwebBranding={true}
+                    modalSize="compact"
+                    style={{
+                      width:"100%",
+                      maxWidth:"100%",
+                      minWidth:0,
+                      border:"none",
+                      background:"transparent"
+                    }}
+                  />
+
+                </div>
+
+              ) : null}
 
               {error && (
 
@@ -3524,102 +3215,6 @@ function Journey() {
             </section>
 
           </div>
-
-        </div>
-
-      )}
-
-      {/* ===================================
-          CUSTOM EMAIL AUTHENTICATION
-          =================================== */}
-
-      {gateOpen && emailOpen && client && (
-
-        <div
-          ref={authRef}
-          className="r09-auth-layer"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="r09-auth-title"
-        >
-
-          <section className="r09-auth-panel">
-
-            <button
-              ref={authCloseRef}
-              className="r09-auth-close"
-              aria-label="Close email sign-in"
-              onClick={() => setEmailOpen(false)}
-            >
-              ×
-            </button>
-
-            <img
-              className="r09-auth-mon"
-              src="/assets/seito-mon.png"
-              alt=""
-            />
-
-            <div
-              className="r09-auth-kanji"
-              lang="ja"
-            >
-              聖都
-            </div>
-
-            <div className="r09-auth-eyebrow">
-              HOLY CITY
-            </div>
-
-            <h2 id="r09-auth-title">
-              Enter the Holy City
-            </h2>
-
-            <p className="r09-auth-subtitle">
-              Continue your discovery
-              with your email address.
-            </p>
-
-            <div className="r09-auth-divider"/>
-
-            <div className="r09-embed-wrapper">
-
-              <ConnectEmbed
-                client={client}
-                wallets={wallets}
-                appMetadata={appMetadata}
-                theme={seitoTheme}
-                autoConnect={false}
-                showAllWallets={false}
-                showThirdwebBranding={true}
-                modalSize="compact"
-                style={{
-                  width:"100%",
-                  maxWidth:"100%",
-                  minWidth:0,
-                  border:"none",
-                  background:"transparent"
-                }}
-              />
-
-            </div>
-
-            <p className="r09-auth-security">
-
-              Secure email verification
-              <br/>
-              Free account · No membership commitment
-
-            </p>
-
-            <button
-              className="r09-auth-return"
-              onClick={() => setEmailOpen(false)}
-            >
-              Return to the gate
-            </button>
-
-          </section>
 
         </div>
 
