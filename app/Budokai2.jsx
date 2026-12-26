@@ -26,7 +26,7 @@ import "../shared/aiki-musubi.js";
 
 /* =========================================
    SEITO — BUDOKAI 2
-   R07 — Original Budokai Foundation
+   R08 — Midnight Indigo Threshold
 
    01 Original Ravenel landing
    02 Photographic Charleston threshold
@@ -34,9 +34,15 @@ import "../shared/aiki-musubi.js";
    04 Progressive discovery
 
    Original Budokai.html remains unchanged.
+
+   R08:
+   No blurred duplicate photography.
+   Uniform midnight-indigo surroundings.
+   Feathered photographic edges.
    ========================================= */
 
-const clientId = import.meta.env.VITE_THIRDWEB_CLIENT_ID;
+const clientId =
+  import.meta.env.VITE_THIRDWEB_CLIENT_ID;
 
 const client = clientId
   ? createThirdwebClient({ clientId })
@@ -54,34 +60,33 @@ const appMetadata = {
   name: "Seito-ryū",
   description: "Ki Musubi · Ki Kōen Wallet",
   url: window.location.origin,
-  logoUrl: window.location.origin + "/assets/seito-mon.png"
+  logoUrl:
+    window.location.origin +
+    "/assets/seito-mon.png"
 };
 
-const GATE_ART = "/assets/budokai-threshold.PNG";
+const GATE_ART =
+  "/assets/budokai-threshold.PNG";
 
-const STORAGE = "seito-budokai2-discovery";
+const STORAGE =
+  "seito-budokai2-discovery";
 
 
 /* =========================================
-   IMPORT THE ORIGINAL BUDOKAI DOCUMENT
-
-   All original content and styling retained.
-
-   Relative asset paths become absolute
-   because Budokai 2 resides under /app/.
-
-   Original inline scripts are replaced by
-   equivalent React-managed event listeners.
+   IMPORT ORIGINAL BUDOKAI DOCUMENT
    ========================================= */
 
-const originalDocument = new DOMParser().parseFromString(
-  originalSource,
-  "text/html"
-);
+const originalDocument =
+  new DOMParser().parseFromString(
+    originalSource,
+    "text/html"
+  );
 
 const originalStyles = Array.from(
   originalDocument.head.querySelectorAll("style")
-).map(style => style.textContent).join("\n");
+).map(
+  style => style.textContent
+).join("\n");
 
 originalDocument.body
   .querySelectorAll("script")
@@ -100,7 +105,9 @@ originalDocument.body
   });
 
 originalDocument.body
-  .querySelectorAll(".landing-fold img, .site-header img")
+  .querySelectorAll(
+    ".landing-fold img, .site-header img"
+  )
   .forEach(image => {
     image.setAttribute("loading", "eager");
   });
@@ -115,26 +122,35 @@ const originalMarkup = {
    ========================================= */
 
 const originalPathways = {
+
   "municipal-classes": {
     jp: "稽古",
     label: "Train",
-    description: "Discover our educational programs."
+    description:
+      "Discover our educational programs."
   },
+
   partnership: {
     jp: "地域奉仕",
     label: "Serve",
-    description: "Explore our contribution to the community."
+    description:
+      "Explore our contribution to the community."
   },
+
   exchange: {
     jp: "文化交流",
     label: "Exchange",
-    description: "Discover our Charleston–Japan cultural initiative."
+    description:
+      "Discover our Charleston–Japan cultural initiative."
   },
+
   heritage: {
     jp: "伝統継承",
     label: "Preserve",
-    description: "Explore our living martial heritage."
+    description:
+      "Explore our living martial heritage."
   }
+
 };
 
 
@@ -143,6 +159,7 @@ const originalPathways = {
    ========================================= */
 
 const paths = [
+
   {
     label: "I want to learn",
     jp: "稽古",
@@ -155,6 +172,7 @@ const paths = [
     section: "municipal-classes",
     action: "Explore our programs"
   },
+
   {
     label: "I already practise",
     jp: "稽古帳",
@@ -167,6 +185,7 @@ const paths = [
     link: "/app/keikocho.html",
     action: "Open Keikochō"
   },
+
   {
     label: "I teach",
     jp: "指導",
@@ -179,6 +198,7 @@ const paths = [
     link: "/app/#instructors",
     action: "Explore instructor participation"
   },
+
   {
     label: "I am interested in research",
     jp: "実験場",
@@ -191,6 +211,7 @@ const paths = [
     link: "/app/experience.html#jikkenjo",
     action: "Explore the Jikkenjō"
   },
+
   {
     label: "I wish to support the undertaking",
     jp: "気後援",
@@ -203,44 +224,58 @@ const paths = [
     link: "/app/#patrons",
     action: "Explore patronage"
   }
+
 ];
 
+
 const gates = [
+
   {
     jp: "武道会",
     en: "Budōkai",
     options: [0, 2]
   },
+
   {
     jp: "聖都流",
     en: "Seito-ryū",
     href: "/app/experience.html#seitoryu"
   },
+
   {
     jp: "実験場",
     en: "Jikkenjō",
     options: [3]
   },
+
   {
     jp: "武道工房",
     en: "Kōbō",
     href: "/app/experience.html#kobo"
   },
+
   {
     jp: "稽古帳",
     en: "Keikochō",
     options: [1]
   },
+
   {
     jp: "気後援会",
     en: "Ki Kōenkai",
     options: [4]
   }
+
 ];
 
+
 function readDiscovery() {
+
   try {
-    const raw = sessionStorage.getItem(STORAGE);
+
+    const raw =
+      sessionStorage.getItem(STORAGE);
+
     const number = Number(raw);
 
     return raw !== null &&
@@ -251,22 +286,31 @@ function readDiscovery() {
       : null;
 
   } catch {
+
     return null;
+
   }
+
 }
 
+
 function scrollToTop() {
+
   window.scrollTo({
     top: 0,
     left: 0,
     behavior: "instant"
   });
+
 }
 
+
 function motionBehavior() {
+
   return window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches ? "auto" : "smooth";
+
 }
 
 
@@ -275,8 +319,11 @@ function motionBehavior() {
    ========================================= */
 
 function EmailIcon() {
+
   return (
+
     <svg viewBox="0 0 32 32" aria-hidden="true">
+
       <rect
         x="3"
         y="6"
@@ -295,26 +342,40 @@ function EmailIcon() {
         strokeWidth="1.8"
         strokeLinejoin="round"
       />
+
     </svg>
+
   );
+
 }
 
+
 function GoogleIcon() {
+
   return (
+
     <svg viewBox="0 0 32 32" aria-hidden="true">
+
       <path
         d="M27 16 H16 M25 8 A11 11 0 1 0 27 16 V13"
         fill="none"
         stroke="currentColor"
         strokeWidth="4.5"
       />
+
     </svg>
+
   );
+
 }
 
+
 function PasskeyIcon() {
+
   return (
+
     <svg viewBox="0 0 32 32" aria-hidden="true">
+
       <circle
         cx="21"
         cy="10"
@@ -331,24 +392,30 @@ function PasskeyIcon() {
         strokeWidth="2.4"
         strokeLinejoin="round"
       />
+
     </svg>
+
   );
+
 }
 
 
 /* =========================================
    TRADITIONAL VERMILION TORII
 
-   Used exclusively within the digital city.
+   Digital Holy City only.
    ========================================= */
 
 function RedTorii() {
+
   return (
+
     <svg
       className="r07-red-gate"
       viewBox="0 0 160 140"
       aria-hidden="true"
     >
+
       <path
         d="M8 20 Q80 29 152 20 L148 8 Q80 20 12 8Z"
         fill="#25242b"
@@ -383,54 +450,70 @@ function RedTorii() {
         strokeWidth="1"
         opacity=".7"
       />
+
     </svg>
+
   );
+
 }
 
 
 /* =========================================
-   ADDITIONAL STYLES
+   ADDITIONAL EXPERIENCE STYLES
 
-   Original Budokai CSS is imported intact.
-   These styles govern only the additional
-   threshold and discovery experiences.
+   Original Budokai CSS imported intact.
    ========================================= */
 
 const experienceStyles = `
 
 .r07 {
+
   --night:#071024;
+  --midnight:#050914;
   --gold:#c8a96b;
   --light:#ffe3a0;
   --ivory:#f2eadc;
   --muted:#a8b2c6;
   --line:#303b50;
+
 }
 
 .r07-original[hidden] {
+
   display:none !important;
+
 }
 
 .r07 button {
+
   cursor:pointer;
+
 }
 
 .r07 button:disabled {
+
   cursor:wait;
+
 }
 
 .r07 button:focus-visible,
 .r07 a:focus-visible {
+
   outline:2px solid #e5c994;
+
   outline-offset:4px;
+
 }
 
 
 /* =======================================
    STAGE 2 — PHOTOGRAPHIC THRESHOLD
+
+   R08: restored midnight indigo.
    ======================================= */
 
 .r07-threshold {
+
   position:fixed;
   inset:0;
 
@@ -441,44 +524,48 @@ const experienceStyles = `
 
   overscroll-behavior:contain;
 
-  background:#0b192b;
+  background:var(--midnight);
 
   isolation:isolate;
 
   animation:r07-reveal .85s ease both;
+
 }
 
 
-/* Atmospheric extension on wide screens */
+/* Uniform midnight-indigo atmosphere.
+   No enlarged photograph.
+   No background blur.
+   No muddy brown or gold surroundings. */
 
 .r07-atmosphere {
+
   position:fixed;
-  inset:-35px;
+
+  inset:0;
 
   z-index:-2;
 
-  background-image:
-    url('/assets/budokai-threshold.PNG');
-
-  background-size:cover;
-  background-position:center;
-
-  filter:blur(40px) brightness(.47);
-
-  transform:scale(1.1);
+  background:var(--midnight);
 
   pointer-events:none;
+
 }
 
 
-/* Preserve the entire vertical artwork */
+/* Preserve existing portrait composition,
+   scale and registration placement. */
 
 .r07-scene {
+
   --scene-height:max(780px,100svh);
 
   position:relative;
 
-  width:min(100%,calc(var(--scene-height) * .5625));
+  width:min(
+    100%,
+    calc(var(--scene-height) * .5625)
+  );
 
   height:var(--scene-height);
 
@@ -489,10 +576,17 @@ const experienceStyles = `
   color:var(--ivory);
 
   isolation:isolate;
+
 }
 
+
+/* Original photographic artwork.
+   Dissolve naturally at the bottom. */
+
 .r07-picture {
+
   position:absolute;
+
   inset:0;
 
   z-index:-2;
@@ -501,14 +595,23 @@ const experienceStyles = `
     url('/assets/budokai-threshold.PNG');
 
   background-size:cover;
+
   background-position:center;
+
   background-repeat:no-repeat;
 
   pointer-events:none;
+
 }
 
+
+/* Retain the existing text readability
+   treatment without changing the artwork. */
+
 .r07-shading {
+
   position:absolute;
+
   inset:0;
 
   z-index:-1;
@@ -525,16 +628,55 @@ const experienceStyles = `
     );
 
   pointer-events:none;
+
+}
+
+
+/* R08: photograph and shading dissolve
+   together into midnight indigo.
+
+   On portrait screens, preserve the full
+   image width and soften the bottom edge. */
+
+.r07-picture,
+.r07-shading {
+
+  -webkit-mask-image:
+    linear-gradient(
+      180deg,
+      black 0%,
+      black 89%,
+      rgba(0,0,0,.8) 94%,
+      transparent 100%
+    );
+
+  mask-image:
+    linear-gradient(
+      180deg,
+      black 0%,
+      black 89%,
+      rgba(0,0,0,.8) 94%,
+      transparent 100%
+    );
+
 }
 
 
 /* Close threshold */
 
 .r07-close {
+
   position:fixed;
 
-  top:max(12px,env(safe-area-inset-top));
-  right:max(14px,env(safe-area-inset-right));
+  top:max(
+    12px,
+    env(safe-area-inset-top)
+  );
+
+  right:max(
+    14px,
+    env(safe-area-inset-right)
+  );
 
   z-index:10;
 
@@ -550,6 +692,7 @@ const experienceStyles = `
   font-size:28px;
 
   text-shadow:0 2px 10px #000;
+
 }
 
 
@@ -558,29 +701,37 @@ const experienceStyles = `
    ======================================= */
 
 .r07-brand {
+
   position:absolute;
 
   top:3.5%;
+
   left:5%;
   right:5%;
 
   text-shadow:0 2px 15px #0008;
+
 }
 
 .r07-brand-ornament {
+
   display:flex;
 
   align-items:center;
+
   justify-content:center;
 
   gap:12px;
+
 }
 
 .r07-brand-ornament::before,
 .r07-brand-ornament::after {
+
   content:"";
 
   width:14%;
+
   height:1px;
 
   flex-shrink:0;
@@ -591,13 +742,17 @@ const experienceStyles = `
       transparent,
       #e3c58d
     );
+
 }
 
 .r07-brand-ornament::after {
+
   transform:rotate(180deg);
+
 }
 
 .r07-brand-jp {
+
   color:#e8c98c;
 
   font-family:
@@ -613,9 +768,11 @@ const experienceStyles = `
   letter-spacing:.065em;
 
   line-height:1.35;
+
 }
 
 .r07-brand-en {
+
   margin:6px 0 0;
 
   color:#e7c994;
@@ -625,9 +782,11 @@ const experienceStyles = `
   font-size:11px;
 
   letter-spacing:.36em;
+
 }
 
 .r07-brand h1 {
+
   margin:9px 0 8px;
 
   color:#f2eadc;
@@ -643,9 +802,11 @@ const experienceStyles = `
   font-size:clamp(27px,6vw,43px);
 
   line-height:1.12;
+
 }
 
 .r07-motto {
+
   color:#dfc79d;
 
   font-family:system-ui,sans-serif;
@@ -653,6 +814,7 @@ const experienceStyles = `
   font-size:clamp(8px,1.9vw,10px);
 
   letter-spacing:.17em;
+
 }
 
 
@@ -661,18 +823,22 @@ const experienceStyles = `
    ======================================= */
 
 .r07-proposition {
+
   position:absolute;
 
   top:43%;
+
   left:6%;
   right:6%;
 
   color:#f4e8d4;
 
   text-shadow:0 2px 15px #0009;
+
 }
 
 .r07-proposition h2 {
+
   margin:0;
 
   font-family:
@@ -684,13 +850,17 @@ const experienceStyles = `
   font-size:clamp(25px,5vw,35px);
 
   font-style:italic;
+
   font-weight:400;
 
   line-height:1.15;
+
 }
 
 .r07-rule {
+
   width:44px;
+
   height:1px;
 
   margin:13px auto;
@@ -698,9 +868,11 @@ const experienceStyles = `
   background:#dfbe80;
 
   box-shadow:0 0 10px #d6b77d44;
+
 }
 
 .r07-study {
+
   color:#eadbc1;
 
   font-family:system-ui,sans-serif;
@@ -708,6 +880,7 @@ const experienceStyles = `
   font-size:10px;
 
   letter-spacing:.26em;
+
 }
 
 
@@ -716,9 +889,11 @@ const experienceStyles = `
    ======================================= */
 
 .r07-registration {
+
   position:absolute;
 
   top:57%;
+
   left:9%;
   right:9%;
 
@@ -729,9 +904,11 @@ const experienceStyles = `
   text-shadow:0 2px 12px #0009;
 
   animation:r07-content 1s ease both;
+
 }
 
 .r07-registration h2 {
+
   margin:0 0 9px;
 
   color:#f2d8a6;
@@ -747,9 +924,11 @@ const experienceStyles = `
   font-size:clamp(25px,5vw,35px);
 
   line-height:1.15;
+
 }
 
 .r07-description {
+
   max-width:330px;
 
   margin:0 auto 14px;
@@ -763,32 +942,41 @@ const experienceStyles = `
   line-height:1.6;
 
   letter-spacing:.025em;
+
 }
 
 .r07-auth-buttons {
+
   display:grid;
 
   width:100%;
+
   max-width:370px;
 
   gap:10px;
 
   margin:0 auto;
+
 }
 
 .r07-auth-button {
+
   position:relative;
 
   display:flex;
+
   align-items:center;
+
   justify-content:center;
 
   width:100%;
+
   min-height:44px;
 
   padding:11px 12px 11px 40px;
 
   border:1px solid #e1c18a;
+
   border-radius:8px;
 
   background:rgba(14,27,44,.72);
@@ -808,20 +996,25 @@ const experienceStyles = `
   transition:
     background .2s,
     box-shadow .2s;
+
 }
 
 .r07-auth-button svg {
+
   position:absolute;
 
   left:14px;
 
   width:21px;
+
   height:21px;
 
   color:#e4c18a;
+
 }
 
 .r07-auth-button.email {
+
   background:
     linear-gradient(
       180deg,
@@ -836,30 +1029,40 @@ const experienceStyles = `
   box-shadow:
     inset 0 1px 0 #ffffff50,
     0 4px 18px #0003;
+
 }
 
 .r07-auth-button.email svg {
+
   color:#111c2b;
+
 }
 
 .r07-auth-button:hover {
+
   background:rgba(36,51,73,.88);
+
 }
 
 .r07-auth-button.email:hover {
+
   background:
     linear-gradient(
       180deg,
       #f0d49e,
       #cba56d
     );
+
 }
 
 .r07-auth-button:disabled {
+
   opacity:.65;
+
 }
 
 .r07-fine {
+
   color:#d0d7e2;
 
   font-family:system-ui,sans-serif;
@@ -867,9 +1070,11 @@ const experienceStyles = `
   font-size:10px;
 
   margin:12px 0 5px;
+
 }
 
 .r07-public-link {
+
   color:#c5cfde;
 
   font-size:11px;
@@ -877,104 +1082,155 @@ const experienceStyles = `
   text-decoration:underline;
 
   text-underline-offset:3px;
+
 }
 
 .r07-error {
+
   margin:9px 0;
 
   color:#ffd0bd;
 
   font-size:12px;
+
 }
 
 
 /* =======================================
    WIDE DISPLAYS
 
-   Extend the mist and color atmosphere
-   without stretching the architecture.
+   R08: feather all exposed image edges.
+   No duplicated photographic background.
    ======================================= */
 
 @media(min-aspect-ratio:3/4) {
 
-  .r07-picture {
-    mask-image:
-      linear-gradient(
-        90deg,
-        transparent,
-        black 7%,
-        black 93%,
-        transparent
-      );
+  .r07-picture,
+  .r07-shading {
 
     -webkit-mask-image:
       linear-gradient(
         90deg,
-        transparent,
+        transparent 0%,
         black 7%,
         black 93%,
-        transparent
+        transparent 100%
+      ),
+      linear-gradient(
+        180deg,
+        black 0%,
+        black 89%,
+        rgba(0,0,0,.8) 94%,
+        transparent 100%
       );
+
+    -webkit-mask-composite:source-in;
+
+    mask-image:
+      linear-gradient(
+        90deg,
+        transparent 0%,
+        black 7%,
+        black 93%,
+        transparent 100%
+      ),
+      linear-gradient(
+        180deg,
+        black 0%,
+        black 89%,
+        rgba(0,0,0,.8) 94%,
+        transparent 100%
+      );
+
+    mask-composite:intersect;
+
   }
 
 }
+
 
 @media(min-height:950px) {
 
   .r07-brand h1 {
+
     font-size:44px;
+
   }
 
   .r07-brand-jp {
+
     font-size:33px;
+
   }
 
   .r07-proposition h2,
   .r07-registration h2 {
+
     font-size:36px;
+
   }
 
   .r07-description {
+
     font-size:14px;
+
   }
 
   .r07-auth-button {
+
     min-height:52px;
+
     font-size:12px;
+
   }
 
   .r07-auth-buttons {
+
     gap:12px;
+
   }
 
 }
 
+
 @media(max-width:380px) {
 
   .r07-brand h1 {
+
     font-size:26px;
+
   }
 
   .r07-brand-jp {
+
     font-size:21px;
+
   }
 
   .r07-brand-ornament {
+
     gap:8px;
+
   }
 
   .r07-brand-ornament::before,
   .r07-brand-ornament::after {
+
     width:9%;
+
   }
 
   .r07-registration {
+
     left:7%;
     right:7%;
+
   }
 
   .r07-auth-button {
+
     letter-spacing:.08em;
+
   }
 
 }
@@ -985,6 +1241,7 @@ const experienceStyles = `
    ======================================= */
 
 .r07-digital {
+
   min-height:100svh;
 
   background:#071024;
@@ -997,12 +1254,15 @@ const experienceStyles = `
     serif;
 
   animation:r07-reveal 1s ease both;
+
 }
 
 .r07-digital-header {
+
   display:flex;
 
   justify-content:space-between;
+
   align-items:center;
 
   gap:12px;
@@ -1014,9 +1274,11 @@ const experienceStyles = `
   padding:18px 20px;
 
   border-bottom:1px solid #303b50;
+
 }
 
 .r07-digital-brand {
+
   display:flex;
 
   align-items:center;
@@ -1024,13 +1286,17 @@ const experienceStyles = `
   gap:12px;
 
   text-decoration:none;
+
 }
 
 .r07-digital-brand img {
+
   width:46px;
+
 }
 
 .r07-digital-jp {
+
   color:#ffe3a0;
 
   font-family:
@@ -1039,9 +1305,11 @@ const experienceStyles = `
     serif;
 
   font-size:22px;
+
 }
 
 .r07-digital-en {
+
   color:#c8a96b;
 
   margin-top:5px;
@@ -1049,15 +1317,18 @@ const experienceStyles = `
   font-size:9px;
 
   letter-spacing:.15em;
+
 }
 
 .r07-digital button,
 .r07-action {
+
   display:inline-block;
 
   padding:12px 16px;
 
   border:1px solid #9c855d;
+
   border-radius:6px;
 
   background:transparent;
@@ -1069,19 +1340,25 @@ const experienceStyles = `
   text-align:center;
 
   font:inherit;
+
 }
 
 .r07-digital button:disabled {
+
   opacity:.4;
+
 }
 
 .r07-digital .r07-primary {
+
   background:#c8a96b;
 
   color:#071024;
+
 }
 
 .r07-digital .r07-quiet {
+
   padding:8px;
 
   border:0;
@@ -1091,9 +1368,11 @@ const experienceStyles = `
   font-size:13px;
 
   text-decoration:underline;
+
 }
 
 .r07-city {
+
   max-width:960px;
 
   margin:auto;
@@ -1101,9 +1380,11 @@ const experienceStyles = `
   padding:22px 16px 40px;
 
   text-align:center;
+
 }
 
 .r07-eyebrow {
+
   color:#c8a96b;
 
   font-size:10px;
@@ -1111,9 +1392,11 @@ const experienceStyles = `
   letter-spacing:.18em;
 
   text-transform:uppercase;
+
 }
 
 .r07-city h1 {
+
   color:#ffe3a0;
 
   font-size:clamp(28px,5vw,40px);
@@ -1121,18 +1404,23 @@ const experienceStyles = `
   font-weight:400;
 
   margin:12px 0;
+
 }
 
 .r07-city-field {
+
   width:min(100%,560px);
 
   margin:auto;
+
 }
 
 .r07-city-field aiki-musubi {
+
   display:block;
 
   width:100%;
+
 }
 
 
@@ -1141,14 +1429,17 @@ const experienceStyles = `
    ======================================= */
 
 .r07-gate-rail {
+
   position:relative;
 
   max-width:760px;
 
   margin:18px auto;
+
 }
 
 .r07-gate-rail::before {
+
   content:"";
 
   position:absolute;
@@ -1169,9 +1460,11 @@ const experienceStyles = `
     );
 
   pointer-events:none;
+
 }
 
 .r07-gate-track {
+
   position:relative;
 
   display:flex;
@@ -1185,9 +1478,11 @@ const experienceStyles = `
   padding:8px 2px 12px;
 
   scrollbar-width:thin;
+
 }
 
 .r07-digital .r07-gate-card {
+
   flex:0 0 clamp(115px,23vw,155px);
 
   min-width:0;
@@ -1203,17 +1498,22 @@ const experienceStyles = `
   color:#a8b2c6;
 
   border-radius:8px;
+
 }
 
-.r07-digital .r07-gate-card[aria-pressed="true"] {
+.r07-digital
+.r07-gate-card[aria-pressed="true"] {
+
   border-color:#9e8050;
 
   color:#ffe3a0;
 
   background:#10182a;
+
 }
 
 .r07-red-gate {
+
   display:block;
 
   width:90%;
@@ -1223,20 +1523,26 @@ const experienceStyles = `
   margin:0 auto 4px;
 
   filter:drop-shadow(0 0 8px #d04f3826);
+
 }
 
 .r07-gate-card[aria-pressed="true"]
 .r07-red-gate {
+
   filter:drop-shadow(0 0 12px #ef675e70);
+
 }
 
 .r07-gate-card span {
+
   display:block;
 
   font-size:12px;
+
 }
 
 .r07-gate-card .r07-gate-jp {
+
   font-family:
     "Yuji Syuku",
     "Yu Mincho",
@@ -1245,37 +1551,48 @@ const experienceStyles = `
   font-size:20px;
 
   color:#ffe3a0;
+
 }
 
 .r07-rail-controls {
+
   display:flex;
 
   justify-content:center;
+
   align-items:center;
 
   gap:18px;
+
 }
 
 .r07-rail-controls button {
+
   padding:4px 14px;
+
 }
 
 .r07-city-actions {
+
   max-width:480px;
 
   margin:24px auto 0;
+
 }
 
 .r07-city-actions button,
 .r07-city-actions a {
+
   display:block;
 
   width:100%;
 
   margin:10px 0 0;
+
 }
 
 .r07-pathway-continuation {
+
   padding:18px;
 
   margin:20px auto;
@@ -1283,15 +1600,19 @@ const experienceStyles = `
   max-width:480px;
 
   border-top:1px solid #303b50;
+
   border-bottom:1px solid #303b50;
+
 }
 
 .r07-pathway-continuation h2 {
+
   margin:8px 0;
 
   color:#ffe3a0;
 
   font-weight:400;
+
 }
 
 
@@ -1300,10 +1621,13 @@ const experienceStyles = `
    ======================================= */
 
 .r07-editorial {
+
   padding:32px 20px 48px;
+
 }
 
 .r07-editorial-panel {
+
   width:100%;
 
   max-width:520px;
@@ -1311,9 +1635,11 @@ const experienceStyles = `
   margin:auto;
 
   text-align:center;
+
 }
 
 .r07-post {
+
   margin:20px 0;
 
   padding:30px 23px;
@@ -1325,9 +1651,11 @@ const experienceStyles = `
   border:1px solid #35445a;
 
   border-radius:12px;
+
 }
 
 .r07-post-jp {
+
   color:#ffe3a0;
 
   font-family:
@@ -1336,9 +1664,11 @@ const experienceStyles = `
     serif;
 
   font-size:42px;
+
 }
 
 .r07-post h1 {
+
   color:#eee7d8;
 
   font-size:30px;
@@ -1346,33 +1676,41 @@ const experienceStyles = `
   font-weight:400;
 
   line-height:1.2;
+
 }
 
 .r07-post p {
+
   color:#c5ceda;
 
   font-size:17px;
 
   line-height:1.65;
+
 }
 
 .r07-post-controls {
+
   display:flex;
 
   justify-content:center;
+
   align-items:center;
 
   gap:18px;
 
   margin:18px auto;
+
 }
 
 .r07-wide {
+
   display:block !important;
 
   width:100%;
 
   margin:12px auto;
+
 }
 
 
@@ -1381,20 +1719,31 @@ const experienceStyles = `
    ======================================= */
 
 @keyframes r07-reveal {
+
   from { opacity:0; }
+
   to { opacity:1; }
+
 }
 
 @keyframes r07-content {
+
   from {
+
     opacity:0;
+
     transform:translateY(8px);
+
   }
 
   to {
+
     opacity:1;
+
     transform:translateY(0);
+
   }
+
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -1416,27 +1765,28 @@ const experienceStyles = `
 
 /* =========================================
    ORIGINAL BUDOKAI PAGE
-
-   React does not reconstruct or rewrite
-   the supplied original institutional page.
    ========================================= */
 
 const OriginalBudokai = React.memo(
+
   function OriginalBudokai({
     visible,
     originalRef
   }) {
 
     return (
+
       <div
         ref={originalRef}
         className="r07-original"
         hidden={!visible}
         dangerouslySetInnerHTML={originalMarkup}
       />
+
     );
 
   }
+
 );
 
 
@@ -1465,23 +1815,32 @@ function Journey() {
     wallet?.id === wallets[0].id
   );
 
-  const busy = reconnecting || isConnecting;
+  const busy =
+    reconnecting || isConnecting;
 
-  const [stage, setStage] = useState("arrival");
+  const [stage, setStage] =
+    useState("arrival");
 
-  const [gateOpen, setGateOpen] = useState(false);
+  const [gateOpen, setGateOpen] =
+    useState(false);
 
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] =
+    useState(false);
 
-  const [connecting, setConnecting] = useState(false);
+  const [connecting, setConnecting] =
+    useState(false);
 
-  const [error, setError] = useState("");
+  const [error, setError] =
+    useState("");
 
-  const [choice, setChoice] = useState(readDiscovery);
+  const [choice, setChoice] =
+    useState(readDiscovery);
 
-  const [article, setArticle] = useState(0);
+  const [article, setArticle] =
+    useState(0);
 
-  const [gateIndex, setGateIndex] = useState(0);
+  const [gateIndex, setGateIndex] =
+    useState(0);
 
   const [requestedSection, setRequestedSection] =
     useState(null);
@@ -1557,7 +1916,8 @@ function Journey() {
 
     ["google", "googlebot"].forEach(name => {
 
-      const meta = document.createElement("meta");
+      const meta =
+        document.createElement("meta");
 
       meta.name = name;
 
@@ -1571,7 +1931,9 @@ function Journey() {
 
     return () => {
 
-      inserted.forEach(element => element.remove());
+      inserted.forEach(
+        element => element.remove()
+      );
 
     };
 
@@ -1579,10 +1941,7 @@ function Journey() {
 
 
   /* =======================================
-     LOAD THE COMPLETE ORIGINAL FIRST FOLD
-
-     Do not display the registration threshold
-     automatically on initial arrival.
+     LOAD ORIGINAL FIRST FOLD
      ======================================= */
 
   useEffect(() => {
@@ -1642,7 +2001,8 @@ function Journey() {
     });
 
     const fontsLoaded =
-      document.fonts?.ready || Promise.resolve();
+      document.fonts?.ready ||
+      Promise.resolve();
 
     Promise.all([
       pageLoaded,
@@ -1670,10 +2030,7 @@ function Journey() {
 
 
   /* =======================================
-     ORIGINAL STICKY HEADER
-     AND PHOTOGRAPHIC PARALLAX
-
-     Preserves the original page behavior.
+     ORIGINAL STICKY HEADER AND PARALLAX
      ======================================= */
 
   useEffect(() => {
@@ -1681,14 +2038,19 @@ function Journey() {
     if (stage !== "arrival") return;
 
     const stickyHeader =
-      originalRef.current?.querySelector(".site-header");
+      originalRef.current?.querySelector(
+        ".site-header"
+      );
 
     const hero =
-      originalRef.current?.querySelector(".bk-hero");
+      originalRef.current?.querySelector(
+        ".bk-hero"
+      );
 
-    const reducedMotionQuery = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
+    const reducedMotionQuery =
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
 
     let frame = 0;
 
@@ -1699,8 +2061,12 @@ function Journey() {
       if (stickyHeader) {
 
         stickyHeader.classList.toggle(
+
           "is-scrolled",
-          window.scrollY >= stickyHeader.offsetHeight
+
+          window.scrollY >=
+            stickyHeader.offsetHeight
+
         );
 
       }
@@ -1718,14 +2084,18 @@ function Journey() {
         const maxShift =
           hero.offsetHeight * travelRatio;
 
-        const offset = reducedMotionQuery.matches
+        const offset =
+          reducedMotionQuery.matches
 
-          ? 0
+            ? 0
 
-          : Math.min(
-              maxShift,
-              Math.max(0, window.scrollY * .08)
-            );
+            : Math.min(
+                maxShift,
+                Math.max(
+                  0,
+                  window.scrollY * .08
+                )
+              );
 
         hero.style.setProperty(
           "--hero-parallax-y",
@@ -1766,7 +2136,11 @@ function Journey() {
 
     return () => {
 
-      if (frame) cancelAnimationFrame(frame);
+      if (frame) {
+
+        cancelAnimationFrame(frame);
+
+      }
 
       window.removeEventListener(
         "scroll",
@@ -1807,9 +2181,6 @@ function Journey() {
 
   /* =======================================
      REQUEST ENTRY
-
-     Remember which of the original four
-     pathways attracted the visitor.
      ======================================= */
 
   function requestEntry(section = null) {
@@ -1841,13 +2212,7 @@ function Journey() {
 
 
   /* =======================================
-     ORIGINAL FOUR PHOTOGRAPHIC PATHWAYS
-
-     Selecting a photograph leads to the
-     threshold without losing its context.
-
-     Once reading the original material,
-     normal anchor behavior is restored.
+     ORIGINAL PHOTOGRAPHIC PATHWAYS
      ======================================= */
 
   useEffect(() => {
@@ -1923,13 +2288,10 @@ function Journey() {
 
 
   /* =======================================
-     SCROLL THRESHOLD
+     SCROLL-TRIGGERED THRESHOLD
 
-     The original photograph AND all four
-     photo pathways comprise the first fold.
-
-     Registration appears only when the
-     visitor scrolls beyond that composition.
+     Registration appears only after
+     the original first-fold composition.
      ======================================= */
 
   useEffect(() => {
@@ -2054,7 +2416,11 @@ function Journey() {
 
     }
 
-  }, [stage, readingTarget, readingOriginal]);
+  }, [
+    stage,
+    readingTarget,
+    readingOriginal
+  ]);
 
 
   /* =======================================
@@ -2104,7 +2470,8 @@ function Journey() {
 
       const first = elements[0];
 
-      const last = elements[elements.length - 1];
+      const last =
+        elements[elements.length - 1];
 
       if (
         event.shiftKey &&
@@ -2135,7 +2502,8 @@ function Journey() {
 
     return () => {
 
-      document.body.style.overflow = oldOverflow;
+      document.body.style.overflow =
+        oldOverflow;
 
       if (originalRef.current) {
 
@@ -2150,7 +2518,10 @@ function Journey() {
 
     };
 
-  }, [gateOpen, connecting]);
+  }, [
+    gateOpen,
+    connecting
+  ]);
 
 
   function closeGate() {
@@ -2178,9 +2549,6 @@ function Journey() {
 
   /* =======================================
      THIRDWEB AUTHENTICATION
-
-     One shared SEITO identity.
-     Three individual entry methods.
      ======================================= */
 
   async function signIn(method) {
@@ -2216,7 +2584,9 @@ function Journey() {
       const selectedWallet = inAppWallet({
 
         auth: {
+
           options:[method]
+
         }
 
       });
@@ -2261,7 +2631,7 @@ function Journey() {
 
 
   /* =======================================
-     RETURN TO ORIGINAL INSTITUTIONAL PAGE
+     RETURN TO ORIGINAL PAGE
      ======================================= */
 
   function readOriginalSection(section) {
@@ -2429,11 +2799,7 @@ function Journey() {
 
     <div className="r07">
 
-      {/* Original institutional CSS */}
-
       <style>{originalStyles}</style>
-
-      {/* Additional experience CSS */}
 
       <style>{experienceStyles}</style>
 
@@ -2451,9 +2817,6 @@ function Journey() {
 
       {/* ===================================
           STAGE 1 — ORIGINAL BUDOKAI
-
-          Original header, photograph, tiles,
-          articles, portraits and footer.
           =================================== */}
 
       <OriginalBudokai
@@ -2479,7 +2842,11 @@ function Journey() {
 
               <section className="r07-editorial-panel">
 
-                <h1>Continue your discovery</h1>
+                <h1>
+
+                  Continue your discovery
+
+                </h1>
 
                 <button
                   className="r07-primary r07-wide"
@@ -2505,7 +2872,7 @@ function Journey() {
               </p>
 
 
-              {/* Unmodified shared visualization */}
+              {/* Original shared visualization */}
 
               <div className="r07-city-field">
 
@@ -2721,8 +3088,6 @@ function Journey() {
 
           ) : selected && (
 
-            /* Stage 4 — Editorial discovery */
-
             <main className="r07-editorial">
 
               <section className="r07-editorial-panel">
@@ -2859,9 +3224,11 @@ function Journey() {
       {/* ===================================
           STAGE 2 — PHOTOGRAPHIC THRESHOLD
 
-          Original approved PNG artwork.
-          No generated SVG replacement.
-          No spinning field over the image.
+          R08:
+          Midnight-indigo surroundings.
+          Original photograph.
+          Feathered side and bottom edges.
+          No duplicated image or blur.
           =================================== */}
 
       {gateOpen && !connecting && (
@@ -2940,8 +3307,7 @@ function Journey() {
             </div>
 
 
-            {/* The photographic gate remains
-                entirely unobstructed. */}
+            {/* Photographic gate unobstructed */}
 
 
             {/* Roadway — institutional proposition */}
