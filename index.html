@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <!-- Discourage automatic browser and Google translation -->
   <meta name="google" content="notranslate">
   <meta name="googlebot" content="notranslate">
   <meta name="robots" content="notranslate">
@@ -17,9 +16,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
   <script type="module" src="/shared/seito-ryu-musubi.js"></script>
 
   <style>
+
+    /* =========================================
+       HERO — REVISED HIERARCHY
+
+       Large mon
+       Main bilingual title
+       Small mon
+       English italic proposition
+       Aiki Musubi no Bu
+       ========================================= */
+
+    .hero .hero-mark {
+      margin:
+        clamp(16px, 3vw, 28px)
+        auto
+        clamp(12px, 2.5vw, 22px);
+    }
+
+    .hero .hero-tagline {
+      margin-top: 0;
+    }
+
+    .hero .hero-tagline .tagline-en {
+      margin-top: 0;
+      margin-bottom: clamp(18px, 4vw, 32px);
+    }
+
+    .hero .hero-tagline .tagline-rom {
+      margin-top: 6px;
+    }
+
+    /* =========================================
+       CONTINUOUS SEITO-RYU VISUALIZATION
+       ========================================= */
+
     #aiki-musubi-visualization {
       box-sizing: border-box;
       width: min(100%, 720px);
@@ -36,59 +71,9 @@
       min-width: 0;
     }
 
-    .musubi-full-view {
-      display: block;
-      max-width: 540px;
-      margin: 12px auto 0;
-      padding: 16px 8px 5px;
-      border-top: 1px solid rgba(92, 68, 48, .22);
-      text-align: center;
-      font-family:
-        "Bodoni 72",
-        Baskerville,
-        "Iowan Old Style",
-        "Times New Roman",
-        serif;
-      font-size: 13px;
-      line-height: 1.6;
-      letter-spacing: .04em;
-      color: var(--shu, #b02a20);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .musubi-full-view .musubi-link-jp {
-      display: block;
-      margin-bottom: 4px;
-      font-family:
-        var(
-          --brush,
-          "Yuji Syuku",
-          "Yu Mincho",
-          serif
-        );
-      font-size: 21px;
-      font-weight: 400;
-      letter-spacing: .08em;
-    }
-
-    .musubi-full-view .musubi-link-en {
-      display: block;
-      font-size: 12px;
-      letter-spacing: .045em;
-    }
-
-    .musubi-full-view:hover {
-      color: var(--ink, #171411);
-    }
-
-    .musubi-full-view:focus-visible {
-      outline: 2px solid var(--shu, #b02a20);
-      outline-offset: 3px;
-    }
-
-    /* Formative Period moved below the visualization
-       as a prelude to the Engi. */
+    /* =========================================
+       FORMATIVE PERIOD — ENG I PRELUDE
+       ========================================= */
 
     .formative-period-prelude {
       width: min(100%, 720px);
@@ -112,10 +97,7 @@
 
     .formative-period-prelude .jp {
       display: block;
-      font-family:
-        "Yuji Syuku",
-        "Yu Mincho",
-        serif;
+      font-family: "Yuji Syuku", "Yu Mincho", serif;
       font-size: clamp(34px, 8vw, 52px);
       line-height: 1.12;
       letter-spacing: .05em;
@@ -165,19 +147,16 @@
         padding: 0 6px;
       }
 
-      .musubi-full-view {
-        margin-top: 8px;
-        padding-top: 12px;
-      }
-
       .formative-period-prelude .prelude-inner {
         padding-top: 14px;
       }
     }
+
   </style>
 </head>
 
 <body class="notranslate" translate="no">
+
   <header class="site-header">
     <img
       class="header-blossom"
@@ -192,6 +171,7 @@
         src="/assets/seito-mon.png"
         alt="Seito-ryū mon"
       >
+
       <div class="brand-stack">
         <span class="jp" lang="ja">聖都流合気武道</span>
         <span class="romaji">SEITO-RYŪ AIKI BUDŌ</span>
@@ -210,8 +190,12 @@
   </header>
 
   <main id="top">
+
+    <!-- MAIN HERO -->
+
     <section class="hero">
       <div class="hero-poster">
+
         <img
           class="hero-mon"
           src="/assets/seito-mon.png"
@@ -219,27 +203,31 @@
         >
 
         <div class="hero-wordmark">
-          <div class="hero-title-block" data-title-equalizer>
-            <h1 data-title-jp lang="ja">聖都流合気武道</h1>
-            <div class="hero-rule" aria-hidden="true"></div>
-            <div class="romaji" data-title-romaji>
+
+          <!-- Main bilingual title -->
+
+          <div
+            class="hero-title-block"
+            data-title-equalizer
+          >
+            <h1 data-title-jp lang="ja">
+              聖都流合気武道
+            </h1>
+
+            <div
+              class="hero-rule"
+              aria-hidden="true"
+            ></div>
+
+            <div
+              class="romaji"
+              data-title-romaji
+            >
               SEITO-RYŪ AIKI BUDŌ
             </div>
           </div>
 
-          <div class="hero-tagline">
-            <span class="tagline-jp" lang="ja">
-              合気産びの武
-            </span>
-
-            <span class="tagline-rom">
-              Aiki Musubi no Bu
-            </span>
-
-            <span class="tagline-en" lang="en">
-              A Spontaneous Martial Expression of Generative Aiki
-            </span>
-          </div>
+          <!-- Small mon -->
 
           <div class="hero-mark">
             <img
@@ -248,55 +236,113 @@
               aria-hidden="true"
             >
           </div>
+
+          <!-- English proposition followed by
+               Aiki Musubi no Bu -->
+
+          <div class="hero-tagline">
+
+            <span class="tagline-en" lang="en">
+              A Spontaneous Martial Expression of Generative Aiki
+            </span>
+
+            <span class="tagline-jp" lang="ja">
+              合気産びの武
+            </span>
+
+            <span class="tagline-rom">
+              Aiki Musubi no Bu
+            </span>
+
+          </div>
+
         </div>
       </div>
     </section>
 
-    <section id="aiki-musubi-visualization" aria-label="Seito-ryū Aiki Musubi — 聖都流合気産び">
-      <seito-ryu-musubi start="0" autoplay="true" controls="true"></seito-ryu-musubi>
-      <noscript>JavaScript is required to display the live Seito-ryū Aiki Musubi visualization.</noscript>
+    <!-- CONTINUOUS RYU-SPECIFIC VISUALIZATION -->
 
-      <a class="musubi-full-view" href="/aiki-musubi.html">
-        <span class="musubi-link-jp" lang="ja">合気産び</span>
-        <span class="musubi-link-en">Explore the wider Aiki Musubi visualization</span>
-      </a>
+    <section
+      id="aiki-musubi-visualization"
+      aria-label="Seito-ryū Aiki Musubi — 聖都流合気産び"
+    >
+      <seito-ryu-musubi
+        start="0"
+        autoplay="true"
+        controls="true"
+      ></seito-ryu-musubi>
+
+      <noscript>
+        JavaScript is required to display the live
+        Seito-ryū Aiki Musubi visualization.
+      </noscript>
     </section>
 
-    <!-- Formative Period now sits below the visualization
-         as a prelude to the Engi. -->
-    <section class="formative-period-prelude" aria-label="Formative Period">
+    <!-- FORMATIVE PERIOD — PRELUDE TO THE ENGI -->
+
+    <section
+      class="formative-period-prelude"
+      aria-label="Formative Period"
+    >
       <div class="prelude-inner">
+
         <img
           class="prelude-mark"
           src="/assets/seito-mon.png"
           alt=""
           aria-hidden="true"
         >
-        <span class="jp" lang="ja">創流期</span>
-        <span class="rom">Sōryū-ki</span>
-        <span class="en">Formative Period</span>
-        <span class="place">Charleston, South Carolina · 2026</span>
+
+        <span class="jp" lang="ja">
+          創流期
+        </span>
+
+        <span class="rom">
+          Sōryū-ki
+        </span>
+
+        <span class="en">
+          Formative Period
+        </span>
+
+        <span class="place">
+          Charleston, South Carolina · 2026
+        </span>
+
       </div>
     </section>
+
+    <!-- ORIGINAL BILINGUAL FOUNDING LORE -->
 
     <div id="sections"></div>
 
     <footer class="colophon">
+
       <img
         class="mon"
         src="/assets/seito-mon.png"
         alt=""
         aria-hidden="true"
       >
-      <div class="jp" lang="ja">聖都流合気武道</div>
-      <div class="romaji">SEITO-RYŪ AIKI BUDŌ</div>
+
+      <div class="jp" lang="ja">
+        聖都流合気武道
+      </div>
+
+      <div class="romaji">
+        SEITO-RYŪ AIKI BUDŌ
+      </div>
+
       <div class="meta">
         創流期 — Sōryū-ki — Formative Period
       </div>
+
       <div class="meta">
         Charleston, South Carolina · 2026
       </div>
+
     </footer>
+
   </main>
 
   <script src="content.js"></script>
@@ -326,6 +372,7 @@
       const seal = document.createElement("div");
       seal.className = "aiki-seal";
       seal.dataset.seal = key;
+
       seal.setAttribute(
         "aria-label",
         `${data.romaji}: ${data.gloss}`
@@ -359,6 +406,7 @@
           if (paragraph.seal === "KAMAE") {
             seal.classList.add("aiki-seal-first");
           }
+
           entry.appendChild(seal);
         }
       }
@@ -377,11 +425,16 @@
 
     function createJapaneseBlock(text) {
       const block = document.createElement("div");
+
       block.className = "jp-block";
       block.lang = "ja";
       block.translate = false;
       block.dataset.fullText = normalizeJapaneseText(text);
-      block.setAttribute("aria-label", "Japanese text");
+
+      block.setAttribute(
+        "aria-label",
+        "Japanese text"
+      );
 
       return block;
     }
@@ -391,6 +444,7 @@
       wrap.className = "aiki-reveal-wrap";
 
       const button = document.createElement("button");
+
       button.type = "button";
       button.className = "aiki-reveal-button";
       button.setAttribute("aria-expanded", "false");
@@ -402,6 +456,7 @@
       `;
 
       button.addEventListener("click", () => {
+
         if (
           document.body.classList.contains(
             "aiki-imprint-revealed"
@@ -433,19 +488,26 @@
             block: "start"
           });
         });
+
       });
 
       wrap.appendChild(button);
+
       return wrap;
     }
 
     function renderSections() {
+
       if (!root || !Array.isArray(sections)) return;
 
-      const fragment = document.createDocumentFragment();
+      const fragment =
+        document.createDocumentFragment();
 
       sections.forEach((section, index) => {
-        const sectionElement = document.createElement("section");
+
+        const sectionElement =
+          document.createElement("section");
+
         sectionElement.className = "section";
 
         if (index === 0) {
@@ -458,10 +520,13 @@
         const mark = document.createElement("div");
         mark.className = "section-mark";
 
-        const markImage = document.createElement("img");
+        const markImage =
+          document.createElement("img");
+
         markImage.src = "/assets/seito-mon.png";
         markImage.alt = "";
         markImage.setAttribute("aria-hidden", "true");
+
         mark.appendChild(markImage);
 
         const kicker = document.createElement("div");
@@ -478,7 +543,8 @@
         const bilingual = document.createElement("div");
         bilingual.className = "bilingual-block";
 
-        const japanese = createJapaneseBlock(section.jp);
+        const japanese =
+          createJapaneseBlock(section.jp);
 
         const english = document.createElement("div");
         english.className = "en-block";
@@ -496,11 +562,20 @@
 
         bilingual.append(japanese, english);
         sectionElement.append(title, bilingual);
+
         fragment.appendChild(sectionElement);
+
       });
 
       root.replaceChildren(fragment);
     }
+
+    /*
+     * Vertical Japanese pagination.
+     *
+     * Measures actual rendered glyph rectangles
+     * using DOM Range.getClientRects().
+     */
 
     function createJapanesePage(text) {
       const page = document.createElement("div");
@@ -511,6 +586,7 @@
     }
 
     function createMeasurementProbe(width, height) {
+
       const probe = createJapanesePage("");
 
       probe.classList.add("jp-measure");
@@ -521,21 +597,26 @@
       probe.style.width = `${width}px`;
       probe.style.height = `${height}px`;
       probe.style.maxHeight = "none";
+
       probe.style.overflow = "visible";
       probe.style.visibility = "hidden";
       probe.style.pointerEvents = "none";
 
       document.body.appendChild(probe);
+
       return probe;
     }
 
     function textFits(probe, text) {
+
       probe.textContent = text;
 
       const node = probe.firstChild;
+
       if (!node) return true;
 
       const range = document.createRange();
+
       range.selectNodeContents(probe);
 
       const panel = probe.getBoundingClientRect();
@@ -544,6 +625,7 @@
       const tolerance = 2;
 
       for (const rect of rectangles) {
+
         if (rect.width === 0 && rect.height === 0) {
           continue;
         }
@@ -563,17 +645,21 @@
         if (rect.bottom > panel.bottom + tolerance) {
           return false;
         }
+
       }
 
       return true;
     }
 
     function findFittingLength(probe, characters) {
+
       let low = 0;
       let high = characters.length;
 
       while (low < high) {
-        const middle = Math.ceil((low + high) / 2);
+
+        const middle =
+          Math.ceil((low + high) / 2);
 
         const candidate = characters
           .slice(0, middle)
@@ -584,12 +670,14 @@
         } else {
           high = middle - 1;
         }
+
       }
 
       return low;
     }
 
     function paginateJapaneseBlock(block) {
+
       const source = block.dataset.fullText || "";
 
       block.replaceChildren();
@@ -597,23 +685,31 @@
       if (!source) return;
 
       const width = block.clientWidth;
+
       if (width <= 0) return;
 
       const sizingPage = createJapanesePage("");
+
       block.appendChild(sizingPage);
 
       const height = sizingPage.clientHeight;
+
       sizingPage.remove();
 
       if (height <= 0) return;
 
-      const probe = createMeasurementProbe(width, height);
+      const probe = createMeasurementProbe(
+        width,
+        height
+      );
 
       try {
+
         let remaining = Array.from(source);
         let safety = 0;
 
         while (remaining.length && safety < 1000) {
+
           safety++;
 
           while (
@@ -625,21 +721,38 @@
 
           if (!remaining.length) break;
 
-          let count = findFittingLength(probe, remaining);
+          let count = findFittingLength(
+            probe,
+            remaining
+          );
+
           count = Math.max(1, count);
 
           if (
             count < remaining.length &&
             count > 16
           ) {
-            const lowerLimit = Math.floor(count * 0.88);
 
-            for (let i = count - 1; i >= lowerLimit; i--) {
-              if (/[。！？!?」』）)]/.test(remaining[i])) {
+            const lowerLimit =
+              Math.floor(count * 0.88);
+
+            for (
+              let i = count - 1;
+              i >= lowerLimit;
+              i--
+            ) {
+
+              if (
+                /[。！？!?」』）)]/.test(remaining[i])
+              ) {
+
                 count = i + 1;
                 break;
+
               }
+
             }
+
           }
 
           const pageText = remaining
@@ -647,22 +760,30 @@
             .join("");
 
           const page = createJapanesePage(pageText);
+
           block.appendChild(page);
 
           remaining = remaining.slice(count);
+
         }
+
       } finally {
+
         probe.remove();
+
       }
     }
 
     function paginateAllJapanese() {
+
       document
         .querySelectorAll(".jp-block")
         .forEach(paginateJapaneseBlock);
+
     }
 
     function scheduleJapanesePagination() {
+
       if (paginationFrame !== null) {
         cancelAnimationFrame(paginationFrame);
       }
@@ -671,19 +792,36 @@
         paginationFrame = null;
         paginateAllJapanese();
       });
+
     }
 
+    /* Original hero title equalization. */
+
     function equalizeHeroTitle() {
+
       document
         .querySelectorAll("[data-title-equalizer]")
         .forEach(group => {
-          const japanese = group.querySelector("[data-title-jp]");
-          const romaji = group.querySelector("[data-title-romaji]");
+
+          const japanese = group.querySelector(
+            "[data-title-jp]"
+          );
+
+          const romaji = group.querySelector(
+            "[data-title-romaji]"
+          );
 
           if (!japanese || !romaji) return;
 
-          japanese.style.setProperty("--match-extra", "0px");
-          romaji.style.setProperty("--match-extra", "0px");
+          japanese.style.setProperty(
+            "--match-extra",
+            "0px"
+          );
+
+          romaji.style.setProperty(
+            "--match-extra",
+            "0px"
+          );
 
           const jpWidth =
             japanese.getBoundingClientRect().width;
@@ -691,9 +829,13 @@
           const romajiWidth =
             romaji.getBoundingClientRect().width;
 
-          const targetWidth = Math.max(jpWidth, romajiWidth);
+          const targetWidth = Math.max(
+            jpWidth,
+            romajiWidth
+          );
 
           function expandLine(element, currentWidth) {
+
             if (currentWidth >= targetWidth - 0.5) {
               return;
             }
@@ -705,17 +847,21 @@
             if (characters < 2) return;
 
             const extra =
-              (targetWidth - currentWidth) / (characters - 1);
+              (targetWidth - currentWidth) /
+              (characters - 1);
 
             element.style.setProperty(
               "--match-extra",
               `${extra}px`
             );
+
           }
 
           expandLine(japanese, jpWidth);
           expandLine(romaji, romajiWidth);
+
         });
+
     }
 
     function updateLayout() {
@@ -724,6 +870,7 @@
     }
 
     menuButton?.addEventListener("click", () => {
+
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
@@ -734,6 +881,7 @@
           behavior: reducedMotion ? "auto" : "smooth",
           block: "start"
         });
+
     });
 
     renderSections();
@@ -751,8 +899,14 @@
     );
 
     window.addEventListener("resize", () => {
+
       clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(updateLayout, 120);
+
+      resizeTimeout = setTimeout(
+        updateLayout,
+        120
+      );
+
     });
 
     if (document.fonts) {
@@ -761,6 +915,8 @@
         updateLayout
       );
     }
+
   </script>
+
 </body>
 </html>
