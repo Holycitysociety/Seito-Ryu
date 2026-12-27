@@ -1,44 +1,39 @@
 /* =====================================================
    SEITO — SEITO-RYU MUSUBI VISUALIZATION
-   Version 1.1
+   Version 1.2
 
    気 → 気結び → 合気産び → 聖都流
 
    Independent ryū-specific web component.
 
-   Original radial plasma geometry retained.
-   Expanded ceremonial choreography.
-   Seven-second completed-stage holds.
-   2.5 seconds per deliberate transformation.
+   Original radial plasma rendering retained.
+   Seven seconds per deliberate movement.
+   Separate seven-second textual reading intervals.
 
-   Parchment, ink and vermilion interface.
-   Midnight-indigo celestial field.
+   Continuous ceremonial narrative.
+   No stage navigation.
+   No institutional navigation.
+   No timeline or replay controls.
 
-   Institutional fruits remain a secondary layer.
-   No patron accumulation in the core narrative.
-   No torii in the ryū-specific visualization.
+   Minimal accessible pause control.
+
+   Animation suspends outside the viewport
+   and when the browser document is inactive.
+
+   No additional network requests during repetition.
 
    Independent of React, Thirdweb and authentication.
    ===================================================== */
 
-import { MANIFESTATIONS } from "./manifestations.js";
-
 const TAU = Math.PI * 2;
 
-const HOLD = 7;
-const MOVEMENT = 2.5;
+const BEAT = 7;
 
-const KI_START = 0;
-const MUSUBI_START = HOLD;
-const AIKI_START = MUSUBI_START + MOVEMENT + HOLD;
+const at = n => n * BEAT;
 
-const AIKI_MOVEMENTS = 11;
-const AIKI_DURATION = AIKI_MOVEMENTS * MOVEMENT + HOLD;
+const CORE_DURATION = at(28);
 
-const RYU_START = AIKI_START + AIKI_DURATION;
-const RYU_DURATION = MOVEMENT * 2 + HOLD;
-
-const CORE_DURATION = RYU_START + RYU_DURATION;
+/* ORIGINAL APPROVED RADIAL PLASMA SETTINGS */
 
 const STYLE = {
   speed: 8,
@@ -66,6 +61,7 @@ const lerp = (a, b, t) =>
 const random = i => {
   const n =
     Math.sin(i * 127.1 + 311.7) * 43758.5453;
+
   return n - Math.floor(n);
 };
 
@@ -74,8 +70,15 @@ const progress = (elapsed, start, end) =>
 
 const pulse = (elapsed, start, end) =>
   Math.sin(
-    Math.PI * clamp((elapsed - start) / (end - start))
+    Math.PI *
+    clamp((elapsed - start) / (end - start))
   );
+
+const movement = (s, beat) =>
+  progress(s, at(beat), at(beat + 1));
+
+const illumination = (s, beat) =>
+  pulse(s, at(beat), at(beat + 1));
 
 /* =====================================================
    PRINCIPAL NARRATIVE
@@ -87,154 +90,111 @@ export const STAGES = Object.freeze([
     en: "Ki",
     heading: "Ki — Energy",
     meaning: "Created potential.",
-    start: KI_START,
-    duration: HOLD
+    start: at(0),
+    duration: at(2)
   },
   {
     jp: "気結び",
     en: "Ki musubi",
     heading: "Ki musubi",
     meaning: "Energies enter into relationship.",
-    start: MUSUBI_START,
-    duration: MOVEMENT + HOLD
+    start: at(2),
+    duration: at(2)
   },
   {
     jp: "合気産び",
     en: "Aiki Musubi",
     heading: "Aiki Musubi",
     meaning: "Harmonized energies spontaneously generate.",
-    start: AIKI_START,
-    duration: AIKI_DURATION
+    start: at(4),
+    duration: at(20)
   },
   {
     jp: "聖都流",
     en: "Seito-ryū",
     heading: "Seito-ryū",
     meaning: "One living expression of Aiki Musubi.",
-    start: RYU_START,
-    duration: RYU_DURATION
+    start: at(24),
+    duration: at(4)
   }
 ]);
 
 /* =====================================================
-   SECONDARY FRUITION AND INSTITUTIONS
+   CEREMONIAL CHOREOGRAPHY
 
-   These are not additional stages.
-   They do not control the metaphysical progression.
+   Each numbered beat lasts seven seconds.
+
+   00  Ki emerges
+   01  Ki holds
+   02  Ki enter into relationship
+   03  Ki musubi title and explanation
+
+   04  Heaven–Earth explanation
+   05  Heaven–Earth axis establishes fully
+   06  Ai descent explanation
+       Completed axis holds
+
+   07  Ai descends
+   08  Nucleus explanation
+   09  Ai enters the nucleus
+
+   10  Harmony explanation
+   11  Second Ai relay emerges
+   12  Ai travels toward the title
+   13  Ai lands in the title
+
+   14  Ki illumination explanation
+   15  Ki illuminates
+
+   16  Generative transformation explanation
+   17  Mu becomes vermilion
+   18  結 transforms into 産
+   19  Mu returns to gold
+
+   20  Aiki Musubi heading and explanation
+   21  Generativity emerges
+   22  Completed Aiki Musubi explanation
+   23  Completed title settles
+
+   24  Golden sphere expands
+   25  Seito-ryū title and explanation
+   26  Completed manifestation holds
+   27  Field gently fades
+
+   Return to beat 00.
+
+   Total duration: 196 seconds.
+
+   Continuous rotational motion retains
+   its original speed and geometry.
    ===================================================== */
 
-const FRUITS = [
-  {
-    jp: "実結び",
-    en: "Mi musubi",
-    meaning: "Cultivated fruition"
-  },
-  {
-    jp: "実産び",
-    en: "Mi Musubi",
-    meaning: "Generative fruition"
-  },
-  {
-    jp: "実り",
-    en: "Minori",
-    meaning: "The fruits of cultivation"
-  }
-];
+function transformation(s) {
 
-const INSTITUTIONS = [
-  { key: "budokai", label: "Budōkai" },
-  { key: "jikkenjo", label: "Jikkenjō" },
-  { key: "kobo", label: "Kōbō" },
-  { key: "keikocho", label: "Keikochō" },
-  { key: "patrons", label: "Ki Kōenkai" },
-  { key: "silverbridge", label: "Gin no Hashi" }
-];
+  const descent =
+    movement(s, 7);
 
-/* =====================================================
-   EXPANDED AIKI MUSUBI CHOREOGRAPHY
+  const nucleus =
+    movement(s, 9);
 
-   All times are relative to AIKI_START.
+  const absorption =
+    nucleus;
 
-    0.0– 2.5  Heaven–Earth axis
-    2.5– 5.0  Descent of Ai
-    5.0– 7.5  Nucleus and absorption
-    7.5–10.0  Relay birth
-   10.0–12.5  Relay movement
-   12.5–15.0  Relay landing
-   15.0–17.5  Ki illumination
-   17.5–20.0  Vermilion Mu illumination
-   20.0–22.5  結 → 産
-   22.5–25.0  Return to gold
-   25.0–27.5  Generative fruition
-   27.5–34.5  Completed manifestation hold
-   ===================================================== */
+  const relayBirth =
+    movement(s, 11);
 
-const CHOREOGRAPHY = {
-  axisEnd: 2.5,
-  descentStart: 2.5,
-  descentEnd: 5,
-  sphereFormEnd: 7.5,
-  relayBirthStart: 7.5,
-  relayStart: 10,
-  relayEnd: 12.5,
-  landingEnd: 15,
-  kiPulseStart: 15,
-  kiPulseEnd: 17.5,
-  muFocusStart: 17.5,
-  transmutationStart: 20,
-  transmutationEnd: 22.5,
-  settledEnd: 25,
-  generativityEnd: 27.5
-};
+  const relay =
+    movement(s, 12);
 
-function transformation(elapsed) {
-  const C = CHOREOGRAPHY;
-
-  const descent = progress(
-    elapsed,
-    C.descentStart,
-    C.descentEnd
-  );
-
-  const nucleus = progress(
-    elapsed,
-    C.descentEnd,
-    C.sphereFormEnd
-  );
-
-  const absorption = nucleus;
-
-  const relayBirth = progress(
-    elapsed,
-    C.relayBirthStart,
-    C.relayStart
-  );
-
-  const relay = progress(
-    elapsed,
-    C.relayStart,
-    C.relayEnd
-  );
-
-  const landing = progress(
-    elapsed,
-    C.relayEnd,
-    C.landingEnd
-  );
+  const landing =
+    movement(s, 13);
 
   const muFocus =
-    progress(
-      elapsed,
-      C.muFocusStart,
-      C.transmutationStart
-    ) *
-    (
-      1 - progress(
-        elapsed,
-        C.transmutationEnd,
-        C.settledEnd
-      )
-    );
+    movement(s, 17) *
+    (1 - movement(s, 19));
+
+  const harmony =
+    progress(s, at(11), at(14));
 
   return {
     descent,
@@ -244,88 +204,135 @@ function transformation(elapsed) {
     relay,
     landing,
 
-    slot: progress(
-      elapsed,
-      C.relayStart,
-      C.relayEnd
-    ),
+    slot:
+      movement(s, 12),
 
-    kiPulse: pulse(
-      elapsed,
-      C.kiPulseStart,
-      C.kiPulseEnd
-    ),
+    kiPulse:
+      illumination(s, 15),
 
     muFocus,
 
-    transmutation: progress(
-      elapsed,
-      C.transmutationStart,
-      C.transmutationEnd
-    ),
+    transmutation:
+      movement(s, 18),
 
-    finalGold: progress(
-      elapsed,
-      C.transmutationEnd,
-      C.settledEnd
-    ),
+    finalGold:
+      movement(s, 19),
 
-    generativity: progress(
-      elapsed,
-      C.settledEnd,
-      C.generativityEnd
-    ),
+    generativity:
+      movement(s, 21),
 
-    centerPulse: pulse(
-      elapsed,
-      C.descentEnd,
-      C.sphereFormEnd
-    ),
+    centerPulse:
+      illumination(s, 9),
 
-    releasePulse: pulse(
-      elapsed,
-      C.relayBirthStart,
-      C.relayStart
-    ),
+    releasePulse:
+      illumination(s, 11),
 
-    harmony: progress(
-      elapsed,
-      C.relayBirthStart,
-      C.landingEnd
-    ),
+    harmony,
 
-    third: progress(
-      elapsed,
-      C.relayBirthStart,
-      C.landingEnd
-    ),
+    third:
+      harmony,
 
-    axis: progress(
-      elapsed,
-      0,
-      C.axisEnd
-    ),
+    axis:
+      movement(s, 5),
 
-    /* Important cleanup:
-       Ai remains invisible until the Heaven–Earth axis
-       has fully established. */
+    /*
+     * Ai cannot appear until beat 07.
+     *
+     * The Heaven–Earth axis completes
+     * at the end of beat 05.
+     *
+     * Beat 06 provides a full seven-second
+     * interval with the completed axis.
+     */
+
     descendingOpacity:
-      progress(
-        elapsed,
-        C.descentStart,
-        C.descentEnd
-      ) * (1 - absorption),
+      movement(s, 7) *
+      (1 - absorption),
 
     relayOpacity:
-      relayBirth * (1 - landing)
+      relayBirth *
+      (1 - landing)
   };
 }
 
 /* =====================================================
+   TEXTUAL NARRATIVE
+
+   Text changes receive their own intervals.
+   Captions remain fully readable.
+
+   No rapid fading of explanatory text.
+   ===================================================== */
+
+const CAPTIONS = [
+  {
+    beat: 4,
+    heading: "Ki musubi",
+    meaning: "Heaven and Earth establish the axis."
+  },
+  {
+    beat: 6,
+    heading: "Ki musubi",
+    meaning: "Ai descends from Heaven."
+  },
+  {
+    beat: 8,
+    heading: "Ki musubi",
+    meaning: "Ai enters the center."
+  },
+  {
+    beat: 10,
+    heading: "Ai joins the action",
+    meaning: "Harmony arises through participation."
+  },
+  {
+    beat: 14,
+    heading: "Ai joins the action",
+    meaning: "Ki is illuminated through relationship."
+  },
+  {
+    beat: 16,
+    heading: "Ai joins the action",
+    meaning: "Musubi becomes generative."
+  },
+  {
+    beat: 20,
+    heading: "Aiki Musubi",
+    meaning: "Through their union, the whole field becomes generative."
+  },
+  {
+    beat: 22,
+    heading: "Aiki Musubi",
+    meaning: "Harmonized energies spontaneously generate."
+  }
+];
+
+function captionAt(s) {
+
+  let result = CAPTIONS[0];
+
+  for (const caption of CAPTIONS) {
+
+    if (s >= at(caption.beat)) {
+      result = caption;
+    } else {
+      break;
+    }
+
+  }
+
+  return result;
+}
+
+/* =====================================================
    RYU-SPECIFIC PRESENTATION
+
+   Original parchment, ink and vermilion interface.
+   Stage buttons and lower navigation removed.
    ===================================================== */
 
 const CSS = `
+
 :host {
   display:block;
   width:100%;
@@ -368,78 +375,13 @@ const CSS = `
   width:100%;
   min-width:0;
   overflow:hidden;
+
   background:var(--am-paper);
   color:var(--am-ink);
+
   font-family:var(--am-serif);
   text-align:center;
   line-height:1.45;
-}
-
-.am-stages {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:5px;
-  padding:8px 8px 12px;
-}
-
-button {
-  font:inherit;
-  cursor:pointer;
-  border:1px solid var(--am-line);
-  border-radius:2px;
-  background:transparent;
-  color:var(--am-ink);
-}
-
-.am-stages button {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:space-between;
-  min-width:0;
-  min-height:126px;
-  padding:12px 3px 8px;
-  gap:7px;
-  transition:
-    background .6s ease,
-    color .6s ease,
-    border-color .6s ease;
-}
-
-.am-stages button b {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:88px;
-  writing-mode:vertical-rl;
-  text-orientation:upright;
-  white-space:nowrap;
-  font-family:var(--am-brush);
-  font-size:clamp(19px,5vw,28px);
-  font-weight:400;
-  line-height:1.15;
-  letter-spacing:.05em;
-  color:var(--am-ink);
-}
-
-.am-stages button small {
-  display:block;
-  min-height:24px;
-  align-content:center;
-  font-family:var(--am-serif);
-  font-size:clamp(10px,2.7vw,14px);
-  line-height:1.15;
-}
-
-.am-stages button.active {
-  background:var(--am-folio);
-  border-color:var(--am-shu);
-  box-shadow:inset 0 -2px 0 var(--am-shu);
-}
-
-.am-stages button.active b,
-.am-stages button.active small {
-  color:var(--am-shu);
 }
 
 #scene {
@@ -447,30 +389,89 @@ button {
   width:100%;
 }
 
-#field {
-  display:block;
-  width:100%;
-  height:clamp(280px,90vw,470px);
+#field-wrap {
+  position:relative;
   background:#02040e;
 }
+
+#field {
+  display:block;
+
+  width:100%;
+  height:clamp(280px,90vw,470px);
+
+  background:#02040e;
+}
+
+/* Minimal accessibility control */
+
+#pause {
+  position:absolute;
+
+  top:10px;
+  right:10px;
+
+  z-index:3;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:44px;
+  height:44px;
+
+  padding:0;
+
+  border:1px solid transparent;
+  border-radius:4px;
+
+  background:transparent;
+  color:rgba(255,227,160,.72);
+
+  font-family:Georgia,serif;
+  font-size:16px;
+
+  cursor:pointer;
+}
+
+#pause:hover,
+#pause:focus-visible {
+  color:#ffe3a0;
+  border-color:rgba(255,227,160,.45);
+  background:#0e1b4680;
+}
+
+#pause:focus-visible {
+  outline:2px solid #ffe3a0;
+  outline-offset:2px;
+}
+
+/* Original textual presentation */
 
 #identity {
   display:flex;
   flex-direction:column;
+
   align-items:center;
   justify-content:center;
+
   min-height:150px;
+
   gap:7px;
   padding:18px 14px;
+
   background:var(--am-paper);
 }
 
 #jp {
   color:var(--am-shu);
+
   font-family:var(--am-brush);
   font-size:clamp(30px,9vw,46px);
+
   line-height:1.3;
   white-space:nowrap;
+
   min-height:1.3em;
   max-width:100%;
 }
@@ -481,18 +482,24 @@ button {
 
 #heading {
   color:var(--am-ink);
+
   font-family:var(--am-serif);
   font-size:21px;
+
   letter-spacing:.045em;
   overflow-wrap:anywhere;
+
   max-width:100%;
 }
 
 #meaning {
   margin:0;
+
   min-height:44px;
   max-width:540px;
+
   color:var(--am-muted);
+
   font-family:var(--am-serif);
   font-style:italic;
   font-size:17px;
@@ -519,137 +526,17 @@ button {
   position:absolute;
   top:0;
   left:0;
+
   opacity:0;
+
   pointer-events:none;
   z-index:2;
+
   color:#ffe3a0;
+
   font-family:var(--am-brush);
+
   text-shadow:0 0 18px #ffcf65;
-}
-
-.am-fruits {
-  border-top:1px solid var(--am-line);
-  margin:0 14px;
-  padding:18px 0 12px;
-}
-
-.am-fruit-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
-}
-
-.am-fruit {
-  min-width:0;
-}
-
-.am-fruit b {
-  display:block;
-  color:var(--am-shu);
-  font-family:var(--am-brush);
-  font-size:clamp(19px,5vw,26px);
-  font-weight:400;
-}
-
-.am-fruit small {
-  display:block;
-  color:var(--am-ink);
-  font-family:var(--am-serif);
-  font-size:14px;
-  margin-top:4px;
-}
-
-.am-fruit-caption {
-  display:block;
-  margin-top:3px;
-  color:var(--am-muted);
-  font-family:var(--am-serif);
-  font-size:11px;
-  line-height:1.25;
-}
-
-.am-institutions {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-wrap:wrap;
-  column-gap:12px;
-  row-gap:8px;
-  margin:16px auto 4px;
-  padding:12px 4px 2px;
-  border-top:1px solid var(--am-line);
-}
-
-.am-institution {
-  display:inline-flex;
-  flex-direction:column;
-  align-items:center;
-  gap:2px;
-}
-
-.am-institution b {
-  color:var(--am-shu);
-  font-family:var(--am-brush);
-  font-weight:400;
-  font-size:14px;
-}
-
-.am-institution small {
-  color:var(--am-ink);
-  font-family:var(--am-serif);
-  font-size:12px;
-}
-
-.am-controls {
-  max-width:640px;
-  margin:0 auto;
-  padding:8px 14px 10px;
-}
-
-.am-play {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  margin:8px 0;
-}
-
-.am-play button {
-  padding:7px 15px;
-  min-height:36px;
-  font-size:13px;
-}
-
-.am-play button:hover {
-  border-color:var(--am-shu);
-  color:var(--am-shu);
-}
-
-input[type=range] {
-  display:block;
-  width:100%;
-  margin:10px 0;
-  accent-color:var(--am-shu);
-}
-
-.am-time,
-.am-foot {
-  color:var(--am-muted);
-  font-family:var(--am-serif);
-  font-size:11px;
-  letter-spacing:.035em;
-  line-height:1.5;
-}
-
-.am-foot {
-  margin:4px 14px 16px;
-}
-
-button:focus-visible,
-input:focus-visible {
-  outline:2px solid var(--am-shu);
-  outline-offset:3px;
 }
 
 .am-field-only {
@@ -661,21 +548,9 @@ input:focus-visible {
 }
 
 @media(max-width:390px) {
+
   #field {
     height:clamp(265px,85vw,330px);
-  }
-
-  .am-stages button {
-    min-height:118px;
-  }
-
-  .am-stages button b {
-    font-size:20px;
-    min-height:84px;
-  }
-
-  .am-stages button small {
-    font-size:10px;
   }
 
   #heading {
@@ -686,22 +561,18 @@ input:focus-visible {
     font-size:16px;
   }
 
-  .am-fruit small {
-    font-size:12px;
-  }
-
-  .am-fruit-caption {
-    font-size:10px;
-  }
 }
 
 @media(prefers-reduced-motion:reduce) {
+
   *,
   *::before,
   *::after {
     transition:none!important;
   }
+
 }
+
 `;
 
 /* =====================================================
@@ -709,6 +580,7 @@ input:focus-visible {
    ===================================================== */
 
 function mountVisualization(host) {
+
   const root =
     host.shadowRoot ||
     host.attachShadow({ mode: "open" });
@@ -726,106 +598,66 @@ function mountVisualization(host) {
 
   const initial = host.hasAttribute("start")
     ? Number(host.getAttribute("start"))
-    : (fieldOnly ? RYU_START + 5 : 0);
+    : (fieldOnly ? at(26) : 0);
 
   const end = CORE_DURATION;
 
   const start = Number.isFinite(initial)
-    ? Math.max(0, Math.min(end, initial))
+    ? Math.max(0, Math.min(end - 0.01, initial))
     : 0;
 
   root.innerHTML = `
+
     <style>${CSS}</style>
 
     <section class="am-shell${fieldOnly ? " am-field-only" : ""}">
 
-      <nav
-        class="am-stages"
-        aria-label="Seito-ryū Musubi narrative"
-        ${controls ? "" : "hidden"}
-      >
-        ${STAGES.map(stage => `
-          <button
-            type="button"
-            data-t="${stage.start}"
-            aria-pressed="false"
-          >
-            <b lang="ja">${stage.jp}</b>
-            <small>${stage.en}</small>
-          </button>
-        `).join("")}
-      </nav>
-
       <div id="scene">
 
-        <canvas
-          id="field"
-          role="img"
-          aria-label="White and indigo Ki enter relationship. Golden Ai descends from Heaven and joins the threefold generative field."
-        ></canvas>
+        <div id="field-wrap">
 
-        <div id="identity" ${fieldOnly ? "hidden" : ""}>
-          <div id="jp" lang="ja">気</div>
-          <div id="heading">Ki — Energy</div>
-          <p id="meaning">Created potential.</p>
-        </div>
+          <canvas
+            id="field"
+            role="img"
+            aria-label="White and indigo Ki enter relationship. Golden Ai descends from Heaven and joins the threefold generative field."
+          ></canvas>
 
-        <span id="relay" aria-hidden="true">合</span>
-      </div>
+          <button
+            type="button"
+            id="pause"
+            aria-label="Pause animation"
+            title="Pause animation"
+            ${controls ? "" : "hidden"}
+          >Ⅱ</button>
 
-      <section
-        class="am-fruits"
-        aria-label="The fruits of Aiki Musubi"
-        ${fieldOnly ? "hidden" : ""}
-      >
-        <div class="am-fruit-grid">
-          ${FRUITS.map(f => `
-            <div class="am-fruit">
-              <b lang="ja">${f.jp}</b>
-              <small>${f.en}</small>
-              <span class="am-fruit-caption">${f.meaning}</span>
-            </div>
-          `).join("")}
         </div>
 
         <div
-          class="am-institutions"
-          aria-label="Institutional manifestations"
-        >
-          ${INSTITUTIONS
-            .filter(item => MANIFESTATIONS[item.key])
-            .map(item => `
-              <span class="am-institution">
-                <b lang="ja">${MANIFESTATIONS[item.key].jp}</b>
-                <small>${item.label}</small>
-              </span>
-            `).join("")}
-        </div>
-      </section>
-
-      <div class="am-controls" ${controls ? "" : "hidden"}>
-        <div class="am-play">
-          <button type="button" id="pause">Ⅱ Pause</button>
-          <button type="button" id="replay">↻ Replay</button>
-        </div>
-
-        <input
-          id="scrub"
-          type="range"
-          min="0"
-          max="${end}"
-          step="0.01"
-          value="0"
-          aria-label="Animation timeline"
+          id="identity"
+          ${fieldOnly ? "hidden" : ""}
         >
 
-        <div id="time" class="am-time"></div>
+          <div id="jp" lang="ja">気</div>
+
+          <div id="heading">
+            Ki — Energy
+          </div>
+
+          <p id="meaning">
+            Created potential.
+          </p>
+
+        </div>
+
+        <span
+          id="relay"
+          aria-hidden="true"
+        >合</span>
+
       </div>
 
-      <p class="am-foot" ${controls ? "" : "hidden"}>
-        Illustrative visualization of Aiki Musubi.
-      </p>
     </section>
+
   `;
 
   const $ = id => root.getElementById(id);
@@ -834,13 +666,19 @@ function mountVisualization(host) {
   const c = cv.getContext("2d");
 
   if (!c) {
+
     $("meaning").textContent =
       "Canvas is unavailable in this browser.";
+
+    $("pause").hidden = true;
+
     return () => root.replaceChildren();
   }
 
   let W = 340;
   let H = 440;
+
+  /* ORIGINAL CELESTIAL BACKGROUND */
 
   const stars = Array.from(
     { length: 70 },
@@ -850,6 +688,8 @@ function mountVisualization(host) {
       v: 0.02 + random(i + 500) * 0.04
     })
   );
+
+  /* ORIGINAL GENERATIVE PARTICLES */
 
   const seeds = Array.from(
     { length: 144 },
@@ -862,7 +702,12 @@ function mountVisualization(host) {
     })
   );
 
+  /* =====================================================
+     ORIGINAL DRAWING PRIMITIVES
+     ===================================================== */
+
   function glow(x, y, r, color, opacity) {
+
     if (r < 0.1 || opacity <= 0.001) return;
 
     const g = c.createRadialGradient(
@@ -873,36 +718,56 @@ function mountVisualization(host) {
       0,
       `rgba(${color},${clamp(opacity)})`
     );
+
     g.addColorStop(
       0.3,
       `rgba(${color},${clamp(opacity * 0.34)})`
     );
+
     g.addColorStop(
       1,
       `rgba(${color},0)`
     );
 
     c.fillStyle = g;
-    c.fillRect(x - r, y - r, r * 2, r * 2);
+
+    c.fillRect(
+      x - r,
+      y - r,
+      r * 2,
+      r * 2
+    );
   }
 
   function dot(x, y, r, color, opacity) {
+
     if (opacity <= 0.001) return;
 
     c.beginPath();
-    c.arc(x, y, Math.max(0.1, r), 0, TAU);
+
+    c.arc(
+      x, y,
+      Math.max(0.1, r),
+      0, TAU
+    );
+
     c.fillStyle =
       `rgba(${color},${clamp(opacity)})`;
+
     c.fill();
   }
 
   function line(x1, y1, x2, y2, color, width) {
+
     c.beginPath();
+
     c.moveTo(x1, y1);
     c.lineTo(x2, y2);
+
     c.strokeStyle = color;
     c.lineWidth = width;
     c.lineCap = "round";
+
     c.stroke();
   }
 
@@ -912,22 +777,34 @@ function mountVisualization(host) {
     blur = 0,
     font = "Georgia, serif"
   ) {
+
     if (opacity <= 0.001) return;
 
     c.save();
+
     c.globalCompositeOperation = "source-over";
     c.globalAlpha = clamp(opacity);
+
     c.textAlign = "center";
     c.textBaseline = "middle";
+
     c.font = `${size}px ${font}`;
+
     c.fillStyle = color;
     c.shadowColor = color;
     c.shadowBlur = blur;
+
     c.fillText(value, x, y);
+
     c.restore();
   }
 
+  /* =====================================================
+     ORIGINAL DEEP INDIGO COSMIC FIELD
+     ===================================================== */
+
   function drawBackground(X, Y, t) {
+
     c.globalCompositeOperation = "source-over";
 
     const bg = c.createRadialGradient(
@@ -945,7 +822,9 @@ function mountVisualization(host) {
     c.globalCompositeOperation = "lighter";
 
     for (const s of stars) {
-      const u = ((s.u - t * s.v) % 1 + 1) % 1;
+
+      const u =
+        ((s.u - t * s.v) % 1 + 1) % 1;
 
       const r =
         Math.hypot(W, H) * 0.67 *
@@ -956,15 +835,23 @@ function mountVisualization(host) {
 
       line(
         x, y,
+
         x + (1 + u * 5) * Math.cos(s.a),
         y + (1 + u * 5) * Math.sin(s.a),
+
         `rgba(${ICE},${Math.sin(u * Math.PI) * 0.14})`,
+
         0.6
       );
     }
   }
 
+  /* =====================================================
+     ORIGINAL HEAVEN–EARTH AXIS
+     ===================================================== */
+
   function drawAxis(X, entrance) {
+
     if (entrance <= 0.001) return;
 
     const top = 44;
@@ -977,33 +864,74 @@ function mountVisualization(host) {
       X, top, X, bottom
     );
 
-    g.addColorStop(0, "rgba(255,205,80,0)");
+    g.addColorStop(
+      0,
+      "rgba(255,205,80,0)"
+    );
+
     g.addColorStop(0.08, "#ffd568");
     g.addColorStop(0.5, "#ffe7a6");
     g.addColorStop(0.92, "#ffd568");
-    g.addColorStop(1, "rgba(255,205,80,0)");
+
+    g.addColorStop(
+      1,
+      "rgba(255,205,80,0)"
+    );
 
     c.save();
+
     c.globalCompositeOperation = "lighter";
+
     c.fillStyle = g;
     c.shadowColor = "#ffc84d";
     c.shadowBlur = 17;
 
     c.globalAlpha = 0.24;
-    c.fillRect(X - 3, top, 6, length);
+
+    c.fillRect(
+      X - 3,
+      top,
+      6,
+      length
+    );
 
     c.globalAlpha = 1;
-    c.fillRect(X - 0.85, top, 1.7, length);
+
+    c.fillRect(
+      X - 0.85,
+      top,
+      1.7,
+      length
+    );
+
     c.restore();
 
-    glow(X, 58, 18, GOLD, 0.55 * entrance);
-    dot(X, 58, 2.8, GOLD, entrance);
+    glow(
+      X, 58, 18,
+      GOLD,
+      0.55 * entrance
+    );
+
+    dot(
+      X, 58, 2.8,
+      GOLD,
+      entrance
+    );
 
     const earth =
       smooth((entrance - 0.8) / 0.2);
 
-    glow(X, H - 58, 18, GOLD, 0.55 * earth);
-    dot(X, H - 58, 2.8, GOLD, earth);
+    glow(
+      X, H - 58, 18,
+      GOLD,
+      0.55 * earth
+    );
+
+    dot(
+      X, H - 58, 2.8,
+      GOLD,
+      earth
+    );
 
     glyph(
       "天", X, 23, 23,
@@ -1028,8 +956,12 @@ function mountVisualization(host) {
     );
   }
 
+  /* ORIGINAL DESCENDING AI */
+
   function drawDescendingAi(X, Y, trans) {
-    const opacity = trans.descendingOpacity;
+
+    const opacity =
+      trans.descendingOpacity;
 
     if (opacity <= 0.001) return;
 
@@ -1044,8 +976,11 @@ function mountVisualization(host) {
 
     glow(
       X, y,
+
       52 * (1 - 0.35 * trans.absorption),
+
       GOLD,
+
       0.65 * opacity
     );
 
@@ -1055,8 +990,12 @@ function mountVisualization(host) {
     );
   }
 
+  /* ORIGINAL PEARLESCENT RADIATION */
+
   function pearlRing(X, Y, R, u, k, opacity, t) {
-    const radius = R * (1.95 + u * 1.16);
+
+    const radius =
+      R * (1.95 + u * 1.16);
 
     const fade =
       Math.sin(Math.PI * u) *
@@ -1065,6 +1004,7 @@ function mountVisualization(host) {
     if (fade <= 0.001) return;
 
     for (let j = 0; j < 96; j++) {
+
       const a = j / 96 * TAU;
       const b = (j + 1) / 96 * TAU;
 
@@ -1072,15 +1012,27 @@ function mountVisualization(host) {
         (j / 96 * 360 + t * 6 + k * 65) % 360;
 
       c.beginPath();
-      c.arc(X, Y, radius, a, b + 0.009);
+
+      c.arc(
+        X, Y,
+        radius,
+        a,
+        b + 0.009
+      );
+
       c.strokeStyle =
         `hsla(${hue},90%,92%,${fade * 0.8})`;
+
       c.lineWidth = 1.3;
+
       c.stroke();
     }
   }
 
+  /* ORIGINAL GOLDEN NUCLEUS */
+
   function sphereRadius(R, growth) {
+
     return R * (
       0.15 +
       (STYLE.sphereFinalRadius - 0.15) * growth
@@ -1091,7 +1043,11 @@ function mountVisualization(host) {
     X, Y, R, growth, opacity, t,
     formation = 1
   ) {
-    if (opacity <= 0.001 || formation <= 0.001) return;
+
+    if (
+      opacity <= 0.001 ||
+      formation <= 0.001
+    ) return;
 
     const pulse =
       0.99 + 0.01 * Math.sin(t * 0.7);
@@ -1106,64 +1062,86 @@ function mountVisualization(host) {
     c.globalCompositeOperation = "lighter";
 
     glow(
-      X, Y, radius * 1.28, GOLD,
+      X, Y,
+      radius * 1.28,
+      GOLD,
       (0.22 + growth * 0.14) * opacity
     );
 
     const sphere = c.createRadialGradient(
       X - radius * 0.23,
       Y - radius * 0.28,
-      0, X, Y, radius
+      0,
+      X, Y, radius
     );
 
     sphere.addColorStop(
       0,
       `rgba(255,252,224,${0.98 * transparency * opacity})`
     );
+
     sphere.addColorStop(
       0.25,
       `rgba(255,237,153,${0.95 * transparency * opacity})`
     );
+
     sphere.addColorStop(
       0.65,
       `rgba(255,198,48,${0.8 * transparency * opacity})`
     );
+
     sphere.addColorStop(
       0.88,
       `rgba(255,207,97,${(0.7 * transparency + growth * 0.06) * opacity})`
     );
+
     sphere.addColorStop(
       0.96,
       `rgba(255,223,143,${(0.6 * transparency + growth * 0.12) * opacity})`
     );
+
     sphere.addColorStop(
       1,
       `rgba(255,210,103,${0.5 * transparency * (1 - growth) * opacity})`
     );
 
     c.save();
+
     c.beginPath();
     c.arc(X, Y, radius, 0, TAU);
+
     c.fillStyle = sphere;
     c.shadowColor = "#ffd45c";
     c.shadowBlur = 15 + growth * 12;
+
     c.fill();
+
     c.restore();
 
     glow(
       X, Y,
-      Math.max(R * 0.2, radius * 0.65),
+
+      Math.max(
+        R * 0.2,
+        radius * 0.65
+      ),
+
       GOLD,
+
       0.2 * growth * opacity
     );
   }
 
+  /* ORIGINAL GENERATIVE PARTICLE FIELD */
+
   function drawFruit(X, Y, R, growth, opacity, t) {
+
     if (opacity <= 0.001) return;
 
     c.globalCompositeOperation = "lighter";
 
     for (let i = 0; i < seeds.length; i++) {
+
       const p = seeds[i];
 
       const extra = i < 46
@@ -1173,13 +1151,20 @@ function mountVisualization(host) {
             (i - 46) / (seeds.length - 46)
           );
 
-      const u = (t * p.v + p.p) % 1;
-      const a = p.a + u * 0.65 + t * 0.02;
+      const u =
+        (t * p.v + p.p) % 1;
+
+      const a =
+        p.a + u * 0.65 + t * 0.02;
 
       const r =
-        R * (0.13 + u * (2.4 + growth * 0.65));
+        R * (
+          0.13 +
+          u * (2.4 + growth * 0.65)
+        );
 
-      const x = X + r * Math.cos(a);
+      const x =
+        X + r * Math.cos(a);
 
       const y =
         Y + r * Math.sin(a) *
@@ -1190,16 +1175,30 @@ function mountVisualization(host) {
         opacity * extra;
 
       glow(
-        x, y, 4 + p.size * 2, GOLD, f * 0.25
+        x, y,
+        4 + p.size * 2,
+        GOLD,
+        f * 0.25
       );
 
       dot(
         x, y,
         p.size * (0.7 + u * 0.5),
-        GOLD, f
+        GOLD,
+        f
       );
     }
   }
+
+  /* =====================================================
+     THE LIVING THREEFOLD FIELD
+
+     Original radial plasma geometry.
+     Original projection.
+     Original rotation.
+     Original trails.
+     Original coloration.
+     ===================================================== */
 
   function drawLivingField({
     X, Y, t,
@@ -1212,12 +1211,14 @@ function mountVisualization(host) {
     trans = null,
     third = 0
   }) {
+
     const R = Math.min(
       W * 0.165,
       H * 0.145
     );
 
-    const angle = t * 0.58;
+    const angle =
+      t * 0.58;
 
     const tilt =
       1.13 + 0.08 * Math.sin(t * 0.05);
@@ -1226,33 +1227,47 @@ function mountVisualization(host) {
       R * (1.6 - 0.6 * harmony);
 
     function project(a, r = orbit) {
+
       const z =
         r * Math.sin(a) * Math.cos(tilt);
 
-      const s = 520 / (520 - z);
+      const s =
+        520 / (520 - z);
 
       return {
         x: X + r * Math.cos(a) * s,
         y: Y + r * Math.sin(a) * Math.sin(tilt) * s,
-        z, s
+        z,
+        s
       };
     }
 
     c.globalCompositeOperation = "lighter";
 
     if (growth > 0.001) {
+
       drawGoldenSphere(
-        X, Y, R, growth, nucleus, t
+        X, Y, R,
+        growth,
+        nucleus,
+        t
       );
     }
 
     if (harmony > 0.001) {
+
       for (let k = 0; k < 3; k++) {
+
         pearlRing(
           X, Y,
+
           R * (1 + growth * 0.14),
+
           (t * 0.045 + k / 3) % 1,
-          k, harmony, t
+
+          k,
+          harmony,
+          t
         );
       }
     }
@@ -1267,17 +1282,29 @@ function mountVisualization(host) {
       Math.PI * 1.5
     ];
 
-    const colors = [ICE, INDIGO, GOLD];
+    const colors = [
+      ICE,
+      INDIGO,
+      GOLD
+    ];
+
+    /* ORIGINAL OUTER CIRCUMFERENCE TRAILS */
 
     for (let i = 0; i < 3; i++) {
-      const strength = i === 2 ? third : 1;
+
+      const strength =
+        i === 2 ? third : 1;
+
       if (strength <= 0.001) continue;
 
-      const color = colors[i];
+      const color =
+        colors[i];
+
       const radius =
         i === 2 ? orbit * third : orbit;
 
       for (let j = 76; j >= 1; j--) {
+
         const u = j / 76;
 
         const rr =
@@ -1288,7 +1315,10 @@ function mountVisualization(host) {
 
         const p = project(
           angle + phases[i] -
-          u * Math.PI * (1 - third / 3) * STYLE.trails,
+          u * Math.PI *
+          (1 - third / 3) *
+          STYLE.trails,
+
           rr
         );
 
@@ -1299,7 +1329,9 @@ function mountVisualization(host) {
 
         const f =
           Math.pow(1 - u, 0.65) *
-          STYLE.trails * join * strength;
+          STYLE.trails *
+          join *
+          strength;
 
         glow(
           p.x, p.y,
@@ -1309,6 +1341,7 @@ function mountVisualization(host) {
         );
 
         if (j % 2 === 0) {
+
           glow(
             p.x, p.y,
             size * 0.65,
@@ -1318,6 +1351,7 @@ function mountVisualization(host) {
         }
 
         if (i !== 2 && generativity > 0) {
+
           glow(
             p.x, p.y,
             size * 0.85,
@@ -1328,15 +1362,23 @@ function mountVisualization(host) {
       }
     }
 
+    /* ORIGINAL LUMINOUS KI AND AI CENTERS */
+
     const pair = [0, 1, 2]
-      .filter(i => i !== 2 || third > 0.001)
+
+      .filter(
+        i => i !== 2 || third > 0.001
+      )
+
       .map(i => {
+
         const p = project(
           angle + phases[i],
           i === 2 ? orbit * third : orbit
         );
 
         if (i === 2) {
+
           return {
             ...p,
             i,
@@ -1362,119 +1404,185 @@ function mountVisualization(host) {
         };
       });
 
-    pair.sort((a, b) => a.z - b.z);
+    pair.sort(
+      (a, b) => a.z - b.z
+    );
 
     for (const p of pair) {
-      const r = R * p.s;
-      const color = colors[p.i];
-      const f = p.strength;
+
+      const r =
+        R * p.s;
+
+      const color =
+        colors[p.i];
+
+      const f =
+        p.strength;
 
       c.globalCompositeOperation = "lighter";
 
-      glow(p.x, p.y, r * 1.25, color, 0.25 * f);
-      glow(p.x, p.y, r * 0.72, color, 0.29 * f);
       glow(
-        p.x, p.y, r * 0.2,
+        p.x, p.y,
+        r * 1.25,
+        color,
+        0.25 * f
+      );
+
+      glow(
+        p.x, p.y,
+        r * 0.72,
+        color,
+        0.29 * f
+      );
+
+      glow(
+        p.x, p.y,
+        r * 0.2,
         p.i === 2 ? GOLD : ICE,
         0.4 * f
       );
 
       if (p.i !== 2) {
+
         glow(
-          p.x, p.y, r * 1.05,
-          GOLD, generativity * 0.15
+          p.x, p.y,
+          r * 1.05,
+          GOLD,
+          generativity * 0.15
         );
       }
 
       glyph(
         p.i === 2 ? "合" : "気",
+
         p.x,
+
         p.y + r * 0.04,
+
         r * 0.76,
+
         p.i === 2 ? "#ffe3a0" : "#f1f8ff",
-        f, 12
+
+        f,
+
+        12
       );
     }
 
+    /* ORIGINAL GOLDEN GENERATIVE CENTER */
+
     if (nucleus > 0.001) {
+
       c.globalCompositeOperation = "lighter";
 
       glow(
-        X, Y, R * 0.72, GOLD,
+        X, Y,
+        R * 0.72,
+        GOLD,
         (0.34 + growth * 0.12) * nucleus
       );
 
       glow(
-        X, Y, R * 2.15, GOLD,
+        X, Y,
+        R * 2.15,
+        GOLD,
         generativity * 0.095 *
         (0.96 + 0.04 * Math.sin(t * 0.23))
       );
 
       glow(
-        X, Y, R * 0.36,
+        X, Y,
+        R * 0.36,
         "255,184,38",
         0.88 * nucleus * (1 - growth * 0.5)
       );
 
       glow(
-        X, Y, R * 0.19,
+        X, Y,
+        R * 0.19,
         "255,242,170",
         0.95 * nucleus * (1 - growth * 0.65)
       );
 
       if (growth <= 0.001) {
+
         drawGoldenSphere(
-          X, Y, R, 0, nucleus, t,
+          X, Y,
+          R,
+          0,
+          nucleus,
+          t,
           trans ? trans.nucleus : 1
         );
       }
     }
 
+    /* ORIGINAL FRUITION */
+
     if (generativity > 0.001) {
+
       drawFruit(
-        X, Y, R, growth, generativity, t
+        X, Y,
+        R,
+        growth,
+        generativity,
+        t
       );
     }
 
+    /* ORIGINAL TRANSFORMATION PULSES */
+
     if (trans) {
+
       c.globalCompositeOperation = "lighter";
 
       glow(
-        X, Y, R * 1.15, GOLD,
+        X, Y,
+        R * 1.15,
+        GOLD,
         trans.centerPulse * 0.45
       );
 
       glow(
-        X, Y, R * 0.4,
+        X, Y,
+        R * 0.4,
         "255,244,195",
         trans.centerPulse * 0.65
       );
 
       glow(
-        X, Y, R * 0.8, GOLD,
+        X, Y,
+        R * 0.8,
+        GOLD,
         trans.releasePulse * 0.3
       );
 
-      drawDescendingAi(X, Y, trans);
+      drawDescendingAi(
+        X, Y,
+        trans
+      );
     }
 
     c.globalCompositeOperation = "source-over";
   }
+
+  /* =====================================================
+     NARRATIVE CONTROLLER
+     ===================================================== */
 
   const jp = $("jp");
   const heading = $("heading");
   const meaning = $("meaning");
   const relay = $("relay");
   const scene = $("scene");
-  const scrub = $("scrub");
   const pause = $("pause");
 
-  const buttons = [
-    ...root.querySelectorAll("[data-t]")
-  ];
+  let clock = reduced.matches
+    ? at(26)
+    : start;
 
-  let clock = reduced.matches ? end : start;
   let renderTime = clock;
+
   let previous = 0;
   let frame = 0;
   let lastDraw = 0;
@@ -1483,104 +1591,74 @@ function mountVisualization(host) {
     reduced.matches ||
     host.getAttribute("autoplay") === "false";
 
-  let visible = true;
+  let visible =
+    typeof IntersectionObserver === "undefined";
+
   let disposed = false;
 
+  /* RESPONSIVE JAPANESE TITLES */
+
   function fitTitle(text) {
+
     jp.style.fontSize = `${Math.min(
       46,
-      Math.max(19, W * 0.12),
+
+      Math.max(
+        19,
+        W * 0.12
+      ),
+
       Math.max(
         19,
         (W - 12) /
-        Math.max(1, Array.from(text).length)
+        Math.max(
+          1,
+          Array.from(text).length
+        )
       )
+
     )}px`;
   }
 
-  const titleAnimations = new Map();
-  let captionReady = false;
-
-  function cancelTitleReveal(element) {
-    titleAnimations.get(element)?.cancel();
-    titleAnimations.delete(element);
-  }
-
-  function revealText(element) {
-    cancelTitleReveal(element);
-
-    if (
-      !captionReady ||
-      fieldOnly ||
-      reduced.matches ||
-      !element.animate
-    ) return;
-
-    const animation = element.animate([
-      {
-        opacity: 0.18,
-        transform: "translateY(4px)",
-        textShadow: "none",
-        offset: 0
-      },
-      {
-        opacity: 0.18,
-        transform: "translateY(4px)",
-        textShadow: "none",
-        offset: 0.16
-      },
-      {
-        opacity: 1,
-        transform: "translateY(0)",
-        textShadow: "0 0 12px rgba(176,42,32,.22)",
-        offset: 0.65
-      },
-      {
-        opacity: 1,
-        transform: "translateY(0)",
-        textShadow: "none",
-        offset: 1
-      }
-    ], {
-      duration: MOVEMENT * 1000,
-      easing: "ease-in-out",
-      fill: "none"
-    });
-
-    titleAnimations.set(element, animation);
-
-    animation.onfinish = () => {
-      if (titleAnimations.get(element) === animation) {
-        titleAnimations.delete(element);
-      }
-    };
-
-    if (paused) {
-      animation.finish();
-    }
-  }
+  /*
+   * Text changes are scheduled explicitly.
+   * Captions remain at full opacity and are
+   * not repeatedly animated on each frame.
+   */
 
   function setCaption(element, value) {
+
     if (element.textContent === value) return;
+
     element.textContent = value;
-    revealText(element);
   }
 
   function title(j, e, m) {
+
     if (jp.dataset.key !== j) {
+
       jp.textContent = j;
       jp.dataset.key = j;
-      revealText(jp);
     }
 
     fitTitle(j);
+
     setCaption(heading, e);
     setCaption(meaning, m);
   }
 
-  function transformTitle(trans, e) {
+  /* =====================================================
+     ORIGINAL JAPANESE TITLE TRANSFORMATION
+
+     気結び → 合気結び → 合気産び
+
+     Original relay and Mu transmutation.
+     Timing supplied by the expanded choreography.
+     ===================================================== */
+
+  function transformTitle(trans, s) {
+
     if (jp.dataset.key !== "transform") {
-      cancelTitleReveal(jp);
 
       jp.innerHTML =
         '<span id="ai">合</span>' +
@@ -1598,8 +1676,11 @@ function mountVisualization(host) {
 
     const ai = $("ai");
 
-    ai.style.width = trans.slot + "em";
-    ai.style.opacity = trans.landing;
+    ai.style.width =
+      trans.slot + "em";
+
+    ai.style.opacity =
+      trans.landing;
 
     $("old").style.opacity =
       1 - trans.transmutation;
@@ -1610,15 +1691,21 @@ function mountVisualization(host) {
     $("ki").style.textShadow =
       `0 0 ${trans.kiPulse * 24}px #ffcf65`;
 
+    /* ORIGINAL VERMILION TRANSMUTATION */
+
     const mu = $("mu");
-    const accent = trans.muFocus;
+
+    const accent =
+      trans.muFocus;
 
     const red = Math.round(
       lerp(255, 255, accent)
     );
+
     const green = Math.round(
       lerp(227, 82, accent)
     );
+
     const blue = Math.round(
       lerp(160, 57, accent)
     );
@@ -1632,73 +1719,89 @@ function mountVisualization(host) {
         ? `rgb(${red},${green},${blue})`
         : "var(--am-shu)";
 
-    mu.style.textShadow = accent > 0.001
-      ? `
-        0 0 ${12 * accent}px rgba(255,82,57,${accent}),
-        0 0 ${30 * accent}px rgba(185,56,45,${accent * 0.8})
-      `
-      : trans.finalGold > 0.001
-        ? "0 0 5px rgba(255,207,101,.45)"
-        : "none";
+    mu.style.textShadow =
+      accent > 0.001
 
-    mu.style.transform = reduced.matches
-      ? "none"
-      : `scale(${1 + 0.18 * accent})`;
+        ? `
+          0 0 ${12 * accent}px rgba(255,82,57,${accent}),
+          0 0 ${30 * accent}px rgba(185,56,45,${accent * 0.8})
+        `
 
-    const C = CHOREOGRAPHY;
+        : trans.finalGold > 0.001
 
-    const h = e < C.sphereFormEnd
-      ? "Ki musubi"
-      : e < C.transmutationStart
-        ? "Ai joins the action"
-        : "Aiki Musubi";
+          ? "0 0 5px rgba(255,207,101,.45)"
 
-    let m;
+          : "none";
 
-    if (e < C.axisEnd) {
-      m = "Heaven and Earth establish the axis.";
-    } else if (e < C.descentEnd) {
-      m = "Ai descends from Heaven.";
-    } else if (e < C.sphereFormEnd) {
-      m = "Ai enters the center.";
-    } else if (e < C.kiPulseStart) {
-      m = "Harmony arises through participation.";
-    } else if (e < C.muFocusStart) {
-      m = "Ki is illuminated through relationship.";
-    } else if (e < C.transmutationStart) {
-      m = "Musubi becomes generative.";
-    } else if (e < C.generativityEnd) {
-      m = "Through their union, the whole field becomes generative.";
-    } else {
-      m = "Harmonized energies spontaneously generate.";
-    }
+    mu.style.transform =
+      reduced.matches
 
-    setCaption(heading, h);
-    setCaption(meaning, m);
+        ? "none"
+
+        : `scale(${1 + 0.18 * accent})`;
+
+    /* Seven-second reading intervals */
+
+    const caption = captionAt(s);
+
+    setCaption(
+      heading,
+      caption.heading
+    );
+
+    setCaption(
+      meaning,
+      caption.meaning
+    );
+
+    /* ORIGINAL SECOND AI RELAY */
 
     if (
       trans.relayOpacity > 0.001 &&
       !fieldOnly
     ) {
-      const a = ai.getBoundingClientRect();
-      const s = scene.getBoundingClientRect();
+
+      const a =
+        ai.getBoundingClientRect();
+
+      const sceneRect =
+        scene.getBoundingClientRect();
 
       const x = lerp(
         W / 2,
-        a.left - s.left + a.width / 2,
-        smooth((trans.relay - 0.42) / 0.58)
+
+        a.left -
+        sceneRect.left +
+        a.width / 2,
+
+        smooth(
+          (trans.relay - 0.42) / 0.58
+        )
       );
 
       const y = lerp(
         H * 0.48,
-        a.top - s.top + a.height / 2,
+
+        a.top -
+        sceneRect.top +
+        a.height / 2,
+
         trans.relay
       );
 
       relay.style.fontSize = lerp(
-        Math.min(43, W * 0.12),
-        parseFloat(getComputedStyle(ai).fontSize),
+
+        Math.min(
+          43,
+          W * 0.12
+        ),
+
+        parseFloat(
+          getComputedStyle(ai).fontSize
+        ),
+
         trans.relay
+
       ) + "px";
 
       relay.style.opacity =
@@ -1709,277 +1812,438 @@ function mountVisualization(host) {
     }
   }
 
+  /* =====================================================
+     MAIN RENDER FUNCTION
+     ===================================================== */
+
   function draw() {
+
     if (disposed) return;
 
-    const t = renderTime * STYLE.speed;
+    const t =
+      renderTime * STYLE.speed;
+
     const X = W / 2;
     const Y = H * 0.48;
+
     const s = clock;
 
     drawBackground(X, Y, t);
+
     relay.style.opacity = 0;
 
-    let active = 0;
+    /*
+     * Only the canvas presentation fades during
+     * the loop boundary. Drawing geometry is intact.
+     */
 
-    if (s < MUSUBI_START) {
+    const entrance = movement(s, 0);
+
+    const exit =
+      1 - movement(s, 27);
+
+    cv.style.opacity =
+      reduced.matches
+        ? 1
+        : entrance * exit;
+
+    /* =========================================
+       気 AND 気結び
+       ========================================= */
+
+    if (s < at(4)) {
+
       drawLivingField({
         X, Y, t,
-        join: 0,
+
+        join: movement(s, 2),
+
         harmony: 0,
         generativity: 0,
         axis: 0
       });
 
-      title(
-        STAGES[0].jp,
-        STAGES[0].heading,
-        STAGES[0].meaning
-      );
-    } else if (s < AIKI_START) {
-      active = 1;
+      if (s < at(3)) {
 
-      const elapsed =
-        s - MUSUBI_START;
+        title(
+          STAGES[0].jp,
+          STAGES[0].heading,
+          STAGES[0].meaning
+        );
 
-      drawLivingField({
-        X, Y, t,
-        join: progress(elapsed, 0, MOVEMENT),
-        harmony: 0,
-        generativity: 0,
-        axis: 0
-      });
+      } else {
 
-      title(
-        STAGES[1].jp,
-        STAGES[1].heading,
-        STAGES[1].meaning
-      );
-    } else if (s < RYU_START) {
-      active = 2;
+        title(
+          STAGES[1].jp,
+          STAGES[1].heading,
+          STAGES[1].meaning
+        );
 
-      const elapsed =
-        s - AIKI_START;
+      }
+
+    }
+
+    /* =========================================
+       合気産び — EXPANDED CHOREOGRAPHY
+       ========================================= */
+
+    else if (s < at(23)) {
 
       const trans =
-        transformation(elapsed);
+        transformation(s);
 
       drawLivingField({
         X, Y, t,
+
         join: 1,
+
         harmony: trans.harmony,
         nucleus: trans.nucleus,
         generativity: trans.generativity,
+
         axis: trans.axis,
         third: trans.third,
+
         trans
       });
 
-      transformTitle(trans, elapsed);
-    } else {
-      active = 3;
-
-      const elapsed =
-        s - RYU_START;
-
-      const growth = progress(
-        elapsed,
-        0,
-        MOVEMENT
+      transformTitle(
+        trans,
+        s
       );
+    }
+
+    /* =========================================
+       COMPLETED AIKI MUSUBI AND SEITO-RYU
+       ========================================= */
+
+    else {
+
+      const growth =
+        movement(s, 24);
 
       drawLivingField({
         X, Y, t,
+
         join: 1,
         harmony: 1,
         generativity: 1,
         nucleus: 1,
         axis: 1,
         third: 1,
+
         growth
       });
 
-      if (elapsed < MOVEMENT) {
+      if (s < at(25)) {
+
         title(
           STAGES[2].jp,
           STAGES[2].heading,
           STAGES[2].meaning
         );
+
       } else {
+
         title(
           STAGES[3].jp,
           STAGES[3].heading,
           STAGES[3].meaning
         );
+
       }
     }
 
-    buttons.forEach((b, i) => {
-      b.classList.toggle("active", i === active);
-      b.setAttribute(
-        "aria-pressed",
-        String(i === active)
+    const pauseLabel =
+      paused
+        ? "Resume animation"
+        : "Pause animation";
+
+    const pauseSymbol =
+      paused ? "▶" : "Ⅱ";
+
+    if (pause.textContent !== pauseSymbol) {
+
+      pause.textContent =
+        pauseSymbol;
+
+      pause.setAttribute(
+        "aria-label",
+        pauseLabel
       );
-    });
 
-    scrub.value = s;
-
-    $("time").textContent =
-      s.toFixed(1) +
-      " / " +
-      end.toFixed(1) +
-      " s · " +
-      STAGES[active].en;
-
-    pause.textContent =
-      paused ? "▶ Play" : "Ⅱ Pause";
-
-    captionReady = true;
+      pause.title =
+        pauseLabel;
+    }
   }
 
+  /* =====================================================
+     RESPONSIVE CANVAS
+
+     Original canvas dimensions and pixel ratio.
+     ===================================================== */
+
   function resize() {
+
     if (disposed) return;
 
-    W = cv.clientWidth ||
-      host.clientWidth || 340;
+    W =
+      cv.clientWidth ||
+      host.clientWidth ||
+      340;
 
-    H = cv.clientHeight || 350;
+    H =
+      cv.clientHeight ||
+      350;
 
     const d = Math.min(
       window.devicePixelRatio || 1,
       2
     );
 
-    cv.width = Math.round(W * d);
-    cv.height = Math.round(H * d);
+    cv.width =
+      Math.round(W * d);
 
-    c.setTransform(d, 0, 0, d, 0, 0);
+    cv.height =
+      Math.round(H * d);
 
-    draw();
-  }
-
-  function seek(v) {
-    clock = Math.max(
-      0,
-      Math.min(end, v)
+    c.setTransform(
+      d, 0,
+      0, d,
+      0, 0
     );
 
-    renderTime = clock;
     draw();
   }
 
-  function tick(now) {
-    if (disposed) return;
+  /* =====================================================
+     CONTINUOUS PLAYBACK
 
-    const dt = previous
-      ? Math.min(0.05, (now - previous) / 1000)
-      : 0;
+     Animation is entirely local.
 
-    previous = now;
+     No reloads.
+     No repeated downloads.
+     No external media stream.
 
-    if (!paused && visible) {
-      clock += dt;
-      renderTime += dt;
+     Slower devices do not skip narrative beats.
+     ===================================================== */
 
-      if (clock >= end) {
-        clock = end;
+  function canAnimate() {
 
-        if (!fieldOnly) {
-          paused = true;
-          draw();
-        }
-      }
+    return (
+      !disposed &&
+      !paused &&
+      visible &&
+      !document.hidden
+    );
+  }
 
-      if (now - lastDraw >= 30) {
-        draw();
-        lastDraw = now;
-      }
+  function stopAnimation() {
+
+    if (frame) {
+
+      cancelAnimationFrame(frame);
+      frame = 0;
     }
+
+    previous = 0;
+    lastDraw = 0;
+  }
+
+  function scheduleAnimation() {
+
+    if (
+      frame ||
+      !canAnimate()
+    ) return;
 
     frame = requestAnimationFrame(tick);
   }
 
-  buttons.forEach(b => {
-    b.onclick = () => {
-      seek(+b.dataset.t);
-    };
-  });
+  function updatePlayback() {
+
+    if (canAnimate()) {
+
+      scheduleAnimation();
+
+    } else {
+
+      stopAnimation();
+
+    }
+  }
+
+  function tick(now) {
+
+    frame = 0;
+
+    if (!canAnimate()) {
+
+      previous = 0;
+      return;
+    }
+
+    const dt = previous
+
+      ? Math.min(
+          0.05,
+          Math.max(
+            0,
+            (now - previous) / 1000
+          )
+        )
+
+      : 0;
+
+    previous = now;
+
+    clock += dt;
+    renderTime += dt;
+
+    /*
+     * Loop boundary.
+     *
+     * Beat 27 has already faded the field out.
+     * Beat 00 gently fades in the original Ki.
+     */
+
+    if (clock >= end) {
+
+      clock = clock % end;
+
+      renderTime = clock;
+    }
+
+    /*
+     * Retain approximately 30 frames per second.
+     */
+
+    if (now - lastDraw >= 30) {
+
+      draw();
+
+      lastDraw = now;
+    }
+
+    scheduleAnimation();
+  }
+
+  /* =====================================================
+     MINIMAL PAUSE CONTROL
+     ===================================================== */
 
   pause.onclick = () => {
-    if (paused && clock >= end) {
-      paused = false;
-      seek(0);
-    } else {
-      paused = !paused;
 
-      for (const animation of titleAnimations.values()) {
-        if (paused) animation.pause();
-        else animation.play();
-      }
+    paused = !paused;
 
-      draw();
-    }
+    draw();
+
+    updatePlayback();
   };
 
-  $("replay").onclick = () => {
-    paused = reduced.matches;
-    seek(0);
-  };
-
-  scrub.oninput = () => {
-    paused = true;
-    seek(+scrub.value);
-  };
+  /* =====================================================
+     REDUCED MOTION ACCESSIBILITY
+     ===================================================== */
 
   const onMotion = () => {
+
     if (reduced.matches) {
+
       paused = true;
 
-      for (const element of titleAnimations.keys()) {
-        cancelTitleReveal(element);
-      }
+      clock = at(26);
+      renderTime = clock;
 
       draw();
+
     }
+
+    updatePlayback();
   };
 
-  reduced.addEventListener?.("change", onMotion);
+  reduced.addEventListener?.(
+    "change",
+    onMotion
+  );
+
+  /* =====================================================
+     RESPONSIVE AND VISIBILITY MANAGEMENT
+     ===================================================== */
 
   const observer =
     typeof ResizeObserver !== "undefined"
+
       ? new ResizeObserver(resize)
+
       : null;
 
   observer?.observe(cv);
 
   const intersection =
     typeof IntersectionObserver !== "undefined"
+
       ? new IntersectionObserver(entries => {
+
           visible =
             entries[0]?.isIntersecting ?? true;
+
+          updatePlayback();
+
+        }, {
+          threshold: 0.01
         })
+
       : null;
 
-  intersection?.observe(host);
+  intersection?.observe(scene);
 
-  window.addEventListener("resize", resize);
+  const onVisibility = () => {
+
+    updatePlayback();
+
+  };
+
+  document.addEventListener(
+    "visibilitychange",
+    onVisibility
+  );
+
+  window.addEventListener(
+    "resize",
+    resize
+  );
 
   resize();
-  frame = requestAnimationFrame(tick);
+
+  updatePlayback();
+
+  /* =====================================================
+     COMPONENT CLEANUP
+     ===================================================== */
 
   return () => {
+
     disposed = true;
 
-    for (const element of titleAnimations.keys()) {
-      cancelTitleReveal(element);
-    }
+    stopAnimation();
 
-    cancelAnimationFrame(frame);
     observer?.disconnect();
     intersection?.disconnect();
 
-    reduced.removeEventListener?.("change", onMotion);
-    window.removeEventListener("resize", resize);
+    reduced.removeEventListener?.(
+      "change",
+      onMotion
+    );
+
+    document.removeEventListener(
+      "visibilitychange",
+      onVisibility
+    );
+
+    window.removeEventListener(
+      "resize",
+      resize
+    );
 
     root.replaceChildren();
   };
@@ -1990,6 +2254,7 @@ function mountVisualization(host) {
    ===================================================== */
 
 export class SeitoRyuMusubiElement extends HTMLElement {
+
   static observedAttributes = [
     "mode",
     "start",
@@ -1998,14 +2263,18 @@ export class SeitoRyuMusubiElement extends HTMLElement {
   ];
 
   connectedCallback() {
+
     if (!this.cleanup) {
+
       this.cleanup =
         mountVisualization(this);
     }
   }
 
   disconnectedCallback() {
+
     this.cleanup?.();
+
     this.cleanup = null;
   }
 
@@ -2014,12 +2283,15 @@ export class SeitoRyuMusubiElement extends HTMLElement {
     oldValue,
     newValue
   ) {
+
     if (
       oldValue !== newValue &&
       this.isConnected &&
       this.cleanup
     ) {
+
       this.cleanup();
+
       this.cleanup =
         mountVisualization(this);
     }
@@ -2027,8 +2299,11 @@ export class SeitoRyuMusubiElement extends HTMLElement {
 }
 
 if (!customElements.get("seito-ryu-musubi")) {
+
   customElements.define(
     "seito-ryu-musubi",
     SeitoRyuMusubiElement
   );
 }
+
+/* END OF COMPLETE VERSION 1.2 SOURCE */
