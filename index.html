@@ -1,4 +1,4 @@
- 
+
 <!doctype html>
 <html lang="en" class="notranslate" translate="no">
 <head>
@@ -18,6 +18,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="module" src="/shared/aiki-musubi.js"></script>
+  <style>
+    #aiki-musubi-visualization {
+      box-sizing: border-box;
+      width: min(100%, 720px);
+      margin: 0 auto clamp(32px, 6vw, 72px);
+      padding: clamp(8px, 2vw, 16px);
+      background: #02040e;
+      color: #eef5ff;
+      scroll-margin-top: 90px;
+    }
+    #aiki-musubi-visualization aiki-musubi {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+    .musubi-full-view {
+      display: block;
+      padding: 14px 8px 5px;
+      text-align: center;
+      font: 12px/1.6 Arial, sans-serif;
+      letter-spacing: .06em;
+      color: #ffe3a0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .musubi-full-view:focus-visible {
+      outline: 2px solid #ffe3a0;
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 
 <body class="notranslate" translate="no">
@@ -102,6 +133,12 @@
           </span>
         </div>
       </div>
+    </section>
+
+    <section id="aiki-musubi-visualization" aria-label="Aiki Musubi — 合気産び">
+      <aiki-musubi manifestation="cycle" start="0" autoplay="true" controls="true"></aiki-musubi>
+      <noscript>JavaScript is required to display the live Aiki Musubi visualization.</noscript>
+      <a class="musubi-full-view" href="/aiki-musubi.html">合気産び · AIKI MUSUBI — OPEN FULL VIEW</a>
     </section>
 
     <div id="sections"></div>
