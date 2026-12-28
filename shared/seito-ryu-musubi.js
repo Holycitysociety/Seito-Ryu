@@ -1,15 +1,17 @@
-/* SEITO-RYU MUSUBI V1.5.2 — THE LIVING MANUSCRIPT
+/* SEITO-RYU MUSUBI V1.5.3 — THE LIVING MANUSCRIPT
    46-second ink-wash narrative. Standalone web component.
    Existing orbital geometry; procedural washi/pigment renderer.
    Gold reserved for axis, generative nucleus, fruition and Seito.
    Ai / fire rendered in vermilion rather than brown-gold.
 
-   V1.5.2 changes:
+   V1.5.3 changes:
    - Restores "Created potential energy."
    - Replaces "Harmony arises through participation."
      with "The relationship becomes harmonious."
    - Makes explicit that the golden particles are
      the Mi musubis.
+   - Adds visible gold 実 particles that divide
+     into two streams and feed 実結び / 実産び.
 */
 
 const TAU = Math.PI * 2;
@@ -85,7 +87,7 @@ export const STAGES = Object.freeze([
     jp: "実結び・実産び",
     en: "Mi musubi / Mi Musubi",
     heading: "Mi musubi / Mi Musubi",
-    meaning: "The golden particles are the Mi musubis.",
+    meaning: "Golden 実 particles emerge and feed the two Mi musubis.",
     start: 36,
     duration: 4
   },
@@ -146,7 +148,7 @@ const CAPTIONS = [
     start: 36,
     jp: "実結び・実産び",
     heading: "Mi musubi / Mi Musubi",
-    meaning: "The golden particles are the Mi musubis."
+    meaning: "Golden 実 particles emerge and feed the two Mi musubis."
   },
   {
     start: 40,
@@ -490,7 +492,7 @@ const CSS = `
 
 #pair-note {
   grid-column:1 / -1;
-  max-width:480px;
+  max-width:500px;
   margin:6px auto 0;
   color:#7b684b;
   font-size:16px;
@@ -694,7 +696,7 @@ function mountVisualization(host) {
           <canvas
             id="field"
             role="img"
-            aria-label="White and indigo ink enter relationship. Vermilion Ai descends from Heaven. Golden particles become the Mi musubis, then Seito."
+            aria-label="White and indigo ink enter relationship. Vermilion Ai descends from Heaven. Golden 実 particles feed the two Mi musubis, then Seito."
           ></canvas>
 
           <button
@@ -750,7 +752,7 @@ function mountVisualization(host) {
             `).join("")}
 
             <p id="pair-note">
-              The golden particles are the Mi musubis.
+              Golden 実 particles emerge and feed the two Mi musubis.
             </p>
 
           </div>
@@ -815,6 +817,19 @@ function mountVisualization(host) {
       v: 0.035 + random(i + 900) * 0.05,
       size: 0.7 + random(i + 950),
       depth: random(i + 980)
+    })
+  );
+
+  const MI_PARTICLES = Array.from(
+    { length: 24 },
+    (_, i) => ({
+      side: i % 2,
+      start: 36.05 + Math.floor(i / 2) * 0.19 + random(i + 1400) * 0.08,
+      duration: 1.25 + random(i + 1500) * 0.55,
+      sourceAngle: random(i + 1600) * TAU,
+      sourceRadius: 0.05 + random(i + 1700) * 0.12,
+      bend: (random(i + 1800) - 0.5) * 0.34,
+      size: 9 + random(i + 1900) * 5
     })
   );
 
@@ -1249,6 +1264,130 @@ function mountVisualization(host) {
         i % 3 === 0 ? "#a3823e" : "#bd9b53",
         f * 0.8
       );
+    }
+  }
+
+  function drawMiFruitionFeeds(X, Y, s) {
+    const targets = [
+      {
+        x: X - W * 0.19,
+        y: H * 0.87
+      },
+      {
+        x: X + W * 0.19,
+        y: H * 0.87
+      }
+    ];
+
+    const receive = progress(s, 36.1, 39.8);
+
+    for (let side = 0; side < 2; side++) {
+      const target = targets[side];
+
+      wash(
+        target.x,
+        target.y,
+        22 + 4 * Math.sin((s - 36) * 2.1 + side),
+        "gold",
+        0.16 * receive,
+        side
+      );
+
+      wash(
+        target.x,
+        target.y,
+        10,
+        "gold",
+        0.20 * receive,
+        side + 1
+      );
+
+      glyph(
+        "実",
+        target.x,
+        target.y,
+        16,
+        "#9e7c37",
+        0.22 * receive
+      );
+    }
+
+    for (const p of MI_PARTICLES) {
+      const u = clamp((s - p.start) / p.duration);
+
+      if (u <= 0 || u >= 1) continue;
+
+      const target = targets[p.side];
+
+      const sourceRadius = Math.min(W, H) * p.sourceRadius;
+
+      const x0 =
+        X + Math.cos(p.sourceAngle) * sourceRadius;
+
+      const y0 =
+        Y + Math.sin(p.sourceAngle) * sourceRadius * 0.78;
+
+      const controlX =
+        lerp(
+          X,
+          target.x,
+          0.5
+        ) + (p.side ? 1 : -1) * W * (0.05 + p.bend);
+
+      const controlY =
+        lerp(
+          Y,
+          target.y,
+          0.55
+        ) - H * 0.07 + Math.sin(p.start * 7) * 6;
+
+      const oneMinus = 1 - u;
+
+      const x =
+        oneMinus * oneMinus * x0 +
+        2 * oneMinus * u * controlX +
+        u * u * target.x;
+
+      const y =
+        oneMinus * oneMinus * y0 +
+        2 * oneMinus * u * controlY +
+        u * u * target.y;
+
+      const fade =
+        smooth(u * 2.5) *
+        (1 - smooth((u - 0.82) / 0.18));
+
+      const size =
+        p.size * (1 + 0.08 * Math.sin(u * TAU));
+
+      wash(
+        x,
+        y,
+        size * 1.55,
+        "gold",
+        0.18 * fade,
+        p.side
+      );
+
+      glyph(
+        "実",
+        x,
+        y,
+        size,
+        "#98773a",
+        0.92 * fade
+      );
+
+      if (u > 0.78) {
+        wash(
+          target.x,
+          target.y,
+          16 + 8 * (u - 0.78) / 0.22,
+          "gold",
+          0.14 * fade,
+          p.side + 1
+        );
+      }
     }
   }
 
@@ -1869,6 +2008,10 @@ function mountVisualization(host) {
         fruitGrowth
       });
 
+      if (s >= 36 && s < 40.25) {
+        drawMiFruitionFeeds(X, Y, s);
+      }
+
       if (s >= 36 && s < 40) {
         showPair(s);
       } else {
@@ -2137,4 +2280,4 @@ if (!customElements.get("seito-ryu-musubi")) {
   );
 }
 
-/* END — V1.5.2 THE LIVING MANUSCRIPT */
+/* END — V1.5.3 THE LIVING MANUSCRIPT */
