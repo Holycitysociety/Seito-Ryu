@@ -1,62 +1,47 @@
-/* =====================================================
-   SEITO — SEITO-RYU MUSUBI VISUALIZATION
-   Version 1.4
-
-   気 → 気結び → 合気結び → 合気産び → 聖都
-
-   Approved 42-second continuous narrative.
-
-   No opening fade.
-   Revised philosophical terminology.
-   Heaven and Earth connect before Ai descends.
-   Original plasma rendering retained.
-   Continuous local playback.
-   Minimal accessible pause control.
-
-   Independent of React, Thirdweb and authentication.
-   ===================================================== */
+/* SEITO-RYU MUSUBI V1.5 — THE LIVING MANUSCRIPT
+   46-second ink-wash narrative. Standalone web component.
+   Existing orbital geometry; new procedural washi/pigment renderer.
+   No external assets, requests, dependencies or institutional changes. */
 
 const TAU = Math.PI * 2;
-const CORE_DURATION = 42;
-
-/* ORIGINAL RADIAL PLASMA SETTINGS */
+const CORE_DURATION = 46;
 
 const STYLE = {
-  speed: 8,
-  plasma: 0,
-  radiation: 0.13,
-  trails: 1,
-  sphereFinalRadius: 2.75
+  speed:8,
+  radiation:.13,
+  trails:1,
+  sphereFinalRadius:2.75
 };
 
-const ICE = "203,239,255";
-const INDIGO = "89,129,255";
-const GOLD = "255,214,100";
+const INK = {
+  sumi:"#292722",
+  indigo:"#52636e",
+  gold:"#b89a57",
+  shu:"#b02a20",
+  white:"#fff9eb"
+};
 
-const clamp = v =>
-  Math.max(0, Math.min(1, v));
+const BRUSH = '"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif';
+const SERIF = '"Bodoni 72",Baskerville,"Iowan Old Style","Times New Roman",serif';
+
+const clamp = v => Math.max(0,Math.min(1,v));
 
 const smooth = v => {
-  const u = clamp(v);
-  return u * u * (3 - 2 * u);
+  const u=clamp(v);
+  return u*u*(3-2*u);
 };
 
-const lerp = (a,b,t) =>
-  a + (b-a)*t;
+const lerp = (a,b,t) => a+(b-a)*t;
 
 const random = i => {
-  const n =
-    Math.sin(i*127.1+311.7)*43758.5453;
+  const n=Math.sin(i*127.1+311.7)*43758.5453;
   return n-Math.floor(n);
 };
 
-const progress = (s,start,end) =>
-  smooth((s-start)/(end-start));
+const progress = (s,a,b) => smooth((s-a)/(b-a));
 
-const pulse = (s,start,end) =>
-  Math.sin(
-    Math.PI*clamp((s-start)/(end-start))
-  );
+const pulse = (s,a,b) =>
+  Math.sin(Math.PI*clamp((s-a)/(b-a)));
 
 /* =====================================================
    PRINCIPAL NARRATIVE
@@ -88,179 +73,22 @@ export const STAGES = Object.freeze([
     duration:22
   },
   {
+    jp:"実結び・実産び",
+    en:"Mi musubi / Mi Musubi",
+    heading:"Fruition",
+    meaning:"Cultivated fruition / Generative fruition",
+    start:36,
+    duration:4
+  },
+  {
     jp:"聖都",
     en:"Seito",
     heading:"Seito",
     meaning:"A living expression of Aiki Musubi.",
-    start:36,
+    start:40,
     duration:6
   }
 ]);
-
-/* =====================================================
-   APPROVED 42-SECOND CHOREOGRAPHY
-
-    0– 4  Ki — created potential
-    4– 9  Ki musubi — relationship
-    9–14  Heaven and Earth connect
-   14–19  Ai descends into the relationship
-   19–26  Threefold harmony and Ai relay
-   26–33  Generative transformation of Mu
-   33–36  Completed Aiki Musubi
-   36–40  Seito manifestation
-   40–42  Gentle return
-
-   Visual transformations and explanatory
-   captions occur concurrently.
-
-   Original continuous rotation is retained.
-   ===================================================== */
-
-const CHOREOGRAPHY = {
-
-  joinStart:4,
-  joinEnd:7,
-
-  axisStart:9,
-  axisEnd:12.5,
-
-  descentStart:14,
-  descentEnd:16.5,
-
-  absorptionStart:16.5,
-  absorptionEnd:19,
-
-  relayBirthStart:19,
-  relayBirthEnd:21.5,
-
-  relayStart:21,
-  relayEnd:24,
-
-  landingStart:23.5,
-  landingEnd:26,
-
-  harmonyStart:19,
-  harmonyEnd:26,
-
-  kiPulseStart:26,
-  kiPulseEnd:28.5,
-
-  muFocusStart:27.5,
-  muFocusEnd:30,
-
-  transmutationStart:29.5,
-  transmutationEnd:32,
-
-  goldStart:30.5,
-  goldEnd:33,
-
-  generativityStart:30.5,
-  generativityEnd:33,
-
-  growthStart:36,
-  growthEnd:38.5,
-
-  returnStart:40,
-  returnEnd:42
-};
-
-function transformation(s){
-
-  const C=CHOREOGRAPHY;
-
-  const descent=progress(
-    s,C.descentStart,C.descentEnd
-  );
-
-  const nucleus=progress(
-    s,C.absorptionStart,C.absorptionEnd
-  );
-
-  const absorption=nucleus;
-
-  const relayBirth=progress(
-    s,C.relayBirthStart,C.relayBirthEnd
-  );
-
-  const relay=progress(
-    s,C.relayStart,C.relayEnd
-  );
-
-  const landing=progress(
-    s,C.landingStart,C.landingEnd
-  );
-
-  const muFocus=
-    progress(s,C.muFocusStart,C.muFocusEnd)*
-    (1-progress(s,C.goldStart,C.goldEnd));
-
-  const harmony=progress(
-    s,C.harmonyStart,C.harmonyEnd
-  );
-
-  return {
-    descent,
-    nucleus,
-    absorption,
-    relayBirth,
-    relay,
-    landing,
-
-    slot:progress(
-      s,C.relayStart,C.relayEnd
-    ),
-
-    kiPulse:pulse(
-      s,C.kiPulseStart,C.kiPulseEnd
-    ),
-
-    muFocus,
-
-    transmutation:progress(
-      s,C.transmutationStart,C.transmutationEnd
-    ),
-
-    finalGold:progress(
-      s,C.goldStart,C.goldEnd
-    ),
-
-    generativity:progress(
-      s,C.generativityStart,C.generativityEnd
-    ),
-
-    centerPulse:pulse(
-      s,C.absorptionStart,C.absorptionEnd
-    ),
-
-    releasePulse:pulse(
-      s,C.relayBirthStart,C.relayBirthEnd
-    ),
-
-    harmony,
-    third:harmony,
-
-    axis:progress(
-      s,C.axisStart,C.axisEnd
-    ),
-
-    /*
-     * The axis is fully established at 12.5s.
-     * Ai remains invisible until 14s.
-     */
-
-    descendingOpacity:
-      progress(
-        s,C.descentStart,C.descentEnd
-      )*(1-absorption),
-
-    relayOpacity:
-      relayBirth*(1-landing)
-  };
-}
-
-/* =====================================================
-   APPROVED TEXTUAL NARRATIVE
-   ===================================================== */
 
 const CAPTIONS = [
   {
@@ -307,34 +135,120 @@ const CAPTIONS = [
   },
   {
     start:36,
+    jp:"実結び・実産び",
+    heading:"Fruition",
+    meaning:"Cultivated fruition / Generative fruition"
+  },
+  {
+    start:40,
     jp:"聖都",
     heading:"Seito",
     meaning:"A living expression of Aiki Musubi."
   }
 ];
 
-function captionAt(s){
-
-  let result=CAPTIONS[0];
-
-  for(const caption of CAPTIONS){
-
-    if(s>=caption.start){
-      result=caption;
-    }else{
-      break;
-    }
-
+const FRUITS = [
+  {
+    jp:"実結び",
+    en:"Mi musubi",
+    meaning:"Cultivated fruition"
+  },
+  {
+    jp:"実産び",
+    en:"Mi Musubi",
+    meaning:"Generative fruition"
   }
+];
 
-  return result;
+function captionIndex(s){
+  let i=0;
+
+  while(
+    i+1<CAPTIONS.length &&
+    s>=CAPTIONS[i+1].start
+  ) i++;
+
+  return i;
+}
+
+function captionAge(s,i,key){
+
+  while(
+    i>0 &&
+    CAPTIONS[i-1][key]===CAPTIONS[i][key]
+  ) i--;
+
+  return i===0?1:s-CAPTIONS[i].start;
 }
 
 /* =====================================================
-   ORIGINAL RYU-SPECIFIC PRESENTATION
+   APPROVED CHOREOGRAPHY
+
+    0– 4  Ki
+    4– 9  Ki musubi
+    9–14  Heaven and Earth
+   14–19  Descent of Ai
+   19–26  Threefold harmony and relay
+   26–33  Generative transformation
+   33–36  Completed Aiki Musubi
+   36–40  Paired Mi musubis
+   40–44  Seito
+   44–46  Return
+
    ===================================================== */
 
-const CSS=`
+function transformation(s){
+
+  const nucleus=progress(s,16.5,19);
+  const harmony=progress(s,19,26);
+
+  return {
+    descent:progress(s,14,16.5),
+
+    nucleus,
+    absorption:nucleus,
+
+    descendingOpacity:
+      progress(s,14,16.5)*(1-nucleus),
+
+    // Axis completes before Ai appears at 14s.
+
+    axis:progress(s,9,12.5),
+
+    relayBirth:progress(s,19,21.5),
+    relay:progress(s,21,24),
+
+    landing:progress(s,23.5,26),
+    slot:progress(s,21,24),
+
+    relayOpacity:
+      progress(s,19,21.5)*
+      (1-progress(s,23.5,26)),
+
+    kiPulse:pulse(s,26,28.5),
+
+    muFocus:
+      progress(s,27.5,30)*
+      (1-progress(s,30.5,33)),
+
+    transmutation:progress(s,29.5,32),
+    finalGold:progress(s,30.5,33),
+
+    generativity:progress(s,30.5,33),
+
+    centerPulse:pulse(s,16.5,19),
+    releasePulse:pulse(s,19,21.5),
+
+    harmony,
+    third:harmony
+  };
+}
+
+/* =====================================================
+   LIVING MANUSCRIPT PRESENTATION
+   ===================================================== */
+
+const CSS = `
 
 :host {
   display:block;
@@ -342,31 +256,15 @@ const CSS=`
   min-width:0;
 
   --am-paper:var(--paper,#e8d7c7);
-  --am-folio:var(--folio,#f2e7db);
   --am-ink:var(--ink,#171411);
-  --am-muted:var(--muted,#6b645d);
   --am-shu:var(--shu,#b02a20);
-  --am-line:#bba895;
+  --am-muted:var(--muted,#6b645d);
 
-  --am-brush:var(
-    --brush,
-    "Yuji Syuku",
-    "Hiragino Mincho ProN",
-    "Yu Mincho",
-    serif
-  );
-
-  --am-serif:
-    "Bodoni 72",
-    Baskerville,
-    "Iowan Old Style",
-    "Times New Roman",
-    serif;
+  --am-brush:var(--brush,${BRUSH});
+  --am-serif:${SERIF};
 }
 
-*,
-*::before,
-*::after {
+*,*::before,*::after {
   box-sizing:border-box;
 }
 
@@ -387,87 +285,110 @@ const CSS=`
   line-height:1.45;
 }
 
-#scene {
+#scene,
+#field-wrap {
   position:relative;
   width:100%;
 }
 
 #field-wrap {
-  position:relative;
-  background:#02040e;
+  background:var(--am-paper);
+  isolation:isolate;
+}
+
+#paper {
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  pointer-events:none;
 }
 
 #field {
+  position:relative;
   display:block;
+
   width:100%;
   height:clamp(280px,90vw,470px);
-  background:#02040e;
+
+  background:transparent;
 }
 
-/* Minimal accessibility control */
+/* Discreet accessibility control */
 
 #pause {
   position:absolute;
-  top:10px;
-  right:10px;
-  z-index:3;
 
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  top:8px;
+  right:8px;
+  z-index:3;
 
   width:44px;
   height:44px;
+
   padding:0;
 
   border:1px solid transparent;
-  border-radius:4px;
+  border-radius:2px;
 
   background:transparent;
-  color:rgba(255,227,160,.72);
+  color:#70634e;
 
-  font-family:Georgia,serif;
-  font-size:16px;
+  font:16px Georgia,serif;
+
   cursor:pointer;
+
+  display:grid;
+  place-items:center;
 }
 
 #pause:hover,
 #pause:focus-visible {
-  color:#ffe3a0;
-  border-color:rgba(255,227,160,.45);
-  background:#0e1b4680;
+  color:var(--am-shu);
+  border-color:#b9a58d;
+  background:#f2e7db80;
 }
 
 #pause:focus-visible {
-  outline:2px solid #ffe3a0;
+  outline:2px solid var(--am-shu);
   outline-offset:2px;
 }
 
-/* Original textual presentation */
+/* Manuscript captions */
 
 #identity {
-  display:flex;
-  flex-direction:column;
+  display:grid;
   align-items:center;
-  justify-content:center;
 
-  min-height:150px;
-
-  gap:7px;
-  padding:18px 14px;
+  min-height:185px;
+  padding:14px 12px 20px;
 
   background:var(--am-paper);
 }
 
-#jp {
-  color:var(--am-shu);
+#single {
+  display:grid;
+  justify-items:center;
 
+  gap:6px;
+  min-width:0;
+}
+
+#jp,
+.fruit-jp {
   font-family:var(--am-brush);
   font-size:clamp(30px,9vw,46px);
 
   line-height:1.3;
   white-space:nowrap;
 
+  color:var(--am-shu);
+  font-weight:400;
+}
+
+#jp {
   min-height:1.3em;
   max-width:100%;
 }
@@ -476,23 +397,23 @@ const CSS=`
   display:inline-block;
 }
 
-#heading {
+#heading,
+.fruit-en {
+  font-family:var(--am-serif);
+
+  font-size:21px;
+  line-height:1.25;
+  letter-spacing:.025em;
+
   color:var(--am-ink);
 
-  font-family:var(--am-serif);
-  font-size:21px;
-
-  letter-spacing:.045em;
-  overflow-wrap:anywhere;
-
   max-width:100%;
+  overflow-wrap:anywhere;
 }
 
-#meaning {
+#meaning,
+.fruit-meaning {
   margin:0;
-
-  min-height:44px;
-  max-width:540px;
 
   color:var(--am-muted);
 
@@ -500,6 +421,11 @@ const CSS=`
   font-style:italic;
   font-size:17px;
   line-height:1.4;
+}
+
+#meaning {
+  min-height:2.8em;
+  max-width:540px;
 }
 
 #ai {
@@ -525,16 +451,53 @@ const CSS=`
 
   opacity:0;
   pointer-events:none;
+
   z-index:2;
 
-  color:#ffe3a0;
-
+  color:#927137;
   font-family:var(--am-brush);
-  text-shadow:0 0 18px #ffcf65;
 }
 
-.am-field-only {
-  background:#02040e;
+/* Simultaneous cultivated and generative fruition */
+
+#pair {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+  gap:12px;
+
+  width:100%;
+  max-width:520px;
+
+  margin:auto;
+}
+
+.fruit {
+  display:grid;
+  justify-items:center;
+  align-content:start;
+
+  gap:7px;
+
+  min-width:0;
+  padding:8px 2px;
+}
+
+.fruit+.fruit {
+  border-left:1px solid #b8a68e66;
+}
+
+.fruit-jp {
+  color:#8d713e;
+  font-size:clamp(27px,8vw,40px);
+}
+
+.fruit-en {
+  font-size:20px;
+}
+
+.fruit-meaning {
+  font-size:16px;
 }
 
 .am-field-only #field {
@@ -547,27 +510,156 @@ const CSS=`
     height:clamp(265px,85vw,330px);
   }
 
+  #identity {
+    min-height:185px;
+  }
+
   #heading {
     font-size:19px;
   }
 
   #meaning {
     font-size:16px;
+    min-height:4.2em;
+  }
+
+  .fruit-en {
+    font-size:18px;
+  }
+
+  .fruit-meaning {
+    font-size:15px;
   }
 
 }
 
 @media(prefers-reduced-motion:reduce) {
-
-  *,
-  *::before,
-  *::after {
+  *,*::before,*::after {
     transition:none!important;
   }
-
 }
 
 `;
+
+/* =====================================================
+   PROCEDURAL PIGMENT TEXTURES
+
+   Created once.
+   No image downloads.
+   No regeneration on each animation frame.
+   ===================================================== */
+
+function rng(seed){
+
+  let v=seed>>>0;
+
+  return()=>{
+
+    v=(Math.imul(v,1664525)+1013904223)>>>0;
+
+    return v/4294967296;
+  };
+}
+
+function makeWash(kind,variant){
+
+  const n=176;
+
+  const canvas=document.createElement("canvas");
+  canvas.width=canvas.height=n;
+
+  const ctx=canvas.getContext("2d");
+
+  const img=ctx.createImageData(n,n);
+  const d=img.data;
+
+  const rand=rng(
+    731+
+    variant*103+
+    ({white:1,indigo:2,gold:3}[kind]||0)*997
+  );
+
+  const base=
+    kind==="indigo"
+      ?[62,80,94]
+      :kind==="gold"
+        ?[166,126,54]
+        :[251,245,229];
+
+  for(let y=0;y<n;y++){
+
+    for(let x=0;x<n;x++){
+
+      const u=(x+.5-n/2)/(n/2);
+      const v=(y+.5-n/2)/(n/2);
+
+      const a=Math.atan2(v,u);
+
+      // Irregular wet pigment boundaries.
+
+      const edge=
+        .88+
+        .065*Math.sin(a*3+variant*1.8)+
+        .045*Math.cos(a*7-variant)+
+        .027*Math.sin(a*13+variant*3);
+
+      const r=Math.hypot(u,v)/edge;
+
+      const grain=rand();
+
+      const cloud=
+        .5+
+        .25*Math.sin(u*19+v*9+variant)+
+        .25*Math.cos(v*24-u*7);
+
+      const body=
+        (1-smooth((r-.15)/.84))*
+        (.72+.28*cloud);
+
+      // Pigment pooling at the edge.
+
+      const pool=
+        Math.exp(
+          -Math.pow((r-.79)/.075,2)
+        )*.19;
+
+      const feather=
+        1-smooth((r-.90)/.14);
+
+      const alpha=clamp(
+        (body+pool)*
+        feather*
+        (.78+.22*grain)
+      );
+
+      // Reserved paper and white pigment.
+
+      const stain=
+        kind==="white"
+          ?smooth((r-.47)/.37)*.56
+          :0;
+
+      const idx=(y*n+x)*4;
+
+      for(let k=0;k<3;k++){
+
+        d[idx+k]=
+          lerp(
+            base[k],
+            [139,126,107][k],
+            stain
+          )+
+          (grain-.5)*12;
+      }
+
+      d[idx+3]=Math.round(alpha*255);
+    }
+  }
+
+  ctx.putImageData(img,0,0);
+
+  return canvas;
+}
 
 /* =====================================================
    WEB COMPONENT INITIALIZATION
@@ -590,15 +682,18 @@ function mountVisualization(host){
     "(prefers-reduced-motion: reduce)"
   );
 
-  const initial=host.hasAttribute("start")
-    ?Number(host.getAttribute("start"))
-    :(fieldOnly?39:0);
+  const initial=
+    host.hasAttribute("start")
+      ?Number(host.getAttribute("start"))
+      :(fieldOnly?43:0);
 
-  const end=CORE_DURATION;
-
-  const start=Number.isFinite(initial)
-    ?Math.max(0,Math.min(end-0.01,initial))
-    :0;
+  const start=
+    Number.isFinite(initial)
+      ?Math.max(
+          0,
+          Math.min(CORE_DURATION-.01,initial)
+        )
+      :0;
 
   root.innerHTML=`
 
@@ -611,14 +706,19 @@ function mountVisualization(host){
         <div id="field-wrap">
 
           <canvas
+            id="paper"
+            aria-hidden="true"
+          ></canvas>
+
+          <canvas
             id="field"
             role="img"
-            aria-label="White and indigo Ki enter relationship. Golden Ai descends from Heaven and joins the threefold generative field."
+            aria-label="White and indigo ink enter relationship. Golden Ai descends from Heaven. Aiki Musubi yields cultivated and generative fruition, then Seito."
           ></canvas>
 
           <button
-            type="button"
             id="pause"
+            type="button"
             aria-label="Pause animation"
             title="Pause animation"
             ${controls?"":"hidden"}
@@ -631,15 +731,44 @@ function mountVisualization(host){
           ${fieldOnly?"hidden":""}
         >
 
-          <div id="jp" lang="ja">気</div>
+          <div id="single">
 
-          <div id="heading">
-            Ki — Energy
+            <div id="jp" lang="ja">気</div>
+
+            <div id="heading">
+              Ki — Energy
+            </div>
+
+            <p id="meaning">
+              Created potential.
+            </p>
+
           </div>
 
-          <p id="meaning">
-            Created potential.
-          </p>
+          <div id="pair" hidden>
+
+            ${FRUITS.map(f=>`
+
+              <div class="fruit">
+
+                <div
+                  class="fruit-jp"
+                  lang="ja"
+                >${f.jp}</div>
+
+                <div class="fruit-en">
+                  ${f.en}
+                </div>
+
+                <p class="fruit-meaning">
+                  ${f.meaning}
+                </p>
+
+              </div>
+
+            `).join("")}
+
+          </div>
 
         </div>
 
@@ -657,305 +786,430 @@ function mountVisualization(host){
   const $=id=>root.getElementById(id);
 
   const cv=$("field");
-  const c=cv.getContext("2d");
+  const paper=$("paper");
 
-  if(!c){
+  const c=cv.getContext("2d");
+  const pc=paper.getContext("2d");
+
+  if(!c||!pc){
 
     $("meaning").textContent=
       "Canvas is unavailable in this browser.";
 
     $("pause").hidden=true;
 
-    return ()=>root.replaceChildren();
+    return()=>root.replaceChildren();
   }
 
   let W=340;
   let H=440;
 
-  /* ORIGINAL CELESTIAL BACKGROUND */
+  const stamps=Object.fromEntries(
+
+    ["white","indigo","gold"].map(kind=>[
+
+      kind,
+
+      Array.from(
+        {length:3},
+        (_,i)=>makeWash(kind,i)
+      )
+
+    ])
+  );
 
   const stars=Array.from(
     {length:70},
     (_,i)=>({
       a:i*2.399963,
       u:random(i+400),
-      v:0.02+random(i+500)*0.04
+      v:.02+random(i+500)*.04
     })
   );
-
-  /* ORIGINAL GENERATIVE PARTICLES */
 
   const seeds=Array.from(
     {length:144},
     (_,i)=>({
       a:i*2.399963,
       p:random(i+800),
-      v:0.035+random(i+900)*0.05,
-      size:0.7+random(i+950),
+      v:.035+random(i+900)*.05,
+      size:.7+random(i+950),
       depth:random(i+980)
     })
   );
 
   /* =====================================================
-     ORIGINAL DRAWING PRIMITIVES
+     和紙 — WASHI
+
+     Subtle grain, tonal variation and embedded fibres.
      ===================================================== */
 
-  function glow(x,y,r,color,opacity){
+  function drawPaper(){
 
-    if(r<0.1||opacity<=0.001)return;
+    const w=Math.max(1,Math.ceil(W));
+    const h=Math.max(1,Math.ceil(H));
 
-    const g=c.createRadialGradient(
-      x,y,0,x,y,r
+    const temp=document.createElement("canvas");
+
+    temp.width=w;
+    temp.height=h;
+
+    const p=temp.getContext("2d");
+
+    const im=p.createImageData(w,h);
+    const d=im.data;
+
+    const rand=rng(271828);
+
+    for(let y=0;y<h;y++){
+
+      for(let x=0;x<w;x++){
+
+        const grain=(rand()-.5)*11;
+
+        const cloud=
+          2.7*Math.sin(x*.031+y*.017)+
+          1.6*Math.cos(y*.065-x*.018);
+
+        const edge=
+          -2.2*Math.hypot(
+            (x-w/2)/w,
+            (y-h/2)/h
+          );
+
+        const j=(y*w+x)*4;
+
+        const n=grain+cloud+edge;
+
+        d[j]=232+n;
+        d[j+1]=215+n;
+        d[j+2]=199+n;
+        d[j+3]=255;
+      }
+    }
+
+    p.putImageData(im,0,0);
+
+    p.lineWidth=.45;
+
+    // Fine paper fibres.
+
+    for(let i=0;i<Math.floor(w*h/380);i++){
+
+      const x=rand()*w;
+      const y=rand()*h;
+
+      p.strokeStyle=
+        rand()>.5
+          ?"rgba(122,101,75,.10)"
+          :"rgba(255,252,240,.22)";
+
+      p.beginPath();
+      p.moveTo(x,y);
+
+      p.quadraticCurveTo(
+        x+2,
+        y-1,
+        x+2+rand()*4,
+        y+(rand()-.5)*2
+      );
+
+      p.stroke();
+    }
+
+    pc.clearRect(0,0,W,H);
+    pc.drawImage(temp,0,0,W,H);
+  }
+
+  /* =====================================================
+     PIGMENT DRAWING PRIMITIVES
+     ===================================================== */
+
+  function wash(
+    x,y,r,kind,opacity,variant=0
+  ){
+
+    if(r<.1||opacity<=.001)return;
+
+    c.globalAlpha=clamp(opacity);
+
+    c.drawImage(
+      stamps[kind][variant%3],
+      x-r,
+      y-r,
+      r*2,
+      r*2
     );
 
-    g.addColorStop(
-      0,`rgba(${color},${clamp(opacity)})`
-    );
-
-    g.addColorStop(
-      0.3,`rgba(${color},${clamp(opacity*0.34)})`
-    );
-
-    g.addColorStop(
-      1,`rgba(${color},0)`
-    );
-
-    c.fillStyle=g;
-    c.fillRect(x-r,y-r,r*2,r*2);
+    c.globalAlpha=1;
   }
 
   function dot(x,y,r,color,opacity){
 
-    if(opacity<=0.001)return;
+    if(opacity<=.001)return;
+
+    c.globalAlpha=clamp(opacity);
+    c.fillStyle=color;
 
     c.beginPath();
-    c.arc(x,y,Math.max(0.1,r),0,TAU);
 
-    c.fillStyle=
-      `rgba(${color},${clamp(opacity)})`;
+    c.ellipse(
+      x,y,
+      Math.max(.1,r),
+      Math.max(.1,r*.75),
+      .45,
+      0,
+      TAU
+    );
 
     c.fill();
-  }
-
-  function line(x1,y1,x2,y2,color,width){
-
-    c.beginPath();
-    c.moveTo(x1,y1);
-    c.lineTo(x2,y2);
-
-    c.strokeStyle=color;
-    c.lineWidth=width;
-    c.lineCap="round";
-    c.stroke();
+    c.globalAlpha=1;
   }
 
   function glyph(
     value,x,y,size,color,
     opacity=1,
-    blur=0,
-    font="Georgia, serif"
+    font=BRUSH
   ){
 
-    if(opacity<=0.001)return;
+    if(opacity<=.001)return;
 
     c.save();
 
-    c.globalCompositeOperation="source-over";
     c.globalAlpha=clamp(opacity);
+
     c.textAlign="center";
     c.textBaseline="middle";
 
     c.font=`${size}px ${font}`;
     c.fillStyle=color;
-    c.shadowColor=color;
-    c.shadowBlur=blur;
 
     c.fillText(value,x,y);
+
     c.restore();
   }
 
   /* =====================================================
-     ORIGINAL DEEP INDIGO COSMIC FIELD
+     SUSPENDED PIGMENT
+
+     Original background particle movement.
+     Quiet pigment instead of cosmic starlight.
      ===================================================== */
 
   function drawBackground(X,Y,t){
 
+    c.clearRect(0,0,W,H);
+
     c.globalCompositeOperation="source-over";
-
-    const bg=c.createRadialGradient(
-      X,Y,0,
-      X,Y,Math.max(W,H)*0.72
-    );
-
-    bg.addColorStop(0,"#0e1b46");
-    bg.addColorStop(0.56,"#050b21");
-    bg.addColorStop(1,"#02040e");
-
-    c.fillStyle=bg;
-    c.fillRect(0,0,W,H);
-
-    c.globalCompositeOperation="lighter";
 
     for(const s of stars){
 
-      const u=((s.u-t*s.v)%1+1)%1;
+      const u=
+        ((s.u-t*s.v)%1+1)%1;
 
       const r=
-        Math.hypot(W,H)*0.67*
+        Math.hypot(W,H)*.67*
         Math.pow(u,1.6);
 
       const x=X+r*Math.cos(s.a);
       const y=Y+r*Math.sin(s.a);
 
-      line(
+      dot(
         x,y,
-        x+(1+u*5)*Math.cos(s.a),
-        y+(1+u*5)*Math.sin(s.a),
-        `rgba(${ICE},${Math.sin(u*Math.PI)*0.14})`,
-        0.6
+        .35+u*.85,
+        "#80725d",
+        Math.sin(u*Math.PI)*.20
       );
     }
   }
 
   /* =====================================================
-     ORIGINAL HEAVEN–EARTH AXIS
+     天地 — HEAVEN AND EARTH
+
+     Fine gold-pigment axis.
      ===================================================== */
 
   function drawAxis(X,entrance){
 
-    if(entrance<=0.001)return;
+    if(entrance<=.001)return;
 
     const top=44;
     const bottom=H-44;
 
     const length=
-      Math.max(0,bottom-top)*entrance;
-
-    const g=c.createLinearGradient(
-      X,top,X,bottom
-    );
-
-    g.addColorStop(0,"rgba(255,205,80,0)");
-    g.addColorStop(0.08,"#ffd568");
-    g.addColorStop(0.5,"#ffe7a6");
-    g.addColorStop(0.92,"#ffd568");
-    g.addColorStop(1,"rgba(255,205,80,0)");
+      (bottom-top)*entrance;
 
     c.save();
 
-    c.globalCompositeOperation="lighter";
-    c.fillStyle=g;
-    c.shadowColor="#ffc84d";
-    c.shadowBlur=17;
+    c.lineCap="round";
 
-    c.globalAlpha=0.24;
-    c.fillRect(X-3,top,6,length);
+    c.strokeStyle="rgba(177,139,65,.22)";
+    c.lineWidth=4;
 
-    c.globalAlpha=1;
-    c.fillRect(X-0.85,top,1.7,length);
+    c.beginPath();
+    c.moveTo(X,top);
+    c.lineTo(X+.4,top+length);
+    c.stroke();
+
+    c.strokeStyle="#a08043";
+    c.lineWidth=1.2;
+
+    c.beginPath();
+    c.moveTo(X,top);
+    c.lineTo(X,top+length);
+    c.stroke();
 
     c.restore();
 
-    glow(X,58,18,GOLD,0.55*entrance);
-    dot(X,58,2.8,GOLD,entrance);
+    wash(
+      X,58,15,
+      "gold",
+      .35*entrance
+    );
+
+    dot(
+      X,58,2.3,
+      "#a08043",
+      entrance
+    );
 
     const earth=
-      smooth((entrance-0.8)/0.2);
+      smooth((entrance-.8)/.2);
 
-    glow(X,H-58,18,GOLD,0.55*earth);
-    dot(X,H-58,2.8,GOLD,earth);
+    wash(
+      X,H-58,15,
+      "gold",
+      .35*earth
+    );
+
+    dot(
+      X,H-58,2.3,
+      "#a08043",
+      earth
+    );
 
     glyph(
       "天",X,23,23,
-      "#ffe9ac",entrance,4
+      "#77613c",entrance
     );
 
     glyph(
       "HEAVEN",X,39,9,
-      "#ffe9ac",entrance,0,
-      "Georgia, serif"
+      "#77613c",entrance,SERIF
     );
 
     glyph(
       "地",X,H-20,23,
-      "#ffe9ac",earth,4
+      "#77613c",earth
     );
 
     glyph(
       "EARTH",X,H-37,9,
-      "#ffe9ac",earth,0,
-      "Georgia, serif"
+      "#77613c",earth,SERIF
     );
   }
 
-  /* ORIGINAL DESCENDING AI */
+  /* =====================================================
+     DESCENT OF AI
+     ===================================================== */
 
   function drawDescendingAi(X,Y,trans){
 
-    const opacity=trans.descendingOpacity;
+    const f=trans.descendingOpacity;
 
-    if(opacity<=0.001)return;
+    if(f<=.001)return;
 
     const y=
       48+(Y-48)*trans.descent;
 
     const size=
-      Math.min(43,W*0.12)*
-      (1-0.65*trans.absorption);
+      Math.min(43,W*.12)*
+      (1-.65*trans.absorption);
 
-    c.globalCompositeOperation="lighter";
-
-    glow(
+    wash(
       X,y,
-      52*(1-0.35*trans.absorption),
-      GOLD,
-      0.65*opacity
+      52*(1-.35*trans.absorption),
+      "gold",
+      .53*f,
+      1
     );
 
     glyph(
       "合",X,y,size,
-      "#ffe3a0",opacity,22
+      "#80602c",f
     );
   }
 
-  /* ORIGINAL PEARLESCENT RADIATION */
+  /* =====================================================
+     ORGANIC CONCENTRIC WASHES
+     ===================================================== */
 
-  function pearlRing(X,Y,R,u,k,opacity,t){
+  function ringPath(X,Y,r,variant){
 
-    const radius=R*(1.95+u*1.16);
+    c.beginPath();
+
+    for(let j=0;j<=96;j++){
+
+      const a=j/96*TAU;
+
+      const rr=r*(
+        1+
+        .007*Math.sin(a*7+variant)+
+        .004*Math.cos(a*13-variant)
+      );
+
+      const x=X+rr*Math.cos(a);
+      const y=Y+rr*Math.sin(a);
+
+      if(j===0)c.moveTo(x,y);
+      else c.lineTo(x,y);
+    }
+
+    c.closePath();
+  }
+
+  function pearlRing(
+    X,Y,R,u,k,opacity,t
+  ){
+
+    const radius=
+      R*(1.95+u*1.16);
 
     const fade=
       Math.sin(Math.PI*u)*
-      STYLE.radiation*opacity;
+      STYLE.radiation*
+      opacity;
 
-    if(fade<=0.001)return;
+    if(fade<=.001)return;
 
-    for(let j=0;j<96;j++){
+    c.save();
 
-      const a=j/96*TAU;
-      const b=(j+1)/96*TAU;
+    ringPath(X,Y,radius,k);
 
-      const hue=
-        (j/96*360+t*6+k*65)%360;
+    c.strokeStyle=
+      `rgba(129,119,102,${fade*.45})`;
 
-      c.beginPath();
-      c.arc(X,Y,radius,a,b+0.009);
+    c.lineWidth=5;
+    c.stroke();
 
-      c.strokeStyle=
-        `hsla(${hue},90%,92%,${fade*0.8})`;
+    c.strokeStyle=
+      `rgba(151,124,76,${fade*1.7})`;
 
-      c.lineWidth=1.3;
-      c.stroke();
-    }
+    c.lineWidth=1.2;
+    c.stroke();
+
+    c.restore();
   }
 
-  /* ORIGINAL GOLDEN NUCLEUS */
+  /* =====================================================
+     GOLDEN NUCLEUS AND EXPANDING WASH
+     ===================================================== */
 
   function sphereRadius(R,growth){
 
     return R*(
-      0.15+
-      (STYLE.sphereFinalRadius-0.15)*growth
+      .15+
+      (STYLE.sphereFinalRadius-.15)*growth
     );
   }
 
@@ -964,120 +1218,119 @@ function mountVisualization(host){
     formation=1
   ){
 
-    if(opacity<=0.001||formation<=0.001)return;
-
-    const pulse=
-      0.99+0.01*Math.sin(t*0.7);
+    if(
+      opacity<=.001||
+      formation<=.001
+    )return;
 
     const radius=
       sphereRadius(R,growth)*
-      pulse*formation;
+      (.99+.01*Math.sin(t*.7))*
+      formation;
 
     const transparency=
-      1-0.88*smooth(growth*2);
+      1-.88*smooth(growth*2);
 
-    c.globalCompositeOperation="lighter";
-
-    glow(
-      X,Y,radius*1.28,GOLD,
-      (0.22+growth*0.14)*opacity
-    );
-
-    const sphere=c.createRadialGradient(
-      X-radius*0.23,
-      Y-radius*0.28,
-      0,X,Y,radius
-    );
-
-    sphere.addColorStop(
-      0,
-      `rgba(255,252,224,${0.98*transparency*opacity})`
-    );
-
-    sphere.addColorStop(
-      0.25,
-      `rgba(255,237,153,${0.95*transparency*opacity})`
-    );
-
-    sphere.addColorStop(
-      0.65,
-      `rgba(255,198,48,${0.8*transparency*opacity})`
-    );
-
-    sphere.addColorStop(
-      0.88,
-      `rgba(255,207,97,${(0.7*transparency+growth*0.06)*opacity})`
-    );
-
-    sphere.addColorStop(
-      0.96,
-      `rgba(255,223,143,${(0.6*transparency+growth*0.12)*opacity})`
-    );
-
-    sphere.addColorStop(
-      1,
-      `rgba(255,210,103,${0.5*transparency*(1-growth)*opacity})`
-    );
-
-    c.save();
-    c.beginPath();
-    c.arc(X,Y,radius,0,TAU);
-
-    c.fillStyle=sphere;
-    c.shadowColor="#ffd45c";
-    c.shadowBlur=15+growth*12;
-    c.fill();
-    c.restore();
-
-    glow(
+    wash(
       X,Y,
-      Math.max(R*0.2,radius*0.65),
-      GOLD,
-      0.2*growth*opacity
+      radius*1.28,
+      "gold",
+      (.22+growth*.14)*opacity,
+      1
+    );
+
+    wash(
+      X,Y,
+      radius,
+      "gold",
+      (.72*transparency+growth*.14)*opacity,
+      0
+    );
+
+    if(growth>.001){
+
+      c.save();
+
+      ringPath(X,Y,radius,3);
+
+      c.strokeStyle=
+        `rgba(166,126,54,${.24*growth*opacity})`;
+
+      c.lineWidth=3;
+      c.stroke();
+
+      c.strokeStyle=
+        `rgba(146,111,50,${.36*growth*opacity})`;
+
+      c.lineWidth=.9;
+      c.stroke();
+
+      c.restore();
+    }
+
+    wash(
+      X,Y,
+      Math.max(R*.2,radius*.65),
+      "gold",
+      .16*growth*opacity,
+      2
     );
   }
 
-  /* ORIGINAL GENERATIVE PARTICLE FIELD */
+  /* =====================================================
+     GENERATIVE GOLD PIGMENT
+     ===================================================== */
 
-  function drawFruit(X,Y,R,growth,opacity,t){
+  function drawFruit(
+    X,Y,R,growth,opacity,t
+  ){
 
-    if(opacity<=0.001)return;
-
-    c.globalCompositeOperation="lighter";
+    if(opacity<=.001)return;
 
     for(let i=0;i<seeds.length;i++){
 
       const p=seeds[i];
 
-      const extra=i<46
-        ?1
-        :smooth(
-          growth*2-
-          (i-46)/(seeds.length-46)
-        );
+      const extra=
+        i<46
+          ?1
+          :smooth(
+            growth*2-
+            (i-46)/(seeds.length-46)
+          );
 
-      const u=(t*p.v+p.p)%1;
-      const a=p.a+u*0.65+t*0.02;
+      const u=
+        (t*p.v+p.p)%1;
+
+      const a=
+        p.a+u*.65+t*.02;
 
       const r=
-        R*(0.13+u*(2.4+growth*0.65));
+        R*(.13+u*(2.4+growth*.65));
 
       const x=X+r*Math.cos(a);
 
       const y=
         Y+r*Math.sin(a)*
-        (0.88+p.depth*0.12);
+        (.88+p.depth*.12);
 
       const f=
-        Math.pow(Math.sin(u*Math.PI),0.8)*
+        Math.pow(Math.sin(u*Math.PI),.8)*
         opacity*extra;
 
-      glow(
-        x,y,4+p.size*2,GOLD,f*0.25
+      wash(
+        x,y,
+        3+p.size*1.6,
+        "gold",
+        f*.19,
+        i%3
       );
 
       dot(
-        x,y,p.size*(0.7+u*0.5),GOLD,f
+        x,y,
+        p.size*(.7+u*.5),
+        i%3===0?"#a3823e":"#bd9b53",
+        f*.8
       );
     }
   }
@@ -1085,11 +1338,12 @@ function mountVisualization(host){
   /* =====================================================
      THE LIVING THREEFOLD FIELD
 
-     Original radial plasma geometry.
-     Original projection.
-     Original rotation.
-     Original trails.
-     Original coloration.
+     Original orbital geometry.
+     Original perspective.
+     Original phase relationships.
+     Original rotational speed.
+
+     New pigment-based rendering.
      ===================================================== */
 
   function drawLivingField({
@@ -1100,61 +1354,59 @@ function mountVisualization(host){
     nucleus=generativity,
     axis=1,
     growth=0,
+    fruitGrowth=growth,
     trans=null,
     third=0
   }){
 
-    const R=Math.min(W*0.165,H*0.145);
+    const R=
+      Math.min(W*.165,H*.145);
 
-    const angle=t*0.58;
+    const angle=t*.58;
 
     const tilt=
-      1.13+0.08*Math.sin(t*0.05);
+      1.13+.08*Math.sin(t*.05);
 
     const orbit=
-      R*(1.6-0.6*harmony);
+      R*(1.6-.6*harmony);
 
     function project(a,r=orbit){
 
       const z=
         r*Math.sin(a)*Math.cos(tilt);
 
-      const s=520/(520-z);
+      const s=
+        520/(520-z);
 
       return {
         x:X+r*Math.cos(a)*s,
         y:Y+r*Math.sin(a)*Math.sin(tilt)*s,
-        z,s
+        z,
+        s
       };
     }
 
-    c.globalCompositeOperation="lighter";
-
-    if(growth>0.001){
+    if(growth>.001){
 
       drawGoldenSphere(
         X,Y,R,growth,nucleus,t
       );
     }
 
-    if(harmony>0.001){
+    if(harmony>.001){
 
       for(let k=0;k<3;k++){
 
         pearlRing(
           X,Y,
-          R*(1+growth*0.14),
-          (t*0.045+k/3)%1,
+          R*(1+growth*.14),
+          (t*.045+k/3)%1,
           k,harmony,t
         );
       }
     }
 
     drawAxis(X,axis);
-
-    c.globalCompositeOperation="lighter";
-
-    /* ORIGINAL THREEFOLD GEOMETRY */
 
     const phases=[
       Math.PI/6*third,
@@ -1163,18 +1415,19 @@ function mountVisualization(host){
     ];
 
     const colors=[
-      ICE,INDIGO,GOLD
+      "white",
+      "indigo",
+      "gold"
     ];
 
-    /* ORIGINAL OUTER CIRCUMFERENCE TRAILS */
+    /* Tapered pigment trails */
 
     for(let i=0;i<3;i++){
 
-      const strength=i===2?third:1;
+      const strength=
+        i===2?third:1;
 
-      if(strength<=0.001)continue;
-
-      const color=colors[i];
+      if(strength<=.001)continue;
 
       const radius=
         i===2?orbit*third:orbit;
@@ -1185,52 +1438,73 @@ function mountVisualization(host){
 
         const rr=
           radius+
-          R*0.91*
+          R*.91*
           Math.sin(u*Math.PI/2)*
           (i===2?third:1);
 
         const p=project(
-          angle+phases[i]-
-          u*Math.PI*(1-third/3)*STYLE.trails,
+
+          angle+
+          phases[i]-
+          u*Math.PI*
+          (1-third/3)*
+          STYLE.trails,
+
           rr
         );
 
-        const size=R*(
-          0.035+0.67*Math.pow(1-u,1.15)
-        );
+        const size=
+          R*(
+            .035+
+            .67*Math.pow(1-u,1.15)
+          );
 
         const f=
-          Math.pow(1-u,0.65)*
-          STYLE.trails*join*strength;
+          Math.pow(1-u,.65)*
+          STYLE.trails*
+          join*
+          strength;
 
-        glow(
-          p.x,p.y,size*1.3,
-          color,f*0.09
+        wash(
+          p.x,p.y,
+          size*1.3,
+          colors[i],
+          f*.125,
+          j%3
         );
 
         if(j%2===0){
 
-          glow(
-            p.x,p.y,size*0.65,
-            i===2?GOLD:ICE,
-            f*0.028
+          wash(
+            p.x,p.y,
+            size*.65,
+            colors[i],
+            f*.045,
+            (j+1)%3
           );
         }
 
         if(i!==2&&generativity>0){
 
-          glow(
-            p.x,p.y,size*0.85,
-            GOLD,f*generativity*0.026
+          wash(
+            p.x,p.y,
+            size*.85,
+            "gold",
+            f*generativity*.032,
+            j%3
           );
         }
       }
     }
 
-    /* ORIGINAL LUMINOUS KI AND AI CENTERS */
+    /* Original rotating Ki and Ai centers */
 
     const pair=[0,1,2]
-      .filter(i=>i!==2||third>0.001)
+
+      .filter(
+        i=>i!==2||third>.001
+      )
+
       .map(i=>{
 
         const p=project(
@@ -1249,11 +1523,11 @@ function mountVisualization(host){
 
         const fx=
           X+(i?1:-1)*R*1.2+
-          Math.sin(t*0.2+i)*8;
+          Math.sin(t*.2+i)*8;
 
         const fy=
-          Y+(i?-1:1)*R*0.8+
-          Math.cos(t*0.2+i)*8;
+          Y+(i?-1:1)*R*.8+
+          Math.cos(t*.2+i)*8;
 
         return {
           x:fx+(p.x-fx)*join,
@@ -1263,82 +1537,98 @@ function mountVisualization(host){
           i,
           strength:1
         };
-      });
 
-    pair.sort((a,b)=>a.z-b.z);
+      })
+
+      .sort((a,b)=>a.z-b.z);
 
     for(const p of pair){
 
       const r=R*p.s;
-      const color=colors[p.i];
+
+      const kind=colors[p.i];
       const f=p.strength;
 
-      c.globalCompositeOperation="lighter";
-
-      glow(
-        p.x,p.y,r*1.25,
-        color,0.25*f
+      wash(
+        p.x,p.y,
+        r*1.25,
+        kind,
+        .56*f,
+        p.i
       );
 
-      glow(
-        p.x,p.y,r*0.72,
-        color,0.29*f
-      );
-
-      glow(
-        p.x,p.y,r*0.2,
-        p.i===2?GOLD:ICE,
-        0.4*f
+      wash(
+        p.x,p.y,
+        r*.84,
+        kind,
+        .52*f,
+        (p.i+1)%3
       );
 
       if(p.i!==2){
 
-        glow(
-          p.x,p.y,r*1.05,
-          GOLD,generativity*0.15
+        wash(
+          p.x,p.y,
+          r*1.05,
+          "gold",
+          generativity*.12
         );
       }
 
       glyph(
         p.i===2?"合":"気",
+
         p.x,
-        p.y+r*0.04,
-        r*0.76,
-        p.i===2?"#ffe3a0":"#f1f8ff",
-        f,12
+        p.y+r*.04,
+
+        r*.76,
+
+        p.i===1
+          ?"#f7eee0"
+          :p.i===2
+            ?"#775724"
+            :"#514a3f",
+
+        f
       );
     }
 
-    /* ORIGINAL GOLDEN GENERATIVE CENTER */
+    /* Golden generative center */
 
-    if(nucleus>0.001){
+    if(nucleus>.001){
 
-      c.globalCompositeOperation="lighter";
-
-      glow(
-        X,Y,R*0.72,GOLD,
-        (0.34+growth*0.12)*nucleus
+      wash(
+        X,Y,
+        R*.72,
+        "gold",
+        (.38+growth*.12)*nucleus,
+        1
       );
 
-      glow(
-        X,Y,R*2.15,GOLD,
-        generativity*0.095*
-        (0.96+0.04*Math.sin(t*0.23))
+      wash(
+        X,Y,
+        R*2.15,
+        "gold",
+        generativity*.08*
+        (.96+.04*Math.sin(t*.23)),
+        2
       );
 
-      glow(
-        X,Y,R*0.36,
-        "255,184,38",
-        0.88*nucleus*(1-growth*0.5)
+      wash(
+        X,Y,
+        R*.36,
+        "gold",
+        .76*nucleus*(1-growth*.5)
       );
 
-      glow(
-        X,Y,R*0.19,
-        "255,242,170",
-        0.95*nucleus*(1-growth*0.65)
+      wash(
+        X,Y,
+        R*.19,
+        "white",
+        .62*nucleus*(1-growth*.65)
       );
 
-      if(growth<=0.001){
+      if(growth<=.001){
 
         drawGoldenSphere(
           X,Y,R,0,nucleus,t,
@@ -1347,41 +1637,45 @@ function mountVisualization(host){
       }
     }
 
-    /* ORIGINAL FRUITION */
-
-    if(generativity>0.001){
+    if(generativity>.001){
 
       drawFruit(
-        X,Y,R,growth,generativity,t
+        X,Y,R,
+        fruitGrowth,
+        generativity,
+        t
       );
     }
 
-    /* ORIGINAL TRANSFORMATION PULSES */
+    /* Original transformation pulses */
 
     if(trans){
 
-      c.globalCompositeOperation="lighter";
-
-      glow(
-        X,Y,R*1.15,GOLD,
-        trans.centerPulse*0.45
+      wash(
+        X,Y,
+        R*1.15,
+        "gold",
+        trans.centerPulse*.45,
+        2
       );
 
-      glow(
-        X,Y,R*0.4,
-        "255,244,195",
-        trans.centerPulse*0.65
+      wash(
+        X,Y,
+        R*.4,
+        "white",
+        trans.centerPulse*.65
       );
 
-      glow(
-        X,Y,R*0.8,GOLD,
-        trans.releasePulse*0.3
+      wash(
+        X,Y,
+        R*.8,
+        "gold",
+        trans.releasePulse*.3,
+        1
       );
 
       drawDescendingAi(X,Y,trans);
     }
-
-    c.globalCompositeOperation="source-over";
   }
 
   /* =====================================================
@@ -1394,10 +1688,11 @@ function mountVisualization(host){
   const relay=$("relay");
   const scene=$("scene");
   const pause=$("pause");
+  const single=$("single");
+  const pairBlock=$("pair");
 
-  let clock=reduced.matches
-    ?39
-    :start;
+  let clock=
+    reduced.matches?43:start;
 
   let renderTime=clock;
 
@@ -1414,13 +1709,11 @@ function mountVisualization(host){
 
   let disposed=false;
 
-  /* RESPONSIVE JAPANESE TITLES */
-
   function fitTitle(text){
 
     jp.style.fontSize=`${Math.min(
       46,
-      Math.max(19,W*0.12),
+      Math.max(19,W*.12),
       Math.max(
         19,
         (W-12)/
@@ -1429,36 +1722,116 @@ function mountVisualization(host){
     )}px`;
   }
 
-  /* SYNCHRONIZED READABLE CAPTIONS */
+  /* =====================================================
+     INK-REVEAL TEXT TRANSITIONS
 
-  function setCaption(element,value){
+     Japanese: 0.65 seconds.
+     English:  0.45 seconds.
 
-    if(element.textContent===value)return;
+     Only changed lines reveal.
+     Unchanged lines remain stationary.
+     No additional narrative delays.
+     ===================================================== */
 
-    element.textContent=value;
+  function reveal(el,age,brush=false){
+
+    const p=
+      reduced.matches
+        ?1
+        :progress(
+          age,
+          0,
+          brush ? .65 : .45
+        );
+
+    el.style.opacity=
+      String(.22+.78*p);
+
+    el.style.filter=
+      p>=.999
+        ?"none"
+        :`blur(${(1-p)*(brush?2:1)}px)`;
+
+    el.style.transform=
+      p>=.999
+        ?"none"
+        :`translateY(${(1-p)*(brush?2:1)}px)`;
   }
 
-  function title(j,e,m){
+  function setText(el,value){
 
-    if(jp.dataset.key!==j){
+    if(el.textContent!==value){
 
-      jp.textContent=j;
-      jp.dataset.key=j;
+      el.textContent=value;
+    }
+  }
+
+  function showPair(s){
+
+    single.hidden=true;
+    pairBlock.hidden=false;
+
+    // Both inscriptions emerge simultaneously.
+
+    reveal(pairBlock,s-36,true);
+  }
+
+  function showSingle(){
+
+    single.hidden=false;
+    pairBlock.hidden=true;
+  }
+
+  function updateEnglish(s,i){
+
+    const cap=CAPTIONS[i];
+
+    setText(heading,cap.heading);
+    setText(meaning,cap.meaning);
+
+    reveal(
+      heading,
+      captionAge(s,i,"heading")
+    );
+
+    reveal(
+      meaning,
+      captionAge(s,i,"meaning")
+    );
+  }
+
+  function title(s,i){
+
+    const cap=CAPTIONS[i];
+
+    showSingle();
+
+    if(jp.dataset.key!==cap.jp){
+
+      jp.textContent=cap.jp;
+      jp.dataset.key=cap.jp;
     }
 
-    fitTitle(j);
+    fitTitle(cap.jp);
 
-    setCaption(heading,e);
-    setCaption(meaning,m);
+    reveal(
+      jp,
+      captionAge(s,i,"jp"),
+      true
+    );
+
+    updateEnglish(s,i);
   }
 
   /* =====================================================
-     ORIGINAL JAPANESE TITLE TRANSFORMATION
+     JAPANESE TITLE TRANSFORMATION
 
      気結び → 合気結び → 合気産び
      ===================================================== */
 
-  function transformTitle(trans,s){
+  function transformTitle(trans,s,i){
+
+    showSingle();
 
     if(jp.dataset.key!=="transform"){
 
@@ -1474,12 +1847,19 @@ function mountVisualization(host){
       jp.dataset.key="transform";
     }
 
+    reveal(jp,1,true);
+
     fitTitle("合気産び");
 
     const ai=$("ai");
+    const mu=$("mu");
+    const ki=$("ki");
 
-    ai.style.width=trans.slot+"em";
-    ai.style.opacity=trans.landing;
+    ai.style.width=
+      trans.slot+"em";
+
+    ai.style.opacity=
+      trans.landing;
 
     $("old").style.opacity=
       1-trans.transmutation;
@@ -1487,89 +1867,108 @@ function mountVisualization(host){
     $("new").style.opacity=
       trans.transmutation;
 
-    $("ki").style.textShadow=
-      `0 0 ${trans.kiPulse*24}px #ffcf65`;
+    /* Ki receives gold illumination */
 
-    /* ORIGINAL VERMILION TRANSMUTATION */
+    ki.style.color=`rgb(
+      ${Math.round(lerp(176,160,trans.kiPulse))},
+      ${Math.round(lerp(42,119,trans.kiPulse))},
+      ${Math.round(lerp(32,46,trans.kiPulse))}
+    )`;
 
-    const mu=$("mu");
-
-    const accent=trans.muFocus;
-
-    const red=Math.round(
-      lerp(255,255,accent)
-    );
-
-    const green=Math.round(
-      lerp(227,82,accent)
-    );
-
-    const blue=Math.round(
-      lerp(160,57,accent)
-    );
-
-    const transmuted=
-      trans.transmutation>0.001||
-      accent>0.001;
-
-    mu.style.color=
-      transmuted
-        ?`rgb(${red},${green},${blue})`
-        :"var(--am-shu)";
-
-    mu.style.textShadow=accent>0.001
-      ?`
-        0 0 ${12*accent}px rgba(255,82,57,${accent}),
-        0 0 ${30*accent}px rgba(185,56,45,${accent*0.8})
-      `
-      :trans.finalGold>0.001
-        ?"0 0 5px rgba(255,207,101,.45)"
+    ki.style.textShadow=
+      trans.kiPulse>.001
+        ?`0 0 ${trans.kiPulse*9}px rgba(184,154,87,.55)`
         :"none";
 
-    mu.style.transform=reduced.matches
-      ?"none"
-      :`scale(${1+0.18*accent})`;
+    /* Vermilion transmutation */
 
-    /* APPROVED CAPTIONS */
+    const accent=
+      trans.muFocus;
 
-    const caption=captionAt(s);
+    const transformed=
+      trans.transmutation>.001||
+      accent>.001;
 
-    setCaption(
-      heading,
-      caption.heading
-    );
+    mu.style.color=
+      transformed
+        ?`rgb(
+          ${Math.round(lerp(146,190,accent))},
+          ${Math.round(lerp(113,45,accent))},
+          ${Math.round(lerp(55,32,accent))}
+        )`
+        :"var(--am-shu)";
 
-    setCaption(
-      meaning,
-      caption.meaning
-    );
+    mu.style.textShadow=
+      accent>.001
+        ?`0 0 ${accent*8}px rgba(176,42,32,.30)`
+        :trans.finalGold>.001
+          ?"0 0 4px rgba(184,154,87,.25)"
+          :"none";
 
-    /* ORIGINAL SECOND AI RELAY */
+    mu.style.transform=
+      reduced.matches
+        ?"none"
+        :`scale(${1+.18*accent})`;
+
+    /* Gold pigment settles back into vermilion. */
+
+    if(s>=33){
+
+      const q=
+        reduced.matches
+          ?1
+          :progress(s,33,33.65);
+
+      mu.style.color=`rgb(
+        ${Math.round(lerp(146,176,q))},
+        ${Math.round(lerp(113,42,q))},
+        ${Math.round(lerp(55,32,q))}
+      )`;
+
+      mu.style.textShadow="none";
+    }
+
+    updateEnglish(s,i);
+
+    /* Ai travels from the nucleus into the inscription */
 
     if(
-      trans.relayOpacity>0.001&&
+      trans.relayOpacity>.001&&
       !fieldOnly
     ){
 
-      const a=ai.getBoundingClientRect();
-      const sceneRect=scene.getBoundingClientRect();
+      const a=
+        ai.getBoundingClientRect();
+
+      const rect=
+        scene.getBoundingClientRect();
 
       const x=lerp(
         W/2,
-        a.left-sceneRect.left+a.width/2,
-        smooth((trans.relay-0.42)/0.58)
+
+        a.left-rect.left+a.width/2,
+
+        smooth((trans.relay-.42)/.58)
       );
 
       const y=lerp(
-        H*0.48,
-        a.top-sceneRect.top+a.height/2,
+        H*.48,
+
+        a.top-rect.top+a.height/2,
+
         trans.relay
       );
 
       relay.style.fontSize=lerp(
-        Math.min(43,W*0.12),
-        parseFloat(getComputedStyle(ai).fontSize),
+
+        Math.min(43,W*.12),
+
+        parseFloat(
+          getComputedStyle(ai).fontSize
+        ),
+
         trans.relay
+
       )+"px";
 
       relay.style.opacity=
@@ -1588,40 +1987,31 @@ function mountVisualization(host){
 
     if(disposed)return;
 
-    const t=renderTime*STYLE.speed;
-    const X=W/2;
-    const Y=H*0.48;
     const s=clock;
 
-    const C=CHOREOGRAPHY;
-    const caption=captionAt(s);
+    const t=renderTime*STYLE.speed;
+
+    const X=W/2;
+    const Y=H*.48;
+
+    const i=captionIndex(s);
 
     drawBackground(X,Y,t);
 
     relay.style.opacity=0;
 
-    /*
-     * No introductory fade.
-     *
-     * The two independent Ki spheres
-     * are immediately visible.
-     *
-     * Only the final two seconds fade.
-     */
-
-    const exit=1-progress(
-      s,C.returnStart,C.returnEnd
-    );
+    /* Pigment fades into paper at the loop boundary.
+       The paper itself remains stationary. */
 
     cv.style.opacity=
       reduced.matches
         ?1
-        :exit;
+        :1-progress(s,44,46);
 
     /* =========================================
-       00–09 SECONDS
+       気 AND 気結び
 
-       Ki and Ki musubi.
+       No opening fade.
        ========================================= */
 
     if(s<9){
@@ -1629,35 +2019,27 @@ function mountVisualization(host){
       drawLivingField({
         X,Y,t,
 
-        join:progress(
-          s,C.joinStart,C.joinEnd
-        ),
+        join:progress(s,4,7),
 
         harmony:0,
         generativity:0,
         axis:0
       });
 
-      title(
-        caption.jp,
-        caption.heading,
-        caption.meaning
-      );
+      title(s,i);
     }
 
     /* =========================================
-       09–33 SECONDS
-
-       Heaven and Earth connect.
-       Ai descends into the relationship.
-       Threefold harmony develops.
-       Ai joins the horizontal title.
-       Mu becomes generative.
+       HEAVEN AND EARTH
+       DESCENT OF AI
+       THREEFOLD HARMONY
+       GENERATIVE TRANSFORMATION
        ========================================= */
 
-    else if(s<33){
+    else if(s<33.65){
 
-      const trans=transformation(s);
+      const trans=
+        transformation(s);
 
       drawLivingField({
         X,Y,t,
@@ -1674,51 +2056,35 @@ function mountVisualization(host){
         trans
       });
 
-      transformTitle(trans,s);
+      transformTitle(trans,s,i);
     }
 
     /* =========================================
-       33–36 SECONDS
-
-       Completed Aiki Musubi.
-       ========================================= */
-
-    else if(s<36){
-
-      drawLivingField({
-        X,Y,t,
-
-        join:1,
-        harmony:1,
-        generativity:1,
-        nucleus:1,
-        axis:1,
-        third:1,
-        growth:0
-      });
-
-      title(
-        caption.jp,
-        caption.heading,
-        caption.meaning
-      );
-    }
-
-    /* =========================================
-       36–40 SECONDS
-
-       聖都 — Seito.
-
-       A living expression of Aiki Musubi.
-
-       40–42 seconds: gentle return.
+       COMPLETED AIKI MUSUBI
+       PAIRED FRUITION
+       SEITO
        ========================================= */
 
     else{
 
-      const growth=progress(
-        s,C.growthStart,C.growthEnd
-      );
+      const growth=
+        progress(s,40,42.5);
+
+      /*
+       * 36–40 seconds:
+       *
+       * Both forms of fruition emerge together.
+       * Gold pigment begins to multiply.
+       *
+       * 40–44 seconds:
+       *
+       * Seito manifests.
+       * The encompassing gold wash expands.
+       */
+
+      const fruitGrowth=
+        .65*progress(s,36,39)+
+        .35*growth;
 
       drawLivingField({
         X,Y,t,
@@ -1730,73 +2096,84 @@ function mountVisualization(host){
         axis:1,
         third:1,
 
-        growth
+        growth,
+        fruitGrowth
       });
 
-      title(
-        caption.jp,
-        caption.heading,
-        caption.meaning
-      );
+      if(s>=36&&s<40){
+
+        showPair(s);
+
+      }else{
+
+        title(s,i);
+      }
     }
 
-    /* ACCESSIBLE PAUSE CONTROL */
-
-    const pauseLabel=
+    const label=
       paused
         ?"Resume animation"
         :"Pause animation";
 
-    const pauseSymbol=
-      paused?"▶":"Ⅱ";
+    setText(
+      pause,
+      paused?"▶":"Ⅱ"
+    );
 
-    if(pause.textContent!==pauseSymbol){
+    pause.setAttribute(
+      "aria-label",
+      label
+    );
 
-      pause.textContent=pauseSymbol;
-
-      pause.setAttribute(
-        "aria-label",
-        pauseLabel
-      );
-
-      pause.title=pauseLabel;
-    }
+    pause.title=label;
   }
 
   /* =====================================================
      RESPONSIVE CANVAS
-
-     Original dimensions and pixel ratio retained.
      ===================================================== */
 
   function resize(){
 
     if(disposed)return;
 
-    W=cv.clientWidth||
-      host.clientWidth||340;
+    W=
+      cv.clientWidth||
+      host.clientWidth||
+      340;
 
-    H=cv.clientHeight||350;
+    H=
+      cv.clientHeight||
+      350;
 
     const d=Math.min(
       window.devicePixelRatio||1,
       2
     );
 
-    cv.width=Math.round(W*d);
-    cv.height=Math.round(H*d);
+    for(const canvas of [cv,paper]){
+
+      canvas.width=
+        Math.round(W*d);
+
+      canvas.height=
+        Math.round(H*d);
+    }
 
     c.setTransform(d,0,0,d,0,0);
+    pc.setTransform(d,0,0,d,0,0);
 
+    drawPaper();
     draw();
   }
 
   /* =====================================================
      CONTINUOUS LOCAL PLAYBACK
 
-     No reloads.
      No repeated downloads.
-     No external video stream.
+     No external media stream.
+
+     Suspends when outside the viewport
+     or the browser becomes inactive.
      ===================================================== */
 
   function canAnimate(){
@@ -1809,34 +2186,35 @@ function mountVisualization(host){
     );
   }
 
-  function stopAnimation(){
+  function stop(){
 
     if(frame){
 
       cancelAnimationFrame(frame);
-      frame=0;
     }
 
+    frame=0;
     previous=0;
     lastDraw=0;
   }
 
-  function scheduleAnimation(){
+  function schedule(){
 
-    if(frame||!canAnimate())return;
+    if(!frame&&canAnimate()){
 
-    frame=requestAnimationFrame(tick);
+      frame=requestAnimationFrame(tick);
+    }
   }
 
   function updatePlayback(){
 
     if(canAnimate()){
 
-      scheduleAnimation();
+      schedule();
 
     }else{
 
-      stopAnimation();
+      stop();
     }
   }
 
@@ -1850,26 +2228,29 @@ function mountVisualization(host){
       return;
     }
 
-    const dt=previous
-      ?Math.min(
-        0.05,
-        Math.max(
-          0,
-          (now-previous)/1000
+    const dt=
+      previous
+
+        ?Math.min(
+          .05,
+          Math.max(
+            0,
+            (now-previous)/1000
+          )
         )
-      )
-      :0;
+
+        :0;
 
     previous=now;
 
     clock+=dt;
     renderTime+=dt;
 
-    /* Repeat the complete 42-second narrative */
+    /* 46-second continuous repetition */
 
-    if(clock>=end){
+    if(clock>=CORE_DURATION){
 
-      clock=clock%end;
+      clock%=CORE_DURATION;
       renderTime=clock;
     }
 
@@ -1881,10 +2262,8 @@ function mountVisualization(host){
       lastDraw=now;
     }
 
-    scheduleAnimation();
+    schedule();
   }
-
-  /* MINIMAL PAUSE CONTROL */
 
   pause.onclick=()=>{
 
@@ -1895,7 +2274,7 @@ function mountVisualization(host){
   };
 
   /* =====================================================
-     REDUCED MOTION ACCESSIBILITY
+     REDUCED MOTION
      ===================================================== */
 
   const onMotion=()=>{
@@ -1904,7 +2283,7 @@ function mountVisualization(host){
 
       paused=true;
 
-      clock=39;
+      clock=43;
       renderTime=clock;
 
       draw();
@@ -1914,7 +2293,8 @@ function mountVisualization(host){
   };
 
   reduced.addEventListener?.(
-    "change",onMotion
+    "change",
+    onMotion
   );
 
   /* =====================================================
@@ -1923,13 +2303,16 @@ function mountVisualization(host){
 
   const observer=
     typeof ResizeObserver!=="undefined"
+
       ?new ResizeObserver(resize)
+
       :null;
 
   observer?.observe(cv);
 
   const intersection=
     typeof IntersectionObserver!=="undefined"
+
       ?new IntersectionObserver(entries=>{
 
         visible=
@@ -1938,16 +2321,15 @@ function mountVisualization(host){
         updatePlayback();
 
       },{
-        threshold:0.01
+        threshold:.01
       })
+
       :null;
 
   intersection?.observe(scene);
 
-  const onVisibility=()=>{
-
-    updatePlayback();
-  };
+  const onVisibility=
+    ()=>updatePlayback();
 
   document.addEventListener(
     "visibilitychange",
@@ -1959,6 +2341,13 @@ function mountVisualization(host){
     resize
   );
 
+  const onFonts=()=>{
+
+    if(!disposed)draw();
+  };
+
+  document.fonts?.ready.then(onFonts);
+
   resize();
   updatePlayback();
 
@@ -1966,17 +2355,18 @@ function mountVisualization(host){
      COMPONENT CLEANUP
      ===================================================== */
 
-  return ()=>{
+  return()=>{
 
     disposed=true;
 
-    stopAnimation();
+    stop();
 
     observer?.disconnect();
     intersection?.disconnect();
 
     reduced.removeEventListener?.(
-      "change",onMotion
+      "change",
+      onMotion
     );
 
     document.removeEventListener(
@@ -1997,7 +2387,7 @@ function mountVisualization(host){
    REGISTER INDEPENDENT SEITO-RYU WEB COMPONENT
    ===================================================== */
 
-export class SeitoRyuMusubiElement extends HTMLElement {
+export class SeitoRyuMusubiElement extends HTMLElement{
 
   static observedAttributes=[
     "mode",
@@ -2047,4 +2437,4 @@ if(!customElements.get("seito-ryu-musubi")){
   );
 }
 
-/* END OF COMPLETE VERSION 1.4 SOURCE */
+/* END — V1.5 THE LIVING MANUSCRIPT */
