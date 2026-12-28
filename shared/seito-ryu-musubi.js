@@ -1,29 +1,23 @@
 /* =====================================================
    SEITO — SEITO-RYU MUSUBI VISUALIZATION
-   Version 1.3
+   Version 1.4
 
-   気 → 気結び → 合気産び → 聖都流
+   気 → 気結び → 合気結び → 合気産び → 聖都
 
-   60-second continuous ceremonial narrative.
+   Approved 42-second continuous narrative.
 
-   Text and visual transformations synchronized.
-   Smaller movements unfold within major intervals.
-   Heaven–Earth axis completes before Ai appears.
-
-   Original radial plasma rendering retained.
-   No stage navigation.
-   No institutional navigation.
-   No timeline or replay controls.
-
+   No opening fade.
+   Revised philosophical terminology.
+   Heaven and Earth connect before Ai descends.
+   Original plasma rendering retained.
+   Continuous local playback.
    Minimal accessible pause control.
-   Animation suspends outside the viewport.
-   No additional network requests during repetition.
 
    Independent of React, Thirdweb and authentication.
    ===================================================== */
 
 const TAU = Math.PI * 2;
-const CORE_DURATION = 60;
+const CORE_DURATION = 42;
 
 /* ORIGINAL RADIAL PLASMA SETTINGS */
 
@@ -75,15 +69,15 @@ export const STAGES = Object.freeze([
     heading:"Ki — Energy",
     meaning:"Created potential.",
     start:0,
-    duration:7
+    duration:4
   },
   {
     jp:"気結び",
     en:"Ki musubi",
     heading:"Ki musubi",
     meaning:"Energies enter into relationship.",
-    start:7,
-    duration:7
+    start:4,
+    duration:10
   },
   {
     jp:"合気産び",
@@ -91,86 +85,83 @@ export const STAGES = Object.freeze([
     heading:"Aiki Musubi",
     meaning:"Harmonized energies spontaneously generate.",
     start:14,
-    duration:35
+    duration:22
   },
   {
-    jp:"聖都流",
-    en:"Seito-ryū",
-    heading:"Seito-ryū",
-    meaning:"One living expression of Aiki Musubi.",
-    start:49,
-    duration:11
+    jp:"聖都",
+    en:"Seito",
+    heading:"Seito",
+    meaning:"A living expression of Aiki Musubi.",
+    start:36,
+    duration:6
   }
 ]);
 
 /* =====================================================
-   60-SECOND CHOREOGRAPHY
+   APPROVED 42-SECOND CHOREOGRAPHY
 
-    0– 7  Ki — created potential
-    7–14  Ki musubi — relationship
-   14–21  Heaven–Earth axis
-   21–28  Ai descends and enters the nucleus
-   28–35  Threefold rotation and Ai relay
-   35–42  Vermilion transformation of Mu
-   42–49  Completed Aiki Musubi
-   49–56  Seito-ryū manifestation
-   56–60  Gentle return
+    0– 4  Ki — created potential
+    4– 9  Ki musubi — relationship
+    9–14  Heaven and Earth connect
+   14–19  Ai descends into the relationship
+   19–26  Threefold harmony and Ai relay
+   26–33  Generative transformation of Mu
+   33–36  Completed Aiki Musubi
+   36–40  Seito manifestation
+   40–42  Gentle return
 
-   Captions change with their corresponding
-   visual events rather than adding separate
-   reading intervals.
+   Visual transformations and explanatory
+   captions occur concurrently.
 
-   Continuous rotation retains its original
-   speed, geometry and coloration.
+   Original continuous rotation is retained.
    ===================================================== */
 
 const CHOREOGRAPHY = {
-  entranceEnd:2.5,
 
-  joinStart:7,
-  joinEnd:11,
+  joinStart:4,
+  joinEnd:7,
 
-  axisStart:14,
-  axisEnd:18.5,
+  axisStart:9,
+  axisEnd:12.5,
 
-  descentStart:21,
-  descentEnd:24.5,
+  descentStart:14,
+  descentEnd:16.5,
 
-  absorptionStart:24.5,
-  absorptionEnd:28,
+  absorptionStart:16.5,
+  absorptionEnd:19,
 
-  relayBirthStart:28,
-  relayBirthEnd:30.5,
+  relayBirthStart:19,
+  relayBirthEnd:21.5,
 
-  relayStart:30,
-  relayEnd:33,
+  relayStart:21,
+  relayEnd:24,
 
-  landingStart:32.5,
-  landingEnd:35,
+  landingStart:23.5,
+  landingEnd:26,
 
-  harmonyStart:28,
-  harmonyEnd:35,
+  harmonyStart:19,
+  harmonyEnd:26,
 
-  kiPulseStart:35,
-  kiPulseEnd:37.5,
+  kiPulseStart:26,
+  kiPulseEnd:28.5,
 
-  muFocusStart:36.5,
-  muFocusEnd:39,
+  muFocusStart:27.5,
+  muFocusEnd:30,
 
-  transmutationStart:38.5,
-  transmutationEnd:41,
+  transmutationStart:29.5,
+  transmutationEnd:32,
 
-  goldStart:39.5,
-  goldEnd:42,
+  goldStart:30.5,
+  goldEnd:33,
 
-  generativityStart:39.5,
-  generativityEnd:42,
+  generativityStart:30.5,
+  generativityEnd:33,
 
-  growthStart:49,
-  growthEnd:51.5,
+  growthStart:36,
+  growthEnd:38.5,
 
-  returnStart:56,
-  returnEnd:60
+  returnStart:40,
+  returnEnd:42
 };
 
 function transformation(s){
@@ -253,13 +244,13 @@ function transformation(s){
     ),
 
     /*
-     * Axis completes at 18.5 seconds.
-     * Ai remains invisible until 21 seconds.
+     * The axis is fully established at 12.5s.
+     * Ai remains invisible until 14s.
      */
 
     descendingOpacity:
       progress(
-        s,C.descentStart,C.descentStart+2.5
+        s,C.descentStart,C.descentEnd
       )*(1-absorption),
 
     relayOpacity:
@@ -268,10 +259,7 @@ function transformation(s){
 }
 
 /* =====================================================
-   SYNCHRONIZED TEXTUAL NARRATIVE
-
-   Each caption receives a seven-second interval.
-   The final caption remains through the return.
+   APPROVED TEXTUAL NARRATIVE
    ===================================================== */
 
 const CAPTIONS = [
@@ -282,46 +270,46 @@ const CAPTIONS = [
     meaning:"Created potential."
   },
   {
-    start:7,
+    start:4,
     jp:"気結び",
     heading:"Ki musubi",
     meaning:"Energies enter into relationship."
   },
   {
+    start:9,
+    jp:"気結び",
+    heading:"Ki musubi",
+    meaning:"Heaven and Earth connect."
+  },
+  {
     start:14,
     jp:"気結び",
     heading:"Ki musubi",
-    meaning:"Heaven and Earth establish the axis."
+    meaning:"Ai descends from Heaven and enters the relationship."
   },
   {
-    start:21,
-    jp:"気結び",
-    heading:"Ki musubi",
-    meaning:"Ai descends from Heaven and enters the center."
-  },
-  {
-    start:28,
+    start:19,
     jp:"合気結び",
-    heading:"Ai joins the action",
+    heading:"Ai joins Ki musubi",
     meaning:"Harmony arises through participation."
   },
   {
-    start:35,
+    start:26,
     jp:"合気産び",
     heading:"Aiki Musubi",
-    meaning:"Through their union, the whole field becomes generative."
+    meaning:"Through their union, the relationship becomes generative."
   },
   {
-    start:42,
+    start:33,
     jp:"合気産び",
     heading:"Aiki Musubi",
     meaning:"Harmonized energies spontaneously generate."
   },
   {
-    start:49,
-    jp:"聖都流",
-    heading:"Seito-ryū",
-    meaning:"One living expression of Aiki Musubi."
+    start:36,
+    jp:"聖都",
+    heading:"Seito",
+    meaning:"A living expression of Aiki Musubi."
   }
 ];
 
@@ -411,10 +399,8 @@ const CSS=`
 
 #field {
   display:block;
-
   width:100%;
   height:clamp(280px,90vw,470px);
-
   background:#02040e;
 }
 
@@ -422,10 +408,8 @@ const CSS=`
 
 #pause {
   position:absolute;
-
   top:10px;
   right:10px;
-
   z-index:3;
 
   display:flex;
@@ -434,7 +418,6 @@ const CSS=`
 
   width:44px;
   height:44px;
-
   padding:0;
 
   border:1px solid transparent;
@@ -445,7 +428,6 @@ const CSS=`
 
   font-family:Georgia,serif;
   font-size:16px;
-
   cursor:pointer;
 }
 
@@ -466,7 +448,6 @@ const CSS=`
 #identity {
   display:flex;
   flex-direction:column;
-
   align-items:center;
   justify-content:center;
 
@@ -543,7 +524,6 @@ const CSS=`
   left:0;
 
   opacity:0;
-
   pointer-events:none;
   z-index:2;
 
@@ -612,7 +592,7 @@ function mountVisualization(host){
 
   const initial=host.hasAttribute("start")
     ?Number(host.getAttribute("start"))
-    :(fieldOnly?54:0);
+    :(fieldOnly?39:0);
 
   const end=CORE_DURATION;
 
@@ -1416,7 +1396,7 @@ function mountVisualization(host){
   const pause=$("pause");
 
   let clock=reduced.matches
-    ?54
+    ?39
     :start;
 
   let renderTime=clock;
@@ -1550,7 +1530,7 @@ function mountVisualization(host){
       ?"none"
       :`scale(${1+0.18*accent})`;
 
-    /* CAPTIONS FOLLOW VISUAL EVENTS */
+    /* APPROVED CAPTIONS */
 
     const caption=captionAt(s);
 
@@ -1620,11 +1600,14 @@ function mountVisualization(host){
 
     relay.style.opacity=0;
 
-    /* Gentle entrance and loop return */
-
-    const entrance=progress(
-      s,0,C.entranceEnd
-    );
+    /*
+     * No introductory fade.
+     *
+     * The two independent Ki spheres
+     * are immediately visible.
+     *
+     * Only the final two seconds fade.
+     */
 
     const exit=1-progress(
       s,C.returnStart,C.returnEnd
@@ -1633,14 +1616,15 @@ function mountVisualization(host){
     cv.style.opacity=
       reduced.matches
         ?1
-        :entrance*exit;
+        :exit;
 
     /* =========================================
-       00–14 SECONDS
-       KI AND KI MUSUBI
+       00–09 SECONDS
+
+       Ki and Ki musubi.
        ========================================= */
 
-    if(s<14){
+    if(s<9){
 
       drawLivingField({
         X,Y,t,
@@ -1662,11 +1646,16 @@ function mountVisualization(host){
     }
 
     /* =========================================
-       14–42 SECONDS
-       THE AIKI MUSUBI TRANSFORMATION
+       09–33 SECONDS
+
+       Heaven and Earth connect.
+       Ai descends into the relationship.
+       Threefold harmony develops.
+       Ai joins the horizontal title.
+       Mu becomes generative.
        ========================================= */
 
-    else if(s<42){
+    else if(s<33){
 
       const trans=transformation(s);
 
@@ -1689,14 +1678,16 @@ function mountVisualization(host){
     }
 
     /* =========================================
-       42–49 SECONDS
-       COMPLETED AIKI MUSUBI
+       33–36 SECONDS
+
+       Completed Aiki Musubi.
        ========================================= */
 
-    else if(s<49){
+    else if(s<36){
 
       drawLivingField({
         X,Y,t,
+
         join:1,
         harmony:1,
         generativity:1,
@@ -1707,15 +1698,20 @@ function mountVisualization(host){
       });
 
       title(
-        STAGES[2].jp,
-        STAGES[2].heading,
-        STAGES[2].meaning
+        caption.jp,
+        caption.heading,
+        caption.meaning
       );
     }
 
     /* =========================================
-       49–60 SECONDS
-       SEITO-RYU AND GENTLE RETURN
+       36–40 SECONDS
+
+       聖都 — Seito.
+
+       A living expression of Aiki Musubi.
+
+       40–42 seconds: gentle return.
        ========================================= */
 
     else{
@@ -1738,9 +1734,9 @@ function mountVisualization(host){
       });
 
       title(
-        STAGES[3].jp,
-        STAGES[3].heading,
-        STAGES[3].meaning
+        caption.jp,
+        caption.heading,
+        caption.meaning
       );
     }
 
@@ -1869,7 +1865,7 @@ function mountVisualization(host){
     clock+=dt;
     renderTime+=dt;
 
-    /* Repeat the complete narrative */
+    /* Repeat the complete 42-second narrative */
 
     if(clock>=end){
 
@@ -1908,7 +1904,7 @@ function mountVisualization(host){
 
       paused=true;
 
-      clock=54;
+      clock=39;
       renderTime=clock;
 
       draw();
@@ -1959,7 +1955,8 @@ function mountVisualization(host){
   );
 
   window.addEventListener(
-    "resize",resize
+    "resize",
+    resize
   );
 
   resize();
@@ -1988,7 +1985,8 @@ function mountVisualization(host){
     );
 
     window.removeEventListener(
-      "resize",resize
+      "resize",
+      resize
     );
 
     root.replaceChildren();
@@ -2049,4 +2047,4 @@ if(!customElements.get("seito-ryu-musubi")){
   );
 }
 
-/* END OF COMPLETE VERSION 1.3 SOURCE */
+/* END OF COMPLETE VERSION 1.4 SOURCE */
