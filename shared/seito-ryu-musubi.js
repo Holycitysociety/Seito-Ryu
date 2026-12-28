@@ -1,8 +1,16 @@
-/* SEITO-RYU MUSUBI V1.5.1 — THE LIVING MANUSCRIPT
+/* SEITO-RYU MUSUBI V1.5.2 — THE LIVING MANUSCRIPT
    46-second ink-wash narrative. Standalone web component.
    Existing orbital geometry; procedural washi/pigment renderer.
    Gold reserved for axis, generative nucleus, fruition and Seito.
-   Ai / fire rendered in vermilion rather than brown-gold. */
+   Ai / fire rendered in vermilion rather than brown-gold.
+
+   V1.5.2 changes:
+   - Restores "Created potential energy."
+   - Replaces "Harmony arises through participation."
+     with "The relationship becomes harmonious."
+   - Makes explicit that the golden particles are
+     the Mi musubis.
+*/
 
 const TAU = Math.PI * 2;
 const CORE_DURATION = 46;
@@ -53,7 +61,7 @@ export const STAGES = Object.freeze([
     jp: "気",
     en: "Ki",
     heading: "Ki — Energy",
-    meaning: "Created potential.",
+    meaning: "Created potential energy.",
     start: 0,
     duration: 4
   },
@@ -76,8 +84,8 @@ export const STAGES = Object.freeze([
   {
     jp: "実結び・実産び",
     en: "Mi musubi / Mi Musubi",
-    heading: "Fruition",
-    meaning: "Cultivated fruition / Generative fruition",
+    heading: "Mi musubi / Mi Musubi",
+    meaning: "The golden particles are the Mi musubis.",
     start: 36,
     duration: 4
   },
@@ -96,7 +104,7 @@ const CAPTIONS = [
     start: 0,
     jp: "気",
     heading: "Ki — Energy",
-    meaning: "Created potential."
+    meaning: "Created potential energy."
   },
   {
     start: 4,
@@ -120,7 +128,7 @@ const CAPTIONS = [
     start: 19,
     jp: "合気結び",
     heading: "Ai joins Ki musubi",
-    meaning: "Harmony arises through participation."
+    meaning: "The relationship becomes harmonious."
   },
   {
     start: 26,
@@ -137,8 +145,8 @@ const CAPTIONS = [
   {
     start: 36,
     jp: "実結び・実産び",
-    heading: "Fruition",
-    meaning: "Cultivated fruition / Generative fruition"
+    heading: "Mi musubi / Mi Musubi",
+    meaning: "The golden particles are the Mi musubis."
   },
   {
     start: 40,
@@ -393,7 +401,8 @@ const CSS = `
 }
 
 #meaning,
-.fruit-meaning {
+.fruit-meaning,
+#pair-note {
   margin:0;
 
   color:var(--am-muted);
@@ -479,6 +488,14 @@ const CSS = `
   font-size:16px;
 }
 
+#pair-note {
+  grid-column:1 / -1;
+  max-width:480px;
+  margin:6px auto 0;
+  color:#7b684b;
+  font-size:16px;
+}
+
 .am-field-only #field {
   height:clamp(280px,90vw,420px);
 }
@@ -506,7 +523,8 @@ const CSS = `
     font-size:18px;
   }
 
-  .fruit-meaning {
+  .fruit-meaning,
+  #pair-note {
     font-size:15px;
   }
 
@@ -676,7 +694,7 @@ function mountVisualization(host) {
           <canvas
             id="field"
             role="img"
-            aria-label="White and indigo ink enter relationship. Vermilion Ai descends from Heaven. Aiki Musubi yields cultivated and generative fruition, then Seito."
+            aria-label="White and indigo ink enter relationship. Vermilion Ai descends from Heaven. Golden particles become the Mi musubis, then Seito."
           ></canvas>
 
           <button
@@ -703,7 +721,7 @@ function mountVisualization(host) {
             </div>
 
             <p id="meaning">
-              Created potential.
+              Created potential energy.
             </p>
 
           </div>
@@ -730,6 +748,10 @@ function mountVisualization(host) {
               </div>
 
             `).join("")}
+
+            <p id="pair-note">
+              The golden particles are the Mi musubis.
+            </p>
 
           </div>
 
@@ -1293,7 +1315,6 @@ function mountVisualization(host) {
       Math.PI * 1.5
     ];
 
-    // WHITE / INDIGO / SHU
     const colors = [
       "white",
       "indigo",
@@ -1833,8 +1854,8 @@ function mountVisualization(host) {
         progress(s, 40, 42.5);
 
       const fruitGrowth =
-        0.65 * progress(s, 36, 39) +
-        0.35 * growth;
+        0.75 * progress(s, 36, 39) +
+        0.25 * growth;
 
       drawLivingField({
         X, Y, t,
@@ -2116,4 +2137,4 @@ if (!customElements.get("seito-ryu-musubi")) {
   );
 }
 
-/* END — V1.5.1 THE LIVING MANUSCRIPT */
+/* END — V1.5.2 THE LIVING MANUSCRIPT */
