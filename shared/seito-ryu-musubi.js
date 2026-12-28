@@ -1,8 +1,9 @@
-/* SEITO-RYU MUSUBI V1.9 — THE SEED OF THE HOLY CITY
+/* SEITO-RYU MUSUBI V1.9.1 — THE SEED OF THE HOLY CITY
    90-second narrative; compact upright typography and deliberate Mu transformation.
    Selective pigment dilution; constant motion speed.
-   Simultaneous Golden Bridge and Heavenly Pillar.
-   Paired fruits return a seed to the celestial axis.
+   Anticipatory captions; continuous Mi particles enter both inscriptions.
+   Simultaneous Golden Bridge and Heavenly Pillar; paired fruits return a seed.
+   Independent Ki and full-strength background pigment visible from the first frame.
    No dependencies or institutional changes. */
 
 const TAU = Math.PI * 2;
@@ -20,129 +21,36 @@ const random=i=>{const n=Math.sin(i*127.1+311.7)*43758.5453;return n-Math.floor(
 const progress=(s,a,b)=>smooth((s-a)/(b-a));
 const pulse=(s,a,b)=>Math.sin(Math.PI*clamp((s-a)/(b-a)));
 
-/* =====================================================
-   PRINCIPAL TITLES
-   ===================================================== */
+/* PRINCIPAL TITLES */
 
 export const STAGES=Object.freeze([
-  {
-    jp:"聖都流",
-    en:"Seito-ryū",
-    heading:"Seito-ryū",
-    meaning:"The generative birth of Seito-ryū.",
-    start:0,
-    duration:4
-  },
-  {
-    jp:"気",
-    en:"Ki",
-    heading:"Ki — Energy",
-    meaning:"Created potential energy.",
-    start:4,
-    duration:6
-  },
-  {
-    jp:"気結び",
-    en:"Ki musubi",
-    heading:"Ki musubi",
-    meaning:"Energies enter into relationship.",
-    start:10,
-    duration:30.5
-  },
-  {
-    jp:"合気結び",
-    en:"Aiki musubi",
-    heading:"Aiki musubi",
-    meaning:"Ai joins Ki musubi, bringing the relationship into harmony.",
-    start:40.5,
-    duration:16
-  },
-  {
-    jp:"合気産び",
-    en:"Aiki Musubi",
-    heading:"Aiki Musubi",
-    meaning:"Harmonized energies spontaneously bear fruit.",
-    start:56.5,
-    duration:14.5
-  },
-  {
-    jp:"実結び・実産び",
-    en:"Mi musubi / Mi Musubi",
-    heading:"Mi musubi / Mi Musubi",
-    meaning:"Fruition through cultivation and spontaneous generation.",
-    start:71,
-    duration:10
-  },
-  {
-    jp:"聖都",
-    en:"Seito",
-    heading:"Seito — The Holy City",
-    meaning:"Together, these fruits give rise to the seed of the Holy City.",
-    start:81,
-    duration:9
-  }
+  {jp:"聖都流",en:"Seito-ryū",heading:"Seito-ryū",meaning:"The generative birth of Seito-ryū.",start:0,duration:4},
+  {jp:"気",en:"Ki",heading:"Ki — Energy",meaning:"Created potential energy.",start:4,duration:6},
+  {jp:"気結び",en:"Ki musubi",heading:"Ki musubi",meaning:"Energies enter into relationship.",start:10,duration:30.5},
+  {jp:"合気結び",en:"Aiki musubi",heading:"Aiki musubi",meaning:"Ai joins Ki musubi, bringing the relationship into harmony.",start:40.5,duration:16},
+  {jp:"合気産び",en:"Aiki Musubi",heading:"Aiki Musubi",meaning:"Harmonized energies spontaneously bear fruit.",start:56.5,duration:14.5},
+  {jp:"実結び・実産び",en:"Mi musubi / Mi Musubi",heading:"Mi musubi / Mi Musubi",meaning:"Fruition through cultivation and spontaneous generation.",start:71,duration:10},
+  {jp:"聖都",en:"Seito",heading:"Seito — The Holy City",meaning:"Together, these fruits give rise to the seed of the Holy City.",start:81,duration:9}
 ]);
 
-/* =====================================================
-   INDEPENDENT NARRATION
-   ===================================================== */
+/* INDEPENDENT NARRATION */
 
 const CAPTIONS=[
-  {
-    start:0,
-    meaning:"The generative birth of Seito-ryū."
-  },
-  {
-    start:4,
-    meaning:"Created potential energy."
-  },
-  {
-    start:10,
-    meaning:"Energies enter into relationship."
-  },
-  {
-    start:18,
-    meaning:"Heaven and Earth connect, bringing the relationship into alignment with celestial order.",
-    axisLabels:true
-  },
-  {
-    start:30,
-    meaning:"Ai emerges."
-  },
-  {
-    start:35,
-    meaning:"Ai joins Ki musubi, bringing the relationship into harmony."
-  },
-  {
-    start:44,
-    meaning:"Through their union, the relationship becomes generative."
-  },
-  {
-    start:64,
-    meaning:"Harmonized energies spontaneously bear fruit.",
-    annotation:"実 — Mi · Fruit"
-  },
-  {
-    start:71,
-    meaning:"Fruition through cultivation and spontaneous generation."
-  },
-  {
-    start:81,
-    meaning:"Together, these fruits give rise to the seed of the Holy City."
-  }
+  {start:0,meaning:"The generative birth of Seito-ryū."},
+  {start:4,meaning:"Created potential energy."},
+  {start:10,meaning:"Energies enter into relationship."},
+  {start:18,meaning:"Heaven and Earth connect, bringing the relationship into alignment with celestial order.",axisLabels:true},
+  {start:30,meaning:"Ai emerges."},
+  {start:35,meaning:"Ai joins Ki musubi, bringing the relationship into harmony."},
+  {start:44,meaning:"Through their union, the relationship becomes generative."},
+  {start:64,meaning:"Harmonized energies spontaneously bear fruit.",annotation:"実 — Mi · Fruit"},
+  {start:71,meaning:"Fruition through cultivation and spontaneous generation."},
+  {start:81,meaning:"Together, these fruits give rise to the seed of the Holy City."}
 ];
 
 const FRUITS=[
-  {
-    jp:"実結び",
-    en:"Mi musubi",
-    meaning:"Cultivated fruition"
-  },
-  {
-    jp:"実産び",
-    en:"Mi Musubi",
-    meaning:"Generative fruition"
-  }
+  {jp:"実結び",en:"Mi musubi",meaning:"Cultivated fruition"},
+  {jp:"実産び",en:"Mi Musubi",meaning:"Generative fruition"}
 ];
 
 function indexAt(items,s){
@@ -151,10 +59,9 @@ function indexAt(items,s){
   return i;
 }
 
-/* =====================================================
-   90-SECOND CHOREOGRAPHY
+/* 90-SECOND CHOREOGRAPHY
 
-    0–4    Prologue
+    0–4    Living prologue
     4–10   Ki
    10–18   Relationship
    18–30   Heavenly Pillar and Golden Bridge
@@ -167,8 +74,8 @@ function indexAt(items,s){
    81–88   Seed of the Holy City
    88–90   Dissolve
 
-   Movement speed remains unchanged.
-   ===================================================== */
+   Independent Ki already float during the prologue.
+*/
 
 function transformation(s){
 
@@ -177,12 +84,8 @@ function transformation(s){
 
   return {
     nucleus,
-
-    /* Bridge and pillar appear simultaneously. */
-
     axis:progress(s,18.8,25),
     pillar:progress(s,18.8,25),
-
     aiPresence:progress(s,30.8,32.2),
 
     relayBirth:progress(s,35.7,36.6),
@@ -196,8 +99,6 @@ function transformation(s){
       (1-progress(s,39.1,40.5)),
 
     kiPulse:pulse(s,44.8,47),
-
-    /* Extended isolation of the Mu transformation. */
 
     muFocus:
       progress(s,47,49.5)*
@@ -218,9 +119,12 @@ function transformation(s){
   };
 }
 
-/* =====================================================
-   DIRECTED VISUAL ATTENTION
-   ===================================================== */
+/* DIRECTED VISUAL ATTENTION
+
+   V1.9.1:
+   No opening pigment dilution.
+   The field is fully visible during the prologue.
+*/
 
 const LAYERS=[
   "background","orbit","axis","rings",
@@ -228,10 +132,7 @@ const LAYERS=[
 ];
 
 const FOCUS=[
-  [-1,4,{background:.35}],
-
   [4,10,{background:.35}],
-
   [10,18,{background:.35}],
 
   [18,30,{
@@ -308,7 +209,7 @@ function attention(s){
     }
   }
 
-  /* Stronger isolation for the Mu inscription. */
+  /* Strong isolation during the Mu transformation. */
 
   const q=
     progress(s,46.5,49)*
@@ -330,15 +231,13 @@ function attention(s){
   return out;
 }
 
-/* Normal uninterrupted movement. */
+/* Continuous normal movement. */
 
 function motionTime(s,k){
   return STYLE.speed*s;
 }
 
-/* =====================================================
-   COMPACT ILLUMINATED FOLIO
-   ===================================================== */
+/* COMPACT ILLUMINATED FOLIO */
 
 const CSS=`
 
@@ -441,8 +340,6 @@ const CSS=`
   opacity:0;
 }
 
-/* Simultaneous annotations within the painting. */
-
 #pillar-label,#bridge-label{
   position:absolute;
   left:12px;
@@ -462,8 +359,6 @@ const CSS=`
 #bridge-label{
   bottom:12px;
 }
-
-/* Compact upright narration. */
 
 #narration{
   display:grid;
@@ -654,12 +549,11 @@ const CSS=`
 
 `;
 
-/* =====================================================
-   PROCEDURAL WASHI AND PIGMENT
-   ===================================================== */
+/* PROCEDURAL WASHI AND PIGMENT */
 
 function rng(seed){
   let v=seed>>>0;
+
   return()=>{
     v=(Math.imul(v,1664525)+1013904223)>>>0;
     return v/4294967296;
@@ -681,8 +575,6 @@ function makeWash(kind,variant){
     731+variant*103+
     ({white:1,indigo:2,gold:3,shu:4}[kind]||0)*997
   );
-
-  /* Celestial gold replaces the former ochre pigment. */
 
   const base=
     kind==="indigo"?[62,80,94]:
@@ -746,9 +638,7 @@ function makeWash(kind,variant){
   return canvas;
 }
 
-/* =====================================================
-   WEB COMPONENT INITIALIZATION
-   ===================================================== */
+/* WEB COMPONENT INITIALIZATION */
 
 function mountVisualization(host){
 
@@ -924,11 +814,7 @@ function mountVisualization(host){
     depth:random(i+980)
   }));
 
-  /* Persistent golden Mi particles.
-
-     Their arrival completes before the two seeds
-     begin returning to the centre.
-  */
+  /* Persistent golden Mi particles. */
 
   const MI_PARTICLES=Array.from({length:24},(_,i)=>({
 
@@ -955,9 +841,7 @@ function mountVisualization(host){
     size:12+random(i+1900)*7
   }));
 
-  /* =====================================================
-     和紙 — WASHI
-     ===================================================== */
+  /* 和紙 — WASHI */
 
   function drawPaper(){
 
@@ -1007,10 +891,9 @@ function mountVisualization(host){
       const x=rand()*w,
             y=rand()*h;
 
-      p.strokeStyle=
-        rand()>.5
-          ?"rgba(122,101,75,.10)"
-          :"rgba(255,252,240,.22)";
+      p.strokeStyle=rand()>.5
+        ?"rgba(122,101,75,.10)"
+        :"rgba(255,252,240,.22)";
 
       p.beginPath();
       p.moveTo(x,y);
@@ -1028,9 +911,7 @@ function mountVisualization(host){
     pc.drawImage(temp,0,0,W,H);
   }
 
-  /* =====================================================
-     PIGMENT DRAWING PRIMITIVES
-     ===================================================== */
+  /* PIGMENT DRAWING PRIMITIVES */
 
   function wash(x,y,r,kind,opacity,variant=0){
 
@@ -1084,6 +965,8 @@ function mountVisualization(host){
     c.restore();
   }
 
+  /* Background pigment is present from the first frame. */
+
   function drawBackground(X,Y,t){
 
     c.globalCompositeOperation="source-over";
@@ -1107,14 +990,7 @@ function mountVisualization(host){
     }
   }
 
-  /* =====================================================
-     SIMULTANEOUS GOLDEN BRIDGE AND HEAVENLY PILLAR
-
-     A single enduring axis.
-
-     Warm celestial gold with a pale luminous core.
-     Heaven and Earth appear together.
-     ===================================================== */
+  /* GOLDEN BRIDGE AND HEAVENLY PILLAR */
 
   function drawAxis(X,entrance,pillar=0){
 
@@ -1135,10 +1011,7 @@ function mountVisualization(host){
         X-half,0,X+half,0
       );
 
-      g.addColorStop(
-        0,
-        "rgba(217,179,76,0)"
-      );
+      g.addColorStop(0,"rgba(217,179,76,0)");
 
       g.addColorStop(
         .25,
@@ -1155,10 +1028,7 @@ function mountVisualization(host){
         `rgba(217,179,76,${.17*pillar})`
       );
 
-      g.addColorStop(
-        1,
-        "rgba(217,179,76,0)"
-      );
+      g.addColorStop(1,"rgba(217,179,76,0)");
 
       c.fillStyle=g;
 
@@ -1170,8 +1040,6 @@ function mountVisualization(host){
       );
     }
 
-    /* Surrounding celestial gold. */
-
     c.strokeStyle="rgba(217,179,76,.48)";
     c.lineWidth=4+2*pillar;
 
@@ -1179,8 +1047,6 @@ function mountVisualization(host){
     c.moveTo(X,top);
     c.lineTo(X+.4,top+length);
     c.stroke();
-
-    /* Pale gold central core. */
 
     c.strokeStyle="#fff1b5";
     c.lineWidth=1.2+.6*pillar;
@@ -1207,9 +1073,7 @@ function mountVisualization(host){
     glyph("EARTH",X,H-37,9,"#94701f",earth,SERIF);
   }
 
-  /* =====================================================
-     ORGANIC RADIATION
-     ===================================================== */
+  /* ORGANIC RADIATION */
 
   function ringPath(X,Y,r,variant){
 
@@ -1266,12 +1130,13 @@ function mountVisualization(host){
   }
 
   function sphereRadius(R,growth){
-    return R*(.15+(STYLE.sphereFinalRadius-.15)*growth);
+
+    return R*(
+      .15+(STYLE.sphereFinalRadius-.15)*growth
+    );
   }
 
-  /* =====================================================
-     GOLDEN NUCLEUS AND SEITO
-     ===================================================== */
+  /* GOLDEN NUCLEUS AND SEITO */
 
   function drawGoldenSphere(
     X,Y,R,growth,opacity,t,
@@ -1327,9 +1192,7 @@ function mountVisualization(host){
     );
   }
 
-  /* =====================================================
-     GOLDEN FRUITION
-     ===================================================== */
+  /* GOLDEN FRUITION */
 
   function drawFruit(X,Y,R,growth,opacity,t){
 
@@ -1378,17 +1241,7 @@ function mountVisualization(host){
     }
   }
 
-  /* =====================================================
-     CONTINUOUS MI FRUITION STREAMS
-
-     The fruits become actual 実 characters.
-     Each inscription receives its own fruits.
-
-     After reception, each Mi musubi brings forth
-     a golden seed.
-
-     The two seeds return and unite at the axis.
-     ===================================================== */
+  /* CONTINUOUS MI FRUITION STREAMS */
 
   function drawMiFruitionFeeds(X,Y,s){
 
@@ -1410,8 +1263,7 @@ function mountVisualization(host){
     oc.setTransform(DPR,0,0,DPR,0,0);
     oc.clearRect(0,0,ow/DPR,oh/DPR);
 
-    /* The united seed remains visible during
-       the beginning of Seito's expansion. */
+    /* The united seed remains visible during expansion. */
 
     if(s>=81){
 
@@ -1535,7 +1387,7 @@ function mountVisualization(host){
       oc.restore();
     }
 
-    /* The receiving inscriptions deepen in gold. */
+    /* Receiving inscriptions deepen in gold. */
 
     if(s>=71&&!fieldOnly){
 
@@ -1555,15 +1407,7 @@ function mountVisualization(host){
       }
     }
 
-    /* =================================================
-       THE TWO SEEDS
-
-       Each seed originates from its actual
-       receiving inscription.
-
-       Both return to the central intersection
-       of the Heavenly Pillar and Golden Bridge.
-       ================================================= */
+    /* Both Mi musubis bring forth a seed. */
 
     if(s>=79&&s<81){
 
@@ -1588,12 +1432,7 @@ function mountVisualization(host){
     }
   }
 
-  /* =====================================================
-     CELESTIAL SEED
-
-     A restrained luminous centre.
-     Gold leaf rather than brown pigment.
-     ===================================================== */
+  /* CELESTIAL SEED */
 
   function paintSeed(x,y,r,a){
 
@@ -1609,11 +1448,8 @@ function mountVisualization(host){
     );
 
     g.addColorStop(0,"#fff9df");
-
     g.addColorStop(.25,"#fff1b5");
-
     g.addColorStop(.5,"rgba(217,179,76,.55)");
-
     g.addColorStop(1,"rgba(217,179,76,0)");
 
     oc.fillStyle=g;
@@ -1634,18 +1470,12 @@ function mountVisualization(host){
     );
 
     oc.fillStyle="#fff1b5";
-
     oc.fill();
 
     oc.restore();
   }
 
-  /* =====================================================
-     THE LIVING THREEFOLD FIELD
-
-     Original orbit, perspective and trail geometry.
-     Continuous movement throughout.
-     ===================================================== */
+  /* THE LIVING THREEFOLD FIELD */
 
   function drawLivingField({
     X,Y,t,
@@ -1721,13 +1551,13 @@ function mountVisualization(host){
       });
     }
 
-    /* The permanent celestial axis. */
+    /* Permanent celestial axis. */
 
     layer("axis",()=>{
       drawAxis(X,axis,pillar);
     });
 
-    /* The living orbital field. */
+    /* Continuous orbital field. */
 
     layer("orbit",()=>{
 
@@ -1794,7 +1624,7 @@ function mountVisualization(host){
         }
       }
 
-      /* Continuous Ki and Ai relationship. */
+      /* Independent Ki float until joining begins. */
 
       const pair=[0,1,2]
 
@@ -1941,9 +1771,7 @@ function mountVisualization(host){
     }
   }
 
-  /* =====================================================
-     NARRATIVE CONTROLLER
-     ===================================================== */
+  /* NARRATIVE CONTROLLER */
 
   const jp=$("jp"),
         heading=$("heading"),
@@ -1982,8 +1810,7 @@ function mountVisualization(host){
     )}px`;
   }
 
-  /* Quiet text reveals.
-     No blur, vertical motion or italics. */
+  /* Quiet text reveals. */
 
   function reveal(el,age,brush=false){
 
@@ -2045,8 +1872,7 @@ function mountVisualization(host){
     const end=
       CAPTIONS[i+1]?.start??CORE_DURATION;
 
-    /* The Pillar above and the Bridge below
-       appear and disappear simultaneously. */
+    /* Simultaneous Pillar and Bridge annotations. */
 
     const axisAlpha=
       cap.axisLabels
@@ -2062,12 +1888,10 @@ function mountVisualization(host){
 
     annotation.style.opacity=
       cap.annotation
-
         ?String(
           progress(s,cap.start,cap.start+1)*
           (1-progress(s,end-1,end))
         )
-
         :"0";
   }
 
@@ -2096,27 +1920,14 @@ function mountVisualization(host){
     );
   }
 
-  /* =====================================================
-     THE CENTRAL TRANSFORMATION
+  /* THE CENTRAL MU TRANSFORMATION
 
-     結 — Binding
-     産 — Generation
-
-     47–49.5:
-       結 enlarges.
-
-     49.5–52:
-       Hold the enlarged 結.
-
-     52–56.5:
-       結 disappears; 産 emerges in celestial gold.
-
-     56.5–59.5:
-       Hold the enlarged 産.
-
-     59.5–61.5:
-       Restore the complete vermilion inscription.
-     ===================================================== */
+     47–49.5: Enlarge 結.
+     49.5–52: Hold 結.
+     52–56.5: 結 becomes 産.
+     56.5–59.5: Hold celestial gold 産.
+     59.5–61.5: Restore complete inscription.
+  */
 
   function transformTitle(trans,s){
 
@@ -2165,10 +1976,7 @@ function mountVisualization(host){
           bi=$("bi");
 
     old.style.opacity=trans.oldOpacity;
-
     next.style.opacity=trans.newOpacity;
-
-    /* 60% enlargement with reserved horizontal space. */
 
     const size=1+.60*accent;
 
@@ -2179,15 +1987,13 @@ function mountVisualization(host){
 
     old.style.color="var(--am-shu)";
 
-    /* 産 appears in celestial gold. */
-
     next.style.color=`rgb(
       ${Math.round(lerp(217,176,trans.finalGold))},
       ${Math.round(lerp(179,42,trans.finalGold))},
       ${Math.round(lerp(76,32,trans.finalGold))}
     )`;
 
-    /* Other kanji remain present but subordinate. */
+    /* Dim adjacent characters during Mu's transformation. */
 
     ai.style.opacity=
       trans.landing*(1-.72*accent);
@@ -2203,12 +2009,10 @@ function mountVisualization(host){
 
     ki.style.textShadow=
       trans.kiPulse>.001
-
         ?`0 0 ${trans.kiPulse*9}px rgba(217,179,76,.55)`
-
         :"none";
 
-    /* Ai travels directly into the inscription. */
+    /* Ai travels into the manuscript inscription. */
 
     if(
       trans.relayOpacity>.001&&
@@ -2246,6 +2050,13 @@ function mountVisualization(host){
 
   /* =====================================================
      MAIN RENDER FUNCTION
+
+     V1.9.1:
+     The two Ki spheres are present from the first frame.
+
+     The prologue changes only the inscription.
+     There is no blank opening, delayed appearance,
+     or interruption of the floating energies.
      ===================================================== */
 
   function draw(){
@@ -2283,21 +2094,17 @@ function mountVisualization(host){
     overlay.style.opacity=exit;
 
     /* =============================================
-       PROLOGUE
+       0–18 SECONDS
 
-       The generative birth of Seito-ryū.
-       Quiet washi before the appearance of Ki.
+       Living prologue.
+       Independent floating Ki.
+       Ki musubi.
+
+       Both energies are visible immediately.
+       Joining still begins at 10.8 seconds.
        ============================================= */
 
-    if(s<4){
-
-      title(s);
-
-    /* =============================================
-       INDEPENDENT KI AND KI MUSUBI
-       ============================================= */
-
-    }else if(s<18){
+    if(s<18){
 
       drawLivingField({
         X,Y,t,
@@ -2312,9 +2119,9 @@ function mountVisualization(host){
       title(s);
 
     /* =============================================
-       THE CELESTIAL AXIS
+       18–62 SECONDS
 
-       Simultaneous Bridge and Pillar.
+       Celestial alignment.
        Emergence of Ai.
        Harmony.
        Deliberate Mu transformation.
@@ -2342,12 +2149,13 @@ function mountVisualization(host){
       }
 
     /* =============================================
-       FRUITION AND THE SEED OF THE HOLY CITY
+       62–90 SECONDS
 
-       Both Mi musubis bring forth seeds.
-       They unite at the celestial axis.
-
-       Seito begins its gentle expansion.
+       Fruition.
+       Paired seeds.
+       The seed of the Holy City.
+       Gentle expansion.
+       Final dissolve.
        ============================================= */
 
     }else{
@@ -2380,9 +2188,6 @@ function mountVisualization(host){
       }
     }
 
-    /* Mi particles and seeds are drawn last so they
-       remain visible across the entire folio. */
-
     drawMiFruitionFeeds(X,Y,s);
 
     const label=
@@ -2397,9 +2202,7 @@ function mountVisualization(host){
     pause.title=label;
   }
 
-  /* =====================================================
-     RESPONSIVE CANVAS
-     ===================================================== */
+  /* RESPONSIVE CANVAS */
 
   function resize(){
 
@@ -2428,12 +2231,12 @@ function mountVisualization(host){
 
     drawPaper();
 
+    /* Render immediately, without waiting for playback. */
+
     draw();
   }
 
-  /* =====================================================
-     CONTINUOUS VISIBILITY-AWARE PLAYBACK
-     ===================================================== */
+  /* CONTINUOUS VISIBILITY-AWARE PLAYBACK */
 
   function canAnimate(){
 
@@ -2487,15 +2290,10 @@ function mountVisualization(host){
 
     const dt=
       previous
-
         ?Math.min(
           .05,
-          Math.max(
-            0,
-            (now-previous)/1000
-          )
+          Math.max(0,(now-previous)/1000)
         )
-
         :0;
 
     previous=now;
@@ -2526,9 +2324,7 @@ function mountVisualization(host){
     updatePlayback();
   };
 
-  /* =====================================================
-     REDUCED MOTION
-     ===================================================== */
+  /* REDUCED MOTION */
 
   const onMotion=()=>{
 
@@ -2548,15 +2344,11 @@ function mountVisualization(host){
     "change",onMotion
   );
 
-  /* =====================================================
-     RESPONSIVE AND VISIBILITY MANAGEMENT
-     ===================================================== */
+  /* RESPONSIVE AND VISIBILITY MANAGEMENT */
 
   const observer=
     typeof ResizeObserver!=="undefined"
-
       ?new ResizeObserver(resize)
-
       :null;
 
   observer?.observe(cv);
@@ -2595,9 +2387,7 @@ function mountVisualization(host){
 
   updatePlayback();
 
-  /* =====================================================
-     CLEANUP
-     ===================================================== */
+  /* CLEANUP */
 
   return()=>{
 
@@ -2623,9 +2413,7 @@ function mountVisualization(host){
   };
 }
 
-/* =====================================================
-   INDEPENDENT SEITO-RYU WEB COMPONENT
-   ===================================================== */
+/* INDEPENDENT SEITO-RYU WEB COMPONENT */
 
 export class SeitoRyuMusubiElement extends HTMLElement{
 
@@ -2674,4 +2462,4 @@ if(!customElements.get("seito-ryu-musubi")){
   );
 }
 
-/* END — V1.9 THE SEED OF THE HOLY CITY */
+/* END — V1.9.1 THE SEED OF THE HOLY CITY */
