@@ -1,149 +1,52 @@
-/* SEITO-RYU MUSUBI V1.8 — THE ILLUMINATED FOLIO
-   80-second narrative; stable titles, prominent narration
-   and in-field annotations.
-   Selective pigment dilution; constant motion speed.
-   Anticipatory captions; continuous Mi particles enter both inscriptions.
-   Ai emerges at the celestial axis; the pillar persists through fruition.
+/* SEITO-RYU MUSUBI V1.8.1 — THE ILLUMINATED FOLIO
+   90-second narrative; compact upright typography.
+   Deliberate Mu transformation and selective pigment dilution.
+   Constant motion speed; continuous Mi fruition.
    No dependencies or institutional changes. */
 
 const TAU = Math.PI * 2;
-const CORE_DURATION = 80;
-const STYLE = { speed:8, radiation:.13, trails:1, sphereFinalRadius:2.75 };
-const INK = { sumi:"#292722", indigo:"#52636e", gold:"#b89a57", shu:"#b02a20", white:"#fff9eb" };
+const CORE_DURATION = 90;
+const STYLE = {speed:8,radiation:.13,trails:1,sphereFinalRadius:2.75};
+const INK = {sumi:"#292722",indigo:"#52636e",gold:"#b89a57",shu:"#b02a20",white:"#fff9eb"};
 const BRUSH = '"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif';
 const SERIF = '"Bodoni 72",Baskerville,"Iowan Old Style","Times New Roman",serif';
 
-const clamp = v => Math.max(0,Math.min(1,v));
-const smooth = v => { const u=clamp(v); return u*u*(3-2*u); };
-const lerp = (a,b,t) => a+(b-a)*t;
-const random = i => { const n=Math.sin(i*127.1+311.7)*43758.5453; return n-Math.floor(n); };
-const progress = (s,a,b) => smooth((s-a)/(b-a));
-const pulse = (s,a,b) => Math.sin(Math.PI*clamp((s-a)/(b-a)));
+const clamp=v=>Math.max(0,Math.min(1,v));
+const smooth=v=>{const u=clamp(v);return u*u*(3-2*u);};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const random=i=>{const n=Math.sin(i*127.1+311.7)*43758.5453;return n-Math.floor(n);};
+const progress=(s,a,b)=>smooth((s-a)/(b-a));
+const pulse=(s,a,b)=>Math.sin(Math.PI*clamp((s-a)/(b-a)));
 
-/* =====================================================
-   PRINCIPAL TITLES
+/* PRINCIPAL TITLES */
 
-   Titles change only when their corresponding
-   Japanese inscriptions are complete.
-   ===================================================== */
-
-export const STAGES = Object.freeze([
-  {
-    jp:"気",
-    en:"Ki",
-    heading:"Ki — Energy",
-    meaning:"Created potential energy.",
-    start:0,
-    duration:6
-  },
-  {
-    jp:"気結び",
-    en:"Ki musubi",
-    heading:"Ki musubi",
-    meaning:"Energies enter into relationship.",
-    start:6,
-    duration:34.5
-  },
-  {
-    jp:"合気結び",
-    en:"Aiki musubi",
-    heading:"Aiki musubi",
-    meaning:"The relationship becomes harmonious.",
-    start:40.5,
-    duration:11
-  },
-  {
-    jp:"合気産び",
-    en:"Aiki Musubi",
-    heading:"Aiki Musubi",
-    meaning:"Harmonized energies spontaneously bear fruit.",
-    start:51.5,
-    duration:9.5
-  },
-  {
-    jp:"実結び・実産び",
-    en:"Mi musubi / Mi Musubi",
-    heading:"Mi musubi / Mi Musubi",
-    meaning:"Golden 実 particles emerge and feed the two Mi musubis.",
-    start:61,
-    duration:10
-  },
-  {
-    jp:"聖都",
-    en:"Seito",
-    heading:"Seito — The Holy City",
-    meaning:"A living expression of Aiki Musubi.",
-    start:71,
-    duration:9
-  }
+export const STAGES=Object.freeze([
+  {jp:"気",en:"Ki",heading:"Ki — Energy",meaning:"Created potential energy.",start:0,duration:6},
+  {jp:"気結び",en:"Ki musubi",heading:"Ki musubi",meaning:"Energies enter into relationship.",start:6,duration:34.5},
+  {jp:"合気結び",en:"Aiki musubi",heading:"Aiki musubi",meaning:"The relationship becomes harmonious.",start:40.5,duration:16},
+  {jp:"合気産び",en:"Aiki Musubi",heading:"Aiki Musubi",meaning:"Harmonized energies spontaneously bear fruit.",start:56.5,duration:14.5},
+  {jp:"実結び・実産び",en:"Mi musubi / Mi Musubi",heading:"Mi musubi / Mi Musubi",meaning:"Golden 実 particles emerge and feed the two Mi musubis.",start:71,duration:10},
+  {jp:"聖都",en:"Seito",heading:"Seito — The Holy City",meaning:"A living expression of Aiki Musubi.",start:81,duration:9}
 ]);
 
-/* =====================================================
-   NARRATIVE EVENTS
+/* INDEPENDENT NARRATION */
 
-   Explanatory narration is independent of the
-   enduring philosophical title.
-
-   Annotations appear within the painting itself.
-   ===================================================== */
-
-const CAPTIONS = [
-  {
-    start:0,
-    meaning:"Created potential energy."
-  },
-  {
-    start:6,
-    meaning:"Energies enter into relationship."
-  },
-  {
-    start:14,
-    meaning:"Heaven and Earth connect.",
-    annotation:"The Golden Bridge"
-  },
-  {
-    start:22,
-    meaning:"The relationship begins to align with celestial order.",
-    annotation:"The Heavenly Pillar"
-  },
-  {
-    start:30,
-    meaning:"Ai emerges at the centre of the relationship."
-  },
-  {
-    start:35,
-    meaning:"The relationship becomes harmonious."
-  },
-  {
-    start:42,
-    meaning:"Through their union, the relationship becomes generative."
-  },
-  {
-    start:54,
-    meaning:"Harmonized energies spontaneously bear fruit.",
-    annotation:"実 — Mi · Fruit"
-  },
-  {
-    start:61,
-    meaning:"Golden 実 particles emerge and feed the two Mi musubis."
-  },
-  {
-    start:71,
-    meaning:"A living expression of Aiki Musubi."
-  }
+const CAPTIONS=[
+  {start:0,meaning:"Created potential energy."},
+  {start:6,meaning:"Energies enter into relationship."},
+  {start:14,meaning:"Heaven and Earth connect.",annotation:"The Golden Bridge"},
+  {start:22,meaning:"The relationship begins to align with celestial order.",annotation:"The Heavenly Pillar"},
+  {start:30,meaning:"Ai emerges at the centre of the relationship."},
+  {start:35,meaning:"The relationship becomes harmonious."},
+  {start:44,meaning:"Through their union, the relationship becomes generative."},
+  {start:64,meaning:"Harmonized energies spontaneously bear fruit.",annotation:"実 — Mi · Fruit"},
+  {start:71,meaning:"Golden 実 particles emerge and feed the two Mi musubis."},
+  {start:81,meaning:"A living expression of Aiki Musubi."}
 ];
 
-const FRUITS = [
-  {
-    jp:"実結び",
-    en:"Mi musubi",
-    meaning:"Cultivated fruition"
-  },
-  {
-    jp:"実産び",
-    en:"Mi Musubi",
-    meaning:"Generative fruition"
-  }
+const FRUITS=[
+  {jp:"実結び",en:"Mi musubi",meaning:"Cultivated fruition"},
+  {jp:"実産び",en:"Mi Musubi",meaning:"Generative fruition"}
 ];
 
 function indexAt(items,s){
@@ -152,23 +55,20 @@ function indexAt(items,s){
   return i;
 }
 
-/* =====================================================
-   80-SECOND CHOREOGRAPHY
+/* 90-SECOND CHOREOGRAPHY
 
-    0– 6  Ki
-    6–14  Relationship
-   14–22  Golden Bridge
-   22–30  Heavenly Pillar
-   30–35  Emergence of Ai
-   35–42  Harmony and Ai relay
-   42–54  Generative transformation
-   54–61  Birth of fruits
-   61–71  Paired fruition
-   71–78  Seito
-   78–80  Dissolve
-
-   Movement speed remains unchanged.
-   ===================================================== */
+    0–6    Ki
+    6–14   Relationship
+   14–22   Golden Bridge
+   22–30   Heavenly Pillar
+   30–35   Emergence of Ai
+   35–44   Harmony and relay
+   44–64   Generative transformation
+   64–71   Birth of fruits
+   71–81   Paired fruition
+   81–88   Seito
+   88–90   Dissolve
+*/
 
 function transformation(s){
   const nucleus=progress(s,33,34.6);
@@ -176,39 +76,37 @@ function transformation(s){
 
   return {
     nucleus,
-
     axis:progress(s,14.8,19.8),
-
     pillar:progress(s,22.8,27.7),
-
     aiPresence:progress(s,30.8,32.2),
 
     relayBirth:progress(s,35.7,36.6),
-
     relay:progress(s,36.6,39.6),
-
     landing:progress(s,39.1,40.5),
-
     slot:progress(s,36.6,39.6),
 
     relayOpacity:
       progress(s,35.7,36.6)*
       (1-progress(s,39.1,40.5)),
 
-    kiPulse:pulse(s,42.8,45.5),
+    kiPulse:pulse(s,44.8,47),
+
+    /* Extended isolation of Mu */
 
     muFocus:
-      progress(s,45,47.5)*
-      (1-progress(s,49.7,52)),
+      progress(s,47,49.5)*
+      (1-progress(s,59.5,61.5)),
 
-    transmutation:progress(s,47.5,51.5),
+    /* Separate disappearance and emergence */
 
-    finalGold:progress(s,49.7,52),
+    oldOpacity:1-progress(s,52,54),
+    newOpacity:progress(s,53.7,56.5),
 
-    generativity:progress(s,52,59.8),
+    finalGold:progress(s,59.5,61.5),
+
+    generativity:progress(s,62,69.8),
 
     centerPulse:pulse(s,32.2,34.6),
-
     releasePulse:pulse(s,35.7,36.6),
 
     harmony,
@@ -216,176 +114,120 @@ function transformation(s){
   };
 }
 
-/* =====================================================
-   DIRECTED VISUAL ATTENTION
-
-   Attention modifies opacity only.
-   Principal titles remain at full strength.
-
-   Secondary forms retain at least 35% pigment.
-   Longer moments of resolution between events.
-   ===================================================== */
+/* DIRECTED VISUAL ATTENTION */
 
 const LAYERS=[
-  "background",
-  "orbit",
-  "axis",
-  "rings",
-  "nucleus",
-  "fruit",
-  "title"
+  "background","orbit","axis","rings",
+  "nucleus","fruit","title"
 ];
 
 const FOCUS=[
-  [-1,6,{
-    background:.35
-  }],
-
-  [6,14,{
-    background:.35
-  }],
-
-  [14,22,{
-    background:.35,
-    orbit:.35
-  }],
-
-  [22,30,{
-    background:.35,
-    orbit:.48
-  }],
-
-  [30,35,{
-    background:.35,
-    axis:.72,
-    rings:.35,
-    nucleus:.65
-  }],
-
-  [35,42,{
-    background:.35,
-    orbit:.35,
-    axis:.68,
-    rings:.35,
-    nucleus:.5
-  }],
-
-  [42,54,{
-    background:.35,
-    orbit:.35,
-    axis:.65,
-    rings:.35,
-    nucleus:.35,
-    fruit:.35
-  }],
-
-  [54,61,{
-    background:.35,
-    orbit:.35,
-    axis:.65,
-    rings:.35,
-    nucleus:.7
-  }],
-
-  [61,71,{
-    background:.35,
-    orbit:.35,
-    axis:.65,
-    rings:.35,
-    nucleus:.35,
-    fruit:.35
-  }],
-
-  [71,78,{
-    background:.45,
-    orbit:.65,
-    axis:.8,
-    rings:.55,
-    fruit:.85
-  }]
+  [-1,6,{background:.35}],
+  [6,14,{background:.35}],
+  [14,22,{background:.35,orbit:.35}],
+  [22,30,{background:.35,orbit:.48}],
+  [30,35,{background:.35,axis:.72,rings:.35,nucleus:.65}],
+  [35,44,{background:.35,orbit:.35,axis:.68,rings:.35,nucleus:.5}],
+  [44,64,{background:.35,orbit:.35,axis:.65,rings:.35,nucleus:.35,fruit:.35}],
+  [64,71,{background:.35,orbit:.35,axis:.65,rings:.35,nucleus:.7}],
+  [71,81,{background:.35,orbit:.35,axis:.65,rings:.35,nucleus:.35,fruit:.35}],
+  [81,88,{background:.45,orbit:.65,axis:.8,rings:.55,fruit:.85}]
 ];
 
 function attention(s){
-  const out=Object.fromEntries(LAYERS.map(k=>[k,1]));
+
+  const out=Object.fromEntries(
+    LAYERS.map(k=>[k,1])
+  );
 
   for(const [a,b,weights] of FOCUS){
+
     if(s<a||s>=b)continue;
 
     const p=
-      progress(s,a,a+.65)*
-      (1-progress(s,b-1.5,b-.5));
+      progress(s,a,a+1.1)*
+      (1-progress(s,b-1.8,b-.4));
 
     for(const k of Object.keys(weights)){
       out[k]=lerp(1,weights[k],p);
     }
   }
 
+  /* Stronger isolation exclusively for Mu.
+     Movement remains continuous. */
+
+  const q=
+    progress(s,46.5,49)*
+    (1-progress(s,60.5,63));
+
+  const muWeights={
+    background:.12,
+    orbit:.16,
+    axis:.38,
+    rings:.12,
+    nucleus:.16,
+    fruit:.12
+  };
+
+  for(const k of Object.keys(muWeights)){
+    out[k]=lerp(out[k],muWeights[k],q);
+  }
+
   return out;
 }
 
-/* All motion layers retain their normal speed. */
+/* Normal uninterrupted movement */
 
 function motionTime(s,k){
   return STYLE.speed*s;
 }
 
-/* =====================================================
-   ILLUMINATED FOLIO PRESENTATION
+/* COMPACT ILLUMINATED FOLIO */
 
-   1. Living painting
-   2. In-field annotations
-   3. Prominent italic narration
-   4. Enduring philosophical title
-   ===================================================== */
+const CSS=`
 
-const CSS = `
-
-:host {
+:host{
   display:block;
   width:100%;
   min-width:0;
-
   --am-paper:var(--paper,#e8d7c7);
   --am-ink:var(--ink,#171411);
   --am-shu:var(--shu,#b02a20);
   --am-muted:var(--muted,#6b645d);
-
   --am-brush:var(--brush,${BRUSH});
   --am-serif:${SERIF};
 }
 
-*,*::before,*::after {
+*,*::before,*::after{
   box-sizing:border-box;
 }
 
-[hidden] {
+[hidden]{
   display:none!important;
 }
 
-.am-shell {
+.am-shell{
   width:100%;
   min-width:0;
   overflow:hidden;
-
   background:var(--am-paper);
   color:var(--am-ink);
-
   font-family:var(--am-serif);
   text-align:center;
   line-height:1.45;
 }
 
-#scene,#field-wrap {
+#scene,#field-wrap{
   position:relative;
   width:100%;
 }
 
-#field-wrap {
+#field-wrap{
   background:var(--am-paper);
   isolation:isolate;
 }
 
-#paper {
+#paper{
   position:absolute;
   inset:0;
   width:100%;
@@ -393,300 +235,255 @@ const CSS = `
   pointer-events:none;
 }
 
-#field {
+#field{
   position:relative;
   display:block;
   width:100%;
-  height:clamp(280px,90vw,470px);
+  height:clamp(250px,82vw,440px);
   background:transparent;
 }
 
-/* Discreet pause control */
-
-#pause {
+#pause{
   position:absolute;
   top:8px;
   right:8px;
   z-index:3;
-
   width:44px;
   height:44px;
   padding:0;
-
   border:1px solid transparent;
   border-radius:2px;
-
   background:transparent;
   color:#70634e;
-
   font:16px Georgia,serif;
   cursor:pointer;
-
   display:grid;
   place-items:center;
 }
 
-#pause:hover,#pause:focus-visible {
+#pause:hover,#pause:focus-visible{
   color:var(--am-shu);
   border-color:#b9a58d;
   background:#f2e7db80;
 }
 
-#pause:focus-visible {
+#pause:focus-visible{
   outline:2px solid var(--am-shu);
   outline-offset:2px;
 }
 
-/* Annotations belong to the painting itself. */
+/* Lower annotation position avoids decorative blossom. */
 
-#annotation {
+#annotation{
   position:absolute;
-
-  top:12px;
+  bottom:12px;
   left:12px;
-
-  max-width:40%;
-
+  max-width:38%;
   z-index:1;
-
   pointer-events:none;
-
   color:#92743e;
-
-  font:italic 600 clamp(14px,4vw,18px)/1.25 var(--am-serif);
-
+  font:normal 600 clamp(13px,3.7vw,16px)/1.25 var(--am-serif);
   text-align:left;
-
   opacity:0;
 }
 
-/* Larger, darker narration immediately beneath painting. */
+/* Compact upright narration */
 
-#narration {
+#narration{
   display:grid;
   place-items:center;
-
-  min-height:112px;
-
-  padding:10px 14px 12px;
-
+  min-height:70px;
+  padding:5px 12px 8px;
   background:var(--am-paper);
 }
 
-/* Philosophical identity is separate from narration. */
-
-#identity {
+#identity{
   display:grid;
   align-items:center;
-
-  min-height:145px;
-
-  padding:16px 12px 20px;
-
+  min-height:108px;
+  padding:10px 8px 12px;
   background:var(--am-paper);
-
   border-top:1px solid #c5b19b80;
 }
 
-#single {
+#single{
   display:grid;
   justify-items:center;
-
-  gap:6px;
+  gap:3px;
   min-width:0;
 }
 
-#jp,.fruit-jp {
+#jp,.fruit-jp{
   font-family:var(--am-brush);
   font-size:clamp(30px,9vw,46px);
-
   line-height:1.3;
   white-space:nowrap;
-
   color:var(--am-shu);
   font-weight:400;
 }
 
-#jp {
+#jp{
   min-height:1.3em;
   max-width:100%;
 }
 
-#jp span {
+#jp span{
   display:inline-block;
 }
 
-#heading,.fruit-en {
+#heading,.fruit-en{
   font-family:var(--am-serif);
-
   font-size:21px;
   line-height:1.25;
   letter-spacing:.025em;
-
   color:var(--am-ink);
-
   max-width:100%;
-
   overflow-wrap:anywhere;
 }
 
-#meaning,.fruit-meaning {
+#meaning,.fruit-meaning{
   margin:0;
-
   color:var(--am-muted);
-
   font-family:var(--am-serif);
-  font-style:italic;
+  font-style:normal;
   font-size:17px;
-
   line-height:1.4;
 }
 
-#meaning {
+#meaning{
   color:#292722;
-
   font-weight:600;
-
-  font-size:clamp(21px,5.7vw,23px);
+  font-size:clamp(19px,5.2vw,21px);
   line-height:1.3;
-
   max-width:600px;
 }
 
-#ai {
+#ai{
   text-align:center;
   overflow:visible;
 }
 
-#mu {
+/* Mu has its own stable transformation space. */
+
+#mu{
   position:relative;
   width:1em;
+  height:1.3em;
+  vertical-align:bottom;
   transform-origin:center;
 }
 
-#new {
+#jp #mu span{
   position:absolute;
   inset:0;
+  display:grid;
+  place-items:center;
+  transform-origin:center;
 }
 
-/* Scene-wide canvas for travelling Mi characters. */
-
-#mi-overlay {
+#mi-overlay{
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
-
   pointer-events:none;
   z-index:2;
 }
 
-.fruit-mi {
+.fruit-mi{
   display:inline-block;
   transform-origin:center;
 }
 
-#relay {
+#relay{
   position:absolute;
   top:0;
   left:0;
-
   opacity:0;
-
   pointer-events:none;
   z-index:2;
-
   color:#8d2c24;
-
   font-family:var(--am-brush);
 }
 
-#pair {
+#pair{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-
   gap:12px;
-
   width:100%;
   max-width:520px;
-
   margin:auto;
 }
 
-.fruit {
+.fruit{
   display:grid;
   justify-items:center;
   align-content:start;
-
-  gap:7px;
-
+  gap:3px;
   min-width:0;
-  padding:8px 2px;
+  padding:3px 2px;
 }
 
-.fruit+.fruit {
+.fruit+.fruit{
   border-left:1px solid #b8a68e66;
 }
 
-.fruit-jp {
+.fruit-jp{
   color:#8d713e;
   font-size:clamp(27px,8vw,40px);
 }
 
-.fruit-en {
+.fruit-en{
   font-size:20px;
 }
 
-.fruit-meaning {
+.fruit-meaning{
   font-size:16px;
 }
 
-.am-field-only #field {
-  height:clamp(280px,90vw,420px);
+.am-field-only #field{
+  height:clamp(250px,82vw,390px);
 }
 
-@media(max-width:390px) {
+@media(max-width:390px){
 
-  #field {
-    height:clamp(265px,85vw,330px);
+  #field{
+    height:clamp(245px,78vw,305px);
   }
 
-  #identity {
-    min-height:145px;
+  #identity{
+    min-height:104px;
   }
 
-  #narration {
-    min-height:112px;
+  #narration{
+    min-height:70px;
   }
 
-  #heading {
+  #heading{
     font-size:19px;
   }
 
-  .fruit-en {
+  .fruit-en{
     font-size:18px;
   }
 
-  .fruit-meaning {
+  .fruit-meaning{
     font-size:15px;
   }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
     transition:none!important;
   }
 }
 
 `;
 
-/* =====================================================
-   PROCEDURAL PIGMENT TEXTURES
-   ===================================================== */
+/* PROCEDURAL WASHI AND PIGMENT */
 
 function rng(seed){
   let v=seed>>>0;
-
   return()=>{
     v=(Math.imul(v,1664525)+1013904223)>>>0;
     return v/4294967296;
@@ -694,14 +491,15 @@ function rng(seed){
 }
 
 function makeWash(kind,variant){
-  const n=176,
-        canvas=document.createElement("canvas");
+
+  const n=176;
+  const canvas=document.createElement("canvas");
 
   canvas.width=canvas.height=n;
 
-  const ctx=canvas.getContext("2d"),
-        img=ctx.createImageData(n,n),
-        d=img.data;
+  const ctx=canvas.getContext("2d");
+  const img=ctx.createImageData(n,n);
+  const d=img.data;
 
   const rand=rng(
     731+variant*103+
@@ -715,12 +513,11 @@ function makeWash(kind,variant){
     [251,245,229];
 
   for(let y=0;y<n;y++){
-
     for(let x=0;x<n;x++){
 
-      const u=(x+.5-n/2)/(n/2),
-            v=(y+.5-n/2)/(n/2),
-            a=Math.atan2(v,u);
+      const u=(x+.5-n/2)/(n/2);
+      const v=(y+.5-n/2)/(n/2);
+      const a=Math.atan2(v,u);
 
       const edge=
         .88+
@@ -729,7 +526,6 @@ function makeWash(kind,variant){
         .027*Math.sin(a*13+variant*3);
 
       const r=Math.hypot(u,v)/edge;
-
       const grain=rand();
 
       const cloud=
@@ -758,7 +554,6 @@ function makeWash(kind,variant){
       const idx=(y*n+x)*4;
 
       for(let k=0;k<3;k++){
-
         d[idx+k]=
           lerp(base[k],[139,126,107][k],stain)+
           (grain-.5)*12;
@@ -773,9 +568,7 @@ function makeWash(kind,variant){
   return canvas;
 }
 
-/* =====================================================
-   WEB COMPONENT INITIALIZATION
-   ===================================================== */
+/* WEB COMPONENT INITIALIZATION */
 
 function mountVisualization(host){
 
@@ -796,7 +589,7 @@ function mountVisualization(host){
   const initial=
     host.hasAttribute("start")
       ?Number(host.getAttribute("start"))
-      :(fieldOnly?77:0);
+      :(fieldOnly?87:0);
 
   const start=
     Number.isFinite(initial)
@@ -813,54 +606,30 @@ function mountVisualization(host){
 
         <div id="field-wrap">
 
-          <canvas
-            id="paper"
-            aria-hidden="true"
-          ></canvas>
+          <canvas id="paper" aria-hidden="true"></canvas>
 
-          <canvas
-            id="field"
-            role="img"
-            aria-label="White and indigo ink enter relationship. The Golden Bridge becomes the Heavenly Pillar. Vermilion Ai emerges at its centre. Golden 実 particles feed the two Mi musubis, then Seito."
-          ></canvas>
+          <canvas id="field" role="img"
+            aria-label="White and indigo ink enter relationship. The Golden Bridge becomes the Heavenly Pillar. Vermilion Ai emerges at its centre. Golden 実 particles feed the two Mi musubis, then Seito.">
+          </canvas>
 
-          <div
-            id="annotation"
-            aria-hidden="true"
-          ></div>
+          <div id="annotation" aria-hidden="true"></div>
 
-          <button
-            id="pause"
-            type="button"
+          <button id="pause" type="button"
             aria-label="Pause animation"
             title="Pause animation"
-            ${controls?"":"hidden"}
-          >Ⅱ</button>
+            ${controls?"":"hidden"}>Ⅱ</button>
 
         </div>
 
-        <div
-          id="narration"
-          ${fieldOnly?"hidden":""}
-        >
-
-          <p id="meaning">
-            Created potential energy.
-          </p>
-
+        <div id="narration" ${fieldOnly?"hidden":""}>
+          <p id="meaning">Created potential energy.</p>
         </div>
 
-        <div
-          id="identity"
-          ${fieldOnly?"hidden":""}
-        >
+        <div id="identity" ${fieldOnly?"hidden":""}>
 
           <div id="single">
-
             <div id="jp" lang="ja">気</div>
-
             <div id="heading">Ki — Energy</div>
-
           </div>
 
           <div id="pair" hidden>
@@ -869,7 +638,9 @@ function mountVisualization(host){
 
               <div class="fruit">
 
-                <div class="fruit-jp" lang="ja"><span id="mi-${i}" class="fruit-mi">実</span>${f.jp.slice(1)}</div>
+                <div class="fruit-jp" lang="ja">
+                  <span id="mi-${i}" class="fruit-mi">実</span>${f.jp.slice(1)}
+                </div>
 
                 <div class="fruit-en">${f.en}</div>
 
@@ -883,15 +654,9 @@ function mountVisualization(host){
 
         </div>
 
-        <canvas
-          id="mi-overlay"
-          aria-hidden="true"
-        ></canvas>
+        <canvas id="mi-overlay" aria-hidden="true"></canvas>
 
-        <span
-          id="relay"
-          aria-hidden="true"
-        >合</span>
+        <span id="relay" aria-hidden="true">合</span>
 
       </div>
 
@@ -923,17 +688,9 @@ function mountVisualization(host){
     return()=>root.replaceChildren();
   }
 
-  let W=340,
-      H=440,
-      DPR=1,
-      focus=attention(0);
+  let W=340,H=440,DPR=1,focus=attention(0);
 
-  /* =====================================================
-     INDEPENDENT PIGMENT LAYERS
-
-     Dilution affects complete composited layers,
-     not individual overlapping pigment stamps.
-     ===================================================== */
+  /* Independent composited pigment layers */
 
   function layer(key,draw){
 
@@ -955,93 +712,60 @@ function mountVisualization(host){
     }
 
     main.save();
-
     main.globalAlpha=a;
-
     main.drawImage(scratch,0,0,W,H);
-
     main.restore();
   }
 
   const stamps=Object.fromEntries(
-
     ["white","indigo","gold","shu"].map(kind=>[
-
       kind,
-
-      Array.from(
-        {length:3},
-        (_,i)=>makeWash(kind,i)
-      )
+      Array.from({length:3},(_,i)=>makeWash(kind,i))
     ])
   );
 
-  const stars=Array.from(
-    {length:70},
-    (_,i)=>({
-      a:i*2.399963,
-      u:random(i+400),
-      v:.02+random(i+500)*.04
-    })
-  );
+  const stars=Array.from({length:70},(_,i)=>({
+    a:i*2.399963,
+    u:random(i+400),
+    v:.02+random(i+500)*.04
+  }));
 
-  const seeds=Array.from(
-    {length:144},
-    (_,i)=>({
-      a:i*2.399963,
-      p:random(i+800),
-      v:.035+random(i+900)*.05,
-      size:.7+random(i+950),
-      depth:random(i+980)
-    })
-  );
+  const seeds=Array.from({length:144},(_,i)=>({
+    a:i*2.399963,
+    p:random(i+800),
+    v:.035+random(i+900)*.05,
+    size:.7+random(i+950),
+    depth:random(i+980)
+  }));
 
-  /* =====================================================
-     PERSISTENT MI PARTICLES
+  /* Persistent golden Mi particles */
 
-     Birth → Expansion → Departure → Reception
+  const MI_PARTICLES=Array.from({length:24},(_,i)=>({
 
-     The same fruits born in the painting enter
-     their corresponding inscriptions.
-     ===================================================== */
+    side:i%2,
 
-  const MI_PARTICLES=Array.from(
-    {length:24},
-    (_,i)=>({
+    birth:
+      64.7+
+      Math.floor(i/2)*.35+
+      random(i+1400)*.08,
 
-      side:i%2,
+    depart:
+      71.8+
+      Math.floor(i/2)*.48+
+      random(i+1450)*.10,
 
-      birth:
-        54.7+
-        Math.floor(i/2)*.35+
-        random(i+1400)*.08,
+    duration:1.8+random(i+1500)*.7,
 
-      depart:
-        61.8+
-        Math.floor(i/2)*.48+
-        random(i+1450)*.10,
+    angle:i*2.399963+random(i+1600)*.18,
 
-      duration:
-        1.8+random(i+1500)*.7,
+    radius:.85+random(i+1700)*1.15,
 
-      angle:
-        i*2.399963+
-        random(i+1600)*.18,
+    bend:(random(i+1800)-.5)*.16,
 
-      radius:
-        .85+random(i+1700)*1.15,
+    size:12+random(i+1900)*7
+  }));
 
-      bend:
-        (random(i+1800)-.5)*.16,
-
-      size:
-        12+random(i+1900)*7
-    })
-  );
-
-  /* =====================================================
-     和紙 — WASHI
-     ===================================================== */
+  /* 和紙 — WASHI */
 
   function drawPaper(){
 
@@ -1059,7 +783,6 @@ function mountVisualization(host){
           rand=rng(271828);
 
     for(let y=0;y<h;y++){
-
       for(let x=0;x<w;x++){
 
         const grain=(rand()-.5)*11;
@@ -1085,7 +808,6 @@ function mountVisualization(host){
     }
 
     p.putImageData(im,0,0);
-
     p.lineWidth=.45;
 
     for(let i=0;i<Math.floor(w*h/380);i++){
@@ -1093,18 +815,15 @@ function mountVisualization(host){
       const x=rand()*w,
             y=rand()*h;
 
-      p.strokeStyle=
-        rand()>.5
-          ?"rgba(122,101,75,.10)"
-          :"rgba(255,252,240,.22)";
+      p.strokeStyle=rand()>.5
+        ?"rgba(122,101,75,.10)"
+        :"rgba(255,252,240,.22)";
 
       p.beginPath();
-
       p.moveTo(x,y);
 
       p.quadraticCurveTo(
-        x+2,
-        y-1,
+        x+2,y-1,
         x+2+rand()*4,
         y+(rand()-.5)*2
       );
@@ -1113,13 +832,10 @@ function mountVisualization(host){
     }
 
     pc.clearRect(0,0,W,H);
-
     pc.drawImage(temp,0,0,W,H);
   }
 
-  /* =====================================================
-     PIGMENT DRAWING PRIMITIVES
-     ===================================================== */
+  /* PIGMENT DRAWING PRIMITIVES */
 
   function wash(x,y,r,kind,opacity,variant=0){
 
@@ -1129,10 +845,7 @@ function mountVisualization(host){
 
     c.drawImage(
       stamps[kind][variant%3],
-      x-r,
-      y-r,
-      r*2,
-      r*2
+      x-r,y-r,r*2,r*2
     );
 
     c.globalAlpha=1;
@@ -1143,23 +856,18 @@ function mountVisualization(host){
     if(opacity<=.001)return;
 
     c.globalAlpha=clamp(opacity);
-
     c.fillStyle=color;
 
     c.beginPath();
 
     c.ellipse(
-      x,
-      y,
+      x,y,
       Math.max(.1,r),
       Math.max(.1,r*.75),
-      .45,
-      0,
-      TAU
+      .45,0,TAU
     );
 
     c.fill();
-
     c.globalAlpha=1;
   }
 
@@ -1172,25 +880,14 @@ function mountVisualization(host){
     if(opacity<=.001)return;
 
     c.save();
-
     c.globalAlpha=clamp(opacity);
-
     c.textAlign="center";
     c.textBaseline="middle";
-
     c.font=`${size}px ${font}`;
     c.fillStyle=color;
-
     c.fillText(value,x,y);
-
     c.restore();
   }
-
-  /* =====================================================
-     SUSPENDED PIGMENT
-
-     Full continuous background movement.
-     ===================================================== */
 
   function drawBackground(X,Y,t){
 
@@ -1198,8 +895,7 @@ function mountVisualization(host){
 
     for(const s of stars){
 
-      const u=
-        ((s.u-t*s.v)%1+1)%1;
+      const u=((s.u-t*s.v)%1+1)%1;
 
       const r=
         Math.hypot(W,H)*.67*Math.pow(u,1.6);
@@ -1216,17 +912,7 @@ function mountVisualization(host){
     }
   }
 
-  /* =====================================================
-     GOLDEN BRIDGE AND HEAVENLY PILLAR
-
-     The axis first establishes the connection
-     between Heaven and Earth.
-
-     It subsequently develops into the stationary
-     Heavenly Pillar.
-
-     Ai emerges only after this alignment.
-     ===================================================== */
+  /* GOLDEN BRIDGE AND HEAVENLY PILLAR */
 
   function drawAxis(X,entrance,pillar=0){
 
@@ -1237,7 +923,6 @@ function mountVisualization(host){
           length=(bottom-top)*entrance;
 
     c.save();
-
     c.lineCap="round";
 
     if(pillar>.001){
@@ -1245,14 +930,10 @@ function mountVisualization(host){
       const half=3+9*pillar;
 
       const g=c.createLinearGradient(
-        X-half,0,
-        X+half,0
+        X-half,0,X+half,0
       );
 
-      g.addColorStop(
-        0,
-        "rgba(184,154,87,0)"
-      );
+      g.addColorStop(0,"rgba(184,154,87,0)");
 
       g.addColorStop(
         .25,
@@ -1269,98 +950,46 @@ function mountVisualization(host){
         `rgba(184,154,87,${.17*pillar})`
       );
 
-      g.addColorStop(
-        1,
-        "rgba(184,154,87,0)"
-      );
+      g.addColorStop(1,"rgba(184,154,87,0)");
 
       c.fillStyle=g;
-
-      c.fillRect(
-        X-half,
-        top,
-        half*2,
-        length
-      );
+      c.fillRect(X-half,top,half*2,length);
     }
 
     c.strokeStyle="rgba(177,139,65,.22)";
-
     c.lineWidth=4+2*pillar;
 
     c.beginPath();
-
     c.moveTo(X,top);
-
     c.lineTo(X+.4,top+length);
-
     c.stroke();
 
     c.strokeStyle="#a08043";
-
     c.lineWidth=1.2+.6*pillar;
 
     c.beginPath();
-
     c.moveTo(X,top);
-
     c.lineTo(X,top+length);
-
     c.stroke();
 
     c.restore();
 
-    wash(
-      X,58,15,
-      "gold",
-      .35*entrance
-    );
+    wash(X,58,15,"gold",.35*entrance);
+    dot(X,58,2.3,"#a08043",entrance);
 
-    dot(
-      X,58,2.3,
-      "#a08043",
-      entrance
-    );
+    const earth=smooth((entrance-.8)/.2);
 
-    const earth=
-      smooth((entrance-.8)/.2);
+    wash(X,H-58,15,"gold",.35*earth);
+    dot(X,H-58,2.3,"#a08043",earth);
 
-    wash(
-      X,H-58,15,
-      "gold",
-      .35*earth
-    );
+    glyph("天",X,23,23,"#77613c",entrance);
+    glyph("HEAVEN",X,39,9,"#77613c",entrance,SERIF);
 
-    dot(
-      X,H-58,2.3,
-      "#a08043",
-      earth
-    );
-
-    glyph(
-      "天",X,23,23,
-      "#77613c",entrance
-    );
-
-    glyph(
-      "HEAVEN",X,39,9,
-      "#77613c",entrance,SERIF
-    );
-
-    glyph(
-      "地",X,H-20,23,
-      "#77613c",earth
-    );
-
-    glyph(
-      "EARTH",X,H-37,9,
-      "#77613c",earth,SERIF
-    );
+    glyph("地",X,H-20,23,"#77613c",earth);
+    glyph("EARTH",X,H-37,9,"#77613c",earth,SERIF);
   }
 
-  /* =====================================================
-     CONCENTRIC ORGANIC INK WASHES
-     ===================================================== */
+  /* ORGANIC RADIATION */
 
   function ringPath(X,Y,r,variant){
 
@@ -1388,8 +1017,7 @@ function mountVisualization(host){
 
   function pearlRing(X,Y,R,u,k,opacity,t){
 
-    const radius=
-      R*(1.95+u*1.16);
+    const radius=R*(1.95+u*1.16);
 
     const fade=
       Math.sin(Math.PI*u)*
@@ -1406,35 +1034,22 @@ function mountVisualization(host){
       `rgba(129,119,102,${fade*.45})`;
 
     c.lineWidth=5;
-
     c.stroke();
 
     c.strokeStyle=
       `rgba(151,124,76,${fade*1.7})`;
 
     c.lineWidth=1.2;
-
     c.stroke();
 
     c.restore();
   }
 
-  /* =====================================================
-     GOLDEN NUCLEUS AND SEITO MANIFESTATION
-
-     The final expansion remains understated.
-     Its outward radiation expresses the continuing
-     generativity of Aiki Musubi without additional
-     grand claims in the narration.
-     ===================================================== */
-
   function sphereRadius(R,growth){
-
-    return R*(
-      .15+
-      (STYLE.sphereFinalRadius-.15)*growth
-    );
+    return R*(.15+(STYLE.sphereFinalRadius-.15)*growth);
   }
+
+  /* GOLDEN NUCLEUS AND SEITO */
 
   function drawGoldenSphere(
     X,Y,R,growth,opacity,t,
@@ -1452,19 +1067,13 @@ function mountVisualization(host){
       1-.88*smooth(growth*2);
 
     wash(
-      X,Y,
-      radius*1.28,
-      "gold",
-      (.22+growth*.14)*opacity,
-      1
+      X,Y,radius*1.28,"gold",
+      (.22+growth*.14)*opacity,1
     );
 
     wash(
-      X,Y,
-      radius,
-      "gold",
-      (.72*transparency+growth*.14)*opacity,
-      0
+      X,Y,radius,"gold",
+      (.72*transparency+growth*.14)*opacity,0
     );
 
     if(growth>.001){
@@ -1477,14 +1086,12 @@ function mountVisualization(host){
         `rgba(166,126,54,${.24*growth*opacity})`;
 
       c.lineWidth=3;
-
       c.stroke();
 
       c.strokeStyle=
         `rgba(146,111,50,${.36*growth*opacity})`;
 
       c.lineWidth=.9;
-
       c.stroke();
 
       c.restore();
@@ -1494,14 +1101,11 @@ function mountVisualization(host){
       X,Y,
       Math.max(R*.2,radius*.65),
       "gold",
-      .16*growth*opacity,
-      2
+      .16*growth*opacity,2
     );
   }
 
-  /* =====================================================
-     GENERATIVE GOLD PIGMENT
-     ===================================================== */
+  /* GOLDEN FRUITION */
 
   function drawFruit(X,Y,R,growth,opacity,t){
 
@@ -1521,11 +1125,9 @@ function mountVisualization(host){
 
       const u=(t*p.v+p.p)%1;
 
-      const a=
-        p.a+u*.65+t*.02;
+      const a=p.a+u*.65+t*.02;
 
-      const r=
-        R*(.13+u*(2.4+growth*.65));
+      const r=R*(.13+u*(2.4+growth*.65));
 
       const x=X+r*Math.cos(a);
 
@@ -1535,15 +1137,12 @@ function mountVisualization(host){
 
       const f=
         Math.pow(Math.sin(u*Math.PI),.8)*
-        opacity*
-        extra;
+        opacity*extra;
 
       wash(
         x,y,
         3+p.size*1.6,
-        "gold",
-        f*.19,
-        i%3
+        "gold",f*.19,i%3
       );
 
       dot(
@@ -1555,78 +1154,57 @@ function mountVisualization(host){
     }
   }
 
-  /* =====================================================
-     実 — CONTINUOUS MI FRUITION STREAMS
-
-     Golden pigment becomes visible 実 characters.
-     The characters travel into the actual receiving
-     inscriptions below the painting.
-     ===================================================== */
+  /* CONTINUOUS MI FRUITION STREAMS */
 
   function drawMiFruitionFeeds(X,Y,s){
 
-    const rect=
-      scene.getBoundingClientRect();
+    const rect=scene.getBoundingClientRect();
 
     const ow=Math.max(
-      1,
-      Math.round(scene.clientWidth*DPR)
+      1,Math.round(scene.clientWidth*DPR)
     );
 
     const oh=Math.max(
-      1,
-      Math.round(scene.clientHeight*DPR)
+      1,Math.round(scene.clientHeight*DPR)
     );
 
-    if(
-      overlay.width!==ow||
-      overlay.height!==oh
-    ){
-
+    if(overlay.width!==ow||overlay.height!==oh){
       overlay.width=ow;
       overlay.height=oh;
     }
 
     oc.setTransform(DPR,0,0,DPR,0,0);
+    oc.clearRect(0,0,ow/DPR,oh/DPR);
 
-    oc.clearRect(
-      0,0,ow/DPR,oh/DPR
-    );
+    if(s<64.7||s>=81)return;
 
-    if(s<54.7||s>=71)return;
-
-    const R=
-      Math.min(W*.165,H*.145);
+    const R=Math.min(W*.165,H*.145);
 
     const targets=[0,1].map(side=>{
 
-      if(fieldOnly||s<61){
-
-        return {
+      if(fieldOnly||s<71){
+        return{
           x:X+(side?1:-1)*W*.19,
           y:H*.87
         };
       }
 
-      const a=
-        $("mi-"+side).getBoundingClientRect();
+      const a=$("mi-"+side).getBoundingClientRect();
 
-      return {
+      return{
         x:a.left-rect.left+a.width/2,
         y:a.top-rect.top+a.height/2
       };
     });
 
-    const received=[0,0];
-
-    const impact=[0,0];
+    const received=[0,0],
+          impact=[0,0];
 
     for(const p of MI_PARTICLES){
 
       if(s<p.birth)continue;
 
-      const end=
-        p.depart+p.duration;
+      const end=p.depart+p.duration;
 
       if(s>=end){
 
@@ -1642,106 +1220,70 @@ function mountVisualization(host){
 
       const q=progress(
         Math.min(s,p.depart),
-        p.birth,
-        p.depart
+        p.birth,p.depart
       );
 
       const angle=p.angle+q*.8;
 
       const x0=
-        X+
-        R*p.radius*q*
-        Math.cos(angle);
+        X+R*p.radius*q*Math.cos(angle);
 
       const y0=
-        Y+
-        R*p.radius*q*
-        Math.sin(angle)*.86;
+        Y+R*p.radius*q*Math.sin(angle)*.86;
 
-      const u=
-        progress(s,p.depart,end);
-
-      const v=1-u;
-
-      const target=
-        targets[p.side];
+      const u=progress(s,p.depart,end),
+            v=1-u,
+            target=targets[p.side];
 
       const cx=
         lerp(x0,target.x,.55)+
-        (p.side?1:-1)*
-        W*(.08+p.bend);
+        (p.side?1:-1)*W*(.08+p.bend);
 
       const cy=
-        lerp(y0,target.y,.48)-
-        H*.04;
+        lerp(y0,target.y,.48)-H*.04;
 
       const x=
-        v*v*x0+
-        2*v*u*cx+
-        u*u*target.x;
+        v*v*x0+2*v*u*cx+u*u*target.x;
 
       const y=
-        v*v*y0+
-        2*v*u*cy+
-        u*u*target.y;
+        v*v*y0+2*v*u*cy+u*u*target.y;
 
-      const age=
-        s-p.birth;
+      const age=s-p.birth;
 
-      const born=
-        progress(age,0,.28);
+      const born=progress(age,0,.28);
 
-      const resolve=
-        progress(age,.25,.85);
+      const resolve=progress(age,.25,.85);
 
       const fade=
-        born*
-        (1-progress(s,end-.14,end));
+        born*(1-progress(s,end-.14,end));
 
       const size=
-        p.size*
-        (1+.08*Math.sin(u*TAU));
-
-      /* Initial gold pigment */
+        p.size*(1+.08*Math.sin(u*TAU));
 
       oc.save();
 
-      oc.globalAlpha=
-        fade*(1-resolve);
-
+      oc.globalAlpha=fade*(1-resolve);
       oc.fillStyle="#b89a57";
 
       oc.beginPath();
-
       oc.arc(x,y,2.2,0,TAU);
-
       oc.fill();
 
       oc.restore();
 
-      /* Gold pigment resolves into Mi */
-
       oc.save();
 
-      oc.globalAlpha=
-        .92*fade*resolve;
-
+      oc.globalAlpha=.92*fade*resolve;
       oc.font=`${size}px ${BRUSH}`;
-
       oc.fillStyle="#98773a";
-
       oc.textAlign="center";
-
       oc.textBaseline="middle";
-
       oc.fillText("実",x,y);
 
       oc.restore();
     }
 
-    /* Receiving inscriptions deepen in gold pigment. */
-
-    if(s>=61&&!fieldOnly){
+    if(s>=71&&!fieldOnly){
 
       for(let side=0;side<2;side++){
 
@@ -1756,19 +1298,11 @@ function mountVisualization(host){
 
         el.style.textShadow=
           `0 0 ${impact[side]*8}px rgba(184,154,87,${impact[side]*.6})`;
-
-        // Receiving glyph geometry remains stable.
       }
     }
   }
 
-  /* =====================================================
-     THE LIVING THREEFOLD FIELD
-
-     Original orbit and trail geometry.
-     Perspective deepens during celestial alignment.
-     Movement remains at normal continuous speed.
-     ===================================================== */
+  /* THE LIVING THREEFOLD FIELD */
 
   function drawLivingField({
     X,Y,t,
@@ -1783,45 +1317,33 @@ function mountVisualization(host){
     third=0
   }){
 
-    const pillar=
-      trans?trans.pillar:axis;
+    const pillar=trans?trans.pillar:axis;
 
-    const aiPresence=
-      trans?trans.aiPresence:third;
+    const aiPresence=trans?trans.aiPresence:third;
 
-    const R=
-      Math.min(W*.165,H*.145);
+    const R=Math.min(W*.165,H*.145);
 
     const angle=t*.58;
 
     const tilt=
-      1.13+
-      .08*Math.sin(t*.05)-
-      .14*pillar;
+      1.13+.08*Math.sin(t*.05)-.14*pillar;
 
-    const depth=
-      lerp(520,420,harmony);
+    const depth=lerp(520,420,harmony);
 
-    const orbit=
-      R*(1.6-.6*harmony);
+    const orbit=R*(1.6-.6*harmony);
 
     function project(a,r=orbit){
 
-      const z=
-        r*Math.sin(a)*Math.cos(tilt);
+      const z=r*Math.sin(a)*Math.cos(tilt);
 
-      const s=
-        depth/(depth-z);
+      const s=depth/(depth-z);
 
-      return {
+      return{
         x:X+r*Math.cos(a)*s,
         y:Y+r*Math.sin(a)*Math.sin(tilt)*s,
-        z,
-        s
+        z,s
       };
     }
-
-    /* The final encompassing golden wash. */
 
     if(growth>.001){
 
@@ -1834,14 +1356,11 @@ function mountVisualization(host){
       });
     }
 
-    /* Outward radiation. */
-
     if(harmony>.001){
 
       layer("rings",()=>{
 
-        const rt=
-          motionTime(clock,"rings");
+        const rt=motionTime(clock,"rings");
 
         for(let k=0;k<3;k++){
 
@@ -1855,18 +1374,9 @@ function mountVisualization(host){
       });
     }
 
-    /* The stationary Heavenly Pillar. */
-
     layer("axis",()=>{
-
-      drawAxis(
-        X,
-        axis,
-        pillar
-      );
+      drawAxis(X,axis,pillar);
     });
-
-    /* The continuous orbital relationship. */
 
     layer("orbit",()=>{
 
@@ -1876,23 +1386,17 @@ function mountVisualization(host){
         Math.PI*1.5
       ];
 
-      const colors=[
-        "white",
-        "indigo",
-        "shu"
-      ];
+      const colors=["white","indigo","shu"];
 
-      /* Tapered pigment trails. */
+      /* Original watercolor trails */
 
       for(let i=0;i<3;i++){
 
-        const strength=
-          i===2?third:1;
+        const strength=i===2?third:1;
 
         if(strength<=.001)continue;
 
-        const radius=
-          i===2?orbit*third:orbit;
+        const radius=i===2?orbit*third:orbit;
 
         for(let j=76;j>=1;j--){
 
@@ -1900,16 +1404,12 @@ function mountVisualization(host){
 
           const rr=
             radius+
-            R*.91*
-            Math.sin(u*Math.PI/2)*
+            R*.91*Math.sin(u*Math.PI/2)*
             (i===2?third:1);
 
           const p=project(
-            angle+
-            phases[i]-
-            u*Math.PI*
-            (1-third/3)*
-            STYLE.trails,
+            angle+phases[i]-
+            u*Math.PI*(1-third/3)*STYLE.trails,
             rr
           );
 
@@ -1918,43 +1418,32 @@ function mountVisualization(host){
 
           const f=
             Math.pow(1-u,.65)*
-            STYLE.trails*
-            join*
-            strength;
+            STYLE.trails*join*strength;
 
           wash(
-            p.x,p.y,
-            size*1.3,
-            colors[i],
-            f*.125,
-            j%3
+            p.x,p.y,size*1.3,
+            colors[i],f*.125,j%3
           );
 
           if(j%2===0){
 
             wash(
-              p.x,p.y,
-              size*.65,
-              colors[i],
-              f*.045,
-              (j+1)%3
+              p.x,p.y,size*.65,
+              colors[i],f*.045,(j+1)%3
             );
           }
 
           if(i!==2&&generativity>0){
 
             wash(
-              p.x,p.y,
-              size*.85,
-              "gold",
-              f*generativity*.032,
-              j%3
+              p.x,p.y,size*.85,
+              "gold",f*generativity*.032,j%3
             );
           }
         }
       }
 
-      /* Ki and the emergence of Ai. */
+      /* Continuous Ki and Ai relationship */
 
       const pair=[0,1,2]
 
@@ -1970,12 +1459,7 @@ function mountVisualization(host){
           );
 
           if(i===2){
-
-            return {
-              ...p,
-              i,
-              strength:aiPresence
-            };
+            return{...p,i,strength:aiPresence};
           }
 
           const fx=
@@ -1986,7 +1470,7 @@ function mountVisualization(host){
             Y+(i?-1:1)*R*.8+
             Math.cos(t*.2+i)*8;
 
-          return {
+          return{
             x:fx+(p.x-fx)*join,
             y:fy+(p.y-fy)*join,
             z:p.z*join,
@@ -1999,7 +1483,6 @@ function mountVisualization(host){
         .sort((a,b)=>{
 
           if(third<.2&&a.i===2)return 1;
-
           if(third<.2&&b.i===2)return -1;
 
           return a.z-b.z;
@@ -2011,79 +1494,55 @@ function mountVisualization(host){
               kind=colors[p.i],
               f=p.strength;
 
-        wash(
-          p.x,p.y,
-          r*1.25,
-          kind,
-          .56*f,
-          p.i
-        );
+        wash(p.x,p.y,r*1.25,kind,.56*f,p.i);
 
         wash(
-          p.x,p.y,
-          r*.84,
-          kind,
-          .52*f,
-          (p.i+1)%3
+          p.x,p.y,r*.84,
+          kind,.52*f,(p.i+1)%3
         );
 
         if(p.i!==2){
 
           wash(
-            p.x,p.y,
-            r*1.05,
-            "gold",
-            generativity*.12
+            p.x,p.y,r*1.05,
+            "gold",generativity*.12
           );
         }
 
         glyph(
           p.i===2?"合":"気",
-          p.x,
-          p.y+r*.04,
-          r*.76,
-
-          p.i===1
-            ?"#f7eee0"
-            :p.i===2
-              ?"#8f2e24"
-              :"#514a3f",
-
+          p.x,p.y+r*.04,r*.76,
+          p.i===1?"#f7eee0":
+          p.i===2?"#8f2e24":"#514a3f",
           f
         );
       }
     });
 
-    /* Generative nucleus. */
+    /* Generative nucleus */
 
     if(nucleus>.001){
 
       layer("nucleus",()=>{
 
         wash(
-          X,Y,R*.72,
-          "gold",
-          (.38+growth*.12)*nucleus,
-          1
+          X,Y,R*.72,"gold",
+          (.38+growth*.12)*nucleus,1
         );
 
         wash(
-          X,Y,R*2.15,
-          "gold",
+          X,Y,R*2.15,"gold",
           generativity*.08*
-          (.96+.04*Math.sin(t*.23)),
-          2
+          (.96+.04*Math.sin(t*.23)),2
         );
 
         wash(
-          X,Y,R*.36,
-          "gold",
+          X,Y,R*.36,"gold",
           .76*nucleus*(1-growth*.5)
         );
 
         wash(
-          X,Y,R*.19,
-          "white",
+          X,Y,R*.19,"white",
           .62*nucleus*(1-growth*.65)
         );
 
@@ -2097,53 +1556,41 @@ function mountVisualization(host){
       });
     }
 
-    /* Generated fruits. */
-
     if(generativity>.001){
 
       layer("fruit",()=>{
 
         drawFruit(
           X,Y,R,
-          fruitGrowth,
-          generativity,
+          fruitGrowth,generativity,
           motionTime(clock,"fruit")
         );
       });
     }
-
-    /* Transformation pulses. */
 
     if(trans){
 
       layer("nucleus",()=>{
 
         wash(
-          X,Y,R*1.15,
-          "gold",
-          trans.centerPulse*.45,
-          2
+          X,Y,R*1.15,"gold",
+          trans.centerPulse*.45,2
         );
 
         wash(
-          X,Y,R*.4,
-          "white",
+          X,Y,R*.4,"white",
           trans.centerPulse*.65
         );
 
         wash(
-          X,Y,R*.8,
-          "gold",
-          trans.releasePulse*.3,
-          1
+          X,Y,R*.8,"gold",
+          trans.releasePulse*.3,1
         );
       });
     }
   }
 
-  /* =====================================================
-     NARRATIVE CONTROLLER
-     ===================================================== */
+  /* NARRATIVE CONTROLLER */
 
   const jp=$("jp"),
         heading=$("heading"),
@@ -2155,8 +1602,7 @@ function mountVisualization(host){
         pairBlock=$("pair"),
         annotation=$("annotation");
 
-  let clock=
-    reduced.matches?77:start;
+  let clock=reduced.matches?87:start;
 
   let previous=0,
       frame=0,
@@ -2178,45 +1624,30 @@ function mountVisualization(host){
       Math.max(19,W*.12),
       Math.max(
         19,
-        (W-12)/Math.max(
-          1,
-          Array.from(text).length
-        )
+        (W-12)/Math.max(1,Array.from(text).length)
       )
     )}px`;
   }
 
-  /* Only changed lines receive a text reveal. */
+  /* Quiet text reveals.
+     No blur, vertical movement or decorative effects. */
 
   function reveal(el,age,brush=false){
 
     const p=
       reduced.matches
         ?1
-        :progress(
-          age,
-          0,
-          brush?.65:.45
-        );
+        :progress(age,0,brush?1.1:.85);
 
-    el.style.opacity=
-      String(.22+.78*p);
+    el.style.opacity=String(.45+.55*p);
 
-    el.style.filter=
-      p>=.999
-        ?"none"
-        :`blur(${(1-p)*(brush?2:1)}px)`;
-
-    el.style.transform=
-      p>=.999
-        ?"none"
-        :`translateY(${(1-p)*(brush?2:1)}px)`;
+    el.style.filter="none";
+    el.style.transform="none";
   }
 
   function setText(el,value){
 
     if(el.textContent!==value){
-
       el.textContent=value;
     }
   }
@@ -2224,22 +1655,16 @@ function mountVisualization(host){
   function showPair(s){
 
     single.hidden=true;
-
     pairBlock.hidden=false;
 
-    reveal(pairBlock,s-61,true);
+    reveal(pairBlock,s-71,true);
   }
 
   function showSingle(){
 
     single.hidden=false;
-
     pairBlock.hidden=true;
   }
-
-  /* =====================================================
-     INDEPENDENT NARRATION AND PRINCIPAL TITLES
-     ===================================================== */
 
   function updateText(s){
 
@@ -2247,18 +1672,10 @@ function mountVisualization(host){
 
     const cap=CAPTIONS[i];
 
-    const stage=
-      STAGES[indexAt(STAGES,s)];
+    const stage=STAGES[indexAt(STAGES,s)];
 
-    setText(
-      heading,
-      stage.heading
-    );
-
-    setText(
-      meaning,
-      cap.meaning
-    );
+    setText(heading,stage.heading);
+    setText(meaning,cap.meaning);
 
     reveal(
       heading,
@@ -2270,41 +1687,39 @@ function mountVisualization(host){
       cap.start===0?1:s-cap.start
     );
 
-    /* Annotations appear inside the painting,
-       never replacing the principal title. */
-
-    setText(
-      annotation,
-      cap.annotation||""
-    );
+    setText(annotation,cap.annotation||"");
 
     const end=
       CAPTIONS[i+1]?.start??CORE_DURATION;
 
     annotation.style.opacity=
       cap.annotation
+
         ?String(
-          progress(s,cap.start,cap.start+.65)*
-          (1-progress(s,end-.6,end))
+          progress(s,cap.start,cap.start+1)*
+          (1-progress(s,end-1,end))
         )
+
         :"0";
   }
 
   function title(s){
 
-    const stage=
-      STAGES[indexAt(STAGES,s)];
+    const stage=STAGES[indexAt(STAGES,s)];
 
     showSingle();
 
     if(jp.dataset.key!==stage.jp){
 
       jp.textContent=stage.jp;
-
       jp.dataset.key=stage.jp;
     }
 
-    fitTitle(stage.jp);
+    fitTitle(
+      s>=6&&s<71
+        ?"合気産び"
+        :stage.jp
+    );
 
     reveal(
       jp,
@@ -2314,12 +1729,27 @@ function mountVisualization(host){
   }
 
   /* =====================================================
-     JAPANESE INSCRIPTION TRANSFORMATION
+     THE CENTRAL TRANSFORMATION
 
-     気結び → 合気結び → 合気産び
+     結 — Binding
+     産 — Generation
 
-     English titles change only when the Japanese
-     transformation reaches completion.
+     47–49.5:
+       結 enlarges.
+
+     49.5–52:
+       Hold the enlarged 結.
+
+     52–56.5:
+       結 disappears; 産 emerges in gold.
+
+     56.5–59.5:
+       Hold the enlarged 産.
+
+     59.5–61.5:
+       Restore the complete inscription.
+
+     All surrounding elements become subordinate.
      ===================================================== */
 
   function transformTitle(trans,s){
@@ -2335,15 +1765,14 @@ function mountVisualization(host){
           '<span id="old">結</span>'+
           '<span id="new">産</span>'+
         '</span>'+
-        '<span>び</span>';
+        '<span id="bi">び</span>';
 
       jp.dataset.key="transform";
     }
 
     reveal(jp,1,true);
 
-    jp.style.opacity=
-      String(focus.title);
+    jp.style.opacity=String(focus.title);
 
     fitTitle("合気産び");
 
@@ -2351,31 +1780,56 @@ function mountVisualization(host){
           mu=$("mu"),
           ki=$("ki");
 
-    /* Ai enters the inscription. */
+    ai.style.width=trans.slot+"em";
 
-    ai.style.width=
-      trans.slot+"em";
+    ai.style.opacity=trans.landing;
 
-    ai.style.opacity=
-      trans.landing;
-
-    ai.style.color=
-      "#8f2e24";
+    ai.style.color="#8f2e24";
 
     ai.style.transform=
       reduced.matches
         ?"none"
         :`scale(${1+.16*pulse(s,39.1,41)})`;
 
-    /* 結 becomes 産. */
+    const accent=
+      reduced.matches?0:trans.muFocus;
 
-    $("old").style.opacity=
-      1-trans.transmutation;
+    const old=$("old"),
+          next=$("new"),
+          bi=$("bi");
 
-    $("new").style.opacity=
-      trans.transmutation;
+    /* Sequential character transformation */
 
-    /* Ki receives gold illumination. */
+    old.style.opacity=trans.oldOpacity;
+
+    next.style.opacity=trans.newOpacity;
+
+    /* 60% enlargement with reserved horizontal space */
+
+    const size=1+.60*accent;
+
+    mu.style.width=size+"em";
+
+    old.style.transform=
+      next.style.transform=`scale(${size})`;
+
+    old.style.color="var(--am-shu)";
+
+    /* New 産 remains gold before settling to vermilion */
+
+    next.style.color=`rgb(
+      ${Math.round(lerp(146,176,trans.finalGold))},
+      ${Math.round(lerp(113,42,trans.finalGold))},
+      ${Math.round(lerp(55,32,trans.finalGold))}
+    )`;
+
+    /* Surrounding kanji remain present but subordinate */
+
+    ai.style.opacity=
+      trans.landing*(1-.72*accent);
+
+    ki.style.opacity=
+      bi.style.opacity=String(1-.72*accent);
 
     ki.style.color=`rgb(
       ${Math.round(lerp(176,160,trans.kiPulse))},
@@ -2385,74 +1839,21 @@ function mountVisualization(host){
 
     ki.style.textShadow=
       trans.kiPulse>.001
+
         ?`0 0 ${trans.kiPulse*9}px rgba(184,154,87,.55)`
+
         :"none";
 
-    const accent=
-      trans.muFocus;
-
-    const transformed=
-      trans.transmutation>.001||
-      accent>.001;
-
-    mu.style.color=
-      transformed
-
-        ?`rgb(
-          ${Math.round(lerp(146,190,accent))},
-          ${Math.round(lerp(113,45,accent))},
-          ${Math.round(lerp(55,32,accent))}
-        )`
-
-        :"var(--am-shu)";
-
-    mu.style.textShadow=
-      accent>.001
-
-        ?`0 0 ${accent*8}px rgba(176,42,32,.30)`
-
-        :trans.finalGold>.001
-
-          ?"0 0 4px rgba(184,154,87,.25)"
-
-          :"none";
-
-    mu.style.transform=
-      reduced.matches
-        ?"none"
-        :`scale(${1+.18*accent})`;
-
-    /* The completed inscription settles into vermilion. */
-
-    if(s>=52){
-
-      const q=
-        reduced.matches
-          ?1
-          :progress(s,52,52.65);
-
-      mu.style.color=`rgb(
-        ${Math.round(lerp(146,176,q))},
-        ${Math.round(lerp(113,42,q))},
-        ${Math.round(lerp(55,32,q))}
-      )`;
-
-      mu.style.textShadow="none";
-    }
-
-    /* Ai travels from the nucleus directly into
-       the philosophical title below the narration. */
+    /* Ai travels directly into its inscription. */
 
     if(
       trans.relayOpacity>.001&&
       !fieldOnly
     ){
 
-      const a=
-        ai.getBoundingClientRect();
+      const a=ai.getBoundingClientRect();
 
-      const rect=
-        scene.getBoundingClientRect();
+      const rect=scene.getBoundingClientRect();
 
       const x=lerp(
         W/2,
@@ -2468,23 +1869,18 @@ function mountVisualization(host){
 
       relay.style.fontSize=lerp(
         Math.min(43,W*.12),
-        parseFloat(
-          getComputedStyle(ai).fontSize
-        ),
+        parseFloat(getComputedStyle(ai).fontSize),
         trans.relay
       )+"px";
 
-      relay.style.opacity=
-        trans.relayOpacity;
+      relay.style.opacity=trans.relayOpacity;
 
       relay.style.transform=
         `translate(${x}px,${y}px) translate(-50%,-50%)`;
     }
   }
 
-  /* =====================================================
-     MAIN RENDER FUNCTION
-     ===================================================== */
+  /* MAIN RENDER FUNCTION */
 
   function draw(){
 
@@ -2496,8 +1892,6 @@ function mountVisualization(host){
           Y=H*.48;
 
     focus=attention(s);
-
-    /* Update the independent narration first. */
 
     updateText(s);
 
@@ -2513,118 +1907,75 @@ function mountVisualization(host){
 
     relay.style.opacity=0;
 
-    /* Final dissolve. No opening fade. */
-
     const exit=
       reduced.matches
         ?1
-        :1-progress(s,78,80);
+        :1-progress(s,88,90);
 
     cv.style.opacity=exit;
 
     overlay.style.opacity=exit;
 
-    /* =========================================
-       0–14 seconds
-
-       Independent Ki and relationship.
-       ========================================= */
+    /* Independent Ki and Ki musubi */
 
     if(s<14){
 
       drawLivingField({
         X,Y,t,
-
         join:progress(s,6.8,11.8),
-
         harmony:0,
         generativity:0,
         axis:0
       });
 
       title(s);
-    }
 
-    /* =========================================
-       14–52.65 seconds
+    /* Golden Bridge, Heavenly Pillar, Ai and Mu */
 
-       Golden Bridge.
-       Heavenly Pillar.
-       Emergence of Ai.
-       Harmonious relationship.
-       Generative transformation.
-       ========================================= */
+    }else if(s<62){
 
-    else if(s<52.65){
-
-      const trans=
-        transformation(s);
+      const trans=transformation(s);
 
       drawLivingField({
         X,Y,t,
-
         join:1,
-
         harmony:trans.harmony,
-
         nucleus:trans.nucleus,
-
         generativity:trans.generativity,
-
         axis:trans.axis,
-
         third:trans.third,
-
         trans
       });
 
       if(s<35){
-
         title(s);
-
       }else{
-
         transformTitle(trans,s);
       }
-    }
 
-    /* =========================================
-       52.65–80 seconds
+    /* Fruition and understated Seito manifestation */
 
-       Birth of golden fruits.
-       Both Mi musubis.
-       Seito manifestation.
-       Gentle outward radiation.
-       Dissolve into washi.
-       ========================================= */
+    }else{
 
-    else{
-
-      const growth=
-        progress(s,71.8,75.4);
+      const growth=progress(s,81.8,85.4);
 
       const fruitGrowth=
-        .75*progress(s,61.8,69)+
+        .75*progress(s,71.8,79)+
         .25*growth;
 
       drawLivingField({
         X,Y,t,
-
         join:1,
         harmony:1,
-
-        generativity:
-          progress(s,52,59.8),
-
+        generativity:progress(s,62,69.8),
         nucleus:1,
         axis:1,
         third:1,
-
         growth,
         fruitGrowth
       });
 
-      if(s>=61&&s<71){
+      if(s>=71&&s<81){
 
         showPair(s);
 
@@ -2634,8 +1985,6 @@ function mountVisualization(host){
       }
     }
 
-    /* Draw after the inscriptions have been positioned. */
-
     drawMiFruitionFeeds(X,Y,s);
 
     const label=
@@ -2643,49 +1992,32 @@ function mountVisualization(host){
         ?"Resume animation"
         :"Pause animation";
 
-    setText(
-      pause,
-      paused?"▶":"Ⅱ"
-    );
+    setText(pause,paused?"▶":"Ⅱ");
 
-    pause.setAttribute(
-      "aria-label",
-      label
-    );
+    pause.setAttribute("aria-label",label);
 
     pause.title=label;
   }
 
-  /* =====================================================
-     RESPONSIVE CANVAS
-     ===================================================== */
+  /* RESPONSIVE CANVAS */
 
   function resize(){
 
     if(disposed)return;
 
-    W=
-      cv.clientWidth||
-      host.clientWidth||
-      340;
+    W=cv.clientWidth||host.clientWidth||340;
 
-    H=
-      cv.clientHeight||
-      350;
+    H=cv.clientHeight||350;
 
-    const d=
-      DPR=Math.min(
-        window.devicePixelRatio||1,
-        2
-      );
+    const d=DPR=Math.min(
+      window.devicePixelRatio||1,2
+    );
 
     for(const canvas of [cv,paper,scratch]){
 
-      canvas.width=
-        Math.round(W*d);
+      canvas.width=Math.round(W*d);
 
-      canvas.height=
-        Math.round(H*d);
+      canvas.height=Math.round(H*d);
     }
 
     main.setTransform(d,0,0,d,0,0);
@@ -2699,17 +2031,11 @@ function mountVisualization(host){
     draw();
   }
 
-  /* =====================================================
-     LOCAL, CONTINUOUS PLAYBACK
-
-     Normal movement speed.
-     Suspends outside viewport or inactive browser.
-     No external media or repeated downloads.
-     ===================================================== */
+  /* CONTINUOUS VISIBILITY-AWARE PLAYBACK */
 
   function canAnimate(){
 
-    return (
+    return(
       !disposed&&
       !paused&&
       visible&&
@@ -2719,15 +2045,10 @@ function mountVisualization(host){
 
   function stop(){
 
-    if(frame){
-
-      cancelAnimationFrame(frame);
-    }
+    if(frame)cancelAnimationFrame(frame);
 
     frame=0;
-
     previous=0;
-
     lastDraw=0;
   }
 
@@ -2767,10 +2088,7 @@ function mountVisualization(host){
 
         ?Math.min(
           .05,
-          Math.max(
-            0,
-            (now-previous)/1000
-          )
+          Math.max(0,(now-previous)/1000)
         )
 
         :0;
@@ -2803,9 +2121,7 @@ function mountVisualization(host){
     updatePlayback();
   };
 
-  /* =====================================================
-     REDUCED MOTION
-     ===================================================== */
+  /* REDUCED MOTION */
 
   const onMotion=()=>{
 
@@ -2813,7 +2129,7 @@ function mountVisualization(host){
 
       paused=true;
 
-      clock=77;
+      clock=87;
 
       draw();
     }
@@ -2822,13 +2138,10 @@ function mountVisualization(host){
   };
 
   reduced.addEventListener?.(
-    "change",
-    onMotion
+    "change",onMotion
   );
 
-  /* =====================================================
-     RESPONSIVE AND VISIBILITY MANAGEMENT
-     ===================================================== */
+  /* RESPONSIVE AND VISIBILITY MANAGEMENT */
 
   const observer=
     typeof ResizeObserver!=="undefined"
@@ -2849,29 +2162,21 @@ function mountVisualization(host){
 
         updatePlayback();
 
-      },{
-        threshold:.01
-      })
+      },{threshold:.01})
 
       :null;
 
   intersection?.observe(scene);
 
-  const onVisibility=
-    ()=>updatePlayback();
+  const onVisibility=()=>updatePlayback();
 
   document.addEventListener(
-    "visibilitychange",
-    onVisibility
+    "visibilitychange",onVisibility
   );
 
-  window.addEventListener(
-    "resize",
-    resize
-  );
+  window.addEventListener("resize",resize);
 
   const onFonts=()=>{
-
     if(!disposed)draw();
   };
 
@@ -2881,9 +2186,7 @@ function mountVisualization(host){
 
   updatePlayback();
 
-  /* =====================================================
-     COMPONENT CLEANUP
-     ===================================================== */
+  /* CLEANUP */
 
   return()=>{
 
@@ -2896,27 +2199,20 @@ function mountVisualization(host){
     intersection?.disconnect();
 
     reduced.removeEventListener?.(
-      "change",
-      onMotion
+      "change",onMotion
     );
 
     document.removeEventListener(
-      "visibilitychange",
-      onVisibility
+      "visibilitychange",onVisibility
     );
 
-    window.removeEventListener(
-      "resize",
-      resize
-    );
+    window.removeEventListener("resize",resize);
 
     root.replaceChildren();
   };
 }
 
-/* =====================================================
-   REGISTER INDEPENDENT SEITO-RYU WEB COMPONENT
-   ===================================================== */
+/* INDEPENDENT SEITO-RYU WEB COMPONENT */
 
 export class SeitoRyuMusubiElement extends HTMLElement{
 
@@ -2931,8 +2227,7 @@ export class SeitoRyuMusubiElement extends HTMLElement{
 
     if(!this.cleanup){
 
-      this.cleanup=
-        mountVisualization(this);
+      this.cleanup=mountVisualization(this);
     }
   }
 
@@ -2943,11 +2238,7 @@ export class SeitoRyuMusubiElement extends HTMLElement{
     this.cleanup=null;
   }
 
-  attributeChangedCallback(
-    name,
-    oldValue,
-    newValue
-  ){
+  attributeChangedCallback(name,oldValue,newValue){
 
     if(
       oldValue!==newValue&&
@@ -2957,8 +2248,7 @@ export class SeitoRyuMusubiElement extends HTMLElement{
 
       this.cleanup();
 
-      this.cleanup=
-        mountVisualization(this);
+      this.cleanup=mountVisualization(this);
     }
   }
 }
@@ -2971,4 +2261,4 @@ if(!customElements.get("seito-ryu-musubi")){
   );
 }
 
-/* END — V1.8 THE ILLUMINATED FOLIO */
+/* END — V1.8.1 THE ILLUMINATED FOLIO */
