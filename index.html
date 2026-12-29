@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
   <meta name="google" content="notranslate">
   <meta name="googlebot" content="notranslate">
   <meta name="robots" content="notranslate">
@@ -26,10 +25,7 @@
        ========================================= */
 
     .hero .hero-mark {
-      margin:
-        clamp(10px, 2vw, 18px)
-        auto
-        clamp(8px, 2vw, 14px);
+      margin: clamp(10px, 2vw, 18px) auto clamp(8px, 2vw, 14px);
     }
 
     .hero .hero-tagline {
@@ -101,12 +97,8 @@
     .formative-period-prelude .rom {
       display: block;
       margin-top: 6px;
-      font-family:
-        "Bodoni 72",
-        Baskerville,
-        "Iowan Old Style",
-        "Times New Roman",
-        serif;
+      font-family: "Bodoni 72", Baskerville,
+        "Iowan Old Style", "Times New Roman", serif;
       font-size: clamp(21px, 4.5vw, 30px);
       line-height: 1.2;
     }
@@ -114,12 +106,8 @@
     .formative-period-prelude .en {
       display: block;
       margin-top: 4px;
-      font-family:
-        "Bodoni 72",
-        Baskerville,
-        "Iowan Old Style",
-        "Times New Roman",
-        serif;
+      font-family: "Bodoni 72", Baskerville,
+        "Iowan Old Style", "Times New Roman", serif;
       font-size: clamp(20px, 4.3vw, 28px);
       line-height: 1.2;
     }
@@ -127,18 +115,13 @@
     .formative-period-prelude .place {
       display: block;
       margin-top: 8px;
-      font-family:
-        "Bodoni 72",
-        Baskerville,
-        "Iowan Old Style",
-        "Times New Roman",
-        serif;
+      font-family: "Bodoni 72", Baskerville,
+        "Iowan Old Style", "Times New Roman", serif;
       font-size: clamp(16px, 3.5vw, 20px);
       line-height: 1.35;
     }
 
     @media (max-width: 480px) {
-
       #aiki-musubi-visualization {
         padding: 0 6px;
       }
@@ -155,8 +138,6 @@
        Intentional editorial boundaries.
        Responsive Japanese washi cards.
        No visible folio numbering.
-
-       Homepage-only styling.
        ========================================= */
 
     .hero {
@@ -187,9 +168,6 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 18px;
     }
-
-    /* Separation between editorial units,
-       not between corresponding languages. */
 
     #sections .bilingual-block + .bilingual-block {
       margin-top: 24px;
@@ -224,8 +202,7 @@
       margin: 0 auto;
     }
 
-    /* Approved paragraph consolidation.
-       Preserve each original text entry and seal. */
+    /* Approved paragraph consolidation */
 
     #sections .joined-entry p {
       display: inline;
@@ -243,8 +220,6 @@
 
     /* =========================================
        INDEPENDENT ENGI READING MODES
-
-       Visualization synchronization deferred.
        ========================================= */
 
     #sections[data-reading-mode="ja"] .en-block {
@@ -276,8 +251,6 @@
     #sections .aiki-reveal-wrap {
       margin-top: 1.5em;
     }
-
-    /* Reading mode controls */
 
     #reading-modes {
       display: flex;
@@ -315,11 +288,7 @@
       padding-bottom: 42px;
     }
 
-    /* Desktop preserves the same sequential
-       bilingual manuscript architecture. */
-
     @media (min-width: 760px) {
-
       #sections .section {
         padding: 28px 28px 38px;
       }
@@ -419,28 +388,20 @@
               聖都流合気武道
             </h1>
 
-            <div
-              class="hero-rule"
-              aria-hidden="true"
-            ></div>
+            <div class="hero-rule" aria-hidden="true"></div>
 
-            <div
-              class="romaji"
-              data-title-romaji
-            >
+            <div class="romaji" data-title-romaji>
               SEITO-RYŪ AIKI BUDŌ
             </div>
 
           </div>
 
           <div class="hero-mark">
-
             <img
               src="/assets/seito-mon.png"
               alt=""
               aria-hidden="true"
             >
-
           </div>
 
           <div class="hero-tagline">
@@ -559,9 +520,7 @@
     "use strict";
 
     const root = document.getElementById("sections");
-
     const menuButton = document.querySelector(".menu");
-
     const MODE_KEY = "seito-ryu-engi-reading-mode";
 
     let readingMode = "dual",
@@ -569,14 +528,11 @@
         resizeTimeout = null;
 
     try {
-
       const saved = localStorage.getItem(MODE_KEY);
 
       if (["ja", "dual", "en"].includes(saved)) {
-
         readingMode = saved;
       }
-
     } catch {}
 
     /* =========================================
@@ -584,16 +540,13 @@
        ========================================= */
 
     function element(tag, className, text) {
-
       const el = document.createElement(tag);
 
       if (className) {
-
         el.className = className;
       }
 
       if (text !== undefined) {
-
         el.textContent = text;
       }
 
@@ -601,7 +554,6 @@
     }
 
     function japaneseParagraphs(text) {
-
       return String(text || "")
         .replace(/\r\n?/g, "\n")
         .split("\n")
@@ -610,113 +562,69 @@
 
     /* =========================================
        EDITORIAL FOLIO REGISTER
-
-       Redline 16.7 — presentation metadata only.
-
-       Each endpoint is a one-based inclusive
-       paragraph index.
-
-       joinAfter identifies the paragraph boundary
-       approved for consolidation.
-
-       These numbers are never displayed.
        ========================================= */
 
     const EDITORIAL_FOLIOS = {
 
       "聖都流縁起": {
-
         ends: [2]
-
       },
 
       "二〇二六年九月十日": {
-
         ends: [4, 9, 14],
-
         joinAfter: [5]
-
       },
 
       "義光と武の継承": {
-
         ends: [2]
-
       },
 
       "鞍馬と法": {
-
         ends: [2, 5, 8],
-
         joinAfter: [1]
-
       },
 
       "義経は見ることを学ぶ": {
-
-        ends: [2, 3]
-
+        ends: [2, 4]
       },
 
       "戦陣による伝承": {
-
         ends: [2, 5]
-
       },
 
       "一ノ谷": {
-
         ends: [7, 13, 17, 21],
-
         joinAfter: [2, 4, 6]
-
       },
 
       "合気を見る": {
-
         ends: [7]
-
       },
 
       "二つの継承が出会う": {
-
         ends: [2, 5]
-
       },
 
       "会津へ": {
-
         ends: [2, 3]
-
       },
 
       "惣角から植芝へ": {
-
         ends: [3]
-
       },
 
       "武産合気と合気産び実験場": {
-
         ends: [2, 6]
-
       },
 
       "帰還": {
-
         ends: [5]
-
       }
 
     };
 
     /* =========================================
        MATCHED EDITORIAL FOLIOS
-
-       Preserve the canonical source.
-       Consolidate only approved boundaries.
-       Never split merely because a new
-       paragraph begins.
        ========================================= */
 
     function makeFolios(section) {
@@ -727,34 +635,21 @@
       const plan = EDITORIAL_FOLIOS[section.jpTitle];
 
       const valid =
-
         plan &&
-
         jp.length === en.length &&
-
         plan.ends[plan.ends.length - 1] === jp.length &&
-
         plan.ends.every(
           (end, i) => end > (plan.ends[i - 1] || 0)
         );
 
-      /* If a future edition changes the structure,
-         preserve the chapter rather than guessing
-         at new bilingual correspondence. */
-
       if (!valid) {
-
         return [{
-
           jp: jp.join("\n"),
-
           en: en.map(p => [p])
-
         }];
       }
 
       const folios = [];
-
       const joins = new Set(plan.joinAfter || []);
 
       let start = 0;
@@ -768,29 +663,20 @@
 
           if (i > start && joins.has(i)) {
 
-            /* Remove the indentation belonging
-               to the consolidated paragraph. */
-
-            j[j.length - 1] +=
-
-              jp[i].replace(/^　/, "");
-
+            j[j.length - 1] += jp[i].replace(/^　/, "");
             e[e.length - 1].push(en[i]);
 
           } else {
 
             j.push(jp[i]);
-
             e.push([en[i]]);
+
           }
         }
 
         folios.push({
-
           jp: j.join("\n"),
-
           en: e
-
         });
 
         start = end;
@@ -814,49 +700,18 @@
       seal.dataset.seal = key;
 
       seal.setAttribute(
-
         "aria-label",
-
         `${data.romaji}: ${data.gloss}`
-
       );
 
-      const jp = element(
-
-        "span",
-
-        "aiki-seal-jp",
-
-        data.jp
-
-      );
+      const jp = element("span", "aiki-seal-jp", data.jp);
 
       jp.lang = "ja";
 
       seal.append(
-
         jp,
-
-        element(
-
-          "span",
-
-          "aiki-seal-romaji",
-
-          data.romaji
-
-        ),
-
-        element(
-
-          "span",
-
-          "aiki-seal-gloss",
-
-          data.gloss
-
-        )
-
+        element("span", "aiki-seal-romaji", data.romaji),
+        element("span", "aiki-seal-gloss", data.gloss)
       );
 
       return seal;
@@ -864,13 +719,6 @@
 
     /* =========================================
        ENGLISH EDITORIAL PARAGRAPHS
-
-       Consolidated paragraphs remain connected
-       in normal reading mode.
-
-       Original entries remain individually
-       intact so the Aiki seals can still appear
-       at their intended positions.
        ========================================= */
 
     function createEnglishEntry(paragraphs) {
@@ -878,40 +726,25 @@
       const entry = element("div", "en-entry");
 
       if (paragraphs.length > 1) {
-
         entry.classList.add("joined-entry");
       }
 
       paragraphs.forEach((paragraph, i) => {
 
         if (i) {
-
-          entry.appendChild(
-
-            document.createTextNode(" ")
-
-          );
+          entry.appendChild(document.createTextNode(" "));
         }
 
         if (paragraph.seal) {
 
-          const seal = createAikiSeal(
-
-            paragraph.seal
-
-          );
+          const seal = createAikiSeal(paragraph.seal);
 
           if (seal) {
 
             entry.classList.add("has-seal");
 
             if (paragraph.seal === "KAMAE") {
-
-              seal.classList.add(
-
-                "aiki-seal-first"
-
-              );
+              seal.classList.add("aiki-seal-first");
             }
 
             entry.appendChild(seal);
@@ -919,17 +752,7 @@
         }
 
         entry.appendChild(
-
-          element(
-
-            "p",
-
-            paragraph.class,
-
-            paragraph.text
-
-          )
-
+          element("p", paragraph.class, paragraph.text)
         );
 
       });
@@ -942,18 +765,10 @@
       const block = element("div", "jp-block");
 
       block.lang = "ja";
-
       block.translate = false;
-
       block.dataset.fullText = text;
 
-      block.setAttribute(
-
-        "aria-label",
-
-        "日本語本文"
-
-      );
+      block.setAttribute("aria-label", "日本語本文");
 
       return block;
     }
@@ -964,31 +779,11 @@
 
     function createRevealControl() {
 
-      const wrap = element(
-
-        "div",
-
-        "aiki-reveal-wrap"
-
-      );
-
-      const button = element(
-
-        "button",
-
-        "aiki-reveal-button"
-
-      );
+      const wrap = element("div", "aiki-reveal-wrap");
+      const button = element("button", "aiki-reveal-button");
 
       button.type = "button";
-
-      button.setAttribute(
-
-        "aria-expanded",
-
-        "false"
-
-      );
+      button.setAttribute("aria-expanded", "false");
 
       button.innerHTML = `
 
@@ -1009,59 +804,29 @@
       button.addEventListener("click", () => {
 
         if (
-
           document.body.classList.contains(
-
             "aiki-imprint-revealed"
-
           )
-
         ) return;
 
-        document.body.classList.add(
-
-          "aiki-imprint-revealed"
-
-        );
+        document.body.classList.add("aiki-imprint-revealed");
 
         button.classList.add("is-revealed");
+        button.setAttribute("aria-expanded", "true");
 
-        button.setAttribute(
-
-          "aria-expanded",
-
-          "true"
-
-        );
-
-        const firstSeal = root.querySelector(
-
-          ".aiki-seal-first"
-
-        );
+        const firstSeal = root.querySelector(".aiki-seal-first");
 
         if (!firstSeal) return;
 
         const reduced = matchMedia(
-
           "(prefers-reduced-motion: reduce)"
-
         ).matches;
 
         requestAnimationFrame(() => {
-
           firstSeal.scrollIntoView({
-
-            behavior: reduced
-
-              ? "auto"
-
-              : "smooth",
-
+            behavior: reduced ? "auto" : "smooth",
             block: "start"
-
           });
-
         });
 
       });
@@ -1073,12 +838,6 @@
 
     /* =========================================
        READING MODE CONTROLLER
-
-       Japanese / Dual / English.
-
-       Dual is the default.
-
-       Independent of the visualization.
        ========================================= */
 
     function createReadingModes() {
@@ -1090,56 +849,34 @@
       group.setAttribute("role", "group");
 
       group.setAttribute(
-
         "aria-label",
-
         "本文の言語 / Reading language"
-
       );
 
       for (const [mode, label, lang] of [
 
         ["ja", "日本語", "ja"],
-
         ["dual", "日・英", "ja"],
-
         ["en", "English", "en"]
 
       ]) {
 
-        const button = element(
-
-          "button",
-
-          "",
-
-          label
-
-        );
+        const button = element("button", "", label);
 
         button.type = "button";
-
         button.lang = lang;
-
         button.dataset.mode = mode;
 
         if (mode === "dual") {
-
           button.setAttribute(
-
             "aria-label",
-
             "日本語と英語 / Japanese and English"
-
           );
         }
 
         button.addEventListener(
-
           "click",
-
           () => setReadingMode(mode)
-
         );
 
         group.appendChild(button);
@@ -1150,46 +887,26 @@
 
     function setReadingMode(mode, save = true) {
 
-      if (
-
-        !["ja", "dual", "en"].includes(mode)
-
-      ) return;
+      if (!["ja", "dual", "en"].includes(mode)) return;
 
       readingMode = mode;
-
       root.dataset.readingMode = mode;
 
-      root
-        .querySelectorAll("#reading-modes button")
+      root.querySelectorAll("#reading-modes button")
         .forEach(button => {
 
           button.setAttribute(
-
             "aria-pressed",
-
-            String(
-
-              button.dataset.mode === mode
-
-            )
-
+            String(button.dataset.mode === mode)
           );
 
         });
 
-      root
-        .querySelectorAll(
-
-          ".aiki-reveal-button .aiki-seal-gloss"
-
-        )
+      root.querySelectorAll(".aiki-reveal-button .aiki-seal-gloss")
         .forEach(gloss => {
 
           gloss.textContent = mode === "ja"
-
             ? "印を見る"
-
             : "TAP TO SEE";
 
         });
@@ -1197,16 +914,9 @@
       if (save) {
 
         try {
-
-          localStorage.setItem(
-
-            MODE_KEY,
-
-            mode
-
-          );
-
+          localStorage.setItem(MODE_KEY, mode);
         } catch {}
+
       }
 
       scheduleJapanesePagination();
@@ -1214,175 +924,73 @@
 
     /* =========================================
        RENDER CANONICAL CHAPTERS
-
-       Existing headings and mon retained.
-       Intentional bilingual editorial units.
-       No visible folio numbering.
        ========================================= */
 
     function renderSections() {
 
       if (!root || !Array.isArray(sections)) {
-
         return;
       }
 
-      const fragment =
-
-        document.createDocumentFragment();
+      const fragment = document.createDocumentFragment();
 
       sections.forEach((section, index) => {
 
-        const sectionElement = element(
-
-          "section",
-
-          "section"
-
-        );
+        const sectionElement = element("section", "section");
 
         if (index === 0) {
-
           sectionElement.id = "about";
         }
 
-        const title = element(
-
-          "header",
-
-          "section-title"
-
-        );
-
-        const mark = element(
-
-          "div",
-
-          "section-mark"
-
-        );
-
+        const title = element("header", "section-title");
+        const mark = element("div", "section-mark");
         const markImage = element("img");
 
         markImage.src = "/assets/seito-mon.png";
-
         markImage.alt = "";
-
-        markImage.setAttribute(
-
-          "aria-hidden",
-
-          "true"
-
-        );
+        markImage.setAttribute("aria-hidden", "true");
 
         mark.appendChild(markImage);
 
-        const kicker = element(
-
-          "div",
-
-          "kicker",
-
-          section.jpTitle
-
-        );
-
+        const kicker = element("div", "kicker", section.jpTitle);
         kicker.lang = "ja";
 
-        const sub = element(
-
-          "div",
-
-          "sub",
-
-          section.enTitle
-
-        );
-
+        const sub = element("div", "sub", section.enTitle);
         sub.lang = "en";
 
         title.append(mark, kicker, sub);
-
         sectionElement.appendChild(title);
 
         if (index === 0) {
-
-          sectionElement.appendChild(
-
-            createReadingModes()
-
-          );
+          sectionElement.appendChild(createReadingModes());
         }
 
         for (const folio of makeFolios(section)) {
 
-          const bilingual = element(
+          const bilingual = element("div", "bilingual-block");
 
-            "div",
-
-            "bilingual-block"
-
-          );
-
-          const japanese = createJapaneseBlock(
-
-            folio.jp
-
-          );
-
-          const english = element(
-
-            "div",
-
-            "en-block"
-
-          );
+          const japanese = createJapaneseBlock(folio.jp);
+          const english = element("div", "en-block");
 
           english.lang = "en";
 
           for (const paragraphs of folio.en) {
 
-            const entry = createEnglishEntry(
-
-              paragraphs
-
-            );
+            const entry = createEnglishEntry(paragraphs);
 
             english.appendChild(entry);
 
-            if (
-
-              entry.classList.contains("has-seal")
-
-            ) {
-
+            if (entry.classList.contains("has-seal")) {
               english.classList.add("has-seals");
             }
           }
 
-          bilingual.append(
-
-            japanese,
-
-            english
-
-          );
-
-          sectionElement.appendChild(
-
-            bilingual
-
-          );
+          bilingual.append(japanese, english);
+          sectionElement.appendChild(bilingual);
         }
 
         if (section.revealAikiImprint) {
-
-          sectionElement.appendChild(
-
-            createRevealControl()
-
-          );
+          sectionElement.appendChild(createRevealControl());
         }
 
         fragment.appendChild(sectionElement);
@@ -1391,37 +999,16 @@
 
       root.replaceChildren(fragment);
 
-      setReadingMode(
-
-        readingMode,
-
-        false
-
-      );
+      setReadingMode(readingMode, false);
     }
 
     /* =========================================
-       RESPONSIVE JAPANESE WASHi CARDS
-
-       Editorial folios are independent of
-       physical Japanese card pagination.
-
-       Actual rendered glyphs determine
-       the dimensions of each card.
+       RESPONSIVE JAPANESE WASHI CARDS
        ========================================= */
 
     function createJapanesePage(text) {
 
-      const page = element(
-
-        "div",
-
-        "jp-page",
-
-        text
-
-      );
-
+      const page = element("div", "jp-page", text);
       page.lang = "ja";
 
       return page;
@@ -1429,21 +1016,11 @@
 
     function createJapaneseCard(page) {
 
-      const card = element(
-
-        "div",
-
-        "jp-card"
-
-      );
-
+      const card = element("div", "jp-card");
       card.appendChild(page);
 
       return card;
     }
-
-    /* Invisible measurement surface using
-       the existing vertical Japanese typography. */
 
     function createMeasurementProbe(width, height) {
 
@@ -1454,21 +1031,13 @@
       Object.assign(probe.style, {
 
         position: "fixed",
-
         left: "0",
-
         top: "0",
-
         width: `${width}px`,
-
         height: `${height}px`,
-
         maxHeight: "none",
-
         overflow: "visible",
-
         visibility: "hidden",
-
         pointerEvents: "none"
 
       });
@@ -1490,59 +1059,37 @@
 
       const panel = probe.getBoundingClientRect();
 
-      return Array
-        .from(range.getClientRects())
+      return Array.from(range.getClientRects())
         .every(rect => {
 
           if (!rect.width && !rect.height) {
-
             return true;
           }
 
           return (
-
             rect.left >= panel.left - 1 &&
-
             rect.right <= panel.right + 1 &&
-
             rect.top >= panel.top - 1 &&
-
             rect.bottom <= panel.bottom + 1
-
           );
 
         });
     }
 
-    /* Find maximum text capacity within
-       the available vertical writing area. */
-
     function findFittingLength(probe, characters) {
 
       let low = 0,
-
           high = characters.length;
 
       while (low < high) {
 
-        const middle = Math.ceil(
+        const middle = Math.ceil((low + high) / 2);
 
-          (low + high) / 2
-
-        );
-
-        const candidate = characters
-
-          .slice(0, middle)
-
-          .join("");
+        const candidate = characters.slice(0, middle).join("");
 
         if (textFits(probe, candidate)) {
-
           low = middle;
-
         } else {
-
           high = middle - 1;
         }
       }
@@ -1552,97 +1099,45 @@
 
     /* =========================================
        DYNAMIC PAPER HEIGHT
-
-       Use a content-dependent proportion,
-       not a predetermined folio height.
-
-       Avoid excessively short and crowded
-       Japanese columns.
        ========================================= */
 
-    function fitPageHeight(
-
-      probe,
-
-      text,
-
-      maxHeight
-
-    ) {
+    function fitPageHeight(probe, text, maxHeight) {
 
       const glyph =
-
-        parseFloat(
-
-          getComputedStyle(probe).fontSize
-
-        ) || 16;
+        parseFloat(getComputedStyle(probe).fontSize) || 16;
 
       let low = Math.min(
-
         maxHeight,
-
         Math.ceil(
-
           glyph * Math.max(
-
             2,
-
-            .85 * Math.sqrt(
-
-              Array.from(text).length
-
-            )
-
+            .85 * Math.sqrt(Array.from(text).length)
           )
-
         )
-
       );
 
       let high = maxHeight;
 
       while (low < high) {
 
-        const middle = Math.floor(
-
-          (low + high) / 2
-
-        );
+        const middle = Math.floor((low + high) / 2);
 
         probe.style.height = `${middle}px`;
 
         if (textFits(probe, text)) {
-
           high = middle;
-
         } else {
-
           low = middle + 1;
         }
       }
 
       probe.style.height = `${maxHeight}px`;
 
-      return Math.min(
-
-        maxHeight,
-
-        high + 4
-
-      );
+      return Math.min(maxHeight, high + 4);
     }
 
     /* =========================================
        RESPONSIVE PAGINATION
-
-       Long passages may continue across cards.
-
-       Balance continuation cards so that a
-       final sentence does not unnecessarily
-       occupy an isolated paper panel.
-
-       Prefer natural punctuation boundaries.
        ========================================= */
 
     function paginateJapaneseBlock(block) {
@@ -1650,22 +1145,15 @@
       const source = block.dataset.fullText || "";
 
       if (!source || block.clientWidth <= 0) {
-
         return;
       }
 
       const sizingPage = createJapanesePage("");
-
-      const sizingCard = createJapaneseCard(
-
-        sizingPage
-
-      );
+      const sizingCard = createJapaneseCard(sizingPage);
 
       block.replaceChildren(sizingCard);
 
       const width = sizingPage.clientWidth,
-
             maxHeight = sizingPage.clientHeight;
 
       sizingCard.remove();
@@ -1673,48 +1161,25 @@
       if (width <= 0 || maxHeight <= 0) {
 
         block.appendChild(
-
-          createJapaneseCard(
-
-            createJapanesePage(source)
-
-          )
-
+          createJapaneseCard(createJapanesePage(source))
         );
 
         return;
       }
 
-      const probe = createMeasurementProbe(
-
-        width,
-
-        maxHeight
-
-      );
+      const probe = createMeasurementProbe(width, maxHeight);
 
       try {
 
         let remaining = Array.from(source);
 
-        const pages =
-
-          document.createDocumentFragment();
+        const pages = document.createDocumentFragment();
 
         while (remaining.length) {
 
           const capacity = Math.max(
-
             1,
-
-            findFittingLength(
-
-              probe,
-
-              remaining
-
-            )
-
+            findFittingLength(probe, remaining)
           );
 
           let count = capacity;
@@ -1724,157 +1189,87 @@
           if (capacity < remaining.length) {
 
             count = Math.ceil(
-
               remaining.length /
-
-              Math.ceil(
-
-                remaining.length / capacity
-
-              )
-
+              Math.ceil(remaining.length / capacity)
             );
 
             const lower = Math.max(
-
               1,
-
               Math.floor(count * .88)
-
             );
 
             const upper = Math.min(
-
               capacity,
-
               Math.ceil(count * 1.12)
-
             );
 
             let nearest = 0;
 
-            /* Prefer a natural Japanese
-               punctuation boundary. */
+            /* Prefer natural Japanese punctuation. */
 
             for (let i = lower; i <= upper; i++) {
 
               if (
-
-                /[。！？!?」』）)\n]/.test(
-
-                  remaining[i - 1]
-
-                ) &&
-
+                /[。！？!?」』）)\n]/.test(remaining[i - 1]) &&
                 (
-
                   !nearest ||
-
                   Math.abs(i - count) <
-
                   Math.abs(nearest - count)
-
                 )
-
               ) {
-
                 nearest = i;
               }
             }
 
             if (nearest) {
-
               count = nearest;
             }
 
-            /* Confirm the proposed division
-               actually fits. */
-
             while (
-
               count > 1 &&
-
               !textFits(
-
                 probe,
-
-                remaining
-
-                  .slice(0, count)
-
-                  .join("")
-
+                remaining.slice(0, count).join("")
               )
-
             ) {
-
               count--;
             }
           }
 
-          const text = remaining
-
-            .slice(0, count)
-
-            .join("");
+          const text = remaining.slice(0, count).join("");
 
           const page = createJapanesePage(text);
 
           const height = fitPageHeight(
-
             probe,
-
             text,
-
             maxHeight
-
           );
 
           page.style.height = `${height}px`;
 
-          /* Centre the occupied Japanese
-             columns within the paper card.
-
-             The outer paper card retains the
-             full reading width. */
+          /* Centre the occupied Japanese columns. */
 
           probe.style.height = `${height}px`;
-
           probe.textContent = text;
 
           const range = document.createRange();
 
           range.selectNodeContents(probe);
 
-          const bounds =
-
-            range.getBoundingClientRect();
+          const bounds = range.getBoundingClientRect();
 
           const compactWidth = Math.min(
-
             width,
-
             Math.ceil(bounds.width + 6)
-
           );
 
-          if (
+          if (compactWidth > 0 && compactWidth < width) {
 
-            compactWidth > 0 &&
-
-            compactWidth < width
-
-          ) {
-
-            probe.style.width =
-
-              `${compactWidth}px`;
+            probe.style.width = `${compactWidth}px`;
 
             if (textFits(probe, text)) {
-
-              page.style.width =
-
-                `${compactWidth}px`;
+              page.style.width = `${compactWidth}px`;
             }
 
             probe.style.width = `${width}px`;
@@ -1882,11 +1277,7 @@
 
           probe.style.height = `${maxHeight}px`;
 
-          pages.appendChild(
-
-            createJapaneseCard(page)
-
-          );
+          pages.appendChild(createJapaneseCard(page));
 
           remaining = remaining.slice(count);
         }
@@ -1896,36 +1287,26 @@
       } finally {
 
         probe.remove();
+
       }
     }
 
     function scheduleJapanesePagination() {
 
       if (paginationFrame !== null) {
-
-        cancelAnimationFrame(
-
-          paginationFrame
-
-        );
+        cancelAnimationFrame(paginationFrame);
       }
 
-      paginationFrame =
+      paginationFrame = requestAnimationFrame(() => {
 
-        requestAnimationFrame(() => {
+        paginationFrame = null;
 
-          paginationFrame = null;
+        if (readingMode !== "en") {
+          root.querySelectorAll(".jp-block")
+            .forEach(paginateJapaneseBlock);
+        }
 
-          if (readingMode !== "en") {
-
-            root
-
-              .querySelectorAll(".jp-block")
-
-              .forEach(paginateJapaneseBlock);
-          }
-
-        });
+      });
     }
 
     /* =========================================
@@ -1934,118 +1315,48 @@
 
     function equalizeHeroTitle() {
 
-      document
-
-        .querySelectorAll("[data-title-equalizer]")
-
+      document.querySelectorAll("[data-title-equalizer]")
         .forEach(group => {
 
-          const japanese = group.querySelector(
-
-            "[data-title-jp]"
-
-          );
-
-          const romaji = group.querySelector(
-
-            "[data-title-romaji]"
-
-          );
+          const japanese = group.querySelector("[data-title-jp]");
+          const romaji = group.querySelector("[data-title-romaji]");
 
           if (!japanese || !romaji) return;
 
-          japanese.style.setProperty(
-
-            "--match-extra",
-
-            "0px"
-
-          );
-
-          romaji.style.setProperty(
-
-            "--match-extra",
-
-            "0px"
-
-          );
+          japanese.style.setProperty("--match-extra", "0px");
+          romaji.style.setProperty("--match-extra", "0px");
 
           const jpWidth =
-
             japanese.getBoundingClientRect().width;
 
           const romajiWidth =
-
             romaji.getBoundingClientRect().width;
 
-          const targetWidth = Math.max(
+          const targetWidth = Math.max(jpWidth, romajiWidth);
 
-            jpWidth,
+          function expandLine(el, currentWidth) {
 
-            romajiWidth
+            if (currentWidth >= targetWidth - .5) return;
 
-          );
-
-          function expandLine(
-
-            el,
-
-            currentWidth
-
-          ) {
-
-            if (
-
-              currentWidth >= targetWidth - .5
-
-            ) return;
-
-            const characters = Array.from(
-
-              el.textContent.trim()
-
-            ).length;
+            const characters =
+              Array.from(el.textContent.trim()).length;
 
             if (characters < 2) return;
 
             el.style.setProperty(
-
               "--match-extra",
-
-              `${
-
-                (targetWidth - currentWidth) /
-
-                (characters - 1)
-
-              }px`
-
+              `${(targetWidth - currentWidth) / (characters - 1)}px`
             );
           }
 
-          expandLine(
-
-            japanese,
-
-            jpWidth
-
-          );
-
-          expandLine(
-
-            romaji,
-
-            romajiWidth
-
-          );
+          expandLine(japanese, jpWidth);
+          expandLine(romaji, romajiWidth);
 
         });
     }
 
     function updateLayout() {
-
       equalizeHeroTitle();
-
       scheduleJapanesePagination();
     }
 
@@ -2056,26 +1367,13 @@
     menuButton?.addEventListener("click", () => {
 
       const reduced = matchMedia(
-
         "(prefers-reduced-motion: reduce)"
-
       ).matches;
 
-      document
-
-        .getElementById("about")
-
-        ?.scrollIntoView({
-
-          behavior: reduced
-
-            ? "auto"
-
-            : "smooth",
-
-          block: "start"
-
-        });
+      document.getElementById("about")?.scrollIntoView({
+        behavior: reduced ? "auto" : "smooth",
+        block: "start"
+      });
 
     });
 
@@ -2090,35 +1388,22 @@
     document.fonts?.ready.then(updateLayout);
 
     window.addEventListener(
-
       "load",
-
       updateLayout,
-
       { once: true }
-
     );
 
     window.addEventListener("resize", () => {
 
       clearTimeout(resizeTimeout);
 
-      resizeTimeout = setTimeout(
-
-        updateLayout,
-
-        120
-
-      );
+      resizeTimeout = setTimeout(updateLayout, 120);
 
     });
 
     document.fonts?.addEventListener?.(
-
       "loadingdone",
-
       updateLayout
-
     );
 
   </script>
