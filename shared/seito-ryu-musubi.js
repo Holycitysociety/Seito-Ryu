@@ -1,52 +1,187 @@
-/* SEITO-RYU MUSUBI V1.9.3 — THE SEED OF THE HOLY CITY
+/* SEITO-RYU MUSUBI V1.9.4
+   RADIANT GOLD / VIEWPORT START
    84-second bilingual narrative.
-   Compact controls at 75% of their previous size.
-   Continuous motion and deliberate Mu transformation. */
+   Continuous motion and deliberate Mu transformation.
+*/
 
 const TAU = Math.PI * 2;
 const CORE_DURATION = 84;
-const STYLE = {speed:8,radiation:.13,trails:1,sphereFinalRadius:2.75};
-const INK = {sumi:"#292722",indigo:"#52636e",gold:"#d9b34c",shu:"#b02a20",white:"#fff9eb"};
+
+const STYLE = {
+  speed:8,
+  radiation:.13,
+  trails:1,
+  sphereFinalRadius:2.75
+};
+
+const GOLD = Object.freeze({
+  core:"#fff1b5",
+  light:"#fff9df",
+  halo:"#d9b34c",
+  edge:"#8a641b",
+  rgb:[255,241,181]
+});
+
+const INK = {
+  sumi:"#292722",
+  indigo:"#52636e",
+  gold:GOLD.core,
+  shu:"#b02a20",
+  white:"#fff9eb"
+};
+
 const BRUSH = '"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif';
 const SERIF = '"Bodoni 72",Baskerville,"Iowan Old Style","Times New Roman",serif';
 
 const clamp = v => Math.max(0,Math.min(1,v));
-const smooth = v => {const u=clamp(v);return u*u*(3-2*u);};
+
+const smooth = v => {
+  const u=clamp(v);
+  return u*u*(3-2*u);
+};
+
 const lerp = (a,b,t) => a+(b-a)*t;
-const random = i => {const n=Math.sin(i*127.1+311.7)*43758.5453;return n-Math.floor(n);};
+
+const random = i => {
+  const n=Math.sin(i*127.1+311.7)*43758.5453;
+  return n-Math.floor(n);
+};
+
 const progress = (s,a,b) => smooth((s-a)/(b-a));
 const pulse = (s,a,b) => Math.sin(Math.PI*clamp((s-a)/(b-a)));
 
 /* PRINCIPAL TITLES */
 
 export const STAGES = Object.freeze([
-  {jp:"聖都流",en:"Seito-ryū",heading:"Seito-ryū",meaning:"The generative birth of Seito-ryū.",start:0,duration:4},
-  {jp:"気",en:"Ki",heading:"Ki — Energy",meaning:"Created potential energy.",start:4,duration:6},
-  {jp:"気結び",en:"Ki musubi",heading:"Ki musubi",meaning:"Energies enter into relationship.",start:10,duration:30.5},
-  {jp:"合気結び",en:"Aiki musubi",heading:"Aiki musubi",meaning:"Ai joins Ki musubi, bringing the relationship into harmony.",start:40.5,duration:11},
-  {jp:"合気産び",en:"Aiki Musubi",heading:"Aiki Musubi",meaning:"Harmonized energies spontaneously bear fruit.",start:51.5,duration:13.5},
-  {jp:"実結び・実産び",en:"Mi musubi / Mi Musubi",heading:"Mi musubi / Mi Musubi",meaning:"Fruition through cultivation and spontaneous generation.",start:65,duration:10},
-  {jp:"聖都",en:"Seito",heading:"Seito — The Holy City",meaning:"Together, these fruits give rise to the seed of the Holy City.",start:75,duration:9}
+  {
+    jp:"聖都流",
+    en:"Seito-ryū",
+    heading:"Seito-ryū",
+    meaning:"The generative birth of Seito-ryū.",
+    start:0,
+    duration:4
+  },
+  {
+    jp:"気",
+    en:"Ki",
+    heading:"Ki — Energy",
+    meaning:"Created potential energy.",
+    start:4,
+    duration:6
+  },
+  {
+    jp:"気結び",
+    en:"Ki musubi",
+    heading:"Ki musubi",
+    meaning:"Energies enter into relationship.",
+    start:10,
+    duration:30.5
+  },
+  {
+    jp:"合気結び",
+    en:"Aiki musubi",
+    heading:"Aiki musubi",
+    meaning:"Ai joins Ki musubi, bringing the relationship into harmony.",
+    start:40.5,
+    duration:11
+  },
+  {
+    jp:"合気産び",
+    en:"Aiki Musubi",
+    heading:"Aiki Musubi",
+    meaning:"Harmonized energies spontaneously bear fruit.",
+    start:51.5,
+    duration:13.5
+  },
+  {
+    jp:"実結び・実産び",
+    en:"Mi musubi / Mi Musubi",
+    heading:"Mi musubi / Mi Musubi",
+    meaning:"Fruition through cultivation and spontaneous generation.",
+    start:65,
+    duration:10
+  },
+  {
+    jp:"聖都",
+    en:"Seito",
+    heading:"Seito — The Holy City",
+    meaning:"Together, these fruits give rise to the seed of the Holy City.",
+    start:75,
+    duration:9
+  }
 ]);
 
 /* BILINGUAL NARRATION */
 
 const CAPTIONS = [
-  {start:0,meaning:"The generative birth of Seito-ryū.",ja:"合気産びによる聖都流の誕生。"},
-  {start:4,meaning:"Created potential energy.",ja:"創造された潜在的なエネルギー。"},
-  {start:10,meaning:"Energies enter into relationship.",ja:"気と気が結び合う。"},
-  {start:18,meaning:"Heaven and Earth connect, bringing the relationship into alignment with celestial order.",ja:"天地がつながり、その関係が天の理に沿い始める。",axisLabels:true},
-  {start:30,meaning:"Ai emerges.",ja:"合が生まれる。"},
-  {start:35,meaning:"Ai joins Ki musubi, bringing the relationship into harmony.",ja:"合が気結びに加わり、調和が生まれる。"},
-  {start:44,meaning:"Through their union, the relationship becomes generative.",ja:"その結びが、産み出す働きへと変わる。"},
-  {start:58,meaning:"Harmonized energies spontaneously bear fruit.",ja:"調和した気は、おのずと実を結ぶ。",annotation:"実 — Mi · Fruit",annotationJa:"実"},
-  {start:65,meaning:"Fruition through cultivation and spontaneous generation.",ja:"培われる実りと、おのずと生まれる実り。"},
-  {start:75,meaning:"Together, these fruits gave rise to the seed of the Holy City.",ja:"二つの実りが、聖都の種となる。"}
+  {
+    start:0,
+    meaning:"The generative birth of Seito-ryū.",
+    ja:"合気産びによる聖都流の誕生。"
+  },
+  {
+    start:4,
+    meaning:"Created potential energy.",
+    ja:"創造された潜在的なエネルギー。"
+  },
+  {
+    start:10,
+    meaning:"Energies enter into relationship.",
+    ja:"気と気が結び合う。"
+  },
+  {
+    start:18,
+    meaning:"Heaven and Earth connect, bringing the relationship into alignment with celestial order.",
+    ja:"天地がつながり、その関係が天の理に沿い始める。",
+    axisLabels:true
+  },
+  {
+    start:30,
+    meaning:"Ai emerges.",
+    ja:"合が生まれる。"
+  },
+  {
+    start:35,
+    meaning:"Ai joins Ki musubi, bringing the relationship into harmony.",
+    ja:"合が気結びに加わり、調和が生まれる。"
+  },
+  {
+    start:44,
+    meaning:"Through their union, the relationship becomes generative.",
+    ja:"その結びが、産み出す働きへと変わる。"
+  },
+  {
+    start:58,
+    meaning:"Harmonized energies spontaneously bear fruit.",
+    ja:"調和した気は、おのずと実を結ぶ。",
+    annotation:"実 — Mi · Fruit",
+    annotationJa:"実"
+  },
+  {
+    start:65,
+    meaning:"Fruition through cultivation and spontaneous generation.",
+    ja:"培われる実りと、おのずと生まれる実り。"
+  },
+  {
+    start:75,
+    meaning:"Together, these fruits gave rise to the seed of the Holy City.",
+    ja:"二つの実りが、聖都の種となる。"
+  }
 ];
 
 const FRUITS = [
-  {jp:"実結び",en:"Mi musubi",meaning:"Cultivated fruition",ja:"培われる実り"},
-  {jp:"実産び",en:"Mi Musubi",meaning:"Generative fruition",ja:"おのずと生まれる実り"}
+  {
+    jp:"実結び",
+    en:"Mi musubi",
+    meaning:"Cultivated fruition",
+    ja:"培われる実り"
+  },
+  {
+    jp:"実産び",
+    en:"Mi Musubi",
+    meaning:"Generative fruition",
+    ja:"おのずと生まれる実り"
+  }
 ];
 
 function indexAt(items,s){
@@ -70,9 +205,13 @@ function transformation(s){
     relay:progress(s,36.6,39.6),
     landing:progress(s,39.1,40.5),
     slot:progress(s,36.6,39.6),
-    relayOpacity:progress(s,35.7,36.6)*(1-progress(s,39.1,40.5)),
+    relayOpacity:
+      progress(s,35.7,36.6)*
+      (1-progress(s,39.1,40.5)),
     kiPulse:pulse(s,44,46),
-    muFocus:progress(s,46,47.5)*(1-progress(s,53,55)),
+    muFocus:
+      progress(s,46,47.5)*
+      (1-progress(s,53,55)),
     oldOpacity:1-progress(s,49,50.2),
     newOpacity:progress(s,50,51.5),
     finalGold:progress(s,53,55),
@@ -86,30 +225,80 @@ function transformation(s){
 
 /* DIRECTED VISUAL ATTENTION */
 
-const LAYERS=["background","orbit","axis","rings","nucleus","fruit","title"];
+const LAYERS=[
+  "background","orbit","axis",
+  "rings","nucleus","fruit","title"
+];
 
 const FOCUS=[
   [4,10,{background:.35}],
   [10,18,{background:.35}],
   [18,30,{background:.35,orbit:.35}],
-  [30,35,{background:.35,axis:.72,rings:.35,nucleus:.65}],
-  [35,44,{background:.35,orbit:.35,axis:.68,rings:.35,nucleus:.5}],
-  [44,58,{background:.35,orbit:.35,axis:.65,rings:.35,nucleus:.35,fruit:.35}],
-  [58,65,{background:.35,orbit:.35,axis:.65,rings:.35,nucleus:.7}],
-  [65,75,{background:.35,orbit:.35,axis:.65,rings:.35,nucleus:.35,fruit:.35}],
-  [75,82,{background:.45,orbit:.65,axis:.8,rings:.55,fruit:.85}]
+  [30,35,{
+    background:.35,
+    axis:.72,
+    rings:.35,
+    nucleus:.65
+  }],
+  [35,44,{
+    background:.35,
+    orbit:.35,
+    axis:.68,
+    rings:.35,
+    nucleus:.5
+  }],
+  [44,58,{
+    background:.35,
+    orbit:.35,
+    axis:.65,
+    rings:.35,
+    nucleus:.35,
+    fruit:.35
+  }],
+  [58,65,{
+    background:.35,
+    orbit:.35,
+    axis:.65,
+    rings:.35,
+    nucleus:.7
+  }],
+  [65,75,{
+    background:.35,
+    orbit:.35,
+    axis:.65,
+    rings:.35,
+    nucleus:.35,
+    fruit:.35
+  }],
+  [75,82,{
+    background:.45,
+    orbit:.65,
+    axis:.8,
+    rings:.55,
+    fruit:.85
+  }]
 ];
 
 function attention(s){
-  const out=Object.fromEntries(LAYERS.map(k=>[k,1]));
+  const out=Object.fromEntries(
+    LAYERS.map(k=>[k,1])
+  );
 
   for(const [a,b,weights] of FOCUS){
     if(s<a||s>=b)continue;
-    const p=progress(s,a,a+1.1)*(1-progress(s,b-1.8,b-.4));
-    for(const k of Object.keys(weights))out[k]=lerp(1,weights[k],p);
+
+    const p=
+      progress(s,a,a+1.1)*
+      (1-progress(s,b-1.8,b-.4));
+
+    for(const k of Object.keys(weights)){
+      out[k]=lerp(1,weights[k],p);
+    }
   }
 
-  const q=progress(s,45.5,47.5)*(1-progress(s,54,56));
+  const q=
+    progress(s,45.5,47.5)*
+    (1-progress(s,54,56));
 
   const muWeights={
     background:.12,
@@ -143,6 +332,9 @@ const CSS = `
   --am-ink:var(--ink,#171411);
   --am-shu:var(--shu,#b02a20);
   --am-muted:var(--muted,#6b645d);
+  --am-gold-core:${GOLD.core};
+  --am-gold-halo:${GOLD.halo};
+  --am-gold-edge:${GOLD.edge};
   --am-brush:var(--brush,${BRUSH});
   --am-serif:${SERIF};
 }
@@ -192,7 +384,7 @@ const CSS = `
   background:transparent;
 }
 
-/* V1.9.3 — CONTROLS AT 75% SCALE */
+/* CONTROLS AT 75% SCALE */
 
 #language,#playback{
   position:absolute;
@@ -270,7 +462,11 @@ const CSS = `
   max-width:38%;
   z-index:1;
   pointer-events:none;
-  color:#92743e;
+  color:var(--am-gold-core);
+  -webkit-text-stroke:.55px var(--am-gold-edge);
+  text-shadow:
+    0 0 3px var(--am-gold-halo),
+    0 0 7px var(--am-gold-core);
   font:normal 600 clamp(13px,3.7vw,16px)/1.25 var(--am-serif);
   text-align:left;
   opacity:0;
@@ -282,7 +478,11 @@ const CSS = `
   max-width:36%;
   z-index:1;
   pointer-events:none;
-  color:#94701f;
+  color:var(--am-gold-core);
+  -webkit-text-stroke:.55px var(--am-gold-edge);
+  text-shadow:
+    0 0 3px var(--am-gold-halo),
+    0 0 7px var(--am-gold-core);
   font:normal 600 clamp(13px,3.7vw,16px)/1.25 var(--am-serif);
   text-align:left;
   opacity:0;
@@ -434,7 +634,11 @@ const CSS = `
 }
 
 .fruit-jp{
-  color:#a77c22;
+  color:var(--am-gold-core);
+  -webkit-text-stroke:.55px var(--am-gold-edge);
+  text-shadow:
+    0 0 3px var(--am-gold-halo),
+    0 0 7px var(--am-gold-core);
   font-size:clamp(27px,8vw,40px);
 }
 
@@ -451,16 +655,30 @@ const CSS = `
 }
 
 @media(max-width:390px){
-  #field{height:clamp(245px,78vw,305px)}
-  #identity{min-height:104px}
-  #narration{min-height:70px}
-  #heading{font-size:19px}
-  .fruit-en{font-size:18px}
-  .fruit-meaning{font-size:15px}
+  #field{
+    height:clamp(245px,78vw,305px);
+  }
+  #identity{
+    min-height:104px;
+  }
+  #narration{
+    min-height:70px;
+  }
+  #heading{
+    font-size:19px;
+  }
+  .fruit-en{
+    font-size:18px;
+  }
+  .fruit-meaning{
+    font-size:15px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important}
+  *,*::before,*::after{
+    transition:none!important;
+  }
 }
 
 `;
@@ -469,6 +687,7 @@ const CSS = `
 
 function rng(seed){
   let v=seed>>>0;
+
   return()=>{
     v=(Math.imul(v,1664525)+1013904223)>>>0;
     return v/4294967296;
@@ -476,7 +695,9 @@ function rng(seed){
 }
 
 function makeWash(kind,variant){
-  const n=176,canvas=document.createElement("canvas");
+  const n=176;
+  const canvas=document.createElement("canvas");
+
   canvas.width=canvas.height=n;
 
   const ctx=canvas.getContext("2d"),
@@ -490,40 +711,69 @@ function makeWash(kind,variant){
 
   const base=
     kind==="indigo"?[62,80,94]:
-    kind==="gold"?[217,179,76]:
+    kind==="gold"?GOLD.rgb:
     kind==="shu"?[176,42,32]:
     [251,245,229];
 
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-    const u=(x+.5-n/2)/(n/2),
-          v=(y+.5-n/2)/(n/2),
-          a=Math.atan2(v,u);
+  for(let y=0;y<n;y++){
+    for(let x=0;x<n;x++){
 
-    const edge=.88+
-      .065*Math.sin(a*3+variant*1.8)+
-      .045*Math.cos(a*7-variant)+
-      .027*Math.sin(a*13+variant*3);
+      const u=(x+.5-n/2)/(n/2),
+            v=(y+.5-n/2)/(n/2),
+            a=Math.atan2(v,u);
 
-    const r=Math.hypot(u,v)/edge;
+      const edge=.88+
+        .065*Math.sin(a*3+variant*1.8)+
+        .045*Math.cos(a*7-variant)+
+        .027*Math.sin(a*13+variant*3);
 
-    const grain=rand(),
-          cloud=.5+.25*Math.sin(u*19+v*9+variant)+.25*Math.cos(v*24-u*7);
+      const r=Math.hypot(u,v)/edge;
 
-    const body=(1-smooth((r-.15)/.84))*(.72+.28*cloud);
-    const pool=Math.exp(-Math.pow((r-.79)/.075,2))*.19;
-    const feather=1-smooth((r-.90)/.14);
-    const alpha=clamp((body+pool)*feather*(.78+.22*grain));
-    const stain=kind==="white"?smooth((r-.47)/.37)*.56:0;
-    const idx=(y*n+x)*4;
+      const grain=rand(),
+            cloud=.5+
+              .25*Math.sin(u*19+v*9+variant)+
+              .25*Math.cos(v*24-u*7);
 
-    for(let k=0;k<3;k++){
-      d[idx+k]=lerp(base[k],[139,126,107][k],stain)+(grain-.5)*12;
+      const body=
+        (1-smooth((r-.15)/.84))*
+        (.72+.28*cloud);
+
+      const pool=
+        Math.exp(-Math.pow((r-.79)/.075,2))*.19;
+
+      const feather=1-smooth((r-.90)/.14);
+
+      const alpha=clamp(
+        (body+pool)*feather*(.78+.22*grain)
+      );
+
+      const stain=
+        kind==="white"?smooth((r-.47)/.37)*.56:0;
+
+      const idx=(y*n+x)*4;
+
+      for(let k=0;k<3;k++){
+        const channel=kind==="gold"
+          ?lerp(
+            [217,179,76][k],
+            base[k],
+            1-smooth((r-.18)/.76)
+          )
+          :lerp(
+            base[k],
+            [139,126,107][k],
+            stain
+          );
+
+        d[idx+k]=channel+(grain-.5)*12;
+      }
+
+      d[idx+3]=Math.round(alpha*255);
     }
-
-    d[idx+3]=Math.round(alpha*255);
   }
 
   ctx.putImageData(img,0,0);
+
   return canvas;
 }
 
@@ -531,10 +781,23 @@ function makeWash(kind,variant){
 
 function mountVisualization(host){
 
-  const root=host.shadowRoot||host.attachShadow({mode:"open"});
-  const fieldOnly=host.getAttribute("mode")==="field";
-  const controls=host.getAttribute("controls")!=="false"&&!fieldOnly;
-  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const root=
+    host.shadowRoot||
+    host.attachShadow({mode:"open"});
+
+  const fieldOnly=
+    host.getAttribute("mode")==="field";
+
+  const fullViewportStart=
+    host.getAttribute("viewport-start")==="full";
+
+  const controls=
+    host.getAttribute("controls")!=="false"&&
+    !fieldOnly;
+
+  const reduced=window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
 
   const initial=host.hasAttribute("start")
     ?Number(host.getAttribute("start"))
@@ -549,7 +812,9 @@ function mountVisualization(host){
   let language="en";
 
   try{
-    if(localStorage.getItem(LANG_KEY)==="ja")language="ja";
+    if(localStorage.getItem(LANG_KEY)==="ja"){
+      language="ja";
+    }
   }catch{}
 
   const tr=(en,ja)=>language==="ja"?ja:en;
@@ -653,7 +918,9 @@ function mountVisualization(host){
 
   const $=id=>root.getElementById(id);
 
-  const cv=$("field"),paper=$("paper"),overlay=$("mi-overlay");
+  const cv=$("field"),
+        paper=$("paper"),
+        overlay=$("mi-overlay");
 
   const main=cv.getContext("2d"),
         pc=paper.getContext("2d"),
@@ -665,6 +932,7 @@ function mountVisualization(host){
   let c=main;
 
   if(!main||!pc||!oc||!sc){
+
     $("meaning").textContent=tr(
       "Canvas is unavailable in this browser.",
       "このブラウザーではアニメーションを表示できません。"
@@ -726,8 +994,12 @@ function mountVisualization(host){
 
   const MI_PARTICLES=Array.from({length:24},(_,i)=>({
     side:i%2,
-    birth:58.7+Math.floor(i/2)*.35+random(i+1400)*.08,
-    depart:65.8+Math.floor(i/2)*.36+random(i+1450)*.10,
+    birth:
+      58.7+Math.floor(i/2)*.35+
+      random(i+1400)*.08,
+    depart:
+      65.8+Math.floor(i/2)*.36+
+      random(i+1450)*.10,
     duration:1.8+random(i+1500)*.7,
     angle:i*2.399963+random(i+1600)*.18,
     radius:.85+random(i+1700)*1.15,
@@ -752,17 +1024,28 @@ function mountVisualization(host){
           d=im.data,
           rand=rng(271828);
 
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    for(let y=0;y<h;y++){
+      for(let x=0;x<w;x++){
 
-      const grain=(rand()-.5)*11;
-      const cloud=2.7*Math.sin(x*.031+y*.017)+1.6*Math.cos(y*.065-x*.018);
-      const edge=-2.2*Math.hypot((x-w/2)/w,(y-h/2)/h);
-      const j=(y*w+x)*4,n=grain+cloud+edge;
+        const grain=(rand()-.5)*11;
 
-      d[j]=232+n;
-      d[j+1]=215+n;
-      d[j+2]=199+n;
-      d[j+3]=255;
+        const cloud=
+          2.7*Math.sin(x*.031+y*.017)+
+          1.6*Math.cos(y*.065-x*.018);
+
+        const edge=-2.2*Math.hypot(
+          (x-w/2)/w,
+          (y-h/2)/h
+        );
+
+        const j=(y*w+x)*4,
+              n=grain+cloud+edge;
+
+        d[j]=232+n;
+        d[j+1]=215+n;
+        d[j+2]=199+n;
+        d[j+3]=255;
+      }
     }
 
     p.putImageData(im,0,0);
@@ -778,7 +1061,14 @@ function mountVisualization(host){
 
       p.beginPath();
       p.moveTo(x,y);
-      p.quadraticCurveTo(x+2,y-1,x+2+rand()*4,y+(rand()-.5)*2);
+
+      p.quadraticCurveTo(
+        x+2,
+        y-1,
+        x+2+rand()*4,
+        y+(rand()-.5)*2
+      );
+
       p.stroke();
     }
 
@@ -789,37 +1079,108 @@ function mountVisualization(host){
   /* PIGMENT DRAWING PRIMITIVES */
 
   function wash(x,y,r,kind,opacity,variant=0){
+
     if(r<.1||opacity<=.001)return;
+
     c.globalAlpha=clamp(opacity);
-    c.drawImage(stamps[kind][variant%3],x-r,y-r,r*2,r*2);
+
+    c.drawImage(
+      stamps[kind][variant%3],
+      x-r,y-r,r*2,r*2
+    );
+
     c.globalAlpha=1;
   }
 
   function dot(x,y,r,color,opacity){
+
     if(opacity<=.001)return;
 
     c.globalAlpha=clamp(opacity);
     c.fillStyle=color;
+
     c.beginPath();
-    c.ellipse(x,y,Math.max(.1,r),Math.max(.1,r*.75),.45,0,TAU);
+
+    c.ellipse(
+      x,y,
+      Math.max(.1,r),
+      Math.max(.1,r*.75),
+      .45,0,TAU
+    );
+
     c.fill();
     c.globalAlpha=1;
   }
 
-  function glyph(value,x,y,size,color,opacity=1,font=BRUSH){
+  /* CACHED RADIANT GOLD SPRITE */
+
+  const radiantSprite=document.createElement("canvas");
+
+  radiantSprite.width=radiantSprite.height=64;
+
+  {
+    const ctx=radiantSprite.getContext("2d");
+
+    const g=ctx.createRadialGradient(
+      32,32,0,32,32,32
+    );
+
+    g.addColorStop(0,GOLD.light);
+    g.addColorStop(.28,GOLD.core);
+    g.addColorStop(.54,"rgba(217,179,76,.65)");
+    g.addColorStop(1,"rgba(217,179,76,0)");
+
+    ctx.fillStyle=g;
+    ctx.fillRect(0,0,64,64);
+  }
+
+  function radiantDot(x,y,r,opacity,ctx=c){
+
+    if(opacity<=.001||r<=.001)return;
+
+    ctx.save();
+
+    ctx.globalAlpha=clamp(opacity);
+
+    ctx.drawImage(
+      radiantSprite,
+      x-r*3,y-r*3,r*6,r*6
+    );
+
+    ctx.restore();
+  }
+
+  function glyph(
+    value,x,y,size,color,opacity=1,font=BRUSH
+  ){
+
     if(opacity<=.001)return;
 
     c.save();
+
     c.globalAlpha=clamp(opacity);
     c.textAlign="center";
     c.textBaseline="middle";
     c.font=`${size}px ${font}`;
+
+    if(color===GOLD.core){
+
+      c.shadowColor=GOLD.halo;
+      c.shadowBlur=3;
+      c.strokeStyle=GOLD.edge;
+      c.lineWidth=Math.max(.65,size*.035);
+
+      c.strokeText(value,x,y);
+    }
+
     c.fillStyle=color;
     c.fillText(value,x,y);
+
     c.restore();
   }
 
   function drawBackground(X,Y,t){
+
     c.globalCompositeOperation="source-over";
 
     for(const s of stars){
@@ -830,7 +1191,12 @@ function mountVisualization(host){
       const x=X+r*Math.cos(s.a),
             y=Y+r*Math.sin(s.a);
 
-      dot(x,y,.35+u*.85,"#80725d",Math.sin(u*Math.PI)*.20);
+      dot(
+        x,y,
+        .35+u*.85,
+        "#80725d",
+        Math.sin(u*Math.PI)*.20
+      );
     }
   }
 
@@ -840,7 +1206,9 @@ function mountVisualization(host){
 
     if(entrance<=.001)return;
 
-    const top=44,bottom=H-44,length=(bottom-top)*entrance;
+    const top=44,
+          bottom=H-44,
+          length=(bottom-top)*entrance;
 
     c.save();
     c.lineCap="round";
@@ -848,16 +1216,36 @@ function mountVisualization(host){
     if(pillar>.001){
 
       const half=3+9*pillar;
-      const g=c.createLinearGradient(X-half,0,X+half,0);
 
-      g.addColorStop(0,"rgba(217,179,76,0)");
-      g.addColorStop(.25,`rgba(217,179,76,${.17*pillar})`);
-      g.addColorStop(.5,`rgba(255,241,181,${.92*pillar})`);
-      g.addColorStop(.75,`rgba(217,179,76,${.17*pillar})`);
-      g.addColorStop(1,"rgba(217,179,76,0)");
+      const g=c.createLinearGradient(
+        X-half,0,X+half,0
+      );
+
+      g.addColorStop(
+        0,"rgba(217,179,76,0)"
+      );
+
+      g.addColorStop(
+        .25,`rgba(217,179,76,${.17*pillar})`
+      );
+
+      g.addColorStop(
+        .5,`rgba(255,241,181,${.92*pillar})`
+      );
+
+      g.addColorStop(
+        .75,`rgba(217,179,76,${.17*pillar})`
+      );
+
+      g.addColorStop(
+        1,"rgba(217,179,76,0)"
+      );
 
       c.fillStyle=g;
-      c.fillRect(X-half,top,half*2,length);
+
+      c.fillRect(
+        X-half,top,half*2,length
+      );
     }
 
     c.strokeStyle="rgba(217,179,76,.48)";
@@ -879,23 +1267,29 @@ function mountVisualization(host){
     c.restore();
 
     wash(X,58,15,"gold",.35*entrance);
-    dot(X,58,2.3,"#d9b34c",entrance);
+    radiantDot(X,58,2.3,entrance);
 
     const earth=entrance;
 
     wash(X,H-58,15,"gold",.35*earth);
-    dot(X,H-58,2.3,"#d9b34c",earth);
+    radiantDot(X,H-58,2.3,earth);
 
-    glyph("天",X,23,23,"#94701f",entrance);
+    glyph("天",X,23,23,GOLD.core,entrance);
 
     if(language==="en"){
-      glyph("HEAVEN",X,39,9,"#94701f",entrance,SERIF);
+      glyph(
+        "HEAVEN",X,39,9,
+        GOLD.core,entrance,SERIF
+      );
     }
 
-    glyph("地",X,H-20,23,"#94701f",earth);
+    glyph("地",X,H-20,23,GOLD.core,earth);
 
     if(language==="en"){
-      glyph("EARTH",X,H-37,9,"#94701f",earth,SERIF);
+      glyph(
+        "EARTH",X,H-37,9,
+        GOLD.core,earth,SERIF
+      );
     }
   }
 
@@ -907,8 +1301,13 @@ function mountVisualization(host){
 
     for(let j=0;j<=96;j++){
 
-      const a=j/96*TAU,
-            rr=r*(1+.007*Math.sin(a*7+variant)+.004*Math.cos(a*13-variant));
+      const a=j/96*TAU;
+
+      const rr=r*(
+        1+
+        .007*Math.sin(a*7+variant)+
+        .004*Math.cos(a*13-variant)
+      );
 
       const x=X+rr*Math.cos(a),
             y=Y+rr*Math.sin(a);
@@ -922,19 +1321,26 @@ function mountVisualization(host){
 
   function pearlRing(X,Y,R,u,k,opacity,t){
 
-    const radius=R*(1.95+u*1.16),
-          fade=Math.sin(Math.PI*u)*STYLE.radiation*opacity;
+    const radius=R*(1.95+u*1.16);
+
+    const fade=
+      Math.sin(Math.PI*u)*
+      STYLE.radiation*opacity;
 
     if(fade<=.001)return;
 
     c.save();
     ringPath(X,Y,radius,k);
 
-    c.strokeStyle=`rgba(129,119,102,${fade*.45})`;
+    c.strokeStyle=
+      `rgba(129,119,102,${fade*.45})`;
+
     c.lineWidth=5;
     c.stroke();
 
-    c.strokeStyle=`rgba(217,179,76,${fade*1.7})`;
+    c.strokeStyle=
+      `rgba(255,241,181,${fade*1.7})`;
+
     c.lineWidth=1.2;
     c.stroke();
 
@@ -942,36 +1348,63 @@ function mountVisualization(host){
   }
 
   function sphereRadius(R,growth){
-    return R*(.15+(STYLE.sphereFinalRadius-.15)*growth);
+
+    return R*(
+      .15+
+      (STYLE.sphereFinalRadius-.15)*growth
+    );
   }
 
-  function drawGoldenSphere(X,Y,R,growth,opacity,t,formation=1){
+  function drawGoldenSphere(
+    X,Y,R,growth,opacity,t,formation=1
+  ){
 
     if(opacity<=.001||formation<=.001)return;
 
-    const radius=sphereRadius(R,growth)*(.99+.01*Math.sin(t*.7))*formation;
+    const radius=
+      sphereRadius(R,growth)*
+      (.99+.01*Math.sin(t*.7))*
+      formation;
+
     const transparency=1-.88*smooth(growth*2);
 
-    wash(X,Y,radius*1.28,"gold",(.22+growth*.14)*opacity,1);
-    wash(X,Y,radius,"gold",(.72*transparency+growth*.14)*opacity,0);
+    wash(
+      X,Y,radius*1.28,"gold",
+      (.22+growth*.14)*opacity,1
+    );
+
+    wash(
+      X,Y,radius,"gold",
+      (.72*transparency+growth*.14)*opacity,0
+    );
 
     if(growth>.001){
 
       c.save();
+
       ringPath(X,Y,radius,3);
 
-      c.strokeStyle=`rgba(217,179,76,${.24*growth*opacity})`;
+      c.strokeStyle=
+        `rgba(217,179,76,${.24*growth*opacity})`;
+
       c.lineWidth=3;
       c.stroke();
 
-      c.strokeStyle=`rgba(167,124,34,${.36*growth*opacity})`;
+      c.strokeStyle=
+        `rgba(255,241,181,${.55*growth*opacity})`;
+
       c.lineWidth=.9;
       c.stroke();
 
       c.restore();
     }
 
-    wash(X,Y,Math.max(R*.2,radius*.65),"gold",.16*growth*opacity,2);
+    wash(
+      X,Y,
+      Math.max(R*.2,radius*.65),
+      "gold",
+      .16*growth*opacity,2
+    );
   }
 
   /* GOLDEN FRUITION */
@@ -982,20 +1415,35 @@ function mountVisualization(host){
 
     for(let i=0;i<seeds.length;i++){
 
-      const p=seeds[i],
-            extra=i<46?1:smooth(growth*2-(i-46)/(seeds.length-46));
+      const p=seeds[i];
+
+      const extra=i<46
+        ?1
+        :smooth(
+          growth*2-(i-46)/(seeds.length-46)
+        );
 
       const u=(t*p.v+p.p)%1,
             a=p.a+u*.65+t*.02,
             r=R*(.13+u*(2.4+growth*.65));
 
-      const x=X+r*Math.cos(a),
-            y=Y+r*Math.sin(a)*(.88+p.depth*.12);
+      const x=X+r*Math.cos(a);
 
-      const f=Math.pow(Math.sin(u*Math.PI),.8)*opacity*extra;
+      const y=
+        Y+r*Math.sin(a)*(.88+p.depth*.12);
 
-      wash(x,y,3+p.size*1.6,"gold",f*.19,i%3);
-      dot(x,y,p.size*(.7+u*.5),i%3===0?"#d9b34c":"#edc95d",f*.8);
+      const f=
+        Math.pow(Math.sin(u*Math.PI),.8)*
+        opacity*extra;
+
+      wash(
+        x,y,3+p.size*1.6,
+        "gold",f*.19,i%3
+      );
+
+      radiantDot(
+        x,y,p.size*(.7+u*.5),f*.8
+      );
     }
   }
 
@@ -1005,10 +1453,16 @@ function mountVisualization(host){
 
     const rect=scene.getBoundingClientRect();
 
-    const ow=Math.max(1,Math.round(scene.clientWidth*DPR));
-    const oh=Math.max(1,Math.round(scene.clientHeight*DPR));
+    const ow=Math.max(
+      1,Math.round(scene.clientWidth*DPR)
+    );
+
+    const oh=Math.max(
+      1,Math.round(scene.clientHeight*DPR)
+    );
 
     if(overlay.width!==ow||overlay.height!==oh){
+
       overlay.width=ow;
       overlay.height=oh;
     }
@@ -1017,8 +1471,17 @@ function mountVisualization(host){
     oc.clearRect(0,0,ow/DPR,oh/DPR);
 
     if(s>=75){
-      const a=progress(s,75,75.35)*(1-progress(s,76.5,79.4));
-      paintSeed(X,Y,8+3*progress(s,75,76.5),a);
+
+      const a=
+        progress(s,75,75.35)*
+        (1-progress(s,76.5,79.4));
+
+      paintSeed(
+        X,Y,
+        8+3*progress(s,75,76.5),
+        a
+      );
+
       return;
     }
 
@@ -1029,7 +1492,11 @@ function mountVisualization(host){
     const targets=[0,1].map(side=>{
 
       if(fieldOnly||s<65){
-        return{x:X+(side?1:-1)*W*.19,y:H*.87};
+
+        return{
+          x:X+(side?1:-1)*W*.19,
+          y:H*.87
+        };
       }
 
       const a=$("mi-"+side).getBoundingClientRect();
@@ -1040,7 +1507,8 @@ function mountVisualization(host){
       };
     });
 
-    const received=[0,0],impact=[0,0];
+    const received=[0,0],
+          impact=[0,0];
 
     for(const p of MI_PARTICLES){
 
@@ -1060,43 +1528,66 @@ function mountVisualization(host){
         continue;
       }
 
-      const q=progress(Math.min(s,p.depart),p.birth,p.depart);
+      const q=progress(
+        Math.min(s,p.depart),
+        p.birth,p.depart
+      );
+
       const angle=p.angle+q*.8;
 
-      const x0=X+R*p.radius*q*Math.cos(angle);
-      const y0=Y+R*p.radius*q*Math.sin(angle)*.86;
+      const x0=
+        X+R*p.radius*q*Math.cos(angle);
+
+      const y0=
+        Y+R*p.radius*q*Math.sin(angle)*.86;
 
       const u=progress(s,p.depart,end),
             v=1-u,
             target=targets[p.side];
 
-      const cx=lerp(x0,target.x,.55)+(p.side?1:-1)*W*(.08+p.bend);
-      const cy=lerp(y0,target.y,.48)-H*.04;
+      const cx=
+        lerp(x0,target.x,.55)+
+        (p.side?1:-1)*W*(.08+p.bend);
 
-      const x=v*v*x0+2*v*u*cx+u*u*target.x;
-      const y=v*v*y0+2*v*u*cy+u*u*target.y;
+      const cy=
+        lerp(y0,target.y,.48)-H*.04;
+
+      const x=
+        v*v*x0+2*v*u*cx+u*u*target.x;
+
+      const y=
+        v*v*y0+2*v*u*cy+u*u*target.y;
 
       const age=s-p.birth;
+
       const born=progress(age,0,.28);
       const resolve=progress(age,.25,.85);
-      const fade=born*(1-progress(s,end-.14,end));
-      const size=p.size*(1+.08*Math.sin(u*TAU));
+
+      const fade=
+        born*(1-progress(s,end-.14,end));
+
+      const size=
+        p.size*(1+.08*Math.sin(u*TAU));
+
+      radiantDot(
+        x,y,2.2,fade*(1-resolve),oc
+      );
 
       oc.save();
-      oc.globalAlpha=fade*(1-resolve);
-      oc.fillStyle="#d9b34c";
-      oc.beginPath();
-      oc.arc(x,y,2.2,0,TAU);
-      oc.fill();
-      oc.restore();
 
-      oc.save();
       oc.globalAlpha=.92*fade*resolve;
       oc.font=`${size}px ${BRUSH}`;
-      oc.fillStyle="#a77c22";
+      oc.fillStyle=GOLD.core;
+      oc.strokeStyle=GOLD.edge;
+      oc.lineWidth=.7;
+      oc.shadowColor=GOLD.halo;
+      oc.shadowBlur=4;
       oc.textAlign="center";
       oc.textBaseline="middle";
+
+      oc.strokeText("実",x,y);
       oc.fillText("実",x,y);
+
       oc.restore();
     }
 
@@ -1107,14 +1598,10 @@ function mountVisualization(host){
         const el=$("mi-"+side),
               q=received[side]/12;
 
-        el.style.color=`rgb(
-          ${Math.round(lerp(177,167,q))},
-          ${Math.round(lerp(151,124,q))},
-          ${Math.round(lerp(100,34,q))}
-        )`;
+        el.style.color=GOLD.core;
 
         el.style.textShadow=
-          `0 0 ${impact[side]*8}px rgba(217,179,76,${impact[side]*.6})`;
+          `0 0 ${3+4*q+impact[side]*8}px ${GOLD.halo}, 0 0 7px ${GOLD.core}`;
       }
     }
 
@@ -1126,10 +1613,17 @@ function mountVisualization(host){
 
       for(const [side,target] of targets.entries()){
 
-        const x=lerp(target.x,X,u)+(side?1:-1)*W*.09*Math.sin(Math.PI*u);
+        const x=
+          lerp(target.x,X,u)+
+          (side?1:-1)*W*.09*Math.sin(Math.PI*u);
+
         const y=lerp(target.y,Y,u);
+
         const r=6+3*Math.sin(Math.PI*u);
-        const a=progress(s,73,73.25)*(1-progress(s,74.85,75));
+
+        const a=
+          progress(s,73,73.25)*
+          (1-progress(s,74.85,75));
 
         paintSeed(x,y,r,a);
       }
@@ -1143,7 +1637,9 @@ function mountVisualization(host){
     oc.save();
     oc.globalAlpha=a;
 
-    const g=oc.createRadialGradient(x,y,0,x,y,r*3);
+    const g=oc.createRadialGradient(
+      x,y,0,x,y,r*3
+    );
 
     g.addColorStop(0,"#fff9df");
     g.addColorStop(.25,"#fff1b5");
@@ -1151,12 +1647,16 @@ function mountVisualization(host){
     g.addColorStop(1,"rgba(217,179,76,0)");
 
     oc.fillStyle=g;
-    oc.fillRect(x-r*3,y-r*3,r*6,r*6);
+
+    oc.fillRect(
+      x-r*3,y-r*3,r*6,r*6
+    );
 
     oc.beginPath();
     oc.ellipse(x,y,r,r*.75,0,0,TAU);
     oc.fillStyle="#fff1b5";
     oc.fill();
+
     oc.restore();
   }
 
@@ -1176,12 +1676,16 @@ function mountVisualization(host){
   }){
 
     const pillar=trans?trans.pillar:axis;
-    const aiPresence=trans?trans.aiPresence:third;
+
+    const aiPresence=
+      trans?trans.aiPresence:third;
 
     const R=Math.min(W*.165,H*.145),
           angle=t*.58;
 
-    const tilt=1.13+.08*Math.sin(t*.05)-.14*pillar;
+    const tilt=
+      1.13+.08*Math.sin(t*.05)-.14*pillar;
+
     const depth=lerp(520,420,harmony),
           orbit=R*(1.6-.6*harmony);
 
@@ -1198,8 +1702,10 @@ function mountVisualization(host){
     }
 
     if(growth>.001){
+
       layer("nucleus",()=>drawGoldenSphere(
-        X,Y,R,growth,nucleus,motionTime(clock,"nucleus")
+        X,Y,R,growth,nucleus,
+        motionTime(clock,"nucleus")
       ));
     }
 
@@ -1210,7 +1716,13 @@ function mountVisualization(host){
         const rt=motionTime(clock,"rings");
 
         for(let k=0;k<3;k++){
-          pearlRing(X,Y,R*(1+growth*.14),(rt*.045+k/3)%1,k,harmony,rt);
+
+          pearlRing(
+            X,Y,
+            R*(1+growth*.14),
+            (rt*.045+k/3)%1,
+            k,harmony,rt
+          );
         }
       });
     }
@@ -1239,25 +1751,46 @@ function mountVisualization(host){
 
         for(let j=76;j>=1;j--){
 
-          const u=j/76,
-                rr=radius+R*.91*Math.sin(u*Math.PI/2)*(i===2?third:1);
+          const u=j/76;
+
+          const rr=
+            radius+
+            R*.91*Math.sin(u*Math.PI/2)*
+            (i===2?third:1);
 
           const p=project(
-            angle+phases[i]-u*Math.PI*(1-third/3)*STYLE.trails,
+            angle+phases[i]-
+            u*Math.PI*(1-third/3)*STYLE.trails,
             rr
           );
 
-          const size=R*(.035+.67*Math.pow(1-u,1.15));
-          const f=Math.pow(1-u,.65)*STYLE.trails*join*strength;
+          const size=
+            R*(.035+.67*Math.pow(1-u,1.15));
 
-          wash(p.x,p.y,size*1.3,colors[i],f*.125,j%3);
+          const f=
+            Math.pow(1-u,.65)*
+            STYLE.trails*join*strength;
+
+          wash(
+            p.x,p.y,size*1.3,
+            colors[i],f*.125,j%3
+          );
 
           if(j%2===0){
-            wash(p.x,p.y,size*.65,colors[i],f*.045,(j+1)%3);
+
+            wash(
+              p.x,p.y,size*.65,
+              colors[i],f*.045,(j+1)%3
+            );
           }
 
           if(i!==2&&generativity>0){
-            wash(p.x,p.y,size*.85,"gold",f*generativity*.032,j%3);
+
+            wash(
+              p.x,p.y,size*.85,
+              "gold",
+              f*generativity*.032,j%3
+            );
           }
         }
       }
@@ -1268,12 +1801,22 @@ function mountVisualization(host){
 
         .map(i=>{
 
-          const p=project(angle+phases[i],i===2?orbit*third:orbit);
+          const p=project(
+            angle+phases[i],
+            i===2?orbit*third:orbit
+          );
 
-          if(i===2)return{...p,i,strength:aiPresence};
+          if(i===2){
+            return{...p,i,strength:aiPresence};
+          }
 
-          const fx=X+(i?1:-1)*R*1.2+Math.sin(t*.2+i)*8,
-                fy=Y+(i?-1:1)*R*.8+Math.cos(t*.2+i)*8;
+          const fx=
+            X+(i?1:-1)*R*1.2+
+            Math.sin(t*.2+i)*8;
+
+          const fy=
+            Y+(i?-1:1)*R*.8+
+            Math.cos(t*.2+i)*8;
 
           return{
             x:fx+(p.x-fx)*join,
@@ -1299,17 +1842,30 @@ function mountVisualization(host){
               kind=colors[p.i],
               f=p.strength;
 
-        wash(p.x,p.y,r*1.25,kind,.56*f,p.i);
-        wash(p.x,p.y,r*.84,kind,.52*f,(p.i+1)%3);
+        wash(
+          p.x,p.y,r*1.25,
+          kind,.56*f,p.i
+        );
+
+        wash(
+          p.x,p.y,r*.84,
+          kind,.52*f,(p.i+1)%3
+        );
 
         if(p.i!==2){
-          wash(p.x,p.y,r*1.05,"gold",generativity*.12);
+
+          wash(
+            p.x,p.y,r*1.05,
+            "gold",generativity*.12
+          );
         }
 
         glyph(
           p.i===2?"合":"気",
           p.x,p.y+r*.04,r*.76,
-          p.i===1?"#f7eee0":p.i===2?"#8f2e24":"#514a3f",
+          p.i===1?"#f7eee0":
+            p.i===2?"#8f2e24":
+            "#514a3f",
           f
         );
       }
@@ -1319,19 +1875,33 @@ function mountVisualization(host){
 
       layer("nucleus",()=>{
 
-        wash(X,Y,R*.72,"gold",(.38+growth*.12)*nucleus,1);
+        wash(
+          X,Y,R*.72,"gold",
+          (.38+growth*.12)*nucleus,1
+        );
 
         wash(
           X,Y,R*2.15,"gold",
-          generativity*.08*(.96+.04*Math.sin(t*.23)),2
+          generativity*.08*
+          (.96+.04*Math.sin(t*.23)),2
         );
 
-        wash(X,Y,R*.36,"gold",.76*nucleus*(1-growth*.5));
+        wash(
+          X,Y,R*.36,"gold",
+          .76*nucleus*(1-growth*.5)
+        );
 
-        wash(X,Y,R*.19,"white",.62*nucleus*(1-growth*.65));
+        wash(
+          X,Y,R*.19,"white",
+          .62*nucleus*(1-growth*.65)
+        );
 
         if(growth<=.001){
-          drawGoldenSphere(X,Y,R,0,nucleus,t,trans?trans.nucleus:1);
+
+          drawGoldenSphere(
+            X,Y,R,0,nucleus,t,
+            trans?trans.nucleus:1
+          );
         }
       });
     }
@@ -1339,7 +1909,10 @@ function mountVisualization(host){
     if(generativity>.001){
 
       layer("fruit",()=>drawFruit(
-        X,Y,R,fruitGrowth,generativity,motionTime(clock,"fruit")
+        X,Y,R,
+        fruitGrowth,
+        generativity,
+        motionTime(clock,"fruit")
       ));
     }
 
@@ -1347,9 +1920,20 @@ function mountVisualization(host){
 
       layer("nucleus",()=>{
 
-        wash(X,Y,R*1.15,"gold",trans.centerPulse*.45,2);
-        wash(X,Y,R*.4,"white",trans.centerPulse*.65);
-        wash(X,Y,R*.8,"gold",trans.releasePulse*.3,1);
+        wash(
+          X,Y,R*1.15,
+          "gold",trans.centerPulse*.45,2
+        );
+
+        wash(
+          X,Y,R*.4,
+          "white",trans.centerPulse*.65
+        );
+
+        wash(
+          X,Y,R*.8,
+          "gold",trans.releasePulse*.3,1
+        );
       });
     }
   }
@@ -1371,8 +1955,16 @@ function mountVisualization(host){
       frame=0,
       lastDraw=0;
 
-  let paused=reduced.matches||host.getAttribute("autoplay")==="false",
-      visible=typeof IntersectionObserver==="undefined",
+  let paused=
+        reduced.matches||
+        host.getAttribute("autoplay")==="false",
+
+      visible=
+        !fullViewportStart&&
+        typeof IntersectionObserver==="undefined",
+
+      viewportStarted=false,
+      visibilityFrame=0,
       disposed=false;
 
   function fitTitle(text){
@@ -1380,13 +1972,20 @@ function mountVisualization(host){
     jp.style.fontSize=`${Math.min(
       46,
       Math.max(19,W*.12),
-      Math.max(19,(W-12)/Math.max(1,Array.from(text).length))
+      Math.max(
+        19,
+        (W-12)/Math.max(
+          1,Array.from(text).length
+        )
+      )
     )}px`;
   }
 
   function reveal(el,age,brush=false){
 
-    const p=reduced.matches?1:progress(age,0,brush?1.1:.85);
+    const p=reduced.matches
+      ?1
+      :progress(age,0,brush?1.1:.85);
 
     el.style.opacity=String(.45+.55*p);
     el.style.filter="none";
@@ -1394,16 +1993,22 @@ function mountVisualization(host){
   }
 
   function setText(el,value){
-    if(el.textContent!==value)el.textContent=value;
+
+    if(el.textContent!==value){
+      el.textContent=value;
+    }
   }
 
   function showPair(s){
+
     single.hidden=true;
     pairBlock.hidden=false;
+
     reveal(pairBlock,s-65,true);
   }
 
   function showSingle(){
+
     single.hidden=false;
     pairBlock.hidden=true;
   }
@@ -1420,12 +2025,23 @@ function mountVisualization(host){
 
     heading.hidden=language==="ja";
 
-    reveal(heading,stage.start===0?1:s-stage.start);
-    reveal(meaning,cap.start===0?1:s-cap.start);
+    reveal(
+      heading,
+      stage.start===0?1:s-stage.start
+    );
 
-    setText(annotation,tr(cap.annotation||"",cap.annotationJa||""));
+    reveal(
+      meaning,
+      cap.start===0?1:s-cap.start
+    );
 
-    const end=CAPTIONS[i+1]?.start??CORE_DURATION;
+    setText(
+      annotation,
+      tr(cap.annotation||"",cap.annotationJa||"")
+    );
+
+    const end=
+      CAPTIONS[i+1]?.start??CORE_DURATION;
 
     const axisAlpha=cap.axisLabels
       ?progress(s,18,19)*(1-progress(s,29,30))
@@ -1435,12 +2051,10 @@ function mountVisualization(host){
     $("bridge-label").style.opacity=String(axisAlpha);
 
     annotation.style.opacity=cap.annotation
-
       ?String(
         progress(s,cap.start,cap.start+1)*
         (1-progress(s,end-1,end))
       )
-
       :"0";
   }
 
@@ -1451,13 +2065,20 @@ function mountVisualization(host){
     showSingle();
 
     if(jp.dataset.key!==stage.jp){
+
       jp.textContent=stage.jp;
       jp.dataset.key=stage.jp;
     }
 
-    fitTitle(s>=10&&s<65?"合気産び":stage.jp);
+    fitTitle(
+      s>=10&&s<65?"合気産び":stage.jp
+    );
 
-    reveal(jp,stage.start===0?1:s-stage.start,true);
+    reveal(
+      jp,
+      stage.start===0?1:s-stage.start,
+      true
+    );
   }
 
   /* MU TRANSFORMATION */
@@ -1498,7 +2119,8 @@ function mountVisualization(host){
       ?"none"
       :`scale(${1+.16*pulse(s,39.1,41)})`;
 
-    const accent=reduced.matches?0:trans.muFocus;
+    const accent=
+      reduced.matches?0:trans.muFocus;
 
     const old=$("old"),
           next=$("new"),
@@ -1517,21 +2139,34 @@ function mountVisualization(host){
     old.style.color="var(--am-shu)";
 
     next.style.color=`rgb(
-      ${Math.round(lerp(217,176,trans.finalGold))},
-      ${Math.round(lerp(179,42,trans.finalGold))},
-      ${Math.round(lerp(76,32,trans.finalGold))}
+      ${Math.round(lerp(255,176,trans.finalGold))},
+      ${Math.round(lerp(241,42,trans.finalGold))},
+      ${Math.round(lerp(181,32,trans.finalGold))}
     )`;
 
-    ai.style.opacity=trans.landing*(1-.72*accent);
+    next.style.webkitTextStroke=trans.finalGold<.99
+      ?`${.65*(1-trans.finalGold)}px ${GOLD.edge}`
+      :"0";
+
+    next.style.textShadow=trans.finalGold<.99
+      ?`0 0 ${8*(1-trans.finalGold)}px ${GOLD.halo}`
+      :"none";
+
+    ai.style.opacity=
+      trans.landing*(1-.72*accent);
 
     ki.style.opacity=
       bi.style.opacity=String(1-.72*accent);
 
     ki.style.color=`rgb(
-      ${Math.round(lerp(176,160,trans.kiPulse))},
-      ${Math.round(lerp(42,119,trans.kiPulse))},
-      ${Math.round(lerp(32,46,trans.kiPulse))}
+      ${Math.round(lerp(176,255,trans.kiPulse))},
+      ${Math.round(lerp(42,241,trans.kiPulse))},
+      ${Math.round(lerp(32,181,trans.kiPulse))}
     )`;
+
+    ki.style.webkitTextStroke=trans.kiPulse>.001
+      ?`${.6*trans.kiPulse}px ${GOLD.edge}`
+      :"0";
 
     ki.style.textShadow=trans.kiPulse>.001
       ?`0 0 ${trans.kiPulse*9}px rgba(217,179,76,.55)`
@@ -1590,12 +2225,14 @@ function mountVisualization(host){
 
     relay.style.opacity=0;
 
-    const exit=reduced.matches?1:1-progress(s,82,84);
+    const exit=reduced.matches
+      ?1
+      :1-progress(s,82,84);
 
     cv.style.opacity=exit;
     overlay.style.opacity=exit;
 
-    /* Independent Ki already float during prologue. */
+    /* Independent Ki float during prologue. */
 
     if(s<18){
 
@@ -1659,6 +2296,7 @@ function mountVisualization(host){
     const icon=paused?icons.play:icons.pause;
 
     if(pause.dataset.icon!==icon){
+
       pause.innerHTML=icon;
       pause.dataset.icon=icon;
     }
@@ -1683,12 +2321,28 @@ function mountVisualization(host){
 
     if(disposed)return;
 
-    W=cv.clientWidth||host.clientWidth||340;
-    H=cv.clientHeight||350;
+    const w=cv.clientWidth||host.clientWidth||340;
+    const h=cv.clientHeight||350;
+    const d=Math.min(window.devicePixelRatio||1,2);
 
-    const d=DPR=Math.min(window.devicePixelRatio||1,2);
+    /* Avoid redundant canvas initialization. */
+
+    if(
+      cv.width===Math.round(w*d)&&
+      cv.height===Math.round(h*d)&&
+      W===w&&
+      H===h&&
+      DPR===d&&
+      paper.width===cv.width&&
+      paper.height===cv.height
+    )return;
+
+    W=w;
+    H=h;
+    DPR=d;
 
     for(const canvas of [cv,paper,scratch]){
+
       canvas.width=Math.round(W*d);
       canvas.height=Math.round(H*d);
     }
@@ -1704,21 +2358,33 @@ function mountVisualization(host){
   /* CONTINUOUS PLAYBACK */
 
   function canAnimate(){
-    return !disposed&&!paused&&visible&&!document.hidden;
+
+    return(
+      !disposed&&
+      !paused&&
+      visible&&
+      !document.hidden
+    );
   }
 
   function stop(){
+
     if(frame)cancelAnimationFrame(frame);
+
     frame=0;
     previous=0;
     lastDraw=0;
   }
 
   function schedule(){
-    if(!frame&&canAnimate())frame=requestAnimationFrame(tick);
+
+    if(!frame&&canAnimate()){
+      frame=requestAnimationFrame(tick);
+    }
   }
 
   function updatePlayback(){
+
     if(canAnimate())schedule();
     else stop();
   }
@@ -1728,21 +2394,28 @@ function mountVisualization(host){
     frame=0;
 
     if(!canAnimate()){
+
       previous=0;
       return;
     }
 
     const dt=previous
-      ?Math.min(.05,Math.max(0,(now-previous)/1000))
+      ?Math.min(
+        .05,
+        Math.max(0,(now-previous)/1000)
+      )
       :0;
 
     previous=now;
 
     clock+=dt;
 
-    if(clock>=CORE_DURATION)clock%=CORE_DURATION;
+    if(clock>=CORE_DURATION){
+      clock%=CORE_DURATION;
+    }
 
     if(now-lastDraw>=30){
+
       draw();
       lastDraw=now;
     }
@@ -1757,19 +2430,23 @@ function mountVisualization(host){
     $("shell").lang=language;
 
     $("language").setAttribute(
-      "aria-label",tr("Language","言語")
+      "aria-label",
+      tr("Language","言語")
     );
 
     $("playback").setAttribute(
-      "aria-label",tr("Playback controls","再生操作")
+      "aria-label",
+      tr("Playback controls","再生操作")
     );
 
     $("lang-en").setAttribute(
-      "aria-pressed",String(language==="en")
+      "aria-pressed",
+      String(language==="en")
     );
 
     $("lang-ja").setAttribute(
-      "aria-pressed",String(language==="ja")
+      "aria-pressed",
+      String(language==="ja")
     );
 
     setText(
@@ -1853,6 +2530,7 @@ function mountVisualization(host){
 
       paused=true;
       clock=81;
+
       draw();
     }
 
@@ -1865,17 +2543,119 @@ function mountVisualization(host){
 
   const observer=
     typeof ResizeObserver!=="undefined"
-      ?new ResizeObserver(resize)
+      ?new ResizeObserver(()=>{
+
+        resize();
+
+        if(fullViewportStart){
+          scheduleViewport();
+        }
+
+      })
       :null;
 
   observer?.observe(cv);
 
+  /* FULL-VIEWPORT INITIAL START
+
+     Start only when the entire visualization
+     fits within the visible reading area.
+
+     On shorter screens, use the complete
+     animated field or maximum attainable view.
+  */
+
+  function checkViewport(){
+
+    visibilityFrame=0;
+
+    if(disposed)return;
+
+    const vv=window.visualViewport;
+
+    const top=vv?vv.offsetTop:0;
+
+    const bottom=
+      top+(vv?vv.height:window.innerHeight);
+
+    const header=
+      document.querySelector(".site-header");
+
+    const headerBottom=header
+      ?header.getBoundingClientRect().bottom
+      :top;
+
+    const upper=Math.min(
+      bottom,
+      Math.max(top,headerBottom)
+    );
+
+    const height=bottom-upper;
+
+    const whole=scene.getBoundingClientRect();
+    const field=cv.getBoundingClientRect();
+
+    const inView=r=>Math.max(
+      0,
+      Math.min(r.bottom,bottom)-
+      Math.max(r.top,upper)
+    );
+
+    const tolerance=4;
+
+    if(!viewportStarted){
+
+      const wholeFits=
+        whole.height<=height+tolerance;
+
+      const fieldFits=
+        field.height<=height+tolerance;
+
+      const ready=wholeFits
+
+        ?inView(whole)>=whole.height-tolerance
+
+        :fieldFits
+
+          ?inView(field)>=field.height-tolerance
+
+          :inView(field)>=height-tolerance;
+
+      viewportStarted=
+        height>0&&
+        field.height>0&&
+        ready;
+    }
+
+    visible=
+      viewportStarted&&
+      height>0&&
+      inView(field)>1;
+
+    updatePlayback();
+  }
+
+  function scheduleViewport(){
+
+    if(!visibilityFrame&&!disposed){
+
+      visibilityFrame=
+        requestAnimationFrame(checkViewport);
+    }
+  }
+
+  /* Preserve existing behavior for independently
+     embedded components without viewport-start. */
+
   const intersection=
+
+    !fullViewportStart&&
     typeof IntersectionObserver!=="undefined"
 
       ?new IntersectionObserver(entries=>{
 
-        visible=entries[0]?.isIntersecting??true;
+        visible=
+          entries[0]?.isIntersecting??true;
 
         updatePlayback();
 
@@ -1885,20 +2665,60 @@ function mountVisualization(host){
 
   intersection?.observe(scene);
 
-  const onVisibility=()=>updatePlayback();
+  if(fullViewportStart){
 
-  document.addEventListener("visibilitychange",onVisibility);
+    window.addEventListener(
+      "scroll",scheduleViewport,{passive:true}
+    );
+
+    window.addEventListener(
+      "resize",scheduleViewport
+    );
+
+    window.visualViewport?.addEventListener(
+      "resize",scheduleViewport
+    );
+
+    window.visualViewport?.addEventListener(
+      "scroll",scheduleViewport
+    );
+  }
+
+  const onVisibility=()=>{
+
+    if(fullViewportStart){
+      scheduleViewport();
+    }
+
+    updatePlayback();
+  };
+
+  document.addEventListener(
+    "visibilitychange",onVisibility
+  );
 
   window.addEventListener("resize",resize);
 
   const onFonts=()=>{
 
-    if(!disposed)draw();
+    if(!disposed){
+
+      draw();
+
+      if(fullViewportStart){
+        scheduleViewport();
+      }
+    }
   };
 
   document.fonts?.ready.then(onFonts);
 
   resize();
+
+  if(fullViewportStart){
+    scheduleViewport();
+  }
+
   updatePlayback();
 
   /* CLEANUP */
@@ -1912,11 +2732,37 @@ function mountVisualization(host){
     observer?.disconnect();
     intersection?.disconnect();
 
-    reduced.removeEventListener?.("change",onMotion);
+    if(visibilityFrame){
+      cancelAnimationFrame(visibilityFrame);
+    }
 
-    document.removeEventListener("visibilitychange",onVisibility);
+    window.removeEventListener(
+      "scroll",scheduleViewport
+    );
 
-    window.removeEventListener("resize",resize);
+    window.removeEventListener(
+      "resize",scheduleViewport
+    );
+
+    window.visualViewport?.removeEventListener(
+      "resize",scheduleViewport
+    );
+
+    window.visualViewport?.removeEventListener(
+      "scroll",scheduleViewport
+    );
+
+    reduced.removeEventListener?.(
+      "change",onMotion
+    );
+
+    document.removeEventListener(
+      "visibilitychange",onVisibility
+    );
+
+    window.removeEventListener(
+      "resize",resize
+    );
 
     root.replaceChildren();
   };
@@ -1930,7 +2776,8 @@ export class SeitoRyuMusubiElement extends HTMLElement{
     "mode",
     "start",
     "controls",
-    "autoplay"
+    "autoplay",
+    "viewport-start"
   ];
 
   connectedCallback(){
@@ -1969,5 +2816,3 @@ if(!customElements.get("seito-ryu-musubi")){
     SeitoRyuMusubiElement
   );
 }
-
-/* END — V1.9.3 THE SEED OF THE HOLY CITY */
