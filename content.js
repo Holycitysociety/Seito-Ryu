@@ -1,6 +1,6 @@
 /* =========================================================
    SEITO-RYŪ CONTENT
-   Engi — English Canonical · Editorial Redline 16.7
+   Engi — English Canonical · Editorial Redline 16.9
 
    CANONICAL MODEL
    ENGLISH IS CANONICAL.
@@ -73,12 +73,12 @@ const sections = [
   jpTitle: "二〇二六年九月十日",
   enTitle: "nobody, somewhere",
   jp: `
-　始まりは、ごく普通の理由からだった。私はもう一度稽古をしたかった。かつて知っていた合気武道を取り戻したかった。古い本を引っぱり出した。少しずつ記憶が戻るにつれ、自分がどう稽古したいのか、どう稽古する必要があるのかを考え始めた。そんなふうに稽古できる場所はどこにあるのだろう。自分が流派を組織することまで考えるとは思っていなかった。
-　それまで、あまり決着をつける必要のなかった問いが一つあった。もし自分が稽古の場を立ち上げるのなら、私が受け継ごうとしている系譜とは、正確には何なのか。
-　よく知られた部分は知っていた。植芝盛平は武田惣角に学び、その惣角の背後には、大東流がさらに古い源氏の継承に連なるという主張があった。古い名は以前から耳にしていたが、それぞれが頭の中ではっきり区別されていなかった。その週、私は初めて本気で興味を持った。
+　始まりは、ごく普通の理由からだった。私はもう一度稽古をしたかった。かつて知っていた合気武道を取り戻したかった。古い本を引っぱり出した。記憶が戻るにつれ、自分がどう稽古したいのか、どう稽古する必要があるのかを考え始めた。そんなふうに稽古できる場所はどこにあるのだろう。自分が新たな流派の創設を考えるようになるとは思っていなかった。
+　それまで、特に決着をつける必要のなかった問いが一つあった。もし自分が稽古の場を立ち上げるのなら、私が受け継ごうとしている系譜とは、正確には何なのか。
+　よく知られた部分は知っていた。植芝盛平は武田惣角に学び、その惣角の背後には、大東流がさらに古い源氏の継承に連なるという主張があった。それらの古い名は以前から耳にしていたが、互いにどうつながっているのか、よく分かっていなかった。その週、私は初めて本気で興味を持った。
 　祈りの最中、その問いがまた戻ってきた。中世の源氏に遡るとされる武術が、どのようにして惣角がやがて植芝に教える大東流になったのか。
 　ほとんどの人はもう帰っていた。私は残っていた。しばらくして、一人の老人も残っていることに気づいた。前にも目には入っていたのだろうが、本当に意識してはいなかった。ただ静かにそこにいて、特に急いで行く場所などないように見えた。
-　やがて彼はこちらを見て、どこから来たのか、そして何を考えているのかと尋ねた。
+　やがて彼はこちらを見て、どこから来たのか、何が気になっているのかと尋ねた。
 「サウスカロライナ州のチャールストンです。ええと、系譜のことを」と私は言った。「合気道をご存じですか。どこで稽古するか考えているところなんです」
 「ホーリー・シティか。ずいぶん昔に行ったことがあるよ。グレースと呼ばれていた、あの細い銀色の橋を覚えている……」
 　彼は少し間を置いた。
@@ -89,12 +89,12 @@ const sections = [
 「ほら……もう少し後のことだ……源平合戦の頃……」
   `,
   en: [
-    { text: "It began for ordinary reasons. I wanted to train again, to regain what I knew of Aiki Budo. I got out the old books. As things began coming back to me, I began to consider how I wanted to train, how I needed to train. Where could I train like that? I had not expected to consider organizing a new school." },
-    { text: "There was a question I had never had much reason to settle before. If I was going to establish a practice, what exactly was the lineage I was seeking to inherit?" },
-    { text: "I knew the familiar part. Morihei Ueshiba studied under Takeda Sōkaku, and behind Sōkaku stood Daitō-ryū’s claim to a much older Minamoto inheritance. I had heard the ancient names before, but they had never separated themselves clearly in my mind. That week, for the first time, I became genuinely curious." },
+    { text: "It began for ordinary reasons. I wanted to train again, to regain what I knew of Aiki Budo. I got out the old books. As things came back to me, I began to consider how I wanted to train, how I needed to train. Where could I train like that? I had not expected to find myself contemplating the founding of a new school." },
+    { text: "There was one question I had never really needed to settle. If I was going to establish a practice, what exactly was the lineage I was seeking to inherit?" },
+    { text: "I knew the familiar part. Morihei Ueshiba studied under Takeda Sōkaku, and behind Sōkaku stood Daitō-ryū’s claim to a much older Minamoto inheritance. I had heard those ancient names before, but had never quite understood how they belonged together. That week, for the first time, I became genuinely curious." },
     { text: "I was at prayers when the question returned. How had an art said to descend from the medieval Minamoto become the Daitō-ryū that Sōkaku eventually taught to Ueshiba?" },
     { text: "Most of the people had left. I stayed behind. After a while, I realized that an elderly man had stayed behind too. I had noticed him earlier without really noticing him. He was simply there, quiet, as though there were nowhere in particular he needed to be." },
-    { text: "Eventually, he looked over and asked where I came from and what I was contemplating." },
+    { text: "Eventually, he looked over and asked where I was from and what was on my mind." },
     { text: "“Charleston, South Carolina. Ah, lineage,” I said. “Do you know Aikidō? I’m thinking about where to train.”" },
     { text: "“The Holy City? I was there many years ago. I remember that narrow silver bridge they called Grace…”" },
     { text: "He paused for a moment." },
@@ -117,7 +117,7 @@ const sections = [
 　義光から三代後、もう一つの教えが源氏の世界へ入ってきた。それは戦場から来たのではない。山から来たのだ……。
   `,
   en: [
-    { text: "Long before anyone thought of Aiki as the name of an art, the Minamoto already possessed a lethal martial inheritance. Minamoto no Yoshimitsu stood near its beginning. From him came methods of striking, grappling, controlling a joint, keeping one’s balance, and taking another’s. Those methods passed through his descendants into the Kai-Genji, and among them into the house of Takeda. There, according to the tradition, lay the foundations of the jūjutsu that would become Daitō-ryū." },
+    { text: "Long before anyone thought of Aiki as the name of an art, the Minamoto already possessed a lethal martial inheritance. Minamoto no Yoshimitsu stood near its beginning. From him came methods of striking, grappling, controlling a joint, keeping one’s balance, and taking another’s. Those methods passed through his descendants into the Kai-Genji, and among them into the house of Takeda. There, according to tradition, lay the foundations of the jūjutsu that would become Daitō-ryū." },
     { text: "Three generations after Yoshimitsu, another teaching entered the Minamoto world. It did not come from a battlefield. It came from a mountain…" }
   ]
 },
@@ -129,22 +129,22 @@ const sections = [
   jpTitle: "鞍馬と法",
   enTitle: "Kurama",
   jp: `
-　牛若丸という高貴な少年がいた。父は殺され、家は没落し、まだ幼いうちに都の北にある鞍馬山へ送られた。
+　それから彼は、牛若丸という高貴な生まれの少年の話をしてくれた。父は殺され、家は没落し、まだ幼いうちに都の北にある鞍馬山へ送られた。
 　そこで少年は、鞍馬の大天狗であり、虎の巻の守り手である鬼一法眼の教えを受けた……。
 　その巻は、武術の技の目録よりも深いものを教えた。物事を正しく秩序づける法である。
 　結び（むすび）とは、物事を結びつける働きである。そして産び（むすび）とは、それらが調和して結びつくことで新たなものを生み出す神聖な働きである。
 　その教えは、簡潔な言葉で表された。『法に従って見よ。そうすれば、ふさわしい働きは自ら現れる』
-　少年は十六歳頃に鞍馬を離れ、北の平泉へ向かった。そこで藤原秀衡が彼を保護した。彼はそこに六年間いた。聖なる山で教えを受けることと、それを日々の暮らし、稽古、退屈、誇り、そして歳を重ねることの中で保ち続けることは別のことだ。少年は比類なき武人へと成長した。
+　少年は十六歳頃に鞍馬を離れ、北の平泉へ向かった。そこで藤原秀衡の庇護のもと、六年間を過ごした。聖なる山で教えを受けることと、それを保ち続けることは別のことだ。日々の暮らし、稽古、退屈、誇り、そして歳を重ねる中で、その教えを携え続けるのである。少年は比類なき武人へと成長した。
 　そして一一八〇年、分かれていた源氏の諸家は戦によって結集していった……。若者は平泉から南へ向かい、兄の頼朝に加わった。その頃には、もう別の名を持っていた……。
 　源義経。
   `,
   en: [
-    { text: "There was a noble youth called Ushiwakamaru. His father had been killed, his house had fallen, and while still young he was sent to Mount Kurama, north of the capital." },
+    { text: "Then he told me of a boy of noble birth called Ushiwakamaru. His father had been killed, his house had fallen, and while still young he was sent to Mount Kurama, north of the capital." },
     { text: "There the boy came under the instruction of the Great Tengu of Kurama, Kiichi Hōgen, keeper of the 虎の巻, the Tora no Maki scroll…" },
     { text: "The scroll taught something deeper than a catalogue of martial techniques: the Law by which things are rightly ordered." },
     { text: "There is 結び, musubi, the joining of things. And there is 産び, Musubi, the sacred working by which their harmonious union brings forth something new." },
     { text: "The teaching was expressed in a simple maxim: ‘See according to the Law, and the appropriate action will reveal itself.’" },
-    { text: "The boy left Kurama at about sixteen and went north to Hiraizumi, where Fujiwara no Hidehira gave him protection. He stayed there for six years. A teaching received on a sacred mountain is one thing. Carrying it through ordinary days, through training, boredom, pride, and growing older, is another. The boy became a peerless warrior." },
+    { text: "At about sixteen, the boy left Kurama and went north to Hiraizumi, where he spent six years under the protection of Fujiwara no Hidehira. It is one thing to receive a teaching on a sacred mountain. It is another to carry it through ordinary days, through training, boredom, pride, and growing older. The boy became a peerless warrior." },
     { text: "Then, in 1180, the divided Minamoto houses were drawn together by war… and the young man rode south from Hiraizumi to join his elder brother Yoritomo. By then he had another name…" },
     { text: "Minamoto no Yoshitsune." }
   ]
@@ -158,12 +158,12 @@ const sections = [
   enTitle: "Yoshitsune Learns to See",
   jp: `
 　義経が伝説となったのは、他の者には見えない可能性を見たからだ。地形は機会になる。敵の予測は弱点になる。不可能だと思われていた道こそ、まさに進む価値のある道となる。そして関係そのものを変えられるなら、力に必ずしも正面から対抗する必要はない。
-　これは単なる戦略ではなかった。鞍馬で出会った生成の理の武における表現、すなわち産びの武だった。義経は、あらかじめ決められた答えの中から一つを選ぶだけではなかった。眼前にあるものだけでなく、そこから何が生まれ得るのかを見ることを学んでいた。法に従って見よ。そうすれば、ふさわしい働きは自ら現れる。
+　これは単なる戦略ではなかった。鞍馬で出会った生成の理の武における表現、すなわち産びの武だった。義経は、あらかじめ決められた答えの中から選ぶだけではなかった。眼前にあるものだけでなく、そこから何が生まれ得るのかを見ることを学んでいた。法に従って見よ。そうすれば、ふさわしい働きは自ら現れる。
 　後世の人々は、義経を単なる剣士としてではなく、完全な武人の像として記憶することになる。馬と弓、刃と組討、戦略と指揮、地形、欺き、時機、そして人を治めること。無数の家と流派が、その継承の一部を運ぶことになる。残ったものもあれば、他の伝統へ溶け込んだものもあり、完全に消えたものもある。
   `,
   en: [
     { text: "Yoshitsune became legendary because he saw possibilities others did not. Terrain becomes opportunity. Enemy expectation becomes vulnerability. The route believed impossible becomes precisely the route worth taking, and force need not always be opposed if the relationship itself can be changed." },
-    { text: "This was not merely strategy. It was Musubi no Bu, 産びの武, the martial expression of the generative principle he had encountered at Kurama. Yoshitsune did not simply select from predetermined answers. He had learned to see not merely what was before him, but what might arise from it. See according to the Law, and the appropriate action will reveal itself." },
+    { text: "This was not merely strategy. It was Musubi no Bu, 産びの武, the martial expression of the generative principle he had encountered at Kurama. Yoshitsune did not merely choose among predetermined answers. He had learned to see not merely what was before him, but what might arise from it. See according to the Law, and the appropriate action will reveal itself." },
     { text: "Later generations would remember Yoshitsune not merely as a swordsman, but as an image of the complete warrior: horse and bow, blade and grappling, strategy and command, terrain, deception, timing, and the governance of men. Countless houses and ryūha would carry pieces of that inheritance. Some endured. Some merged into other traditions. Some disappeared entirely." }
   ]
 },
@@ -230,7 +230,7 @@ const sections = [
     { seal: "MA-AI", text: "Before them lies Ichi-no-Tani: sea, roads, mountain, and enemy strength. Together, they define the reality between the armies. The steep rear terrain seems to exclude mounted entry. To the Taira, their rear is protected by the mountain." },
     { text: "The Minamoto engage the front approaches. The Taira see what they expect to see, and naturally they answer it. Men run to their stations. Bows turn. Spears gather. Attention narrows." },
     { seal: "SEN", text: "But Yoshitsune does not accept the field the Taira prepared for him. He takes the initiative by acting on a possibility their defense has excluded. The mountain itself becomes the approach." },
-    { text: "Five of the twelve aishitagau yakara were assigned individual roles in the coming battle. Itagaki Kanenobu and Takeda Ariyoshi remain with the Kai-Genji command at the front. Yasuda Yoshisada holds the rear command. Ōuchi Koreyoshi and Nakahara Chikayoshi remain with Yoshitsune as aides-de-camp. Seven remain." },
+    { text: "Five of the twelve aishitagau yakara are assigned individual roles in the coming battle. Itagaki Kanenobu and Takeda Ariyoshi remain with the Kai-Genji command at the front. Yasuda Yoshisada holds the rear command. Ōuchi Koreyoshi and Nakahara Chikayoshi remain with Yoshitsune as aides-de-camp. Seven remain." },
     { text: "Each brings nine mounted men. Seven groups of ten… seventy-odd riders gathered around Yoshitsune. The old record remembers the 殊なる勇士七十余騎, kotonaru yūshi nanajū-yoki." },
     { seal: "TAI-SABAKI", text: "The Minamoto host does not merely add more forces to the front line. Yoshitsune and Tashiro Nobutsuna conceive a movement around the prepared defense." },
     { text: "Tora no koku! The Hour of the Tiger. Yoshitsune and the seventy move toward Hiyodorigoe. They come to the edge. The slope is steep. Armor is heavy. But horses are brave animals." },
@@ -282,14 +282,14 @@ const sections = [
   enTitle: "The Two Inheritances Meet",
   jp: `
 　そしてそこで……二つの継承が出会った。大東流の柔術は義光を通って来た。義経を通して、合気が武田の継承へ入った。武田信義はその両方を受け取り、先へ運んだ。
-　だが、義経の教えは全体のまま残らなかった。継承は異なる家と流派を通って移り、それぞれが事情に応じて必要なものを保存した。
+　だが、義経の教えは全体のまま残らなかった。継承は異なる家と流派を通じて伝わり、それぞれが自らの事情に応じて必要なものを保存した。
 　小笠原は武人の形を伝えた。礼法、弓術、弓馬術。身体、弓、馬、そして正しい関係。
 　武田本流はより大きな戦の術を継承し、それは後世、武田信玄と武田流を通して表現された。
 　大東流は、武田家の個人の武の継承を運び続けた。
   `,
   en: [
     { text: "And there… the two inheritances met. The jūjutsu of Daitō-ryū had come through Yoshimitsu. Through Yoshitsune, Aiki entered the inheritance of Takeda. Takeda Nobuyoshi received them both and carried them forward." },
-    { text: "But Yoshitsune’s teachings did not remain whole. The inheritance moved through different houses and ryūha, each preserving what circumstance required." },
+    { text: "But Yoshitsune’s teachings did not remain whole. The inheritance passed through different houses and ryūha, each preserving what its circumstances required." },
     { text: "Ogasawara carried the warrior’s form: reihō, kyūjutsu, and kyūbajutsu. Body, bow, horse, and right relationship." },
     { text: "The main branch of Takeda carried forward the greater art of war, expressed in later generations through Takeda Shingen and Takeda-ryū." },
     { text: "Daitō-ryū carried forward the personal martial inheritance of the Takeda house." }
@@ -307,14 +307,14 @@ const sections = [
   jpTitle: "会津へ",
   enTitle: "Into Aizu",
   jp: `
-　大東流は武田の代々を通り、やがて会津へ入った。そこで武術を取り巻く世界が変わった。開かれた戦場は城となった。鎧は礼装へ変わった。丘は廊下や座敷になった。男は武器を帯びていることもあれば、抜くことを禁じられていることもある。礼法が距離を支配した。技術的には巧みな行為であっても、政治的には惨事になり得た。
+　大東流は武田の代々を通り、やがて会津へ入った。そこで、その武術が息づいてきた世界が変わった。開かれた戦場は城となった。鎧は礼装へ変わった。丘は廊下や座敷になった。男は武器を帯びていることもあれば、抜くことを禁じられていることもある。礼法が距離を支配した。技術的には巧みな行為であっても、政治的には惨事になり得た。
 　だから、古い問題は小さくなったが、単純にはならなかった。かつて丘と軍勢の間で測られていたものが、二人の身体の間の空間へ圧縮された。鞍馬は見る方法を教えた。一ノ谷は、それを軍勢の規模で示した。会津で大東流は、それを二つの身体の狭い間へと移し、後に合気と呼ばれる働きがそこで磨かれた。
-　そして会津の武田惣角が現れた。彼を通じて、大東流は近代日本へ入った。惣角は恐るべき武の継承を持っていたが、大東流の内部では、合気という言葉がそのより深い働きを区別するようになった。
+　そして会津の武田惣角が現れた。彼を通じて、大東流は近代日本へ入った。惣角は恐るべき武の継承を担っていたが、大東流の内部では、合気という言葉がそのより深い働きを区別するようになった。
   `,
   en: [
-    { text: "Daitō-ryū passed through the Takeda generations and, in time, into Aizu. There the world around the art changed. The open battlefield became the castle. Armor gave way to formal clothing. Hills became corridors and chambers. A man might be armed, or forbidden to draw at all. Etiquette governed distance. A technically skillful act could still become a political disaster." },
+    { text: "Daitō-ryū passed through the Takeda generations and, in time, into Aizu. There, the world in which the art had lived changed. The open battlefield became the castle. Armor gave way to formal clothing. Hills became corridors and chambers. A man might be armed, or forbidden to draw at all. Etiquette governed distance. A technically skillful act could still become a political disaster." },
     { text: "So the old problem became smaller without becoming simpler. What had once been measured across hills and formations was compressed into the space between two people. Kurama had taught a way of seeing. Ichi-no-Tani had shown it across an army. In Aizu, Daitō-ryū brought it within the narrow interval between two bodies, and the operation later called Aiki was refined there." },
-    { text: "Then came Takeda Sōkaku of Aizu. Through him, Daitō-ryū entered modern Japan. Sōkaku had a formidable martial inheritance, but within Daitō-ryū the word Aiki came to distinguish its deeper operation." }
+    { text: "Then came Takeda Sōkaku of Aizu. Through him, Daitō-ryū entered modern Japan. Sōkaku carried a formidable martial inheritance, but within Daitō-ryū the word Aiki came to distinguish its deeper operation." }
   ],
   historicalNote: {
     jp: "武田家から会津への伝承は伝統的な系譜の説明に基づくものであり、本縁起では独立して史料の検証を行っていない。",
@@ -329,12 +329,12 @@ const sections = [
   jpTitle: "惣角から植芝へ",
   enTitle: "From Sōkaku to Ueshiba",
   jp: `
-　惣角の最も重要な弟子の一人が植芝盛平だった。一九二二年、惣角が植芝の住んでいた綾部で教えた頃には、その区別は現存する呼称に現れるほど明確になっていた。大東流合気柔術。
+　惣角の最も重要な弟子の一人が植芝盛平だった。一九二二年、惣角は植芝の住んでいた綾部で教えた。その頃には、その区別は現存する呼称に現れるほど明確になっていた。大東流合気柔術。
 　植芝は合気をさらに先へ運んだ。彼にとって合気は、技を完成させること以上のものだった。彼はやがて武産合気、すなわち武において技を生み出す合気を語るようになった。
 　合気は技を磨くだけではない。その最高の働きにおいて、合気は技を生む。
   `,
   en: [
-    { text: "Among Sōkaku’s most important students was Morihei Ueshiba. By the time Sōkaku taught at Ayabe in 1922, where Ueshiba was living, the distinction was explicit enough to appear in surviving terminology: Daitō-ryū Aiki-jūjutsu." },
+    { text: "Among Sōkaku’s most important students was Morihei Ueshiba. In 1922, Sōkaku taught in Ayabe, where Ueshiba was living. By then, the distinction was explicit enough to appear in surviving terminology: Daitō-ryū Aiki-jūjutsu." },
     { text: "Ueshiba carried Aiki farther. For him, Aiki was something greater than the perfection of technique. He came to speak of 武産合気, Takemusu Aiki, generative martial Aiki." },
     { class: "closing", text: "Aiki does not merely polish technique. At its highest operation, Aiki gives birth to technique." }
   ]
@@ -347,17 +347,17 @@ const sections = [
   jpTitle: "武産合気と合気産び実験場",
   enTitle: "Takemusu Aiki and the Aiki Musubi Jikkenjō",
   jp: `
-　武産合気を探究するには、稽古はいつまでも、問いが発せられる前からすべての答えが分かっている世界に留まることはできない。
+　君が武産合気を探究するのであれば、君の稽古はいつまでも、問いが発せられる前からすべての答えが分かっている世界に留まることはできない。
 　源氏には、そのような不確実性を作り出す必要はなかった。彼らの置かれた状況が十分以上に与えていた。君は自分の時代に、その同じ理をいかに探究するかを見いださねばならない。
-　植芝が武産合気と呼んだものは、合気産びが武に現れたものだ。その理そのものは武道に限られるものではない。
+　植芝が武産合気と呼んだものは、武術を通して表現された合気産びだ。だが、合気産びそのものは武道に限られるものではない。
 　君は合気産びの武を探究する新たな流派を興すべきだ。
 　合気産び実験場。
 　そういえば、大先生はこのことをよくご存じだった。ホーリー・シティにそのようなものが生まれるのを、きっと喜ばれると思うよ。
   `,
   en: [
-    { text: "To study Takemusu Aiki, practice cannot remain forever in a world where every answer is known before the question is asked." },
+    { text: "If you are to study Takemusu Aiki, your practice cannot remain forever in a world where every answer is known before the question is asked." },
     { class: "sequence", text: "The Minamoto did not need to create such uncertainty. Their circumstances gave them more than enough. You must discover how to study that same principle in your own time." },
-    { text: "What Ueshiba called Takemusu Aiki is the martial expression of Aiki Musubi. The principle itself is not confined to budō." },
+    { text: "What Ueshiba called Takemusu Aiki is Aiki Musubi expressed through the martial arts. But Aiki Musubi itself is not confined to budō." },
     { class: "closing", text: "You should found a new ryūha devoted to the study of Aiki Musubi no Bu, 合気産びの武." },
     { text: "An 合気産び実験場, Aiki Musubi Jikkenjō." },
     { text: "You know, Ō-Sensei understood these things rather well. I think he would be pleased to see such a thing arise in the Holy City." }
@@ -371,15 +371,15 @@ const sections = [
   jpTitle: "帰還",
   enTitle: "Return",
   jp: `
-　一瞬、自分がどこにいるのかを忘れていた。私はまったく別の場所へ行っていた。老人は私を鞍馬の山から幾世紀にもわたる武の継承へと導き、そして最初に抱いていた、まさにその問いへと連れ戻した。老人は一度も書き物を見ず、名前を探すこともなく、一度も話の筋を失わずに語った。
-　気づいたときには、老人はもうゆっくりと扉へ向かっていた。
+　一瞬、自分がどこにいるのかを忘れていた。私はまったく別の場所へ行っていた。老人は私を鞍馬の山から幾世紀にもわたる武の継承へと導き、ついには最初に抱いていた、まさにその問いへと連れ戻した。老人は一度も書き物を見ず、名前を探すこともなく、一度も話の筋を失わずに語った。
+　我に返ると、老人はもうゆっくりと扉へ向かっていた。
 「すみません」と私は呼びかけた。「お名前は？」
 「吉岡だ」
 「新しい流派、うまくやりなさいよ、若いの！」
   `,
   en: [
-    { text: "For a moment, I forgot where I was. I was somewhere else entirely. He had taken me from the mountains of Kurama through centuries of martial inheritance, and back to the very question with which I had begun. He spoke without notes, without searching for a name, without losing the thread once." },
-    { text: "By the time I noticed, the old man was already making his way slowly toward the door." },
+    { text: "For a moment, I forgot where I was. I was somewhere else entirely. He had taken me from the mountains of Kurama, through centuries of martial inheritance, only to bring me back to the very question with which I had begun. He spoke without notes, without searching for a name, without losing the thread once." },
+    { text: "When I came back to myself, the old man was already making his way slowly toward the door." },
     { text: "“Excuse me, sir,” I called. “What’s your name?”" },
     { text: "“I’m Yoshioka.”" },
     { text: "“Good luck with your new school, son!”" }
