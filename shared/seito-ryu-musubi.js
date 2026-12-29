@@ -1,18 +1,17 @@
-/* SEITO-RYU MUSUBI V1.9.1 — THE SEED OF THE HOLY CITY
-   90-second narrative; compact upright typography and deliberate Mu transformation.
-   Selective pigment dilution; constant motion speed.
-   Anticipatory captions; continuous Mi particles enter both inscriptions.
-   Simultaneous Golden Bridge and Heavenly Pillar; paired fruits return a seed.
-   Independent Ki and full-strength background pigment visible from the first frame.
+/* SEITO-RYU MUSUBI V1.9.2
+   THE SEED OF THE HOLY CITY
+   84-second bilingual illuminated folio.
+   Continuous motion, refined Mu transformation.
+   English/Japanese toggle and previous-event navigation.
    No dependencies or institutional changes. */
 
-const TAU = Math.PI * 2;
-const CORE_DURATION = 90;
-const STYLE = {speed:8,radiation:.13,trails:1,sphereFinalRadius:2.75};
-const INK = {sumi:"#292722",indigo:"#52636e",gold:"#d9b34c",shu:"#b02a20",white:"#fff9eb"};
+const TAU=Math.PI*2;
+const CORE_DURATION=84;
+const STYLE={speed:8,radiation:.13,trails:1,sphereFinalRadius:2.75};
+const INK={sumi:"#292722",indigo:"#52636e",gold:"#d9b34c",shu:"#b02a20",white:"#fff9eb"};
 
-const BRUSH = '"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif';
-const SERIF = '"Bodoni 72",Baskerville,"Iowan Old Style","Times New Roman",serif';
+const BRUSH='"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif';
+const SERIF='"Bodoni 72",Baskerville,"Iowan Old Style","Times New Roman",serif';
 
 const clamp=v=>Math.max(0,Math.min(1,v));
 const smooth=v=>{const u=clamp(v);return u*u*(3-2*u);};
@@ -24,33 +23,135 @@ const pulse=(s,a,b)=>Math.sin(Math.PI*clamp((s-a)/(b-a)));
 /* PRINCIPAL TITLES */
 
 export const STAGES=Object.freeze([
-  {jp:"聖都流",en:"Seito-ryū",heading:"Seito-ryū",meaning:"The generative birth of Seito-ryū.",start:0,duration:4},
-  {jp:"気",en:"Ki",heading:"Ki — Energy",meaning:"Created potential energy.",start:4,duration:6},
-  {jp:"気結び",en:"Ki musubi",heading:"Ki musubi",meaning:"Energies enter into relationship.",start:10,duration:30.5},
-  {jp:"合気結び",en:"Aiki musubi",heading:"Aiki musubi",meaning:"Ai joins Ki musubi, bringing the relationship into harmony.",start:40.5,duration:16},
-  {jp:"合気産び",en:"Aiki Musubi",heading:"Aiki Musubi",meaning:"Harmonized energies spontaneously bear fruit.",start:56.5,duration:14.5},
-  {jp:"実結び・実産び",en:"Mi musubi / Mi Musubi",heading:"Mi musubi / Mi Musubi",meaning:"Fruition through cultivation and spontaneous generation.",start:71,duration:10},
-  {jp:"聖都",en:"Seito",heading:"Seito — The Holy City",meaning:"Together, these fruits give rise to the seed of the Holy City.",start:81,duration:9}
+  {
+    jp:"聖都流",
+    en:"Seito-ryū",
+    heading:"Seito-ryū",
+    meaning:"The generative birth of Seito-ryū.",
+    start:0,
+    duration:4
+  },
+  {
+    jp:"気",
+    en:"Ki",
+    heading:"Ki — Energy",
+    meaning:"Created potential energy.",
+    start:4,
+    duration:6
+  },
+  {
+    jp:"気結び",
+    en:"Ki musubi",
+    heading:"Ki musubi",
+    meaning:"Energies enter into relationship.",
+    start:10,
+    duration:30.5
+  },
+  {
+    jp:"合気結び",
+    en:"Aiki musubi",
+    heading:"Aiki musubi",
+    meaning:"Ai joins Ki musubi, bringing the relationship into harmony.",
+    start:40.5,
+    duration:11
+  },
+  {
+    jp:"合気産び",
+    en:"Aiki Musubi",
+    heading:"Aiki Musubi",
+    meaning:"Harmonized energies spontaneously bear fruit.",
+    start:51.5,
+    duration:13.5
+  },
+  {
+    jp:"実結び・実産び",
+    en:"Mi musubi / Mi Musubi",
+    heading:"Mi musubi / Mi Musubi",
+    meaning:"Fruition through cultivation and spontaneous generation.",
+    start:65,
+    duration:10
+  },
+  {
+    jp:"聖都",
+    en:"Seito",
+    heading:"Seito — The Holy City",
+    meaning:"Together, these fruits give rise to the seed of the Holy City.",
+    start:75,
+    duration:9
+  }
 ]);
 
-/* INDEPENDENT NARRATION */
+/* BILINGUAL NARRATION */
 
 const CAPTIONS=[
-  {start:0,meaning:"The generative birth of Seito-ryū."},
-  {start:4,meaning:"Created potential energy."},
-  {start:10,meaning:"Energies enter into relationship."},
-  {start:18,meaning:"Heaven and Earth connect, bringing the relationship into alignment with celestial order.",axisLabels:true},
-  {start:30,meaning:"Ai emerges."},
-  {start:35,meaning:"Ai joins Ki musubi, bringing the relationship into harmony."},
-  {start:44,meaning:"Through their union, the relationship becomes generative."},
-  {start:64,meaning:"Harmonized energies spontaneously bear fruit.",annotation:"実 — Mi · Fruit"},
-  {start:71,meaning:"Fruition through cultivation and spontaneous generation."},
-  {start:81,meaning:"Together, these fruits give rise to the seed of the Holy City."}
+  {
+    start:0,
+    meaning:"The generative birth of Seito-ryū.",
+    ja:"合気産びによる聖都流の誕生。"
+  },
+  {
+    start:4,
+    meaning:"Created potential energy.",
+    ja:"創造された潜在的なエネルギー。"
+  },
+  {
+    start:10,
+    meaning:"Energies enter into relationship.",
+    ja:"気と気が結び合う。"
+  },
+  {
+    start:18,
+    meaning:"Heaven and Earth connect, bringing the relationship into alignment with celestial order.",
+    ja:"天地がつながり、その関係が天の理に沿い始める。",
+    axisLabels:true
+  },
+  {
+    start:30,
+    meaning:"Ai emerges.",
+    ja:"合が生まれる。"
+  },
+  {
+    start:35,
+    meaning:"Ai joins Ki musubi, bringing the relationship into harmony.",
+    ja:"合が気結びに加わり、調和が生まれる。"
+  },
+  {
+    start:44,
+    meaning:"Through their union, the relationship becomes generative.",
+    ja:"その結びが、産み出す働きへと変わる。"
+  },
+  {
+    start:58,
+    meaning:"Harmonized energies spontaneously bear fruit.",
+    ja:"調和した気は、おのずと実を結ぶ。",
+    annotation:"実 — Mi · Fruit",
+    annotationJa:"実"
+  },
+  {
+    start:65,
+    meaning:"Fruition through cultivation and spontaneous generation.",
+    ja:"培われる実りと、おのずと生まれる実り。"
+  },
+  {
+    start:75,
+    meaning:"Together, these fruits give rise to the seed of the Holy City.",
+    ja:"二つの実りが、聖都の種となる。"
+  }
 ];
 
 const FRUITS=[
-  {jp:"実結び",en:"Mi musubi",meaning:"Cultivated fruition"},
-  {jp:"実産び",en:"Mi Musubi",meaning:"Generative fruition"}
+  {
+    jp:"実結び",
+    en:"Mi musubi",
+    meaning:"Cultivated fruition",
+    ja:"培われる実り"
+  },
+  {
+    jp:"実産び",
+    en:"Mi Musubi",
+    meaning:"Generative fruition",
+    ja:"おのずと生まれる実り"
+  }
 ];
 
 function indexAt(items,s){
@@ -59,7 +160,8 @@ function indexAt(items,s){
   return i;
 }
 
-/* 90-SECOND CHOREOGRAPHY
+/* =====================================================
+   84-SECOND CHOREOGRAPHY
 
     0–4    Living prologue
     4–10   Ki
@@ -67,15 +169,13 @@ function indexAt(items,s){
    18–30   Heavenly Pillar and Golden Bridge
    30–35   Emergence of Ai
    35–44   Harmony and relay
-   44–64   Generative transformation
-   64–71   Birth of fruits
-   71–79   Paired fruition
-   79–81   Return of the two seeds
-   81–88   Seed of the Holy City
-   88–90   Dissolve
-
-   Independent Ki already float during the prologue.
-*/
+   44–58   Generative transformation
+   58–65   Birth of fruits
+   65–73   Paired fruition
+   73–75   Return of the two seeds
+   75–82   Seed of the Holy City
+   82–84   Dissolve
+   ===================================================== */
 
 function transformation(s){
 
@@ -98,18 +198,20 @@ function transformation(s){
       progress(s,35.7,36.6)*
       (1-progress(s,39.1,40.5)),
 
-    kiPulse:pulse(s,44.8,47),
+    /* Refined 14-second Mu sequence */
+
+    kiPulse:pulse(s,44,46),
 
     muFocus:
-      progress(s,47,49.5)*
-      (1-progress(s,59.5,61.5)),
+      progress(s,46,47.5)*
+      (1-progress(s,53,55)),
 
-    oldOpacity:1-progress(s,52,54),
-    newOpacity:progress(s,53.7,56.5),
+    oldOpacity:1-progress(s,49,50.2),
+    newOpacity:progress(s,50,51.5),
 
-    finalGold:progress(s,59.5,61.5),
+    finalGold:progress(s,53,55),
 
-    generativity:progress(s,62,69.8),
+    generativity:progress(s,56,63.8),
 
     centerPulse:pulse(s,32.2,34.6),
     releasePulse:pulse(s,35.7,36.6),
@@ -119,12 +221,7 @@ function transformation(s){
   };
 }
 
-/* DIRECTED VISUAL ATTENTION
-
-   V1.9.1:
-   No opening pigment dilution.
-   The field is fully visible during the prologue.
-*/
+/* DIRECTED VISUAL ATTENTION */
 
 const LAYERS=[
   "background","orbit","axis","rings",
@@ -155,7 +252,7 @@ const FOCUS=[
     nucleus:.5
   }],
 
-  [44,64,{
+  [44,58,{
     background:.35,
     orbit:.35,
     axis:.65,
@@ -164,7 +261,7 @@ const FOCUS=[
     fruit:.35
   }],
 
-  [64,71,{
+  [58,65,{
     background:.35,
     orbit:.35,
     axis:.65,
@@ -172,7 +269,7 @@ const FOCUS=[
     nucleus:.7
   }],
 
-  [71,81,{
+  [65,75,{
     background:.35,
     orbit:.35,
     axis:.65,
@@ -181,7 +278,7 @@ const FOCUS=[
     fruit:.35
   }],
 
-  [81,88,{
+  [75,82,{
     background:.45,
     orbit:.65,
     axis:.8,
@@ -209,11 +306,11 @@ function attention(s){
     }
   }
 
-  /* Strong isolation during the Mu transformation. */
+  /* Isolate Mu without slowing the living field. */
 
   const q=
-    progress(s,46.5,49)*
-    (1-progress(s,60.5,63));
+    progress(s,45.5,47.5)*
+    (1-progress(s,54,56));
 
   const muWeights={
     background:.12,
@@ -231,13 +328,15 @@ function attention(s){
   return out;
 }
 
-/* Continuous normal movement. */
+/* Normal uninterrupted movement. */
 
 function motionTime(s,k){
   return STYLE.speed*s;
 }
 
-/* COMPACT ILLUMINATED FOLIO */
+/* =====================================================
+   COMPACT BILINGUAL ILLUMINATED FOLIO
+   ===================================================== */
 
 const CSS=`
 
@@ -298,33 +397,81 @@ const CSS=`
   background:transparent;
 }
 
-#pause{
+/* Styled language and playback controls */
+
+#language,#playback{
   position:absolute;
   top:8px;
-  right:8px;
   z-index:3;
-  width:44px;
-  height:44px;
-  padding:0;
-  border:1px solid transparent;
-  border-radius:2px;
-  background:transparent;
-  color:#70634e;
-  font:16px Georgia,serif;
-  cursor:pointer;
+  display:flex;
+  gap:4px;
+}
+
+#language{
+  left:8px;
+}
+
+#playback{
+  right:8px;
+}
+
+.am-control{
   display:grid;
   place-items:center;
-}
-
-#pause:hover,#pause:focus-visible{
+  min-width:44px;
+  height:44px;
+  padding:0 7px;
+  border:1px solid var(--am-shu);
+  border-radius:3px;
+  background:#f2e7dbdb;
   color:var(--am-shu);
-  border-color:#b9a58d;
-  background:#f2e7db80;
+  font:600 14px/1 var(--am-serif);
+  cursor:pointer;
+  touch-action:manipulation;
 }
 
-#pause:focus-visible{
+.am-control svg{
+  width:21px;
+  height:21px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.am-control:hover:not(:disabled):not([aria-pressed="true"]){
+  background:#f8ecdf;
+}
+
+.am-control:focus-visible{
   outline:2px solid var(--am-shu);
   outline-offset:2px;
+}
+
+.am-control[aria-pressed="true"]{
+  background:var(--am-shu);
+  color:#fff9eb;
+}
+
+.am-control:disabled{
+  opacity:.38;
+  cursor:default;
+}
+
+/* Japanese narration typography */
+
+.am-shell[lang="ja"] #meaning,
+.am-shell[lang="ja"] .fruit-meaning,
+.am-shell[lang="ja"] #annotation,
+.am-shell[lang="ja"] #pillar-label,
+.am-shell[lang="ja"] #bridge-label{
+  font-family:
+    "Hiragino Mincho ProN",
+    "Yu Mincho",
+    "Noto Serif CJK JP",
+    serif;
+  line-height:1.5;
 }
 
 #annotation{
@@ -353,12 +500,14 @@ const CSS=`
 }
 
 #pillar-label{
-  top:12px;
+  top:58px;
 }
 
 #bridge-label{
   bottom:12px;
 }
+
+/* Upright compact narration */
 
 #narration{
   display:grid;
@@ -552,6 +701,7 @@ const CSS=`
 /* PROCEDURAL WASHI AND PIGMENT */
 
 function rng(seed){
+
   let v=seed>>>0;
 
   return()=>{
@@ -583,6 +733,7 @@ function makeWash(kind,variant){
     [251,245,229];
 
   for(let y=0;y<n;y++){
+
     for(let x=0;x<n;x++){
 
       const u=(x+.5-n/2)/(n/2);
@@ -624,6 +775,7 @@ function makeWash(kind,variant){
       const idx=(y*n+x)*4;
 
       for(let k=0;k<3;k++){
+
         d[idx+k]=
           lerp(base[k],[139,126,107][k],stain)+
           (grain-.5)*12;
@@ -638,7 +790,9 @@ function makeWash(kind,variant){
   return canvas;
 }
 
-/* WEB COMPONENT INITIALIZATION */
+/* =====================================================
+   WEB COMPONENT INITIALIZATION
+   ===================================================== */
 
 function mountVisualization(host){
 
@@ -659,28 +813,62 @@ function mountVisualization(host){
   const initial=
     host.hasAttribute("start")
       ?Number(host.getAttribute("start"))
-      :(fieldOnly?87:0);
+      :(fieldOnly?81:0);
 
   const start=
     Number.isFinite(initial)
       ?Math.max(0,Math.min(CORE_DURATION-.01,initial))
       :0;
 
+  /* Independent language preference */
+
+  const LANG_KEY="seito-ryu-musubi-language";
+
+  let language="en";
+
+  try{
+    if(localStorage.getItem(LANG_KEY)==="ja"){
+      language="ja";
+    }
+  }catch{}
+
+  const tr=(en,ja)=>language==="ja"?ja:en;
+
+  const icons={
+    back:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>',
+
+    pause:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>',
+
+    play:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>'
+  };
+
   root.innerHTML=`
 
     <style>${CSS}</style>
 
-    <section class="am-shell${fieldOnly?" am-field-only":""}">
+    <section
+      id="shell"
+      lang="${language}"
+      class="am-shell${fieldOnly?" am-field-only":""}"
+    >
 
       <div id="scene">
 
         <div id="field-wrap">
 
-          <canvas id="paper" aria-hidden="true"></canvas>
+          <canvas
+            id="paper"
+            aria-hidden="true"
+          ></canvas>
 
-          <canvas id="field" role="img"
-            aria-label="White and indigo ink enter relationship. The Golden Bridge and Heavenly Pillar appear together. Vermilion Ai emerges at its centre. The fruits of the two Mi musubis unite to form the seed of Seito.">
-          </canvas>
+          <canvas
+            id="field"
+            role="img"
+            aria-label="White and indigo ink enter relationship. The Golden Bridge and Heavenly Pillar appear together. Vermilion Ai emerges at its centre. The fruits of the two Mi musubis unite to form the seed of Seito."
+          ></canvas>
 
           <div id="annotation" aria-hidden="true"></div>
 
@@ -692,22 +880,68 @@ function mountVisualization(host){
             The Golden Bridge
           </div>
 
-          <button id="pause" type="button"
-            aria-label="Pause animation"
-            title="Pause animation"
-            ${controls?"":"hidden"}>Ⅱ</button>
+          <div
+            id="language"
+            role="group"
+            ${fieldOnly?"hidden":""}
+          >
+
+            <button
+              id="lang-en"
+              class="am-control"
+              type="button"
+              lang="en"
+              aria-label="English"
+            >EN</button>
+
+            <button
+              id="lang-ja"
+              class="am-control"
+              type="button"
+              lang="ja"
+              aria-label="日本語"
+            >日本語</button>
+
+          </div>
+
+          <div
+            id="playback"
+            role="group"
+            ${controls?"":"hidden"}
+          >
+
+            <button
+              id="back"
+              class="am-control"
+              type="button"
+            >${icons.back}</button>
+
+            <button
+              id="pause"
+              class="am-control"
+              type="button"
+            >${icons.pause}</button>
+
+          </div>
 
         </div>
 
         <div id="narration" ${fieldOnly?"hidden":""}>
-          <p id="meaning">Created potential energy.</p>
+
+          <p id="meaning">
+            Created potential energy.
+          </p>
+
         </div>
 
         <div id="identity" ${fieldOnly?"hidden":""}>
 
           <div id="single">
+
             <div id="jp" lang="ja">気</div>
+
             <div id="heading">Ki — Energy</div>
+
           </div>
 
           <div id="pair" hidden>
@@ -718,9 +952,15 @@ function mountVisualization(host){
 
                 <div class="fruit-jp" lang="ja"><span id="mi-${i}" class="fruit-mi">実</span>${f.jp.slice(1)}</div>
 
-                <div class="fruit-en">${f.en}</div>
+                <div
+                  id="fruit-en-${i}"
+                  class="fruit-en"
+                >${f.en}</div>
 
-                <p class="fruit-meaning">${f.meaning}</p>
+                <p
+                  id="fruit-meaning-${i}"
+                  class="fruit-meaning"
+                >${f.meaning}</p>
 
               </div>
 
@@ -730,9 +970,15 @@ function mountVisualization(host){
 
         </div>
 
-        <canvas id="mi-overlay" aria-hidden="true"></canvas>
+        <canvas
+          id="mi-overlay"
+          aria-hidden="true"
+        ></canvas>
 
-        <span id="relay" aria-hidden="true">合</span>
+        <span
+          id="relay"
+          aria-hidden="true"
+        >合</span>
 
       </div>
 
@@ -756,10 +1002,13 @@ function mountVisualization(host){
 
   if(!main||!pc||!oc||!sc){
 
-    $("meaning").textContent=
-      "Canvas is unavailable in this browser.";
+    $("meaning").textContent=tr(
+      "Canvas is unavailable in this browser.",
+      "このブラウザーではアニメーションを表示できません。"
+    );
 
-    $("pause").hidden=true;
+    $("playback").hidden=true;
+    $("language").hidden=true;
 
     return()=>root.replaceChildren();
   }
@@ -773,6 +1022,7 @@ function mountVisualization(host){
     const a=focus[key];
 
     if(a>=.999){
+
       draw();
       return;
     }
@@ -788,15 +1038,24 @@ function mountVisualization(host){
     }
 
     main.save();
+
     main.globalAlpha=a;
+
     main.drawImage(scratch,0,0,W,H);
+
     main.restore();
   }
 
   const stamps=Object.fromEntries(
+
     ["white","indigo","gold","shu"].map(kind=>[
+
       kind,
-      Array.from({length:3},(_,i)=>makeWash(kind,i))
+
+      Array.from(
+        {length:3},
+        (_,i)=>makeWash(kind,i)
+      )
     ])
   );
 
@@ -821,12 +1080,12 @@ function mountVisualization(host){
     side:i%2,
 
     birth:
-      64.7+
+      58.7+
       Math.floor(i/2)*.35+
       random(i+1400)*.08,
 
     depart:
-      71.8+
+      65.8+
       Math.floor(i/2)*.36+
       random(i+1450)*.10,
 
@@ -859,6 +1118,7 @@ function mountVisualization(host){
           rand=rng(271828);
 
     for(let y=0;y<h;y++){
+
       for(let x=0;x<w;x++){
 
         const grain=(rand()-.5)*11;
@@ -896,6 +1156,7 @@ function mountVisualization(host){
         :"rgba(255,252,240,.22)";
 
       p.beginPath();
+
       p.moveTo(x,y);
 
       p.quadraticCurveTo(
@@ -908,6 +1169,7 @@ function mountVisualization(host){
     }
 
     pc.clearRect(0,0,W,H);
+
     pc.drawImage(temp,0,0,W,H);
   }
 
@@ -932,6 +1194,7 @@ function mountVisualization(host){
     if(opacity<=.001)return;
 
     c.globalAlpha=clamp(opacity);
+
     c.fillStyle=color;
 
     c.beginPath();
@@ -944,6 +1207,7 @@ function mountVisualization(host){
     );
 
     c.fill();
+
     c.globalAlpha=1;
   }
 
@@ -956,16 +1220,21 @@ function mountVisualization(host){
     if(opacity<=.001)return;
 
     c.save();
+
     c.globalAlpha=clamp(opacity);
+
     c.textAlign="center";
     c.textBaseline="middle";
+
     c.font=`${size}px ${font}`;
     c.fillStyle=color;
+
     c.fillText(value,x,y);
+
     c.restore();
   }
 
-  /* Background pigment is present from the first frame. */
+  /* Background pigment visible immediately. */
 
   function drawBackground(X,Y,t){
 
@@ -990,7 +1259,9 @@ function mountVisualization(host){
     }
   }
 
-  /* GOLDEN BRIDGE AND HEAVENLY PILLAR */
+  /* =====================================================
+     GOLDEN BRIDGE AND HEAVENLY PILLAR
+     ===================================================== */
 
   function drawAxis(X,entrance,pillar=0){
 
@@ -1001,6 +1272,7 @@ function mountVisualization(host){
           length=(bottom-top)*entrance;
 
     c.save();
+
     c.lineCap="round";
 
     if(pillar>.001){
@@ -1041,6 +1313,7 @@ function mountVisualization(host){
     }
 
     c.strokeStyle="rgba(217,179,76,.48)";
+
     c.lineWidth=4+2*pillar;
 
     c.beginPath();
@@ -1049,6 +1322,7 @@ function mountVisualization(host){
     c.stroke();
 
     c.strokeStyle="#fff1b5";
+
     c.lineWidth=1.2+.6*pillar;
 
     c.beginPath();
@@ -1059,18 +1333,34 @@ function mountVisualization(host){
     c.restore();
 
     wash(X,58,15,"gold",.35*entrance);
+
     dot(X,58,2.3,"#d9b34c",entrance);
 
     const earth=entrance;
 
     wash(X,H-58,15,"gold",.35*earth);
+
     dot(X,H-58,2.3,"#d9b34c",earth);
 
     glyph("天",X,23,23,"#94701f",entrance);
-    glyph("HEAVEN",X,39,9,"#94701f",entrance,SERIF);
+
+    if(language==="en"){
+
+      glyph(
+        "HEAVEN",X,39,9,
+        "#94701f",entrance,SERIF
+      );
+    }
 
     glyph("地",X,H-20,23,"#94701f",earth);
-    glyph("EARTH",X,H-37,9,"#94701f",earth,SERIF);
+
+    if(language==="en"){
+
+      glyph(
+        "EARTH",X,H-37,9,
+        "#94701f",earth,SERIF
+      );
+    }
   }
 
   /* ORGANIC RADIATION */
@@ -1118,12 +1408,14 @@ function mountVisualization(host){
       `rgba(129,119,102,${fade*.45})`;
 
     c.lineWidth=5;
+
     c.stroke();
 
     c.strokeStyle=
       `rgba(217,179,76,${fade*1.7})`;
 
     c.lineWidth=1.2;
+
     c.stroke();
 
     c.restore();
@@ -1173,12 +1465,14 @@ function mountVisualization(host){
         `rgba(217,179,76,${.24*growth*opacity})`;
 
       c.lineWidth=3;
+
       c.stroke();
 
       c.strokeStyle=
         `rgba(167,124,34,${.36*growth*opacity})`;
 
       c.lineWidth=.9;
+
       c.stroke();
 
       c.restore();
@@ -1241,7 +1535,15 @@ function mountVisualization(host){
     }
   }
 
-  /* CONTINUOUS MI FRUITION STREAMS */
+  /* =====================================================
+     CONTINUOUS MI FRUITION STREAMS
+
+     The same particles travel into the actual
+     receiving inscriptions in either language.
+
+     Both Mi musubis subsequently return a seed
+     to the central celestial axis.
+     ===================================================== */
 
   function drawMiFruitionFeeds(X,Y,s){
 
@@ -1256,37 +1558,40 @@ function mountVisualization(host){
     );
 
     if(overlay.width!==ow||overlay.height!==oh){
+
       overlay.width=ow;
       overlay.height=oh;
     }
 
     oc.setTransform(DPR,0,0,DPR,0,0);
+
     oc.clearRect(0,0,ow/DPR,oh/DPR);
 
     /* The united seed remains visible during expansion. */
 
-    if(s>=81){
+    if(s>=75){
 
       const a=
-        progress(s,81,81.35)*
-        (1-progress(s,82.5,85.4));
+        progress(s,75,75.35)*
+        (1-progress(s,76.5,79.4));
 
       paintSeed(
         X,Y,
-        8+3*progress(s,81,82.5),
+        8+3*progress(s,75,76.5),
         a
       );
 
       return;
     }
 
-    if(s<64.7)return;
+    if(s<58.7)return;
 
     const R=Math.min(W*.165,H*.145);
 
     const targets=[0,1].map(side=>{
 
-      if(fieldOnly||s<71){
+      if(fieldOnly||s<65){
+
         return{
           x:X+(side?1:-1)*W*.19,
           y:H*.87
@@ -1367,10 +1672,13 @@ function mountVisualization(host){
       oc.save();
 
       oc.globalAlpha=fade*(1-resolve);
+
       oc.fillStyle="#d9b34c";
 
       oc.beginPath();
+
       oc.arc(x,y,2.2,0,TAU);
+
       oc.fill();
 
       oc.restore();
@@ -1378,18 +1686,23 @@ function mountVisualization(host){
       oc.save();
 
       oc.globalAlpha=.92*fade*resolve;
+
       oc.font=`${size}px ${BRUSH}`;
+
       oc.fillStyle="#a77c22";
+
       oc.textAlign="center";
+
       oc.textBaseline="middle";
+
       oc.fillText("実",x,y);
 
       oc.restore();
     }
 
-    /* Receiving inscriptions deepen in gold. */
+    /* Receiving inscriptions deepen in celestial gold. */
 
-    if(s>=71&&!fieldOnly){
+    if(s>=65&&!fieldOnly){
 
       for(let side=0;side<2;side++){
 
@@ -1409,9 +1722,9 @@ function mountVisualization(host){
 
     /* Both Mi musubis bring forth a seed. */
 
-    if(s>=79&&s<81){
+    if(s>=73&&s<75){
 
-      const u=progress(s,79.25,80.85);
+      const u=progress(s,73.25,74.85);
 
       for(const [side,target] of targets.entries()){
 
@@ -1424,8 +1737,8 @@ function mountVisualization(host){
         const r=6+3*Math.sin(Math.PI*u);
 
         const a=
-          progress(s,79,79.25)*
-          (1-progress(s,80.85,81));
+          progress(s,73,73.25)*
+          (1-progress(s,74.85,75));
 
         paintSeed(x,y,r,a);
       }
@@ -1448,8 +1761,11 @@ function mountVisualization(host){
     );
 
     g.addColorStop(0,"#fff9df");
+
     g.addColorStop(.25,"#fff1b5");
+
     g.addColorStop(.5,"rgba(217,179,76,.55)");
+
     g.addColorStop(1,"rgba(217,179,76,0)");
 
     oc.fillStyle=g;
@@ -1470,12 +1786,15 @@ function mountVisualization(host){
     );
 
     oc.fillStyle="#fff1b5";
+
     oc.fill();
 
     oc.restore();
   }
 
-  /* THE LIVING THREEFOLD FIELD */
+  /* =====================================================
+     THE LIVING THREEFOLD FIELD
+     ===================================================== */
 
   function drawLivingField({
     X,Y,t,
@@ -1554,6 +1873,7 @@ function mountVisualization(host){
     /* Permanent celestial axis. */
 
     layer("axis",()=>{
+
       drawAxis(X,axis,pillar);
     });
 
@@ -1640,7 +1960,12 @@ function mountVisualization(host){
           );
 
           if(i===2){
-            return{...p,i,strength:aiPresence};
+
+            return{
+              ...p,
+              i,
+              strength:aiPresence
+            };
           }
 
           const fx=
@@ -1664,6 +1989,7 @@ function mountVisualization(host){
         .sort((a,b)=>{
 
           if(third<.2&&a.i===2)return 1;
+
           if(third<.2&&b.i===2)return -1;
 
           return a.z-b.z;
@@ -1675,7 +2001,10 @@ function mountVisualization(host){
               kind=colors[p.i],
               f=p.strength;
 
-        wash(p.x,p.y,r*1.25,kind,.56*f,p.i);
+        wash(
+          p.x,p.y,
+          r*1.25,kind,.56*f,p.i
+        );
 
         wash(
           p.x,p.y,r*.84,
@@ -1771,7 +2100,9 @@ function mountVisualization(host){
     }
   }
 
-  /* NARRATIVE CONTROLLER */
+  /* =====================================================
+     NARRATIVE CONTROLLER
+     ===================================================== */
 
   const jp=$("jp"),
         heading=$("heading"),
@@ -1783,7 +2114,7 @@ function mountVisualization(host){
         pairBlock=$("pair"),
         annotation=$("annotation");
 
-  let clock=reduced.matches?87:start;
+  let clock=reduced.matches?81:start;
 
   let previous=0,
       frame=0,
@@ -1822,12 +2153,14 @@ function mountVisualization(host){
     el.style.opacity=String(.45+.55*p);
 
     el.style.filter="none";
+
     el.style.transform="none";
   }
 
   function setText(el,value){
 
     if(el.textContent!==value){
+
       el.textContent=value;
     }
   }
@@ -1835,16 +2168,25 @@ function mountVisualization(host){
   function showPair(s){
 
     single.hidden=true;
+
     pairBlock.hidden=false;
 
-    reveal(pairBlock,s-71,true);
+    reveal(pairBlock,s-65,true);
   }
 
   function showSingle(){
 
     single.hidden=false;
+
     pairBlock.hidden=true;
   }
+
+  /* =====================================================
+     INDEPENDENT BILINGUAL NARRATION
+
+     Japanese mode preserves the kanji inscriptions
+     and removes redundant English romanizations.
+     ===================================================== */
 
   function updateText(s){
 
@@ -1855,7 +2197,13 @@ function mountVisualization(host){
     const stage=STAGES[indexAt(STAGES,s)];
 
     setText(heading,stage.heading);
-    setText(meaning,cap.meaning);
+
+    setText(
+      meaning,
+      tr(cap.meaning,cap.ja)
+    );
+
+    heading.hidden=language==="ja";
 
     reveal(
       heading,
@@ -1867,12 +2215,16 @@ function mountVisualization(host){
       cap.start===0?1:s-cap.start
     );
 
-    setText(annotation,cap.annotation||"");
+    setText(
+      annotation,
+      tr(
+        cap.annotation||"",
+        cap.annotationJa||""
+      )
+    );
 
     const end=
       CAPTIONS[i+1]?.start??CORE_DURATION;
-
-    /* Simultaneous Pillar and Bridge annotations. */
 
     const axisAlpha=
       cap.axisLabels
@@ -1904,11 +2256,12 @@ function mountVisualization(host){
     if(jp.dataset.key!==stage.jp){
 
       jp.textContent=stage.jp;
+
       jp.dataset.key=stage.jp;
     }
 
     fitTitle(
-      s>=10&&s<71
+      s>=10&&s<65
         ?"合気産び"
         :stage.jp
     );
@@ -1920,14 +2273,17 @@ function mountVisualization(host){
     );
   }
 
-  /* THE CENTRAL MU TRANSFORMATION
+  /* =====================================================
+     REFINED MU TRANSFORMATION
 
-     47–49.5: Enlarge 結.
-     49.5–52: Hold 結.
-     52–56.5: 結 becomes 産.
-     56.5–59.5: Hold celestial gold 産.
-     59.5–61.5: Restore complete inscription.
-  */
+     44–46:      Ki illumination
+     46–47.5:    Enlarge 結
+     47.5–49:    Hold 結
+     49–51.5:    Transform 結 into 産
+     51.5–53:    Hold celestial gold 産
+     53–55:      Restore complete inscription
+     55–58:      Resolution and generation
+     ===================================================== */
 
   function transformTitle(trans,s){
 
@@ -1976,6 +2332,7 @@ function mountVisualization(host){
           bi=$("bi");
 
     old.style.opacity=trans.oldOpacity;
+
     next.style.opacity=trans.newOpacity;
 
     const size=1+.60*accent;
@@ -1993,7 +2350,7 @@ function mountVisualization(host){
       ${Math.round(lerp(76,32,trans.finalGold))}
     )`;
 
-    /* Dim adjacent characters during Mu's transformation. */
+    /* Adjacent characters become subordinate. */
 
     ai.style.opacity=
       trans.landing*(1-.72*accent);
@@ -2009,7 +2366,9 @@ function mountVisualization(host){
 
     ki.style.textShadow=
       trans.kiPulse>.001
+
         ?`0 0 ${trans.kiPulse*9}px rgba(217,179,76,.55)`
+
         :"none";
 
     /* Ai travels into the manuscript inscription. */
@@ -2050,13 +2409,6 @@ function mountVisualization(host){
 
   /* =====================================================
      MAIN RENDER FUNCTION
-
-     V1.9.1:
-     The two Ki spheres are present from the first frame.
-
-     The prologue changes only the inscription.
-     There is no blank opening, delayed appearance,
-     or interruption of the floating energies.
      ===================================================== */
 
   function draw(){
@@ -2087,22 +2439,13 @@ function mountVisualization(host){
     const exit=
       reduced.matches
         ?1
-        :1-progress(s,88,90);
+        :1-progress(s,82,84);
 
     cv.style.opacity=exit;
 
     overlay.style.opacity=exit;
 
-    /* =============================================
-       0–18 SECONDS
-
-       Living prologue.
-       Independent floating Ki.
-       Ki musubi.
-
-       Both energies are visible immediately.
-       Joining still begins at 10.8 seconds.
-       ============================================= */
+    /* Independent Ki already float during the prologue. */
 
     if(s<18){
 
@@ -2118,59 +2461,50 @@ function mountVisualization(host){
 
       title(s);
 
-    /* =============================================
-       18–62 SECONDS
+    /* Celestial axis, harmony and Mu transformation. */
 
-       Celestial alignment.
-       Emergence of Ai.
-       Harmony.
-       Deliberate Mu transformation.
-       ============================================= */
-
-    }else if(s<62){
+    }else if(s<56){
 
       const trans=transformation(s);
 
       drawLivingField({
         X,Y,t,
+
         join:1,
         harmony:trans.harmony,
         nucleus:trans.nucleus,
         generativity:trans.generativity,
         axis:trans.axis,
         third:trans.third,
+
         trans
       });
 
       if(s<35){
+
         title(s);
+
       }else{
+
         transformTitle(trans,s);
       }
 
-    /* =============================================
-       62–90 SECONDS
-
-       Fruition.
-       Paired seeds.
-       The seed of the Holy City.
-       Gentle expansion.
-       Final dissolve.
-       ============================================= */
+    /* Fruition, paired seeds and Seito. */
 
     }else{
 
-      const growth=progress(s,82.2,85.4);
+      const growth=progress(s,76.2,79.4);
 
       const fruitGrowth=
-        .75*progress(s,71.8,79)+
+        .75*progress(s,65.8,73)+
         .25*growth;
 
       drawLivingField({
         X,Y,t,
+
         join:1,
         harmony:1,
-        generativity:progress(s,62,69.8),
+        generativity:progress(s,56,63.8),
         nucleus:1,
         axis:1,
         third:1,
@@ -2178,7 +2512,7 @@ function mountVisualization(host){
         fruitGrowth
       });
 
-      if(s>=71&&s<81){
+      if(s>=65&&s<75){
 
         showPair(s);
 
@@ -2190,16 +2524,40 @@ function mountVisualization(host){
 
     drawMiFruitionFeeds(X,Y,s);
 
+    /* Accessible bilingual playback controls. */
+
     const label=
       paused
-        ?"Resume animation"
-        :"Pause animation";
+        ?tr("Resume animation","再生")
+        :tr("Pause animation","一時停止");
 
-    setText(pause,paused?"▶":"Ⅱ");
+    const icon=paused?icons.play:icons.pause;
+
+    if(pause.dataset.icon!==icon){
+
+      pause.innerHTML=icon;
+
+      pause.dataset.icon=icon;
+    }
 
     pause.setAttribute("aria-label",label);
 
     pause.title=label;
+
+    const backLabel=tr(
+      "Previous narrative event",
+      "前の場面へ"
+    );
+
+    $("back").disabled=
+      indexAt(CAPTIONS,s)===0;
+
+    $("back").setAttribute(
+      "aria-label",
+      backLabel
+    );
+
+    $("back").title=backLabel;
   }
 
   /* RESPONSIVE CANVAS */
@@ -2231,12 +2589,14 @@ function mountVisualization(host){
 
     drawPaper();
 
-    /* Render immediately, without waiting for playback. */
+    /* First frame appears immediately. */
 
     draw();
   }
 
-  /* CONTINUOUS VISIBILITY-AWARE PLAYBACK */
+  /* =====================================================
+     CONTINUOUS VISIBILITY-AWARE PLAYBACK
+     ===================================================== */
 
   function canAnimate(){
 
@@ -2253,7 +2613,9 @@ function mountVisualization(host){
     if(frame)cancelAnimationFrame(frame);
 
     frame=0;
+
     previous=0;
+
     lastDraw=0;
   }
 
@@ -2290,10 +2652,12 @@ function mountVisualization(host){
 
     const dt=
       previous
+
         ?Math.min(
           .05,
           Math.max(0,(now-previous)/1000)
         )
+
         :0;
 
     previous=now;
@@ -2315,6 +2679,138 @@ function mountVisualization(host){
     schedule();
   }
 
+  /* =====================================================
+     BILINGUAL LANGUAGE CONTROLLER
+
+     Changing language updates only the presentation.
+     It does not restart or seek the animation.
+     ===================================================== */
+
+  function applyLanguage(){
+
+    $("shell").lang=language;
+
+    $("language").setAttribute(
+      "aria-label",
+      tr("Language","言語")
+    );
+
+    $("playback").setAttribute(
+      "aria-label",
+      tr("Playback controls","再生操作")
+    );
+
+    $("lang-en").setAttribute(
+      "aria-pressed",
+      String(language==="en")
+    );
+
+    $("lang-ja").setAttribute(
+      "aria-pressed",
+      String(language==="ja")
+    );
+
+    setText(
+      $("pillar-label"),
+      tr(
+        "The Heavenly Pillar",
+        "天之御柱"
+      )
+    );
+
+    setText(
+      $("bridge-label"),
+      tr(
+        "The Golden Bridge",
+        "黄金の橋"
+      )
+    );
+
+    cv.setAttribute(
+
+      "aria-label",
+
+      tr(
+
+        "White and indigo ink enter relationship. The Golden Bridge and Heavenly Pillar appear together. Vermilion Ai emerges at the centre. The fruits of the two Mi musubis unite to form the seed of Seito.",
+
+        "白と藍の気が結び合い、天之御柱と黄金の橋が現れる。中心に朱色の合が生まれ、二つの実りが一つとなって聖都の種となる。"
+      )
+    );
+
+    for(let i=0;i<FRUITS.length;i++){
+
+      $("fruit-en-"+i).hidden=
+        language==="ja";
+
+      setText(
+
+        $("fruit-meaning-"+i),
+
+        tr(
+          FRUITS[i].meaning,
+          FRUITS[i].ja
+        )
+      );
+    }
+  }
+
+  function changeLanguage(next){
+
+    if(language===next)return;
+
+    language=next;
+
+    try{
+
+      localStorage.setItem(
+        LANG_KEY,
+        language
+      );
+
+    }catch{}
+
+    applyLanguage();
+
+    draw();
+  }
+
+  $("lang-en").onclick=()=>{
+
+    changeLanguage("en");
+  };
+
+  $("lang-ja").onclick=()=>{
+
+    changeLanguage("ja");
+  };
+
+  /* =====================================================
+     PREVIOUS NARRATIVE EVENT
+
+     Back seeks to the preceding explanatory event,
+     rather than restarting the whole visualization.
+
+     Existing play/pause state is retained.
+     ===================================================== */
+
+  $("back").onclick=()=>{
+
+    const i=indexAt(CAPTIONS,clock);
+
+    if(i===0)return;
+
+    clock=CAPTIONS[i-1].start;
+
+    previous=0;
+
+    lastDraw=0;
+
+    draw();
+
+    updatePlayback();
+  };
+
   pause.onclick=()=>{
 
     paused=!paused;
@@ -2324,6 +2820,8 @@ function mountVisualization(host){
     updatePlayback();
   };
 
+  applyLanguage();
+
   /* REDUCED MOTION */
 
   const onMotion=()=>{
@@ -2332,7 +2830,7 @@ function mountVisualization(host){
 
       paused=true;
 
-      clock=87;
+      clock=81;
 
       draw();
     }
@@ -2341,14 +2839,17 @@ function mountVisualization(host){
   };
 
   reduced.addEventListener?.(
-    "change",onMotion
+    "change",
+    onMotion
   );
 
   /* RESPONSIVE AND VISIBILITY MANAGEMENT */
 
   const observer=
     typeof ResizeObserver!=="undefined"
+
       ?new ResizeObserver(resize)
+
       :null;
 
   observer?.observe(cv);
@@ -2372,12 +2873,17 @@ function mountVisualization(host){
   const onVisibility=()=>updatePlayback();
 
   document.addEventListener(
-    "visibilitychange",onVisibility
+    "visibilitychange",
+    onVisibility
   );
 
-  window.addEventListener("resize",resize);
+  window.addEventListener(
+    "resize",
+    resize
+  );
 
   const onFonts=()=>{
+
     if(!disposed)draw();
   };
 
@@ -2387,7 +2893,7 @@ function mountVisualization(host){
 
   updatePlayback();
 
-  /* CLEANUP */
+  /* COMPONENT CLEANUP */
 
   return()=>{
 
@@ -2400,20 +2906,27 @@ function mountVisualization(host){
     intersection?.disconnect();
 
     reduced.removeEventListener?.(
-      "change",onMotion
+      "change",
+      onMotion
     );
 
     document.removeEventListener(
-      "visibilitychange",onVisibility
+      "visibilitychange",
+      onVisibility
     );
 
-    window.removeEventListener("resize",resize);
+    window.removeEventListener(
+      "resize",
+      resize
+    );
 
     root.replaceChildren();
   };
 }
 
-/* INDEPENDENT SEITO-RYU WEB COMPONENT */
+/* =====================================================
+   INDEPENDENT SEITO-RYU WEB COMPONENT
+   ===================================================== */
 
 export class SeitoRyuMusubiElement extends HTMLElement{
 
@@ -2439,7 +2952,9 @@ export class SeitoRyuMusubiElement extends HTMLElement{
     this.cleanup=null;
   }
 
-  attributeChangedCallback(name,oldValue,newValue){
+  attributeChangedCallback(
+    name,oldValue,newValue
+  ){
 
     if(
       oldValue!==newValue&&
@@ -2462,4 +2977,4 @@ if(!customElements.get("seito-ryu-musubi")){
   );
 }
 
-/* END — V1.9.1 THE SEED OF THE HOLY CITY */
+/* END — V1.9.2 THE SEED OF THE HOLY CITY */
