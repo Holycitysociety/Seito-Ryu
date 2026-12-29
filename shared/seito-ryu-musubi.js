@@ -41,7 +41,7 @@ const CAPTIONS = [
   {start:44,meaning:"Through their union, the relationship becomes generative.",ja:"その結びが、産み出す働きへと変わる。"},
   {start:58,meaning:"Harmonized energies spontaneously bear fruit.",ja:"調和した気は、おのずと実を結ぶ。",annotation:"実 — Mi · Fruit",annotationJa:"実"},
   {start:65,meaning:"Fruition through cultivation and spontaneous generation.",ja:"培われる実りと、おのずと生まれる実り。"},
-  {start:75,meaning:"Together, these fruits give rise to the seed of the Holy City.",ja:"二つの実りが、聖都の種となる。"}
+  {start:75,meaning:"Together, these fruits gave rise to the seed of the Holy City.",ja:"二つの実りが、聖都の種となる。"}
 ];
 
 const FRUITS = [
