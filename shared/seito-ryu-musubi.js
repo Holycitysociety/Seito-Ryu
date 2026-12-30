@@ -1,32 +1,34 @@
-/* SEITO-RYU MUSUBI V1.9.8 — KONSHI KINJI
-   Approved balanced pigment palette.
-   Fixed 360:520 manuscript proportions.
-   Original 84-second bilingual choreography.
+/* SEITO-RYU MUSUBI V1.9.9 — KONSHI KINJI
+   Refined pigment contrast and soft white halos.
+   Existing mon asset.
+   80-second narrative with immediate Ki opening.
 */
 
-const PAPER_URL=new URL("./konshi-paper.jpg",import.meta.url).href;
-const MON_URL=new URL("./konshi-mon.png",import.meta.url).href;
+const PAPER_URL = new URL("./konshi-paper.jpg", import.meta.url).href;
+const MON_URL = new URL("../assets/seito-mon.png", import.meta.url).href;
 
-const TAU=Math.PI*2;
-const CORE_DURATION=84;
+const TAU = Math.PI * 2;
+const CORE_DURATION = 84;
+const OPENING_OFFSET = 4;
+const PLAY_DURATION = CORE_DURATION - OPENING_OFFSET;
 
-const STYLE={
+const STYLE = {
   speed:8,
   radiation:.13,
   trails:1,
   sphereFinalRadius:2.75
 };
 
-const GOLD=Object.freeze({
+const GOLD = Object.freeze({
   core:"#fff1b5",
   light:"#fff9df",
   halo:"#e4b442",
   edge:"#8a641b",
   text:"#f2d07f",
-  rgb:[255,231.5,155.5]
+  rgb:[247,222,155]
 });
 
-const INK={
+const INK = {
   sumi:"#292722",
   indigo:"#52636e",
   gold:GOLD.core,
@@ -34,36 +36,31 @@ const INK={
   white:"#fff9eb"
 };
 
-const BRUSH='"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif';
-const SERIF='"Bodoni 72",Baskerville,"Iowan Old Style","Times New Roman",serif';
+const BRUSH = '"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif';
+const SERIF = '"Bodoni 72",Baskerville,"Iowan Old Style","Times New Roman",serif';
 
-const clamp=v=>Math.max(0,Math.min(1,v));
+const clamp = v => Math.max(0,Math.min(1,v));
 
-const smooth=v=>{
+const smooth = v => {
   const u=clamp(v);
   return u*u*(3-2*u);
 };
 
-const lerp=(a,b,t)=>a+(b-a)*t;
+const lerp = (a,b,t) => a+(b-a)*t;
 
-const random=i=>{
+const random = i => {
   const n=Math.sin(i*127.1+311.7)*43758.5453;
   return n-Math.floor(n);
 };
 
-const progress=(s,a,b)=>smooth((s-a)/(b-a));
-const pulse=(s,a,b)=>Math.sin(Math.PI*clamp((s-a)/(b-a)));
+const progress = (s,a,b) => smooth((s-a)/(b-a));
+
+const pulse = (s,a,b) =>
+  Math.sin(Math.PI*clamp((s-a)/(b-a)));
 
 /* PRINCIPAL TITLES */
 
-export const STAGES=Object.freeze([
-  {
-    jp:"聖都流",
-    en:"Seito-ryū",
-    heading:"Seito-ryū",
-    meaning:"The generative birth of Seito-ryū.",
-    start:0,duration:4
-  },
+const TIMELINE = Object.freeze([
   {
     jp:"気",
     en:"Ki",
@@ -108,14 +105,16 @@ export const STAGES=Object.freeze([
   }
 ]);
 
+export const STAGES = Object.freeze(
+  TIMELINE.map(stage=>Object.freeze({
+    ...stage,
+    start:stage.start-OPENING_OFFSET
+  }))
+);
+
 /* BILINGUAL NARRATION */
 
-const CAPTIONS=[
-  {
-    start:0,
-    meaning:"The generative birth of Seito-ryū.",
-    ja:"合気産びによる聖都流の誕生。"
-  },
+const CAPTIONS = [
   {
     start:4,
     meaning:"Created potential energy.",
@@ -166,7 +165,7 @@ const CAPTIONS=[
   }
 ];
 
-const FRUITS=[
+const FRUITS = [
   {
     jp:"実結び",
     en:"Mi musubi",
@@ -187,13 +186,15 @@ function indexAt(items,s){
   return i;
 }
 
-/* CHOREOGRAPHY */
+/* ORIGINAL CHOREOGRAPHY
+   First four seconds removed from playback.
+*/
 
 function transformation(s){
   const nucleus=progress(s,33,34.6);
   const harmony=progress(s,32.2,34.5);
 
-  return{
+  return {
     nucleus,
     axis:progress(s,18.8,25),
     pillar:progress(s,18.8,25),
@@ -230,30 +231,47 @@ const FOCUS=[
   [10,18,{background:.35}],
   [18,30,{background:.35,orbit:.35}],
   [30,35,{
-    background:.35,axis:.72,
-    rings:.35,nucleus:.65
+    background:.35,
+    axis:.72,
+    rings:.35,
+    nucleus:.65
   }],
   [35,44,{
-    background:.35,orbit:.35,
-    axis:.68,rings:.35,nucleus:.5
+    background:.35,
+    orbit:.35,
+    axis:.68,
+    rings:.35,
+    nucleus:.5
   }],
   [44,58,{
-    background:.35,orbit:.35,
-    axis:.65,rings:.35,
-    nucleus:.35,fruit:.35
+    background:.35,
+    orbit:.35,
+    axis:.65,
+    rings:.35,
+    nucleus:.35,
+    fruit:.35
   }],
   [58,65,{
-    background:.35,orbit:.35,
-    axis:.65,rings:.35,nucleus:.7
+    background:.35,
+    orbit:.35,
+    axis:.65,
+    rings:.35,
+    nucleus:.7
   }],
   [65,75,{
-    background:.35,orbit:.35,
-    axis:.65,rings:.35,
-    nucleus:.35,fruit:.35
+    background:.35,
+    orbit:.35,
+    axis:.65,
+    rings:.35,
+    nucleus:.35,
+    fruit:.35
   }],
   [75,82,{
-    background:.45,orbit:.65,
-    axis:.8,rings:.55,fruit:.85
+    background:.45,
+    orbit:.65,
+    axis:.8,
+    rings:.55,
+    fruit:.85
   }]
 ];
 
@@ -300,7 +318,7 @@ function motionTime(s,k){
 
 /* MANUSCRIPT PRESENTATION */
 
-const CSS=`
+const CSS = `
 
 :host{
   display:block;
@@ -621,10 +639,10 @@ const CSS=`
   }
 }
 
-/* FIXED MANUSCRIPT GEOMETRY */
+/* PROPORTIONAL FOLIO */
 
 .am-shell:not(.am-field-only){
-  padding-top:0;
+  padding-top:16px;
 }
 
 .am-shell:not(.am-field-only) #art-mount{
@@ -632,13 +650,161 @@ const CSS=`
   width:100%;
   max-width:540px;
   margin:0 auto;
-  aspect-ratio:360/520;
+  aspect-ratio:242/273;
 }
 
 @supports not (aspect-ratio:1/1){
   .am-shell:not(.am-field-only) #art-mount::before{
     content:"";
     display:block;
+    padding-top:112.809917%;
+  }
+}
+
+.am-shell:not(.am-field-only) #scene{
+  position:absolute;
+  left:0;
+  top:0;
+  width:360px;
+  height:406.115702px;
+  transform-origin:top left;
+  transform:scale(var(--art-scale,1));
+  background:#fff;
+  box-shadow:
+    inset 0 0 0 1px #a48a53,
+    inset 0 0 0 3px #d8c293,
+    inset 0 0 0 4px #bca56f;
+  overflow:hidden;
+}
+
+.am-shell:not(.am-field-only) #scene::after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid #bda77b60;
+  pointer-events:none;
+  z-index:2;
+}
+
+.am-shell:not(.am-field-only) #field{
+  height:250px;
+}
+
+.am-shell:not(.am-field-only) #pillar-label,
+.am-shell:not(.am-field-only) #bridge-label{
+  top:45px;
+  bottom:auto;
+  max-width:32%;
+  font-weight:600;
+  font-size:12px;
+  line-height:1.18;
+  color:var(--am-gold-text);
+  text-transform:uppercase;
+}
+
+.am-shell:not(.am-field-only) #pillar-label{
+  left:15px;
+  right:auto;
+  text-align:left;
+}
+
+.am-shell:not(.am-field-only) #bridge-label{
+  right:15px;
+  left:auto;
+  text-align:right;
+}
+
+.am-shell:not(.am-field-only) #annotation{
+  top:45px;
+  bottom:auto;
+  left:15px;
+  max-width:34%;
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+}
+
+.am-shell:not(.am-field-only) #identity{
+  height:88px;
+  min-height:0;
+  padding:0 14px;
+  overflow:visible;
+}
+
+.am-shell:not(.am-field-only) #jp{
+  line-height:1.18;
+}
+
+.am-shell:not(.am-field-only) #heading{
+  font-size:19px;
+  font-variant-caps:small-caps;
+}
+
+.am-shell:not(.am-field-only) #pair{
+  gap:8px;
+}
+
+.am-shell:not(.am-field-only) .fruit{
+  gap:2px;
+  padding:0 2px;
+}
+
+.am-shell:not(.am-field-only) .fruit-jp{
+  font-size:28px;
+  line-height:1.15;
+}
+
+.am-shell:not(.am-field-only) .fruit-en{
+  font-size:17px;
+  font-variant-caps:small-caps;
+}
+
+.am-shell:not(.am-field-only) .fruit-meaning{
+  font-size:13.5px;
+  line-height:1.25;
+}
+
+.am-shell:not(.am-field-only) #narration{
+  height:60px;
+  min-height:0;
+  padding:2px 18px 5px;
+}
+
+.am-shell:not(.am-field-only) #meaning{
+  font-size:15px;
+  line-height:1.2;
+}
+
+.am-shell:not(.am-field-only) #toolbar{
+  padding:6px 0 3px;
+  gap:22px;
+}
+
+.am-shell:not(.am-field-only) .am-control{
+  min-width:48px;
+  min-height:48px;
+  font-size:15px;
+  padding:0 8px;
+}
+
+.am-shell:not(.am-field-only) .am-control svg{
+  width:21px;
+  height:21px;
+}
+
+/* INDIGO SCRIPTURE FOLIO */
+
+.am-shell:not(.am-field-only){
+  padding-top:0;
+}
+
+.am-shell:not(.am-field-only) #art-mount{
+  max-width:540px;
+  aspect-ratio:360/520;
+}
+
+@supports not (aspect-ratio:1/1){
+  .am-shell:not(.am-field-only) #art-mount::before{
     padding-top:144.444444%;
   }
 }
@@ -653,26 +819,20 @@ const CSS=`
   transform:scale(var(--art-scale,1));
   background:#20364d url(${PAPER_URL}) center/100% 100%;
   box-shadow:
-    inset 0 0 0 1px #bca271,
+    inset 0 0 0 1px #9c874e,
     0 3px 9px #273b4b24;
   overflow:hidden;
-  color:#f3e5bd;
-  hyphens:none;
-  -webkit-hyphens:none;
-  word-break:normal;
-  overflow-wrap:normal;
+  color:#1e303e;
 }
 
 .am-shell:not(.am-field-only) #folio::after{
   content:"";
   position:absolute;
-  inset:9px;
-  border:1px solid #ba9c5d85;
+  inset:7px;
+  border:1px solid #a98b4a65;
   pointer-events:none;
   z-index:4;
 }
-
-/* PERMANENT SCRIPTURE TITLE */
 
 .am-shell:not(.am-field-only) #folio-head{
   height:91px;
@@ -694,29 +854,24 @@ const CSS=`
 }
 
 #folio-head .work-jp{
-  font:400 30px/1.15 var(--am-brush);
-  color:#f8d688;
+  font:400 29px/1.15 var(--am-brush);
+  color:#812d2c;
   letter-spacing:.035em;
 }
 
 #folio-head .work-en{
   font:600 12px/1.2 var(--am-serif);
-  letter-spacing:.12em;
-  color:#f2d086;
+  letter-spacing:.105em;
+  color:#243a4d;
   font-variant-caps:small-caps;
 }
 
 #folio-head .work-sub{
-  font:italic 11.5px/1.22 var(--am-serif);
-  color:#f6eedb;
-  max-width:310px;
+  font:italic 11.5px/1.18 var(--am-serif);
+  color:#334755;
+  max-width:290px;
   text-wrap:balance;
-  white-space:normal;
-  hyphens:none;
-  overflow-wrap:normal;
 }
-
-/* ANIMATED CELESTIAL FIELD */
 
 .am-shell:not(.am-field-only) #scene{
   position:relative;
@@ -725,7 +880,6 @@ const CSS=`
   transform:none;
   width:360px;
   height:370px;
-  transform-origin:top left;
   background:transparent;
   box-shadow:none;
   overflow:visible;
@@ -739,52 +893,9 @@ const CSS=`
   height:258px;
 }
 
-.am-shell:not(.am-field-only) #pillar-label,
-.am-shell:not(.am-field-only) #bridge-label{
-  top:34px;
-  bottom:auto;
-  max-width:112px;
-  font-weight:600;
-  font-size:10px;
-  line-height:1.2;
-  letter-spacing:.035em;
-  color:#f4d384;
-  text-transform:uppercase;
-  text-wrap:balance;
-  overflow-wrap:normal;
-  word-break:normal;
-}
-
-.am-shell:not(.am-field-only) #pillar-label{
-  left:15px;
-  right:auto;
-  text-align:left;
-}
-
-.am-shell:not(.am-field-only) #bridge-label{
-  right:15px;
-  left:auto;
-  text-align:right;
-}
-
-.am-shell:not(.am-field-only) #annotation{
-  top:28px;
-  bottom:auto;
-  left:18px;
-  max-width:34%;
-  font-size:12px;
-  font-weight:600;
-  text-transform:uppercase;
-  color:#f4d384;
-}
-
-/* STAGE CALLIGRAPHY */
-
 .am-shell:not(.am-field-only) #identity{
   height:65px;
-  min-height:0;
   padding:0 14px;
-  overflow:visible;
   align-items:center;
 }
 
@@ -794,7 +905,7 @@ const CSS=`
 
 .am-shell:not(.am-field-only) #jp{
   line-height:1.05;
-  color:#f8d486;
+  color:#a02d29;
   letter-spacing:.02em;
 }
 
@@ -806,17 +917,12 @@ const CSS=`
   overflow-wrap:normal;
   word-break:normal;
   text-wrap:balance;
-  color:#f8d890;
+  color:#1d3448;
 }
 
 .am-shell:not(.am-field-only) #pair{
   gap:8px;
   padding:0 15px;
-}
-
-.am-shell:not(.am-field-only) .fruit{
-  gap:2px;
-  padding:0 2px;
 }
 
 .am-shell:not(.am-field-only) .fruit+.fruit{
@@ -825,32 +931,24 @@ const CSS=`
 
 .am-shell:not(.am-field-only) .fruit-jp{
   font-size:25px;
-  line-height:1.15;
 }
 
 .am-shell:not(.am-field-only) .fruit-en{
   font-size:15px;
-  font-variant-caps:small-caps;
   overflow-wrap:normal;
   word-break:normal;
   white-space:nowrap;
-  color:#f8d890;
+  color:#1d3448;
 }
 
 .am-shell:not(.am-field-only) .fruit-meaning{
   font-size:11.5px;
-  color:#faf1df;
+  color:#304657;
   line-height:1.15;
-  hyphens:none;
-  overflow-wrap:normal;
-  word-break:normal;
 }
-
-/* INSCRIPTION */
 
 .am-shell:not(.am-field-only) #narration{
   height:47px;
-  min-height:0;
   padding:0 22px;
   align-items:center;
 }
@@ -858,15 +956,32 @@ const CSS=`
 .am-shell:not(.am-field-only) #meaning{
   font-size:14px;
   line-height:1.24;
-  color:#faf1df;
+  color:#233746;
   text-wrap:balance;
   overflow-wrap:normal;
   word-break:normal;
-  hyphens:none;
   max-width:316px;
 }
 
-/* COLOPHON CONTROLS */
+.am-shell:not(.am-field-only) #pillar-label,
+.am-shell:not(.am-field-only) #bridge-label{
+  top:34px;
+  max-width:112px;
+  font-size:10px;
+  line-height:1.2;
+  letter-spacing:.035em;
+  color:#694916;
+  text-wrap:balance;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+
+.am-shell:not(.am-field-only) #annotation{
+  top:28px;
+  left:18px;
+  color:#694916;
+  font-size:12px;
+}
 
 .am-shell:not(.am-field-only) #toolbar{
   height:48px;
@@ -880,12 +995,11 @@ const CSS=`
   min-height:44px;
   min-width:44px;
   font-size:13px;
-  padding:0 8px;
-  color:#eed8a8;
+  color:#3a5061;
 }
 
 .am-shell:not(.am-field-only) .am-control[aria-pressed="true"]{
-  color:#fad887;
+  color:#8d2c24;
 }
 
 .am-shell:not(.am-field-only) .am-control svg{
@@ -893,22 +1007,96 @@ const CSS=`
   height:19px;
 }
 
-/* GOLD SCRIPTURE CHARACTERS */
+/* APPROVED GOLD-ON-INDIGO PALETTE */
+
+.am-shell:not(.am-field-only) #folio{
+  hyphens:none;
+  -webkit-hyphens:none;
+  word-break:normal;
+  overflow-wrap:normal;
+  color:#f3e5bd;
+  box-shadow:
+    inset 0 0 0 1px #bca271,
+    0 3px 9px #273b4b24;
+}
+
+.am-shell:not(.am-field-only) #folio::after{
+  inset:9px;
+  border-color:#ba9c5d85;
+}
+
+#folio-head .work-jp{
+  color:#f8d688;
+  font-size:30px;
+}
+
+#folio-head .work-en{
+  color:#f2d086;
+  font-size:12px;
+  letter-spacing:.12em;
+}
+
+#folio-head .work-sub{
+  color:#f6eedb;
+  font-size:11.5px;
+  line-height:1.22;
+  max-width:310px;
+  white-space:normal;
+  hyphens:none;
+  overflow-wrap:normal;
+}
+
+.am-shell:not(.am-field-only) #jp{
+  color:#f8d486;
+}
+
+.am-shell:not(.am-field-only) #heading,
+.am-shell:not(.am-field-only) .fruit-en{
+  color:#f8d890;
+}
+
+.am-shell:not(.am-field-only) #meaning,
+.am-shell:not(.am-field-only) .fruit-meaning{
+  color:#faf1df;
+  hyphens:none;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+
+.am-shell:not(.am-field-only) #pillar-label,
+.am-shell:not(.am-field-only) #bridge-label,
+.am-shell:not(.am-field-only) #annotation{
+  color:#f4d384;
+}
+
+.am-shell:not(.am-field-only) .am-control{
+  color:#eed8a8;
+}
+
+.am-shell:not(.am-field-only) .am-control[aria-pressed="true"]{
+  color:#fad887;
+}
 
 .am-shell:not(.am-field-only) #ai{
   color:#f78a74!important;
 }
 
-.am-shell:not(.am-field-only) #old,
+.am-shell:not(.am-field-only) #old{
+  color:#f8d486!important;
+}
+
 .am-shell:not(.am-field-only) #ki,
-.am-shell:not(.am-field-only) #bi,
+.am-shell:not(.am-field-only) #bi{
+  color:#f8d486!important;
+}
+
 .am-shell:not(.am-field-only) #new{
   color:#f8d486!important;
 }
 
 `;
 
-/* PROCEDURAL PIGMENT */
+/* PROCEDURAL PIGMENTS */
 
 function rng(seed){
   let v=seed>>>0;
@@ -935,65 +1123,68 @@ function makeWash(kind,variant){
   );
 
   const base=
-    kind==="indigo"?[65.5,121.5,180]:
+    kind==="indigo"?[65,114,165]:
     kind==="gold"?GOLD.rgb:
-    kind==="shu"?[200,42.5,31.5]:
+    kind==="shu"?[185,49,40]:
     [253,248.5,234];
 
-  for(let y=0;y<n;y++){
-    for(let x=0;x<n;x++){
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
 
-      const u=(x+.5-n/2)/(n/2);
-      const v=(y+.5-n/2)/(n/2);
-      const a=Math.atan2(v,u);
+    const u=(x+.5-n/2)/(n/2);
+    const v=(y+.5-n/2)/(n/2);
+    const a=Math.atan2(v,u);
 
-      const edge=.88+
-        .065*Math.sin(a*3+variant*1.8)+
-        .045*Math.cos(a*7-variant)+
-        .027*Math.sin(a*13+variant*3);
+    const edge=.88+
+      .065*Math.sin(a*3+variant*1.8)+
+      .045*Math.cos(a*7-variant)+
+      .027*Math.sin(a*13+variant*3);
 
-      const r=Math.hypot(u,v)/edge;
+    const r=Math.hypot(u,v)/edge;
 
-      const grain=rand();
+    const grain=rand();
 
-      const cloud=.5+
-        .25*Math.sin(u*19+v*9+variant)+
-        .25*Math.cos(v*24-u*7);
+    const cloud=.5+
+      .25*Math.sin(u*19+v*9+variant)+
+      .25*Math.cos(v*24-u*7);
 
-      const body=
-        (1-smooth((r-.15)/.84))*
-        (.72+.28*cloud);
+    const body=
+      (1-smooth((r-.15)/.84))*
+      (.72+.28*cloud);
 
-      const pool=
-        Math.exp(-Math.pow((r-.79)/.075,2))*.19;
+    const pool=
+      Math.exp(-Math.pow((r-.79)/.075,2))*.19;
 
-      const feather=
-        1-smooth((r-.90)/.14);
+    const feather=
+      1-smooth((r-.90)/.14);
 
-      const alpha=clamp(
-        (body+pool)*feather*(.78+.22*grain)
-      );
+    const alpha=clamp(
+      (body+pool)*feather*(.78+.22*grain)
+    );
 
-      const stain=kind==="white"
-        ?smooth((r-.47)/.37)*.41:0;
+    const stain=kind==="white"
+      ?smooth((r-.47)/.37)*.41
+      :0;
 
-      const idx=(y*n+x)*4;
+    const idx=(y*n+x)*4;
 
-      for(let k=0;k<3;k++){
+    for(let k=0;k<3;k++){
 
-        const channel=kind==="gold"
-          ?lerp(
-            [228,180.5,66][k],
-            base[k],
-            1-smooth((r-.18)/.76)
-          )
-          :lerp(base[k],[139,126,107][k],stain);
+      const channel=kind==="gold"
+        ?lerp(
+          [228,180.5,66][k],
+          base[k],
+          1-smooth((r-.18)/.76)
+        )
+        :lerp(
+          base[k],
+          [139,126,107][k],
+          stain
+        );
 
-        d[idx+k]=channel+(grain-.5)*12;
-      }
-
-      d[idx+3]=Math.round(alpha*255);
+      d[idx+k]=channel+(grain-.5)*12;
     }
+
+    d[idx+3]=Math.round(alpha*255);
   }
 
   ctx.putImageData(img,0,0);
@@ -1001,7 +1192,7 @@ function makeWash(kind,variant){
   return canvas;
 }
 
-/* WEB COMPONENT */
+/* WEB COMPONENT INITIALIZATION */
 
 function mountVisualization(host){
 
@@ -1025,11 +1216,14 @@ function mountVisualization(host){
 
   const initial=host.hasAttribute("start")
     ?Number(host.getAttribute("start"))
-    :(fieldOnly?81:0);
+    :(fieldOnly?77:0);
 
   const start=Number.isFinite(initial)
-    ?Math.max(0,Math.min(CORE_DURATION-.01,initial))
-    :0;
+    ?OPENING_OFFSET+Math.max(
+      0,
+      Math.min(PLAY_DURATION-.01,initial)
+    )
+    :OPENING_OFFSET;
 
   const LANG_KEY="seito-ryu-musubi-language";
 
@@ -1057,7 +1251,6 @@ function mountVisualization(host){
       class="am-shell${fieldOnly?" am-field-only":""}">
 
       <div id="art-mount">
-
         <div id="folio">
 
           <header id="folio-head" ${fieldOnly?"hidden":""}>
@@ -1073,7 +1266,9 @@ function mountVisualization(host){
               Aiki Musubi no Bu
             </div>
 
-            <div class="work-sub">A Spontaneous Martial Expression<br>of Generative Aiki</div>
+            <div class="work-sub">
+              The Generative Birth of Seito-ryū
+            </div>
 
           </header>
 
@@ -1129,7 +1324,9 @@ function mountVisualization(host){
 
             <div id="narration" ${fieldOnly?"hidden":""}>
 
-              <p id="meaning">Created potential energy.</p>
+              <p id="meaning">
+                Created potential energy.
+              </p>
 
             </div>
 
@@ -1166,7 +1363,6 @@ function mountVisualization(host){
           </div>
 
         </div>
-
       </div>
 
     </section>
@@ -1204,7 +1400,7 @@ function mountVisualization(host){
   let DPR=1;
   let focus=attention(0);
 
-  /* BALANCED ATTENTION DIMMING */
+  /* REFINED ATTENTION DIMMING */
 
   function layer(key,draw){
 
@@ -1214,8 +1410,8 @@ function mountVisualization(host){
       key==="nucleus"
         ?lerp(
           focus[key],
-          Math.max(.73,focus[key]),
-          .5
+          Math.max(.82,focus[key]),
+          .68
         )
         :focus[key];
 
@@ -1279,7 +1475,7 @@ function mountVisualization(host){
     size:12+random(i+1900)*7
   }));
 
-  /* DRAWING PRIMITIVES */
+  /* PIGMENT DRAWING PRIMITIVES */
 
   function wash(x,y,r,kind,opacity,variant=0){
 
@@ -1301,6 +1497,7 @@ function mountVisualization(host){
 
     c.globalAlpha=clamp(opacity);
     c.fillStyle=color;
+
     c.beginPath();
 
     c.ellipse(
@@ -1314,13 +1511,18 @@ function mountVisualization(host){
     c.globalAlpha=1;
   }
 
+  /* RADIANT GOLD SPRITE */
+
   const radiantSprite=document.createElement("canvas");
 
   radiantSprite.width=radiantSprite.height=64;
 
   {
     const ctx=radiantSprite.getContext("2d");
-    const g=ctx.createRadialGradient(32,32,0,32,32,32);
+
+    const g=ctx.createRadialGradient(
+      32,32,0,32,32,32
+    );
 
     g.addColorStop(0,GOLD.light);
     g.addColorStop(.28,GOLD.core);
@@ -1329,6 +1531,43 @@ function mountVisualization(host){
 
     ctx.fillStyle=g;
     ctx.fillRect(0,0,64,64);
+  }
+
+  /* SOFT WHITE PIGMENT HALO */
+
+  const whiteHalo=document.createElement("canvas");
+
+  whiteHalo.width=whiteHalo.height=96;
+
+  {
+    const ctx=whiteHalo.getContext("2d");
+
+    const g=ctx.createRadialGradient(
+      48,48,0,48,48,48
+    );
+
+    g.addColorStop(0,"rgba(255,255,255,.86)");
+    g.addColorStop(.42,"rgba(255,255,255,.48)");
+    g.addColorStop(1,"rgba(255,255,255,0)");
+
+    ctx.fillStyle=g;
+    ctx.fillRect(0,0,96,96);
+  }
+
+  function paintHalo(x,y,r,opacity){
+
+    if(opacity<=.001)return;
+
+    c.save();
+
+    c.globalAlpha=clamp(opacity);
+
+    c.drawImage(
+      whiteHalo,
+      x-r,y-r,2*r,2*r
+    );
+
+    c.restore();
   }
 
   function radiantDot(x,y,r,opacity,ctx=c){
@@ -1353,6 +1592,7 @@ function mountVisualization(host){
     if(opacity<=.001)return;
 
     c.save();
+
     c.globalAlpha=clamp(opacity);
     c.textAlign="center";
     c.textBaseline="middle";
@@ -1370,6 +1610,7 @@ function mountVisualization(host){
 
     c.fillStyle=color;
     c.fillText(value,x,y);
+
     c.restore();
   }
 
@@ -1396,7 +1637,7 @@ function mountVisualization(host){
     }
   }
 
-  /* GOLDEN BRIDGE AND HEAVENLY PILLAR */
+  /* GOLDEN AXIS — DOT TO DOT */
 
   function drawAxis(X,entrance,pillar=0){
 
@@ -1417,7 +1658,9 @@ function mountVisualization(host){
         X-half,0,X+half,0
       );
 
-      g.addColorStop(0,"rgba(228,180.5,66,0)");
+      g.addColorStop(
+        0,"rgba(228,180.5,66,0)"
+      );
 
       g.addColorStop(
         .25,
@@ -1434,7 +1677,9 @@ function mountVisualization(host){
         `rgba(228,180.5,66,${.17*pillar})`
       );
 
-      g.addColorStop(1,"rgba(228,180.5,66,0)");
+      g.addColorStop(
+        1,"rgba(228,180.5,66,0)"
+      );
 
       c.fillStyle=g;
 
@@ -1646,13 +1891,13 @@ function mountVisualization(host){
         x,y,
         3+p.size*1.6,
         "gold",
-        f*.26,i%3
+        f*.23,i%3
       );
 
       radiantDot(
         x,y,
         p.size*(.775+u*.525),
-        f*.9
+        f*.84
       );
     }
   }
@@ -1804,7 +2049,6 @@ function mountVisualization(host){
       for(let side=0;side<2;side++){
 
         const el=$("mi-"+side);
-
         const q=received[side]/12;
 
         el.style.color=GOLD.text;
@@ -1813,8 +2057,6 @@ function mountVisualization(host){
           `0 0 ${2+2*q+impact[side]*4}px ${GOLD.light}`;
       }
     }
-
-    /* TWO FRUITS RETURN TO THE AXIS */
 
     if(s>=73&&s<75){
 
@@ -1870,7 +2112,7 @@ function mountVisualization(host){
     oc.restore();
   }
 
-  /* THE LIVING THREEFOLD FIELD */
+  /* LIVING THREEFOLD FIELD */
 
   function drawLivingField({
     X,Y,t,
@@ -1956,7 +2198,7 @@ function mountVisualization(host){
         "white","indigo","shu"
       ];
 
-      /* BALANCED WATERCOLOR GHOST TRAILS */
+      /* SOFTENED WATERCOLOR TRAILS */
 
       for(let i=0;i<3;i++){
 
@@ -1991,14 +2233,14 @@ function mountVisualization(host){
 
           wash(
             p.x,p.y,size*1.3,
-            colors[i],f*.1425,j%3
+            colors[i],f*.135,j%3
           );
 
           if(j%2===0){
 
             wash(
               p.x,p.y,size*.65,
-              colors[i],f*.0525,(j+1)%3
+              colors[i],f*.05,(j+1)%3
             );
           }
 
@@ -2064,14 +2306,24 @@ function mountVisualization(host){
         const kind=colors[p.i];
         const f=p.strength;
 
+        /* White underpainting for pigment definition. */
+
+        if(!fieldOnly){
+
+          paintHalo(
+            p.x,p.y,
+            r*1.46,.23*f
+          );
+        }
+
         wash(
           p.x,p.y,r*1.25,
-          kind,.72*f,p.i
+          kind,.66*f,p.i
         );
 
         wash(
           p.x,p.y,r*.84,
-          kind,.67*f,(p.i+1)%3
+          kind,.61*f,(p.i+1)%3
         );
 
         if(p.i!==2){
@@ -2243,27 +2495,31 @@ function mountVisualization(host){
   function updateText(s){
 
     const i=indexAt(CAPTIONS,s);
-
     const cap=CAPTIONS[i];
 
-    const stage=STAGES[indexAt(STAGES,s)];
+    const stage=
+      TIMELINE[indexAt(TIMELINE,s)];
 
     setText(heading,stage.heading);
-    setText(meaning,tr(cap.meaning,cap.ja));
+
+    setText(
+      meaning,
+      tr(cap.meaning,cap.ja)
+    );
 
     heading.hidden=language==="ja";
 
     reveal(
       heading,
-      stage.start===0?1:s-stage.start
+      stage.start===OPENING_OFFSET
+        ?1:s-stage.start
     );
 
     reveal(
       meaning,
-      cap.start===0?1:s-cap.start
+      cap.start===OPENING_OFFSET
+        ?1:s-cap.start
     );
-
-    /* PERSISTENT MI DEFINITION */
 
     const miSection=s>=58&&s<75;
 
@@ -2289,7 +2545,8 @@ function mountVisualization(host){
 
   function title(s){
 
-    const stage=STAGES[indexAt(STAGES,s)];
+    const stage=
+      TIMELINE[indexAt(TIMELINE,s)];
 
     showSingle();
 
@@ -2305,7 +2562,8 @@ function mountVisualization(host){
 
     reveal(
       jp,
-      stage.start===0?1:s-stage.start,
+      stage.start===OPENING_OFFSET
+        ?1:s-stage.start,
       true
     );
   }
@@ -2539,11 +2797,14 @@ function mountVisualization(host){
 
     $("back").disabled=indexAt(CAPTIONS,s)===0;
 
-    $("back").setAttribute("aria-label",backLabel);
+    $("back").setAttribute(
+      "aria-label",backLabel
+    );
+
     $("back").title=backLabel;
   }
 
-  /* PROPORTIONAL MANUSCRIPT SCALING */
+  /* PROPORTIONAL FOLIO SCALING */
 
   function resize(){
 
@@ -2596,7 +2857,7 @@ function mountVisualization(host){
     draw();
   }
 
-  /* CONTINUOUS PLAYBACK */
+  /* IMMEDIATE KI OPENING */
 
   function canAnimate(){
 
@@ -2643,12 +2904,10 @@ function mountVisualization(host){
     }
 
     const dt=previous
-
       ?Math.min(
         .05,
         Math.max(0,(now-previous)/1000)
       )
-
       :0;
 
     previous=now;
@@ -2657,7 +2916,9 @@ function mountVisualization(host){
 
     if(clock>=CORE_DURATION){
 
-      clock%=CORE_DURATION;
+      clock=
+        OPENING_OFFSET+
+        (clock-OPENING_OFFSET)%PLAY_DURATION;
     }
 
     if(now-lastDraw>=30){
@@ -2678,8 +2939,8 @@ function mountVisualization(host){
     $("folio-head").querySelector(
       ".work-sub"
     ).textContent=tr(
-      "A Spontaneous Martial Expression of Generative Aiki",
-      "合気産びの自発的な武の表現"
+      "The Generative Birth of Seito-ryū",
+      "合気産びによる聖都流の誕生"
     );
 
     $("language").setAttribute(
@@ -2753,8 +3014,6 @@ function mountVisualization(host){
   $("lang-en").onclick=()=>changeLanguage("en");
 
   $("lang-ja").onclick=()=>changeLanguage("ja");
-
-  /* PREVIOUS NARRATIVE EVENT */
 
   $("back").onclick=()=>{
 
@@ -2881,11 +3140,8 @@ function mountVisualization(host){
           :inView(field)>=height-tolerance;
 
       viewportStarted=
-
         height>0&&
-
         field.height>0&&
-
         ready;
     }
 
@@ -2984,14 +3240,7 @@ function mountVisualization(host){
 
   updatePlayback();
 
-  /* REMOVE DUPLICATE HOMEPAGE INTRODUCTION
-
-     The complete title and introductory text
-     now appear inside the manuscript.
-
-     Keep the original homepage introduction
-     available if the component cannot mount.
-  */
+  /* HIDE REDUNDANT HOMEPAGE INTRODUCTION */
 
   const prelude=fieldOnly
     ?null
@@ -3056,7 +3305,9 @@ function mountVisualization(host){
       "visibilitychange",onVisibility
     );
 
-    window.removeEventListener("resize",resize);
+    window.removeEventListener(
+      "resize",resize
+    );
 
     root.replaceChildren();
   };
@@ -3085,7 +3336,6 @@ export class SeitoRyuMusubiElement extends HTMLElement{
   disconnectedCallback(){
 
     this.cleanup?.();
-
     this.cleanup=null;
   }
 
@@ -3112,4 +3362,4 @@ if(!customElements.get("seito-ryu-musubi")){
   );
 }
 
-/* END — V1.9.8 KONSHI KINJI */
+/* END — V1.9.9 KONSHI KINJI */
