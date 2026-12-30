@@ -1,7 +1,8 @@
-/* SEITO-RYU MUSUBI V1.9.4
-   RADIANT GOLD / VIEWPORT START
-   84-second bilingual narrative.
-   Continuous motion and deliberate Mu transformation.
+/* SEITO-RYU MUSUBI V1.9.6 — SHIKISHI
+   Ivory washi, restrained gold edge.
+   Integrated animation, titles and narration.
+   Original 84-second bilingual choreography.
+   Controls outside the artwork.
 */
 
 const TAU = Math.PI * 2;
@@ -19,6 +20,7 @@ const GOLD = Object.freeze({
   light:"#fff9df",
   halo:"#d9b34c",
   edge:"#8a641b",
+  text:"#765016",
   rgb:[255,241,181]
 });
 
@@ -31,6 +33,7 @@ const INK = {
 };
 
 const BRUSH = '"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif';
+
 const SERIF = '"Bodoni 72",Baskerville,"Iowan Old Style","Times New Roman",serif';
 
 const clamp = v => Math.max(0,Math.min(1,v));
@@ -48,7 +51,9 @@ const random = i => {
 };
 
 const progress = (s,a,b) => smooth((s-a)/(b-a));
-const pulse = (s,a,b) => Math.sin(Math.PI*clamp((s-a)/(b-a)));
+
+const pulse = (s,a,b) =>
+  Math.sin(Math.PI*clamp((s-a)/(b-a)));
 
 /* PRINCIPAL TITLES */
 
@@ -320,7 +325,9 @@ function motionTime(s,k){
   return STYLE.speed*s;
 }
 
-/* COMPACT BILINGUAL FOLIO */
+/* =========================================
+   SHIKISHI ART BOARD
+   ========================================= */
 
 const CSS = `
 
@@ -335,6 +342,7 @@ const CSS = `
   --am-gold-core:${GOLD.core};
   --am-gold-halo:${GOLD.halo};
   --am-gold-edge:${GOLD.edge};
+  --am-gold-text:${GOLD.text};
   --am-brush:var(--brush,${BRUSH});
   --am-serif:${SERIF};
 }
@@ -351,7 +359,7 @@ const CSS = `
   width:100%;
   min-width:0;
   overflow:hidden;
-  background:var(--am-paper);
+  background:transparent;
   color:var(--am-ink);
   font-family:var(--am-serif);
   text-align:center;
@@ -364,55 +372,47 @@ const CSS = `
 }
 
 #field-wrap{
-  background:var(--am-paper);
+  background:transparent;
   isolation:isolate;
-}
-
-#paper{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
 }
 
 #field{
   position:relative;
   display:block;
   width:100%;
-  height:clamp(250px,82vw,440px);
+  height:clamp(220px,68vw,400px);
   background:transparent;
 }
 
-/* CONTROLS AT 75% SCALE */
+/* CONTROLS OUTSIDE ARTWORK */
 
-#language,#playback{
-  position:absolute;
-  top:8px;
+#toolbar{
+  position:relative;
   z-index:3;
   display:flex;
-  gap:3px;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  padding:2px 0 5px;
 }
 
-#language{
-  left:8px;
-}
-
-#playback{
-  right:8px;
+#language,#playback{
+  display:flex;
+  align-items:center;
+  gap:4px;
 }
 
 .am-control{
   display:grid;
   place-items:center;
-  min-width:33px;
-  height:33px;
-  padding:0 5px;
-  border:1px solid var(--am-shu);
-  border-radius:2px;
-  background:#f2e7dbdb;
-  color:var(--am-shu);
-  font:600 10.5px/1 var(--am-serif);
+  min-width:40px;
+  min-height:44px;
+  padding:0 6px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--am-muted);
+  font:600 12px/1 var(--am-serif);
   cursor:pointer;
   touch-action:manipulation;
 }
@@ -428,7 +428,7 @@ const CSS = `
 }
 
 .am-control:hover:not(:disabled):not([aria-pressed="true"]){
-  background:#f8ecdf;
+  color:var(--am-shu);
 }
 
 .am-control:focus-visible{
@@ -437,8 +437,10 @@ const CSS = `
 }
 
 .am-control[aria-pressed="true"]{
-  background:var(--am-shu);
-  color:#fff9eb;
+  background:transparent;
+  color:var(--am-shu);
+  text-decoration:underline;
+  text-underline-offset:4px;
 }
 
 .am-control:disabled{
@@ -446,14 +448,22 @@ const CSS = `
   cursor:default;
 }
 
+/* JAPANESE LANGUAGE */
+
 .am-shell[lang="ja"] #meaning,
 .am-shell[lang="ja"] .fruit-meaning,
 .am-shell[lang="ja"] #annotation,
 .am-shell[lang="ja"] #pillar-label,
 .am-shell[lang="ja"] #bridge-label{
-  font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;
+  font-family:
+    "Hiragino Mincho ProN",
+    "Yu Mincho",
+    "Noto Serif CJK JP",
+    serif;
   line-height:1.5;
 }
+
+/* LEGIBLE GOLD INK */
 
 #annotation{
   position:absolute;
@@ -462,12 +472,10 @@ const CSS = `
   max-width:38%;
   z-index:1;
   pointer-events:none;
-  color:var(--am-gold-core);
-  -webkit-text-stroke:.55px var(--am-gold-edge);
-  text-shadow:
-    0 0 3px var(--am-gold-halo),
-    0 0 7px var(--am-gold-core);
-  font:normal 600 clamp(13px,3.7vw,16px)/1.25 var(--am-serif);
+  color:var(--am-gold-text);
+  -webkit-text-stroke:0;
+  text-shadow:none;
+  font:normal 600 clamp(12px,3.4vw,15px)/1.2 var(--am-serif);
   text-align:left;
   opacity:0;
 }
@@ -475,42 +483,41 @@ const CSS = `
 #pillar-label,#bridge-label{
   position:absolute;
   left:12px;
-  max-width:36%;
+  max-width:40%;
   z-index:1;
   pointer-events:none;
-  color:var(--am-gold-core);
-  -webkit-text-stroke:.55px var(--am-gold-edge);
-  text-shadow:
-    0 0 3px var(--am-gold-halo),
-    0 0 7px var(--am-gold-core);
-  font:normal 600 clamp(13px,3.7vw,16px)/1.25 var(--am-serif);
+  color:var(--am-gold-text);
+  -webkit-text-stroke:0;
+  text-shadow:none;
+  font:normal 600 clamp(12px,3.4vw,15px)/1.2 var(--am-serif);
   text-align:left;
   opacity:0;
 }
 
 #pillar-label{
-  top:58px;
+  top:48px;
 }
 
 #bridge-label{
   bottom:12px;
 }
 
+/* INTEGRATED NARRATION */
+
 #narration{
   display:grid;
   place-items:center;
-  min-height:70px;
-  padding:5px 12px 8px;
-  background:var(--am-paper);
+  min-height:66px;
+  padding:2px 12px 4px;
+  background:transparent;
 }
 
 #identity{
   display:grid;
   align-items:center;
-  min-height:108px;
-  padding:10px 8px 12px;
-  background:var(--am-paper);
-  border-top:1px solid #c5b19b80;
+  min-height:82px;
+  padding:0 8px 2px;
+  background:transparent;
 }
 
 #single{
@@ -559,11 +566,13 @@ const CSS = `
 
 #meaning{
   color:#292722;
-  font-weight:600;
-  font-size:clamp(19px,5.2vw,21px);
+  font-weight:500;
+  font-size:clamp(16px,4.5vw,19px);
   line-height:1.3;
   max-width:600px;
 }
+
+/* TRANSFORMING KANJI */
 
 #ai{
   text-align:center;
@@ -611,6 +620,8 @@ const CSS = `
   font-family:var(--am-brush);
 }
 
+/* TWO FORMS OF FRUITION */
+
 #pair{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -634,11 +645,9 @@ const CSS = `
 }
 
 .fruit-jp{
-  color:var(--am-gold-core);
-  -webkit-text-stroke:.55px var(--am-gold-edge);
-  text-shadow:
-    0 0 3px var(--am-gold-halo),
-    0 0 7px var(--am-gold-core);
+  color:var(--am-gold-text);
+  -webkit-text-stroke:0;
+  text-shadow:none;
   font-size:clamp(27px,8vw,40px);
 }
 
@@ -656,13 +665,13 @@ const CSS = `
 
 @media(max-width:390px){
   #field{
-    height:clamp(245px,78vw,305px);
+    height:clamp(210px,65vw,260px);
   }
   #identity{
-    min-height:104px;
+    min-height:78px;
   }
   #narration{
-    min-height:70px;
+    min-height:66px;
   }
   #heading{
     font-size:19px;
@@ -678,6 +687,123 @@ const CSS = `
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     transition:none!important;
+  }
+}
+
+/* =========================================
+   SHIKISHI — IVORY WASHI AND GOLD MOUNTING
+
+   Embedded paper texture.
+   No additional image files required.
+   Standalone field-only mode is unaffected.
+   ========================================= */
+
+.am-shell:not(.am-field-only) #scene{
+  background:#f6edd9 url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCACgAKADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAID/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AoYDBYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/2Q==") repeat;
+
+  background-size:192px 192px;
+
+  box-shadow:
+    inset 0 0 0 1px #a48a53,
+    inset 0 0 0 4px #d8c293,
+    inset 0 0 0 5px #bca56f,
+    0 2px 7px #59412416;
+
+  overflow:hidden;
+  padding-bottom:15px;
+}
+
+.am-shell:not(.am-field-only) #scene::after{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px solid #bda77b60;
+  pointer-events:none;
+  z-index:2;
+}
+
+.am-shell:not(.am-field-only) #field{
+  height:clamp(245px,75vw,370px);
+}
+
+/* BALANCED UPPER INSCRIPTIONS */
+
+.am-shell:not(.am-field-only) #pillar-label,
+.am-shell:not(.am-field-only) #bridge-label{
+  top:47px;
+  bottom:auto;
+  max-width:30%;
+  font-weight:500;
+  font-size:clamp(12px,3.5vw,15px);
+  line-height:1.16;
+  color:var(--am-gold-text);
+}
+
+.am-shell:not(.am-field-only) #pillar-label{
+  left:18px;
+  right:auto;
+  text-align:left;
+}
+
+.am-shell:not(.am-field-only) #bridge-label{
+  right:18px;
+  left:auto;
+  text-align:right;
+}
+
+/* ARTWORK CALLIGRAPHY AND INSCRIPTION */
+
+.am-shell:not(.am-field-only) #identity{
+  padding:0 15px;
+  min-height:76px;
+}
+
+.am-shell:not(.am-field-only) #jp,
+.am-shell:not(.am-field-only) .fruit-jp{
+  line-height:1.22;
+}
+
+.am-shell:not(.am-field-only) #heading,
+.am-shell:not(.am-field-only) .fruit-en{
+  font-size:20px;
+}
+
+.am-shell:not(.am-field-only) #narration{
+  padding:6px 24px 10px;
+  min-height:68px;
+}
+
+.am-shell:not(.am-field-only) #meaning{
+  font-size:16px;
+  line-height:1.4;
+}
+
+.am-shell:not(.am-field-only) #annotation{
+  left:18px;
+}
+
+.am-shell:not(.am-field-only) #toolbar{
+  padding:5px 0;
+  gap:20px;
+}
+
+@media(max-width:340px){
+
+  .am-shell:not(.am-field-only) #narration{
+    padding-inline:18px;
+  }
+
+  .am-shell:not(.am-field-only) #pillar-label{
+    left:14px;
+  }
+
+  .am-shell:not(.am-field-only) #bridge-label{
+    right:14px;
+  }
+
+  .am-shell:not(.am-field-only) #heading,
+  .am-shell:not(.am-field-only) .fruit-en{
+    font-size:18px;
   }
 }
 
@@ -753,6 +879,7 @@ function makeWash(kind,variant){
       const idx=(y*n+x)*4;
 
       for(let k=0;k<3;k++){
+
         const channel=kind==="gold"
           ?lerp(
             [217,179,76][k],
@@ -832,11 +959,11 @@ function mountVisualization(host){
     <section id="shell" lang="${language}"
       class="am-shell${fieldOnly?" am-field-only":""}">
 
+      <!-- SHIKISHI ARTWORK -->
+
       <div id="scene">
 
         <div id="field-wrap">
-
-          <canvas id="paper" aria-hidden="true"></canvas>
 
           <canvas id="field" role="img"
             aria-label="White and indigo ink enter relationship. The Golden Bridge and Heavenly Pillar appear together. Vermilion Ai emerges at its centre. The fruits of the two Mi musubis unite to form the seed of Seito.">
@@ -852,39 +979,18 @@ function mountVisualization(host){
             The Golden Bridge
           </div>
 
-          <div id="language" role="group" ${fieldOnly?"hidden":""}>
-
-            <button id="lang-en" class="am-control"
-              type="button" lang="en"
-              aria-label="English">EN</button>
-
-            <button id="lang-ja" class="am-control"
-              type="button" lang="ja"
-              aria-label="日本語">日本語</button>
-
-          </div>
-
-          <div id="playback" role="group" ${controls?"":"hidden"}>
-
-            <button id="back" class="am-control"
-              type="button">${icons.back}</button>
-
-            <button id="pause" class="am-control"
-              type="button">${icons.pause}</button>
-
-          </div>
-
         </div>
 
-        <div id="narration" ${fieldOnly?"hidden":""}>
-          <p id="meaning">Created potential energy.</p>
-        </div>
+        <!-- INTEGRATED CALLIGRAPHY -->
 
         <div id="identity" ${fieldOnly?"hidden":""}>
 
           <div id="single">
+
             <div id="jp" lang="ja">気</div>
+
             <div id="heading">Ki — Energy</div>
+
           </div>
 
           <div id="pair" hidden>
@@ -907,23 +1013,58 @@ function mountVisualization(host){
 
         </div>
 
+        <!-- ARTWORK INSCRIPTION -->
+
+        <div id="narration" ${fieldOnly?"hidden":""}>
+
+          <p id="meaning">Created potential energy.</p>
+
+        </div>
+
         <canvas id="mi-overlay" aria-hidden="true"></canvas>
 
         <span id="relay" aria-hidden="true">合</span>
 
       </div>
 
+      <!-- CONTROLS OUTSIDE THE ART BOARD -->
+
+      <div id="toolbar" ${fieldOnly?"hidden":""}>
+
+        <div id="language" role="group" ${fieldOnly?"hidden":""}>
+
+          <button id="lang-en" class="am-control"
+            type="button" lang="en"
+            aria-label="English">EN</button>
+
+          <button id="lang-ja" class="am-control"
+            type="button" lang="ja"
+            aria-label="日本語">日本語</button>
+
+        </div>
+
+        <div id="playback" role="group" ${controls?"":"hidden"}>
+
+          <button id="back" class="am-control"
+            type="button">${icons.back}</button>
+
+          <button id="pause" class="am-control"
+            type="button">${icons.pause}</button>
+
+        </div>
+
+      </div>
+
     </section>
+
   `;
 
   const $=id=>root.getElementById(id);
 
   const cv=$("field"),
-        paper=$("paper"),
         overlay=$("mi-overlay");
 
   const main=cv.getContext("2d"),
-        pc=paper.getContext("2d"),
         oc=overlay.getContext("2d");
 
   const scratch=document.createElement("canvas"),
@@ -931,7 +1072,7 @@ function mountVisualization(host){
 
   let c=main;
 
-  if(!main||!pc||!oc||!sc){
+  if(!main||!oc||!sc){
 
     $("meaning").textContent=tr(
       "Canvas is unavailable in this browser.",
@@ -1006,75 +1147,6 @@ function mountVisualization(host){
     bend:(random(i+1800)-.5)*.16,
     size:12+random(i+1900)*7
   }));
-
-  /* WASHI */
-
-  function drawPaper(){
-
-    const w=Math.max(1,Math.ceil(W)),
-          h=Math.max(1,Math.ceil(H));
-
-    const temp=document.createElement("canvas");
-
-    temp.width=w;
-    temp.height=h;
-
-    const p=temp.getContext("2d"),
-          im=p.createImageData(w,h),
-          d=im.data,
-          rand=rng(271828);
-
-    for(let y=0;y<h;y++){
-      for(let x=0;x<w;x++){
-
-        const grain=(rand()-.5)*11;
-
-        const cloud=
-          2.7*Math.sin(x*.031+y*.017)+
-          1.6*Math.cos(y*.065-x*.018);
-
-        const edge=-2.2*Math.hypot(
-          (x-w/2)/w,
-          (y-h/2)/h
-        );
-
-        const j=(y*w+x)*4,
-              n=grain+cloud+edge;
-
-        d[j]=232+n;
-        d[j+1]=215+n;
-        d[j+2]=199+n;
-        d[j+3]=255;
-      }
-    }
-
-    p.putImageData(im,0,0);
-    p.lineWidth=.45;
-
-    for(let i=0;i<Math.floor(w*h/380);i++){
-
-      const x=rand()*w,y=rand()*h;
-
-      p.strokeStyle=rand()>.5
-        ?"rgba(122,101,75,.10)"
-        :"rgba(255,252,240,.22)";
-
-      p.beginPath();
-      p.moveTo(x,y);
-
-      p.quadraticCurveTo(
-        x+2,
-        y-1,
-        x+2+rand()*4,
-        y+(rand()-.5)*2
-      );
-
-      p.stroke();
-    }
-
-    pc.clearRect(0,0,W,H);
-    pc.drawImage(temp,0,0,W,H);
-  }
 
   /* PIGMENT DRAWING PRIMITIVES */
 
@@ -1273,22 +1345,31 @@ function mountVisualization(host){
 
     wash(X,H-58,15,"gold",.35*earth);
     radiantDot(X,H-58,2.3,earth);
+  }
 
-    glyph("天",X,23,23,GOLD.core,entrance);
+  /* SOLID GOLD INSCRIPTIONS */
+
+  function drawAxisLettering(X,entrance){
+
+    if(entrance<=.001)return;
+
+    glyph("天",X,23,23,GOLD.text,entrance);
 
     if(language==="en"){
+
       glyph(
-        "HEAVEN",X,39,9,
-        GOLD.core,entrance,SERIF
+        "HEAVEN",X,39,11,
+        GOLD.text,entrance,SERIF
       );
     }
 
-    glyph("地",X,H-20,23,GOLD.core,earth);
+    glyph("地",X,H-20,23,GOLD.text,entrance);
 
     if(language==="en"){
+
       glyph(
-        "EARTH",X,H-37,9,
-        GOLD.core,earth,SERIF
+        "EARTH",X,H-37,11,
+        GOLD.text,entrance,SERIF
       );
     }
   }
@@ -1561,6 +1642,7 @@ function mountVisualization(host){
       const age=s-p.birth;
 
       const born=progress(age,0,.28);
+
       const resolve=progress(age,.25,.85);
 
       const fade=
@@ -1577,15 +1659,12 @@ function mountVisualization(host){
 
       oc.globalAlpha=.92*fade*resolve;
       oc.font=`${size}px ${BRUSH}`;
-      oc.fillStyle=GOLD.core;
-      oc.strokeStyle=GOLD.edge;
-      oc.lineWidth=.7;
-      oc.shadowColor=GOLD.halo;
-      oc.shadowBlur=4;
+      oc.fillStyle=GOLD.text;
+      oc.shadowColor=GOLD.light;
+      oc.shadowBlur=2;
       oc.textAlign="center";
       oc.textBaseline="middle";
 
-      oc.strokeText("実",x,y);
       oc.fillText("実",x,y);
 
       oc.restore();
@@ -1598,14 +1677,14 @@ function mountVisualization(host){
         const el=$("mi-"+side),
               q=received[side]/12;
 
-        el.style.color=GOLD.core;
+        el.style.color=GOLD.text;
 
         el.style.textShadow=
-          `0 0 ${3+4*q+impact[side]*8}px ${GOLD.halo}, 0 0 7px ${GOLD.core}`;
+          `0 0 ${2+2*q+impact[side]*4}px ${GOLD.light}`;
       }
     }
 
-    /* Two seeds return to the celestial axis. */
+    /* TWO SEEDS RETURN TO THE CELESTIAL AXIS */
 
     if(s>=73&&s<75){
 
@@ -1739,7 +1818,7 @@ function mountVisualization(host){
 
       const colors=["white","indigo","shu"];
 
-      /* Watercolor ghost trails */
+      /* WATERCOLOR GHOST TRAILS */
 
       for(let i=0;i<3;i++){
 
@@ -1936,6 +2015,10 @@ function mountVisualization(host){
         );
       });
     }
+
+    /* INSCRIPTIONS REMAIN LEGIBLE ABOVE PIGMENT */
+
+    drawAxisLettering(X,axis);
   }
 
   /* NARRATIVE CONTROLLER */
@@ -2139,14 +2222,12 @@ function mountVisualization(host){
     old.style.color="var(--am-shu)";
 
     next.style.color=`rgb(
-      ${Math.round(lerp(255,176,trans.finalGold))},
-      ${Math.round(lerp(241,42,trans.finalGold))},
-      ${Math.round(lerp(181,32,trans.finalGold))}
+      ${Math.round(lerp(118,176,trans.finalGold))},
+      ${Math.round(lerp(80,42,trans.finalGold))},
+      ${Math.round(lerp(22,32,trans.finalGold))}
     )`;
 
-    next.style.webkitTextStroke=trans.finalGold<.99
-      ?`${.65*(1-trans.finalGold)}px ${GOLD.edge}`
-      :"0";
+    next.style.webkitTextStroke="0";
 
     next.style.textShadow=trans.finalGold<.99
       ?`0 0 ${8*(1-trans.finalGold)}px ${GOLD.halo}`
@@ -2159,14 +2240,12 @@ function mountVisualization(host){
       bi.style.opacity=String(1-.72*accent);
 
     ki.style.color=`rgb(
-      ${Math.round(lerp(176,255,trans.kiPulse))},
-      ${Math.round(lerp(42,241,trans.kiPulse))},
-      ${Math.round(lerp(32,181,trans.kiPulse))}
+      ${Math.round(lerp(176,118,trans.kiPulse))},
+      ${Math.round(lerp(42,80,trans.kiPulse))},
+      ${Math.round(lerp(32,22,trans.kiPulse))}
     )`;
 
-    ki.style.webkitTextStroke=trans.kiPulse>.001
-      ?`${.6*trans.kiPulse}px ${GOLD.edge}`
-      :"0";
+    ki.style.webkitTextStroke="0";
 
     ki.style.textShadow=trans.kiPulse>.001
       ?`0 0 ${trans.kiPulse*9}px rgba(217,179,76,.55)`
@@ -2232,7 +2311,7 @@ function mountVisualization(host){
     cv.style.opacity=exit;
     overlay.style.opacity=exit;
 
-    /* Independent Ki float during prologue. */
+    /* INDEPENDENT KI DURING PROLOGUE */
 
     if(s<18){
 
@@ -2325,33 +2404,27 @@ function mountVisualization(host){
     const h=cv.clientHeight||350;
     const d=Math.min(window.devicePixelRatio||1,2);
 
-    /* Avoid redundant canvas initialization. */
-
     if(
       cv.width===Math.round(w*d)&&
       cv.height===Math.round(h*d)&&
       W===w&&
       H===h&&
-      DPR===d&&
-      paper.width===cv.width&&
-      paper.height===cv.height
+      DPR===d
     )return;
 
     W=w;
     H=h;
     DPR=d;
 
-    for(const canvas of [cv,paper,scratch]){
+    for(const canvas of [cv,scratch]){
 
       canvas.width=Math.round(W*d);
       canvas.height=Math.round(H*d);
     }
 
     main.setTransform(d,0,0,d,0,0);
-    pc.setTransform(d,0,0,d,0,0);
     sc.setTransform(d,0,0,d,0,0);
 
-    drawPaper();
     draw();
   }
 
@@ -2461,7 +2534,7 @@ function mountVisualization(host){
 
     cv.setAttribute("aria-label",tr(
 
-      "White and indigo ink enter relationship. The Golden Bridge and Heavenly Pillar appear together. Vermilion Ai emerges at the centre. The fruits of the two Mi musubis unite to form the seed of Seito.",
+      "White and indigo ink enter relationship. The Golden Bridge and Heavenly Pillar appear together. Vermilion Ai emerges at its centre. The fruits of the two Mi musubis unite to form the seed of Seito.",
 
       "白と藍の気が結び合い、天之御柱と黄金の橋が現れる。中心に朱色の合が生まれ、二つの実りが一つとなって聖都の種となる。"
 
@@ -2556,14 +2629,7 @@ function mountVisualization(host){
 
   observer?.observe(cv);
 
-  /* FULL-VIEWPORT INITIAL START
-
-     Start only when the entire visualization
-     fits within the visible reading area.
-
-     On shorter screens, use the complete
-     animated field or maximum attainable view.
-  */
+  /* OPTIONAL FULL-VIEWPORT INITIAL START */
 
   function checkViewport(){
 
@@ -2644,8 +2710,7 @@ function mountVisualization(host){
     }
   }
 
-  /* Preserve existing behavior for independently
-     embedded components without viewport-start. */
+  /* NORMAL VIEWPORT-TRIGGERED PLAYBACK */
 
   const intersection=
 
@@ -2816,3 +2881,5 @@ if(!customElements.get("seito-ryu-musubi")){
     SeitoRyuMusubiElement
   );
 }
+
+/* END — V1.9.6 SHIKISHI */
