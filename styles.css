@@ -1,5 +1,6 @@
 
-/* SEITO-RYU — KONSHI KINGIN II — complete stylesheet */
+/* SEITO-RYU — KONSHI KINGIN III — complete stylesheet */
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
 :root{--paper:#e8d7c7;--folio:#f2e7db;--ink:#171411;--muted:#6b645d;--shu:#b02a20;--brush:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;--jp-body:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;--header-h:58px;--reader-max:940px;--jp-size:15.2px;--jp-leading:1.38;--en-size:18px;--en-leading:1.46;--jp-field-height:min(75svh,800px);--jp-gutter-left:18px;--jp-gutter-right:12px;--hero-pad-top:28px;--hero-pad-bottom:28px;--hero-poster-max:100%;--hero-mon-w:min(78vw,410px);--hero-wordmark-lift:-54px;--hero-nudge-y:-14px;--hero-title-size:clamp(30px,8vw,44px);--hero-title-line:1.08;--hero-title-track:0.015em;--hero-rule-w:86px;--hero-rule-h:2px;--hero-rule-gap-top:10px;--hero-rule-gap-bottom:11px;--hero-romaji-size:clamp(12px,3.3vw,17px);--hero-romaji-line:1.15;--hero-romaji-track:0.075em;--hero-tagline-gap:24px;--hero-tagline-jp:clamp(21px,5.6vw,29px);--hero-tagline-rom:clamp(13px,3.5vw,17px);--hero-tagline-en:clamp(10px,3.4vw,17px);--hero-tagline-max:100%;--hero-mark-gap-top:20px;--hero-mark-gap-bottom:24px;--hero-mark-size:28px;--hero-soryuki-jp:25px;--hero-soryuki-sub:16px;--hero-place-size:12px;}
 *{box-sizing:border-box;}
 html{width:100%;max-width:100%;scroll-behavior:smooth;}
@@ -162,3 +163,14 @@ body #reading-modes button[lang="en"]{color:var(--silver)}
 body #reading-modes button[aria-pressed="true"]{border-bottom-color:var(--gold)}
 @media(forced-colors:active){::highlight(seito-kin),::highlight(seito-gin){color:CanvasText}
 }
+
+/* KONSHI KINGIN III — English typography and canonical alternation */
+:root{--en-font:"EB Garamond","Garamond","Baskerville","Georgia",serif;--canonical-kin:#f2cf78;--canonical-gin:#e5edf5}
+body{font-family:var(--en-font)}
+body .formative-period-prelude .rom,body .formative-period-prelude .en,body .formative-period-prelude .place{font-family:var(--en-font)}
+#sections .en-block{font-family:var(--en-font);font-weight:500;letter-spacing:0}
+#sections .en-entry p{text-align:justify;text-align-last:start;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;word-spacing:normal;overflow-wrap:break-word;word-break:normal;font-variant-ligatures:common-ligatures}
+#sections .en-block>.en-entry:nth-of-type(odd)>p{color:var(--canonical-kin)}
+#sections .en-block>.en-entry:nth-of-type(even)>p{color:var(--canonical-gin)}
+#sections .en-entry .sequence{letter-spacing:.015em}
+@media(forced-colors:active){#sections .en-block>.en-entry>p{color:CanvasText!important}}
