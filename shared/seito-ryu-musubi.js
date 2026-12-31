@@ -1,15 +1,13 @@
 
-/* SEITO-RYU MUSUBI V1.9.14 — KONSHI KINJI
-   Continuous motion, controlled narrative.
+/* SEITO-RYU MUSUBI V1.9.14 — SILVER INDIGO III
+   Atmospheric indigo pigment.
    Independent motion and narrative clocks.
-   Pause holds narrative progression, not animation.
    Small-cap explanatory typography.
    Approved 360:520 folio.
    Neutral visual baseline.
    80-second bilingual choreography.
 */
 
-const PAPER_URL=new URL("./konshi-paper.jpg",import.meta.url).href;
 const MON_URL=new URL("../assets/seito-mon.png",import.meta.url).href;
 
 const TAU=Math.PI*2;
@@ -47,6 +45,7 @@ const BRUSH='"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif';
 const SERIF='"Bodoni 72",Baskerville,"Iowan Old Style","Times New Roman",serif';
 
 const clamp=v=>Math.max(0,Math.min(1,v));
+
 const smooth=v=>{
   const u=clamp(v);
   return u*u*(3-2*u);
@@ -482,17 +481,7 @@ const CSS=`
   }
 }
 
-/* FIXED PROPORTIONAL ARTWORK
-   360 x 520 — unchanged.
-
-   Top inset:       12
-   Animated field: 258
-   Identity:       104
-   Narration:       86
-   Toolbar:         48
-   Bottom inset:    12
-   Total:          520
-*/
+/* FIXED PROPORTIONAL ARTWORK — 360 x 520 */
 
 ${S}{
   padding-top:0
@@ -522,14 +511,16 @@ ${S} #folio{
   transform-origin:top left;
   transform:scale(var(--art-scale,1));
 
-  background:#20364d url(${PAPER_URL}) center/100% 100%;
+  background-color:#172e49;
+  background-image:var(--atlantic-folio,linear-gradient(163deg,#172e49,#294d6e 45%,#172e49));
+  background-size:100% 100%;background-repeat:no-repeat;
 
   box-shadow:
     inset 0 0 0 1px #bca271,
     0 3px 9px #273b4b24;
 
   overflow:hidden;
-  color:#f3e5bd;
+  color:#edf2f5;
   hyphens:none;
   -webkit-hyphens:none;
   word-break:normal;
@@ -662,13 +653,11 @@ ${S} .fruit-en{
   color:#f8d890
 }
 
-/* SMALL-CAP FRUITION EXPLANATIONS */
-
 ${S} .fruit-meaning{
   font-size:var(--am-fruit-sub);
   font-variant-caps:small-caps;
   line-height:1.2;
-  color:#faf1df;
+  color:#edf2f5;
   hyphens:none;
   overflow-wrap:normal;
   word-break:normal
@@ -689,7 +678,7 @@ ${S} #meaning{
   font-weight:500;
   font-variant-caps:small-caps;
   line-height:1.18;
-  color:#faf1df;
+  color:#edf2f5;
   text-wrap:balance;
   overflow-wrap:normal;
   word-break:normal;
@@ -709,7 +698,7 @@ ${S}[lang="ja"] .fruit-meaning{
   line-height:1.25
 }
 
-/* PLAYBACK TOOLBAR */
+/* SILVER PLAYBACK TOOLBAR */
 
 ${S} #toolbar{
   height:48px;
@@ -723,11 +712,11 @@ ${S} .am-control{
   min-height:44px;min-width:44px;
   font-size:13px;
   padding:0 6px;
-  color:#eed8a8
+  color:#c4d2de
 }
 
 ${S} .am-control[aria-pressed="true"]{
-  color:#fad887
+  color:#edf2f5
 }
 
 ${S} .am-control svg{
@@ -782,10 +771,10 @@ function makeWash(kind,variant){
     ({white:1,indigo:2,gold:3,shu:4}[kind]||0)*997
   );
 
-  const base=kind==="indigo"?[65,114,165]:
+  const base=kind==="indigo"?[82,155,197]:
     kind==="gold"?GOLD.rgb:
-    kind==="shu"?[185,49,40]:
-    [253,248.5,234];
+    kind==="shu"?[176,42,32]:
+    [237,242,245];
 
   for(let y=0;y<n;y++){
     for(let x=0;x<n;x++){
@@ -815,7 +804,7 @@ function makeWash(kind,variant){
       const feather=1-smooth((r-.90)/.14);
 
       const alpha=clamp(
-        (body+pool)*feather*(.78+.22*grain)
+        (body+pool)*feather*.89
       );
 
       const stain=kind==="white"
@@ -831,9 +820,9 @@ function makeWash(kind,variant){
             base[k],
             1-smooth((r-.18)/.76)
           )
-          :lerp(base[k],[139,126,107][k],stain);
+          :lerp(base[k],[124,174,207][k],stain);
 
-        d[idx+k]=channel+(grain-.5)*12;
+        d[idx+k]=channel;
       }
 
       d[idx+3]=Math.round(alpha*255);
@@ -1185,7 +1174,7 @@ function mountVisualization(host){
         X+r*Math.cos(s.a),
         Y+r*Math.sin(s.a),
         .35+u*.85,
-        "#80725d",
+        "#7caecf",
         Math.sin(u*Math.PI)*.20
       );
     }
@@ -1297,7 +1286,7 @@ function mountVisualization(host){
     ringPath(X,Y,radius,k);
 
     c.strokeStyle=
-      `rgba(129,119,102,${fade*.45})`;
+      `rgba(124,174,207,${fade*.45})`;
 
     c.lineWidth=5;
     c.stroke();
@@ -1399,10 +1388,7 @@ function mountVisualization(host){
     }
   }
 
-  /* MI FRUITION STREAMS
-     These remain tied to narrative time,
-     allowing their transformations to replay.
-  */
+  /* MI FRUITION STREAMS */
 
   function drawMiFruitionFeeds(X,Y,s){
     const rect=scene.getBoundingClientRect();
@@ -1564,15 +1550,7 @@ function mountVisualization(host){
     oc.restore();
   }
 
-  /* THE LIVING THREEFOLD FIELD
-
-     The supplied t parameter is independent
-     of narrative progression.
-
-     Rotation, radiation, pigment motion and
-     continuously generated fruit therefore
-     do not reset when an event repeats.
-  */
+  /* THE LIVING THREEFOLD FIELD */
 
   function drawLivingField({
     X,Y,t,
@@ -1746,8 +1724,8 @@ function mountVisualization(host){
         p.i===2?"合":"気",
         p.x,p.y+r*.04,r*.76,
 
-        p.i===1?"#fbf4e6":
-          p.i===2?"#ffe6cc":"#1c3249",
+        p.i===1?"#edf2f5":
+          p.i===2?"#edf2f5":"#172e49",
 
         f,BRUSH
       );
@@ -1812,18 +1790,7 @@ function mountVisualization(host){
 
   let artScale=1;
 
-  /*
-    TWO INDEPENDENT CLOCKS
-
-    clock:
-      Narrative events and transformations.
-
-    motionClock:
-      Continuous orbital rotation, radiation,
-      pigment movement and golden fruit motion.
-
-    Only the narrative clock repeats.
-  */
+  /* TWO INDEPENDENT CLOCKS */
 
   let clock=reduced.matches?81:start;
   let motionClock=clock;
@@ -1832,22 +1799,9 @@ function mountVisualization(host){
   let frame=0;
   let lastDraw=0;
 
-  /*
-    actualStill is reserved for reduced-motion
-    accessibility and explicit autoplay=false.
-
-    The ordinary pause button does NOT activate it.
-  */
-
   let actualStill=
     reduced.matches||
     host.getAttribute("autoplay")==="false";
-
-  /*
-    manualEvent:
-      null = automatic narrative advancement.
-      integer = hold and repeat that narrative event.
-  */
 
   let manualEvent=null;
 
@@ -1878,10 +1832,6 @@ function mountVisualization(host){
       )
     )}px`;
   }
-
-  /* Ordinary entrance transitions.
-     No attention-directed illumination.
-  */
 
   function reveal(el,age,brush=false){
     const p=reduced.matches
@@ -2140,13 +2090,6 @@ function mountVisualization(host){
   function draw(){
     if(disposed)return;
 
-    /*
-      Narrative time determines what exists.
-
-      Independent motion time determines
-      how the living field moves.
-    */
-
     const s=clock;
     const t=motionTime(motionClock);
 
@@ -2160,11 +2103,6 @@ function mountVisualization(host){
     drawBackground(X,Y,t);
 
     relay.style.opacity=0;
-
-    /*
-      No final fade while the reader is
-      holding the final narrative event.
-    */
 
     const exit=
       reduced.matches||manualEvent!==null
@@ -2278,15 +2216,6 @@ function mountVisualization(host){
   /* CONTINUOUS MOTION ENGINE */
 
   function canAnimate(){
-
-    /*
-      manualEvent is deliberately absent
-      from this condition.
-
-      Holding narrative progression must
-      never stop the animation engine.
-    */
-
     return(
       !disposed&&
       !actualStill&&
@@ -2328,13 +2257,6 @@ function mountVisualization(host){
 
     previous=now;
 
-    /*
-      Both clocks advance.
-
-      The motion clock never rewinds at a
-      manual narrative repeat boundary.
-    */
-
     clock+=dt;
     motionClock+=dt;
 
@@ -2344,23 +2266,11 @@ function mountVisualization(host){
       const b=eventEnd(manualEvent);
       const duration=b-a;
 
-      /*
-        Replay the selected narrative event.
-
-        Rotation, radiation and continuous
-        particle movement retain their phase.
-      */
-
       if(clock>=b){
         clock=a+(clock-a)%duration;
       }
 
     }else if(clock>=CORE_DURATION){
-
-      /*
-        Original complete narrative loop.
-        Restore its original starting phase.
-      */
 
       clock=OPENING_OFFSET+
         (clock-OPENING_OFFSET)%PLAY_DURATION;
@@ -2404,11 +2314,6 @@ function mountVisualization(host){
 
     }else{
 
-      /*
-        Jump to the selected narrative event,
-        without restarting orbital movement.
-      */
-
       clock=CAPTIONS[target].start;
       actualStill=false;
     }
@@ -2429,11 +2334,6 @@ function mountVisualization(host){
 
     if(actualStill){
 
-      /*
-        Explicitly start animation for an
-        initially still presentation.
-      */
-
       actualStill=false;
       manualEvent=null;
 
@@ -2442,25 +2342,9 @@ function mountVisualization(host){
 
     }else if(manualEvent!==null){
 
-      /*
-        Resume automatic advancement
-        from the currently displayed point.
-        Neither animation clock is reset.
-      */
-
       manualEvent=null;
 
     }else{
-
-      /*
-        Hold the current narrative event.
-
-        Do not stop the rendering engine.
-        Do not reset either clock.
-
-        The remainder of this event plays,
-        and then the event repeats.
-      */
 
       manualEvent=indexAt(CAPTIONS,clock);
     }
@@ -2807,7 +2691,7 @@ if(!customElements.get("seito-ryu-musubi")){
   );
 }
 
-/* END — V1.9.14 KONSHI KINJI
+/* END — V1.9.14 SILVER INDIGO III
    CONTINUOUS MOTION
    CONTROLLED NARRATIVE
    SMALL-CAP EXPLANATORY TYPOGRAPHY
