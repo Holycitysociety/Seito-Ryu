@@ -1,1115 +1,207 @@
+/* ==================================================
+   SEITO-RYU — SILVER INDIGO III
+   Atlantic Dawn · Atmospheric Pigment
+   No grain, fibers or hard pigment boundaries.
+   ================================================== */
 
 :root {
-  --paper: #e8d7c7;
-  --folio: #f2e7db;
-  --ink: #171411;
-  --muted: #6b645d;
+  --midnight: #172e49;
+  --atlantic: #315c83;
+  --dawn: #7caecf;
+  --sky: #b9d9e9;
+
+  --silver: #c4d2de;
+  --silver-light: #edf2f5;
+
+  --paper: #dcecf4;
+  --folio: #edf2f5;
+  --ink: #172e49;
+  --muted: #315c83;
   --shu: #b02a20;
 
-  --brush:
-    "Yuji Syuku",
-    "Hiragino Mincho ProN",
-    "Yu Mincho",
-    "YuMincho",
-    "Noto Serif JP",
-    serif;
+  --silver-rule: linear-gradient(
+    90deg,
+    transparent,
+    #a9bdce 26%,
+    #edf2f5 50%,
+    #a9bdce 74%,
+    transparent
+  );
 
-  --jp-body:
-    "Hiragino Mincho ProN",
-    "Yu Mincho",
-    "YuMincho",
-    "Noto Serif JP",
-    serif;
+  /* Atmospheric manuscript surface */
 
-  --header-h: 58px;
-  --reader-max: 940px;
+  --atlantic-folio:
 
-  --jp-size: 15.2px;
-  --jp-leading: 1.38;
+    radial-gradient(
+      ellipse 84% 36% at 20% 31%,
+      #315c8370 0%,
+      #315c8330 38%,
+      transparent 100%
+    ),
 
-  --en-size: 18px;
-  --en-leading: 1.46;
+    radial-gradient(
+      ellipse 100% 27% at 105% 46%,
+      #397eae35 0%,
+      transparent 100%
+    ),
 
-  --jp-field-height: min(75svh, 800px);
+    radial-gradient(
+      ellipse 80% 16% at 8% 68%,
+      #7caecf14 0%,
+      transparent 100%
+    ),
 
-  --jp-gutter-left: 18px;
-  --jp-gutter-right: 12px;
-
-  --hero-pad-top: 28px;
-  --hero-pad-bottom: 28px;
-  --hero-poster-max: 100%;
-  --hero-mon-w: min(78vw, 410px);
-  --hero-wordmark-lift: -54px;
-
-  --hero-nudge-y: -14px;
-
-  --hero-title-size: clamp(30px, 8vw, 44px);
-  --hero-title-line: 1.08;
-  --hero-title-track: 0.015em;
-
-  --hero-rule-w: 86px;
-  --hero-rule-h: 2px;
-  --hero-rule-gap-top: 10px;
-  --hero-rule-gap-bottom: 11px;
-
-  --hero-romaji-size: clamp(12px, 3.3vw, 17px);
-  --hero-romaji-line: 1.15;
-  --hero-romaji-track: 0.075em;
-
-  /*
-   * Aiki Musubi no Bu — hero tagline.
-   * English remains on one line.
-   */
-  --hero-tagline-gap: 24px;
-  --hero-tagline-jp: clamp(21px, 5.6vw, 29px);
-  --hero-tagline-rom: clamp(13px, 3.5vw, 17px);
-  --hero-tagline-en: clamp(10px, 3.4vw, 17px);
-  --hero-tagline-max: 100%;
-
-  --hero-mark-gap-top: 20px;
-  --hero-mark-gap-bottom: 24px;
-  --hero-mark-size: 28px;
-
-  --hero-soryuki-jp: 25px;
-  --hero-soryuki-sub: 16px;
-  --hero-place-size: 12px;
+    linear-gradient(
+      163deg,
+      #172e49 0%,
+      #203e5d 24%,
+      #294d6e 45%,
+      #254767 62%,
+      #1d3955 83%,
+      #172e49 100%
+    );
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  width: 100%;
-  max-width: 100%;
-  scroll-behavior: smooth;
-}
+/* Institutional reading surface */
 
 body {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-
-  color: var(--ink);
-  background: var(--paper);
-
-  font-family:
-    "Bodoni 72",
-    "Bodoni 72 Smallcaps",
-    Baskerville,
-    "Iowan Old Style",
-    "Times New Roman",
-    serif;
-
-  line-height: 1.48;
+  background-color: var(--paper);
+  background-image: none;
 }
 
-img {
-  display: block;
-  max-width: 100%;
-}
-
-button {
-  font: inherit;
-}
-
-main {
-  width: 100%;
-  min-width: 0;
-  overflow-x: clip;
-}
-
-/* ---------------------------------------
-   Header
---------------------------------------- */
+/* Borderless institutional header */
 
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  color: var(--silver-light);
 
-  height: var(--header-h);
-  min-height: var(--header-h);
+  background: linear-gradient(
+    105deg,
+    #172e49,
+    #234664 66%,
+    #315c83
+  );
 
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-
-  padding:
-    0
-    14px
-    0
-    max(12px, env(safe-area-inset-left));
-
-  background: var(--paper);
-  border-bottom: 1px solid rgba(0, 0, 0, .08);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .045);
-
-  overflow: visible;
-  isolation: isolate;
-}
-
-.header-blossom {
-  position: absolute;
-  z-index: -1;
-
-  left: -18px;
-  top: -50px;
-
-  width: 314px;
-  max-width: none;
-  height: auto;
-
-  pointer-events: none;
-  user-select: none;
-}
-
-.brand {
-  position: relative;
-  z-index: 2;
-
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  min-width: 0;
-  margin-left: 56px;
-
-  color: inherit;
-  text-decoration: none;
-}
-
-.brand .mon {
-  width: 64px;
-  height: auto;
-  flex: 0 0 auto;
-  transform: translateX(7px);
-}
-
-.brand-stack {
-  min-width: 0;
-  line-height: 1;
-}
-
-.brand-stack .jp {
-  display: block;
-  margin-bottom: 5px;
-
-  font-family: var(--brush);
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 1.05;
-  letter-spacing: .045em;
-
-  white-space: nowrap;
-}
-
-.brand-stack .romaji {
-  display: block;
-
-  font-size: 11.5px;
-  line-height: 1;
-  letter-spacing: .065em;
-
-  white-space: nowrap;
+  border-bottom: 0;
+  box-shadow: 0 3px 12px #172e4922;
 }
 
 .menu {
-  position: relative;
-  z-index: 3;
-
-  width: 40px;
-  height: 40px;
-  flex: 0 0 auto;
-
-  border: 2px solid var(--shu);
-  border-radius: 2px;
-  background: var(--paper);
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-
-  cursor: pointer;
+  background: transparent;
+  border-color: #c4d2de;
 }
 
 .menu span {
-  display: block;
-  width: 20px;
-  height: 3px;
-  background: var(--shu);
-  border-radius: 1px;
+  background: #edf2f5;
 }
 
-.menu:focus-visible {
-  outline: 2px solid var(--shu);
-  outline-offset: 3px;
-}
-
-@media (max-width: 390px) {
-  .brand {
-    margin-left: 48px;
-    gap: 8px;
-  }
-
-  .brand .mon {
-    width: 58px;
-    transform: translateX(6px);
-  }
-
-  .brand-stack .jp {
-    font-size: 20px;
-  }
-
-  .brand-stack .romaji {
-    font-size: 10.2px;
-    letter-spacing: .045em;
-  }
-
-  .header-blossom {
-    left: -18px;
-    top: -50px;
-    width: 292px;
-  }
-}
-
-/* ---------------------------------------
-   Hero
---------------------------------------- */
+/* Atlantic dawn */
 
 .hero {
-  min-height: calc(100svh - var(--header-h));
+  background-color: #315c83;
 
-  display: grid;
-  align-content: center;
-  justify-items: center;
+  background-image:
 
-  padding:
-    var(--hero-pad-top)
-    18px
-    var(--hero-pad-bottom);
+    radial-gradient(
+      ellipse 92% 11% at 95% 68%,
+      #b9d9e966 0%,
+      #a3cee42b 45%,
+      transparent 100%
+    ),
 
-  text-align: center;
+    radial-gradient(
+      ellipse 110% 9% at -10% 79%,
+      #edf2f54a 0%,
+      #b9d9e92b 42%,
+      transparent 100%
+    ),
+
+    radial-gradient(
+      ellipse 100% 30% at -15% 40%,
+      #397eae80 0%,
+      #315c8340 40%,
+      transparent 100%
+    ),
+
+    radial-gradient(
+      ellipse 80% 24% at 108% 56%,
+      #529bc568 0%,
+      #397eae30 45%,
+      transparent 100%
+    ),
+
+    radial-gradient(
+      ellipse 90% 22% at 20% 59%,
+      #315c8375 0%,
+      transparent 100%
+    ),
+
+    radial-gradient(
+      ellipse 110% 17% at 90% 88%,
+      #b9d9e96b 0%,
+      transparent 100%
+    ),
+
+    linear-gradient(
+      174deg,
+      #172e49 0%,
+      #1d3957 18%,
+      #234664 36%,
+      #315c83 49%,
+      #397eae 58%,
+      #7caecf 68%,
+      #a3cee4 78%,
+      #b9d9e9 88%,
+      #dcecf4 100%
+    );
+
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 
-.hero-poster {
-  width: min(100%, var(--hero-poster-max));
-
-  display: grid;
-  justify-items: center;
-  align-content: start;
-
-  transform: translateY(var(--hero-nudge-y));
-}
-
-.hero-mon {
-  width: var(--hero-mon-w);
-  margin: 0;
-}
-
-.hero-wordmark {
-  display: grid;
-  justify-items: center;
-
-  /*
-   * Allow the tagline to use the full available
-   * width independently of the main title.
-   */
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-
-  margin-top: var(--hero-wordmark-lift);
-}
+/* Institutional wordmark */
 
 .hero-title-block {
-  display: grid;
-  justify-items: center;
-
-  width: max-content;
-  max-width: 100%;
-}
-
-.hero h1 {
-  --match-extra: 0px;
-
-  margin: 0;
-  width: max-content;
-  max-width: 100%;
-
-  font-family: var(--brush);
-  font-weight: 400;
-  font-size: var(--hero-title-size);
-  line-height: var(--hero-title-line);
-
-  letter-spacing:
-    calc(var(--hero-title-track) + var(--match-extra));
-
-  white-space: nowrap;
+  color: #edf2f5;
+  text-shadow: 0 1px 3px #172e4960;
 }
 
 .hero-rule {
-  width: var(--hero-rule-w);
-  height: var(--hero-rule-h);
-
-  margin-top: var(--hero-rule-gap-top);
-  margin-bottom: var(--hero-rule-gap-bottom);
-
-  background: rgba(176, 42, 32, .72);
+  background: var(--silver-rule);
 }
 
-.hero .romaji {
-  --match-extra: 0px;
-
-  width: max-content;
-  max-width: 100%;
-
-  font-size: var(--hero-romaji-size);
-  line-height: var(--hero-romaji-line);
-
-  letter-spacing:
-    calc(var(--hero-romaji-track) + var(--match-extra));
-
-  white-space: nowrap;
+body .formative-period-prelude {
+  color: #172e49;
 }
 
-/* ---------------------------------------
-   Hero — Aiki Musubi no Bu
---------------------------------------- */
+/* Seasonal ornament */
 
-.hero-tagline {
-  display: grid;
-  justify-items: center;
+.header-blossom {
+  opacity: .75;
+}
 
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
+/* Engi manuscript surfaces */
 
-  margin-top: var(--hero-tagline-gap);
+body #sections .bilingual-block + .bilingual-block {
+  border-color: #315c8333;
+}
 
+body #sections .jp-card {
+  background: linear-gradient(
+    145deg,
+    #edf2f5,
+    #dcecf4
+  );
+
+  border-color: #315c8330;
+  box-shadow: 0 2px 4px #172e4910;
+}
+
+body #sections .jp-card:focus-within {
+  border-color: #315c8360;
+}
+
+/* Integrated visualization */
+
+body #aiki-musubi-visualization {
   color: var(--ink);
-  text-align: center;
-}
-
-.hero-tagline span {
-  display: block;
-  max-width: 100%;
-}
-
-.hero-tagline .tagline-jp {
-  font-family: var(--brush);
-  font-size: var(--hero-tagline-jp);
-  font-weight: 400;
-
-  line-height: 1.15;
-  letter-spacing: .045em;
-
-  white-space: nowrap;
-}
-
-.hero-tagline .tagline-rom {
-  margin-top: 5px;
-
-  font-size: var(--hero-tagline-rom);
-  font-weight: 400;
-
-  line-height: 1.2;
-  letter-spacing: .065em;
-}
-
-.hero-tagline .tagline-en {
-  width: max-content;
-  max-width: var(--hero-tagline-max);
-
-  margin-top: 7px;
-
-  font-size: var(--hero-tagline-en);
-  font-style: italic;
-  font-weight: 400;
-
-  line-height: 1.35;
-  letter-spacing: .015em;
-
-  text-align: center;
-
-  /*
-   * Preserve the complete English tagline
-   * as one uninterrupted line.
-   */
-  white-space: nowrap;
-  text-wrap: nowrap;
-}
-
-.hero-mark {
-  margin:
-    var(--hero-mark-gap-top)
-    auto
-    var(--hero-mark-gap-bottom);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-mark img {
-  width: var(--hero-mark-size);
-  height: auto;
-}
-
-.soryuki {
-  line-height: 1.24;
-  margin-bottom: 20px;
-}
-
-.soryuki span {
-  display: block;
-}
-
-.soryuki .jp {
-  font-family: var(--brush);
-  font-weight: 400;
-  font-size: var(--hero-soryuki-jp);
-  letter-spacing: .04em;
-}
-
-.soryuki .rom,
-.soryuki .en {
-  font-size: var(--hero-soryuki-sub);
-}
-
-.soryuki .place {
-  margin-top: 10px;
-  font-size: var(--hero-place-size);
-}
-
-/* ---------------------------------------
-   Sections
---------------------------------------- */
-
-#sections {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  min-width: 0;
-}
-
-.section {
-  width: 100%;
-  min-width: 0;
-
-  margin: 0 auto;
-  padding: 48px 0 76px;
-
-  scroll-margin-top:
-    calc(var(--header-h) + 20px);
-}
-
-.section-title {
-  padding: 0 18px;
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.section-mark {
-  margin: 0 auto 26px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.section-mark img {
-  width: 24px;
-  height: auto;
-}
-
-.section-title .kicker {
-  font-family: var(--brush);
-  font-size: clamp(21px, 5.4vw, 32px);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: .055em;
-}
-
-.section-title .sub {
-  margin-top: 8px;
-
-  font-size: clamp(13px, 3.8vw, 17px);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: .08em;
-}
-
-/* ---------------------------------------
-   Bilingual grid
---------------------------------------- */
-
-.bilingual-block {
-  width: 100%;
-  min-width: 0;
-
-  display: grid;
-
-  grid-template-columns:
-    minmax(0, 1fr)
-    minmax(0, 1fr);
-
-  column-gap: 0;
-  align-items: start;
-}
-
-/*
- * Japanese wrapper.
- *
- * The padding is INSIDE the left grid cell.
- * The page itself is measured only after
- * that padding has been applied.
- */
-
-.jp-block {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-
-  height: auto;
-
-  padding:
-    0
-    var(--jp-gutter-right)
-    0
-    var(--jp-gutter-left);
-
-  gap: 24px;
-
-  writing-mode: horizontal-tb;
-
-  overflow: visible;
-}
-
-/*
- * Japanese text panels.
- *
- * JavaScript checks the actual rendered
- * glyph positions before splitting.
- */
-
-.jp-page {
-  display: block;
-  flex: 0 0 auto;
-
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-
-  height: var(--jp-field-height);
-  max-height: 75svh;
-
-  margin: 0;
-  padding: 0;
-
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-
-  writing-mode: vertical-rl;
-  -webkit-writing-mode: vertical-rl;
-
-  text-orientation: mixed;
-  white-space: pre-wrap;
-
-  font-family: var(--jp-body);
-  font-size: var(--jp-size);
-  font-weight: 400;
-  line-height: var(--jp-leading);
-  letter-spacing: .12em;
-
-  overflow-wrap: anywhere;
-  word-break: normal;
-
-  overflow: hidden;
-}
-
-.jp-measure {
-  z-index: -9999;
-}
-
-/* ---------------------------------------
-   English
---------------------------------------- */
-
-.en-block {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-
-  padding: 0 18px 0 14px;
-
-  font-size: var(--en-size);
-  font-weight: 500;
-  line-height: var(--en-leading);
-  letter-spacing: .015em;
-
-  font-kerning: normal;
-  overflow-wrap: anywhere;
-}
-
-.en-entry {
-  margin: 0 0 1.38em;
-}
-
-.en-entry:last-child {
-  margin-bottom: 0;
-}
-
-.en-entry p {
-  margin: 0;
-  text-align: left;
-
-  hyphens: auto;
-  -webkit-hyphens: auto;
-
-  word-spacing: .06em;
-}
-
-.en-entry p:empty {
-  display: none;
-}
-
-.en-entry .sequence {
-  font-size: .92em;
-  line-height: 1.72;
-  letter-spacing: .05em;
-}
-
-.en-entry .closing {
-  font-size: 1.28em;
-  line-height: 1.27;
-}
-
-/* ---------------------------------------
-   Aiki seals
---------------------------------------- */
-
-.aiki-seal {
-  --seal-order: 0;
-
-  display: none;
-
-  width: max-content;
-  max-width: 100%;
-  margin: 0 0 .9em;
-
-  color: var(--shu);
-  font-family: var(--brush);
-  line-height: 1;
-
-  opacity: 0;
-
-  transform: translateY(5px) scale(.97);
-  transform-origin: left center;
-}
-
-.aiki-seal[data-seal="KAMAE"] {
-  --seal-order: 0;
-}
-
-.aiki-seal[data-seal="MA-AI"] {
-  --seal-order: 1;
-}
-
-.aiki-seal[data-seal="SEN"] {
-  --seal-order: 2;
-}
-
-.aiki-seal[data-seal="TAI-SABAKI"] {
-  --seal-order: 3;
-}
-
-.aiki-seal[data-seal="IRIMI"] {
-  --seal-order: 4;
-}
-
-.aiki-seal[data-seal="SHIKAKU"] {
-  --seal-order: 5;
-}
-
-.aiki-seal[data-seal="ATEMI"] {
-  --seal-order: 6;
-}
-
-.aiki-seal[data-seal="KUZUSHI"] {
-  --seal-order: 7;
-}
-
-.aiki-seal[data-seal="WAZA"] {
-  --seal-order: 8;
-}
-
-.aiki-seal[data-seal="NAGE"] {
-  --seal-order: 9;
-}
-
-body.aiki-imprint-revealed .aiki-seal {
-  display: block;
-  opacity: 1;
-  transform: none;
-
-  animation: aiki-seal-arrive .42s ease both;
-  animation-delay: calc(var(--seal-order) * 42ms);
-}
-
-.aiki-seal-jp {
-  display: inline-block;
-
-  padding: .30em .34em .26em;
-
-  border: 2px solid var(--shu);
-  border-radius: .34em;
-
-  background: rgba(242, 231, 219, .20);
-  box-shadow:
-    inset 0 0 0 1px rgba(176, 42, 32, .12);
-
-  font-size: 1.12em;
-  letter-spacing: .14em;
-  white-space: nowrap;
-  line-height: 1;
-
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-}
-
-.aiki-seal-romaji {
-  display: block;
-
-  margin-top: .42em;
-  padding-left: .08em;
-
-  font-family: inherit;
-  font-size: .62em;
-  letter-spacing: .11em;
-
-  white-space: nowrap;
-}
-
-.aiki-seal-gloss {
-  display: block;
-
-  margin-top: .22em;
-  padding-left: .08em;
-
-  font-family: var(--jp-body);
-  font-size: .46em;
-  font-weight: 600;
-  letter-spacing: .06em;
-  line-height: 1.25;
-
-  white-space: normal;
-}
-
-.aiki-seal-first {
-  scroll-margin-top:
-    calc(var(--header-h) + 26px);
-}
-
-@keyframes aiki-seal-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(5px) scale(.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* ---------------------------------------
-   Aiki reveal
---------------------------------------- */
-
-.aiki-reveal-wrap {
-  margin-top: 2.4em;
-  text-align: left;
-}
-
-.aiki-reveal-button {
-  appearance: none;
-  -webkit-appearance: none;
-
-  display: inline-block;
-
-  margin: 0;
-  padding: 0;
-  border: 0;
-
-  background: transparent;
-  color: var(--shu);
-
-  text-align: left;
-  cursor: pointer;
-}
-
-.aiki-reveal-button .aiki-seal-jp {
-  font-size: 2.2em;
-  padding: .22em .28em .18em;
-  border-width: 2.5px;
-  border-radius: .4em;
-}
-
-.aiki-reveal-button .aiki-seal-romaji {
-  font-size: .82em;
-}
-
-.aiki-reveal-button .aiki-seal-gloss {
-  font-size: .62em;
-}
-
-.aiki-reveal-button:hover .aiki-seal-jp,
-.aiki-reveal-button:focus-visible .aiki-seal-jp {
-  color: var(--folio);
-  background: var(--shu);
-}
-
-.aiki-reveal-button:focus-visible {
-  outline: none;
-}
-
-.aiki-reveal-button.is-revealed {
-  cursor: default;
-  opacity: .74;
-}
-
-/* ---------------------------------------
-   Desktop
---------------------------------------- */
-
-@media (min-width: 760px) {
-  :root {
-    --header-h: 82px;
-    --reader-max: 68rem;
-
-    --jp-size: 18px;
-    --jp-leading: 1.72;
-
-    --en-size: 20px;
-    --en-leading: 1.62;
-
-    --jp-field-height: min(75svh, 850px);
-
-    --jp-gutter-left: 8px;
-    --jp-gutter-right: 8px;
-
-    --hero-pad-top: 48px;
-    --hero-pad-bottom: 44px;
-    --hero-poster-max: 1000px;
-
-    --hero-mon-w: min(45vw, 525.6px);
-    --hero-wordmark-lift: -108px;
-
-    --hero-nudge-y: 0px;
-
-    --hero-title-size:
-      clamp(54.4px, 4.8vw, 89.6px);
-
-    --hero-title-line: 1.03;
-    --hero-title-track: .025em;
-
-    --hero-rule-w: 130px;
-    --hero-rule-h: 2px;
-    --hero-rule-gap-top: 12px;
-    --hero-rule-gap-bottom: 14px;
-
-    --hero-romaji-size:
-      clamp(21.6px, 1.8vw, 32px);
-
-    --hero-romaji-line: 1.12;
-    --hero-romaji-track: .14em;
-
-    /*
-     * Desktop tagline proportions.
-     */
-    --hero-tagline-gap: 32px;
-
-    --hero-tagline-jp:
-      clamp(30px, 3.2vw, 48px);
-
-    --hero-tagline-rom:
-      clamp(18px, 1.65vw, 25px);
-
-    --hero-tagline-en:
-      clamp(18px, 1.55vw, 24px);
-
-    --hero-tagline-max: 100%;
-
-    --hero-mark-gap-top: 28px;
-    --hero-mark-gap-bottom: 36px;
-    --hero-mark-size: 36px;
-
-    --hero-soryuki-jp:
-      clamp(19.2px, 2.24vw, 33.6px);
-
-    --hero-soryuki-sub:
-      clamp(14.4px, 1.68vw, 24.8px);
-
-    --hero-place-size:
-      clamp(12.8px, 1.28vw, 19.2px);
-  }
-
-  .header-blossom {
-    left: -16px;
-    top: -110px;
-    width: 684px;
-  }
-
-  .brand {
-    margin-left: 205px;
-    gap: 14px;
-  }
-
-  .brand .mon {
-    width: 88px;
-    transform: none;
-  }
-
-  .brand-stack .jp {
-    font-size: clamp(25px, 2.35vw, 38px);
-    line-height: 1.02;
-    margin-bottom: 6px;
-    letter-spacing: .045em;
-  }
-
-  .brand-stack .romaji {
-    font-size: clamp(14px, 1.05vw, 18px);
-    letter-spacing: .085em;
-  }
-
-  .menu {
-    width: 44px;
-    height: 44px;
-  }
-
-  .menu span {
-    width: 22px;
-  }
-
-  .hero-tagline .tagline-rom {
-    margin-top: 7px;
-  }
-
-  .hero-tagline .tagline-en {
-    margin-top: 9px;
-  }
-
-  .section {
-    width: min(100%, var(--reader-max));
-    padding: 62px 38px 94px;
-  }
-
-  .section-title {
-    padding: 0;
-    margin-bottom: 38px;
-  }
-
-  .section-mark {
-    margin-bottom: 32px;
-  }
-
-  .section-mark img {
-    width: 30px;
-    height: auto;
-  }
-
-  .section-title .kicker {
-    font-size: clamp(25px, 2.7vw, 38px);
-    letter-spacing: .06em;
-  }
-
-  .section-title .sub {
-    font-size: clamp(14px, 1.5vw, 18px);
-  }
-
-  .bilingual-block {
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(0, 1fr);
-
-    column-gap: 34px;
-  }
-
-  .jp-block {
-    padding:
-      0
-      var(--jp-gutter-right)
-      0
-      var(--jp-gutter-left);
-  }
-
-  .en-block {
-    padding: 0;
-  }
-}
-
-@media (min-width: 1100px) {
-  .bilingual-block {
-    column-gap: 46px;
-  }
-}
-
-/* ---------------------------------------
-   Colophon
---------------------------------------- */
-
-.colophon {
-  text-align: center;
-  padding: 28px 16px 78px;
-  color: var(--muted);
-}
-
-.colophon .mon {
-  width: 82px;
-  margin: 0 auto 10px;
-}
-
-.colophon .jp {
-  color: var(--ink);
-
-  font-family: var(--brush);
-  font-size: 25px;
-  font-weight: 400;
-  letter-spacing: .045em;
-}
-
-.colophon .romaji {
-  color: var(--ink);
-
-  margin-top: 6px;
-  font-size: 12px;
-  letter-spacing: .11em;
-}
-
-.colophon .meta {
-  margin-top: 12px;
-  font-size: 13px;
-}
-
-/* ---------------------------------------
-   Reduced motion
---------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  body.aiki-imprint-revealed .aiki-seal {
-    animation: none;
-  }
 }
