@@ -12,10 +12,9 @@
 <meta name="description" content="Seito-ryū Aiki Budō">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Yuji+Syuku&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script type="module" src="/shared/seito-ryu-musubi.js"></script>
+<link rel="modulepreload" href="/shared/seito-ryu-musubi.js">
 <style>
 .hero{min-height: calc(100vh - var(--header-h,58px));min-height: calc(100svh - var(--header-h,58px));--hero-mon-w: min(78vw,410px,45vh);--hero-mon-w: min(78vw,410px,45svh);padding-top: clamp(14px,3vw,30px);padding-bottom: clamp(14px,3vw,26px);}
 .hero-poster{transform: none;}
@@ -23,7 +22,7 @@
 .formative-period-prelude{width: 100%;margin: 0 auto;padding: 0 8px;text-align: center;color: var(--ink,#171411);}
 .formative-period-prelude .prelude-inner{padding: 0;}
 .formative-period-prelude .jp{display: block;font-family: "Yuji Syuku","Yu Mincho",serif;font-size: clamp(28px,7vw,42px);line-height: 1.12;letter-spacing: .05em;}
-.formative-period-prelude .rom, .formative-period-prelude .en, .formative-period-prelude .place{display: block;font-family: "Bodoni 72",Baskerville, "Iowan Old Style","Times New Roman",serif;}
+.formative-period-prelude .rom, .formative-period-prelude .en, .formative-period-prelude .place{display: block;font-family:var(--en-font);}
 .formative-period-prelude .rom{margin-top: 4px;font-size: clamp(17px,4.2vw,25px);line-height: 1.2;}
 .formative-period-prelude .en{margin-top: 2px;font-size: clamp(17px,4.2vw,24px);line-height: 1.2;}
 .formative-period-prelude .place{margin-top: 6px;font-size: clamp(13px,3.6vw,18px);line-height: 1.35;}
@@ -71,30 +70,41 @@ body.aiki-imprint-revealed #sections[data-reading-mode="ja"] .en-block.has-seals
 #sections .bilingual-block + .bilingual-block{margin-top: 28px;padding-top: 28px;}
 #sections .jp-card{padding: 16px;}
 }
-:root{--en-font:"EB Garamond","Garamond","Baskerville","Georgia",serif;--canonical-kin:#f2cf78;--canonical-gin:#e5edf5}
+:root{--en-font:"Almendra","Garamond","Georgia",serif;--canonical-kin:#f2cf78;--canonical-gin:#e5edf5}
 body{font-family:var(--en-font)}
 body .formative-period-prelude .rom,body .formative-period-prelude .en,body .formative-period-prelude .place{font-family:var(--en-font)}
-#sections .en-block{font-family:var(--en-font);font-weight:500;letter-spacing:0}
+#sections .en-block{font-family:var(--en-font);font-weight:400;letter-spacing:0}
 #sections .en-entry{text-align:justify;text-align-last:start;hyphens:auto;-webkit-hyphens:auto}
 #sections .en-entry p{text-align:justify;text-align-last:start;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;word-spacing:normal;overflow-wrap:break-word;word-break:normal;font-variant-ligatures:common-ligatures}
 #sections .en-entry .sequence{letter-spacing:.015em}
-#sections .jp-card .jp-page,#sections .en-entry p{background:none!important;color:var(--canonical-kin);-webkit-text-fill-color:currentColor}
-#sections [data-engi-metal="kin"]{color:var(--canonical-kin)!important;-webkit-text-fill-color:var(--canonical-kin)!important}
-#sections [data-engi-metal="gin"]{color:var(--canonical-gin)!important;-webkit-text-fill-color:var(--canonical-gin)!important}
-#sections [data-engi-metal="kin"]::highlight(seito-kin),#sections [data-engi-metal="kin"]::highlight(seito-gin){color:#f2cf78!important}
-#sections [data-engi-metal="gin"]::highlight(seito-kin),#sections [data-engi-metal="gin"]::highlight(seito-gin){color:#e5edf5!important}
-@media(forced-colors:active){#sections [data-engi-metal]{color:CanvasText!important;-webkit-text-fill-color:CanvasText!important}
-}
+/* One metal per language. */
+#sections .jp-card .jp-page{background:none;color:var(--canonical-kin);-webkit-text-fill-color:currentColor}
+#sections .en-entry p{background:none;color:var(--canonical-gin);-webkit-text-fill-color:currentColor}
+body #reading-modes button[lang="ja"]{color:var(--canonical-kin)}
+body #reading-modes button[lang="en"]{color:var(--canonical-gin)}
+body #reading-modes button[aria-pressed="true"]{border-bottom-color:currentColor}
+.colophon .meta-jp{color:var(--canonical-kin);font-family:var(--jp-body)}
+/* The existing branch retracts after the entrance, returns at the top. */
+.header-blossom{transform-origin:top left;transition:transform .45s ease,opacity .45s ease}
+body.branch-retracted .header-blossom{transform:translateY(-40%) scale(.55);opacity:0}
+/* Match the English header line to the Japanese, without scaling glyphs. */
+.brand-stack .jp,.brand-stack .romaji{width:max-content}
+.brand-stack .romaji{font-family:var(--en-font)}
+/* Restore the 360:520 card behind the existing transparent shadow folio. */
+#aiki-musubi-visualization seito-ryu-musubi{position:relative;isolation:isolate}
+#aiki-musubi-visualization seito-ryu-musubi:defined::before{content:"";position:absolute;bottom:0;left:50%;width:min(100%,540px);aspect-ratio:360/520;transform:translateX(-50%);z-index:-1;pointer-events:none;background:radial-gradient(ellipse 90% 60% at 80% 50%,#142f5970,transparent),linear-gradient(160deg,#060f20,#0b1931 65%,#09162a);border-radius:3px;box-shadow:0 6px 18px #00000040}
+@media(prefers-reduced-motion:reduce){.header-blossom{transition:none}}
+@media(forced-colors:active){#sections .jp-card .jp-page,#sections .en-entry p,.colophon .meta-jp{color:CanvasText;-webkit-text-fill-color:CanvasText}}
 </style>
 </head>
 <body class="notranslate" translate="no">
 <header class="site-header">
   <img class="header-blossom"
-    src="/assets/cherry_blossom_header.png"
+    src="/assets/cherry_blossom_header.png" decoding="async"
     alt="" aria-hidden="true">
   <a class="brand" href="#top">
     <img class="mon"
-      src="/assets/seito-mon.png"
+      src="/assets/seito-mon.png" decoding="async"
       alt="Seito-ryū mon">
     <div class="brand-stack">
       <span class="jp" lang="ja">
@@ -116,7 +126,7 @@ body .formative-period-prelude .rom,body .formative-period-prelude .en,body .for
 <section class="hero">
   <div class="hero-poster">
     <img class="hero-mon"
-      src="/assets/seito-mon.png"
+      src="/assets/seito-mon.png" decoding="async"
       alt="Seito-ryū mon">
     <div class="hero-wordmark">
       <div class="hero-title-block" data-title-equalizer>
@@ -173,6 +183,7 @@ body .formative-period-prelude .rom,body .formative-period-prelude .en,body .for
 <section id="aiki-musubi-visualization"
   aria-label="Seito-ryū Aiki Musubi — 聖都流合気産び">
   <seito-ryu-musubi
+    style="--am-serif:var(--en-font)"
     start="0"
     autoplay="true"
     controls="true"
@@ -182,7 +193,7 @@ body .formative-period-prelude .rom,body .formative-period-prelude .en,body .for
     Seito-ryū Aiki Musubi visualization.
   </noscript>
 </section>
-<div id="sections"></div>
+<div id="engi-root"></div>
 <footer class="colophon">
   <img class="mon"
     src="/assets/seito-mon.png"
@@ -194,7 +205,7 @@ body .formative-period-prelude .rom,body .formative-period-prelude .en,body .for
     SEITO-RYŪ AIKI BUDŌ
   </div>
   <div class="meta">
-    創流期 — Sōryū-ki — Formative Period
+    <span lang="ja" class="meta-jp">創流期</span> — Sōryū-ki — Formative Period
   </div>
   <div class="meta">
     Charleston, South Carolina · 2026
@@ -202,8 +213,10 @@ body .formative-period-prelude .rom,body .formative-period-prelude .en,body .for
 </footer>
 </main>
 <script src="content.js"></script>
-<script>
-"use strict";const root=document.getElementById("sections");const menuButton=document.querySelector(".menu");
+<script type="module">
+// Import before #sections exists so the legacy coloring installer stays inactive.
+try{await import("/shared/seito-ryu-musubi.js");}catch(error){console.error("Frontispiece initialization:",error);}
+const root=document.getElementById("engi-root");root.id="sections";const menuButton=document.querySelector(".menu");
 const MODE_KEY="seito-ryu-engi-reading-mode";const paginationCache=new WeakMap();let fontRevision=0;let readingMode="dual",paginationFrame=null,resizeTimeout=null;
 try{const saved=localStorage.getItem(MODE_KEY);if(["ja","dual","en"].includes(saved)){readingMode=saved;
 }}catch{}function element(tag,className,text){const el=document.createElement(tag);if(className){el.className=className;
@@ -248,7 +261,7 @@ readingMode=mode;root.dataset.readingMode=mode;root.querySelectorAll("#reading-m
 });if(save){try{localStorage.setItem(MODE_KEY,mode);}catch{}}scheduleJapanesePagination();}function renderSections(){if(!root||!Array.isArray(sections)){return;
 }const fragment=document.createDocumentFragment();sections.forEach((section,index)=>{const sectionElement=element("section","section");
 if(index===0){sectionElement.id="about";}const title=element("header","section-title");const mark=element("div","section-mark");
-const markImage=element("img");markImage.src="/assets/seito-mon.png";markImage.alt="";markImage.setAttribute("aria-hidden","true");
+const markImage=element("img");markImage.src="/assets/seito-mon.png";markImage.alt="";markImage.loading="lazy";markImage.decoding="async";markImage.setAttribute("aria-hidden","true");
 mark.appendChild(markImage);const kicker=element("div","kicker",section.jpTitle);kicker.lang="ja";const sub=element("div","sub",section.enTitle);
 sub.lang="en";title.append(mark,kicker,sub);sectionElement.appendChild(title);if(index===0){sectionElement.appendChild(createReadingModes());
 }for(const folio of makeFolios(section)){const bilingual=element("div","bilingual-block");const japanese=createJapaneseBlock(folio.jp);
@@ -283,47 +296,41 @@ page.style.height=`${height}px`;probe.style.height=`${height}px`;probe.textConte
 range.selectNodeContents(probe);const bounds=range.getBoundingClientRect();const compactWidth=Math.min(width,Math.ceil(bounds.width+6));
 if(compactWidth>0&&compactWidth<width){probe.style.width=`${compactWidth}px`;if(textFits(probe,text)){page.style.width=`${compactWidth}px`;
 }probe.style.width=`${width}px`;}probe.style.height=`${maxHeight}px`;pages.appendChild(createJapaneseCard(page));
-remaining=remaining.slice(count);}block.replaceChildren(pages);}finally{probe.remove();}}function scheduleJapanesePagination(){if(paginationFrame!==null){cancelAnimationFrame(paginationFrame);
-}paginationFrame=requestAnimationFrame(()=>{paginationFrame=null;if(readingMode!=="en"){root.querySelectorAll(".jp-block").forEach(block=>{const width=block.clientWidth;
-const height=window.screen.height;const key=`${width}:${height}:${fontRevision}`;if(width>0&&paginationCache.get(block)!==key){paginateJapaneseBlock(block);
-paginationCache.set(block,key);}});}});}function equalizeHeroTitle(){document.querySelectorAll("[data-title-equalizer]").forEach(group=>{const japanese=group.querySelector("[data-title-jp]");
+remaining=remaining.slice(count);}block.replaceChildren(pages);}finally{probe.remove();}}function scheduleJapanesePagination(){
+  if(paginationFrame!==null)cancelAnimationFrame(paginationFrame);
+  paginationFrame=null;if(readingMode==="en")return;
+  const blocks=Array.from(root.querySelectorAll(".jp-block"));let i=0;
+  const viewportHeight=matchMedia("(pointer:coarse)").matches?window.screen.height:window.innerHeight;
+  function step(){paginationFrame=null;if(readingMode==="en")return;
+    while(i<blocks.length){const block=blocks[i++];const width=block.clientWidth;
+      const key=`${width}:${viewportHeight}:${fontRevision}`;
+      if(width>0&&paginationCache.get(block)!==key){paginateJapaneseBlock(block);paginationCache.set(block,key);break;}}
+    if(i<blocks.length)paginationFrame=requestAnimationFrame(step);
+  }paginationFrame=requestAnimationFrame(step);
+}function equalizeHeroTitle(){document.querySelectorAll("[data-title-equalizer]").forEach(group=>{const japanese=group.querySelector("[data-title-jp]");
 const romaji=group.querySelector("[data-title-romaji]");if(!japanese||!romaji)return;japanese.style.setProperty("--match-extra","0px");
 romaji.style.setProperty("--match-extra","0px");const jpWidth=japanese.getBoundingClientRect().width;
 const romajiWidth=romaji.getBoundingClientRect().width;const targetWidth=Math.max(jpWidth,romajiWidth);
 function expandLine(el,currentWidth){if(currentWidth>=targetWidth-.5)return;const characters=Array.from(el.textContent.trim()).length;
 if(characters<2)return;el.style.setProperty("--match-extra",`${(targetWidth-currentWidth)/(characters-1)}px`);
-}expandLine(japanese,jpWidth);expandLine(romaji,romajiWidth);});}function updateLayout(){equalizeHeroTitle();
-scheduleJapanesePagination();}menuButton?.addEventListener("click",()=>{const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+}expandLine(japanese,jpWidth);expandLine(romaji,romajiWidth);});}function equalizeHeaderTitle(){
+  const jp=document.querySelector(".brand-stack .jp"),en=document.querySelector(".brand-stack .romaji");if(!jp||!en)return;
+  en.style.letterSpacing="";en.style.fontSize="";const target=jp.getBoundingClientRect().width;
+  const n=Array.from(en.textContent.trim()).length;if(!target||!n)return;
+  const style=getComputedStyle(en),base=parseFloat(style.letterSpacing)||0;
+  const width=en.getBoundingClientRect().width;if(width>target){en.style.fontSize=`${parseFloat(style.fontSize)*target/width}px`;}
+  const current=en.getBoundingClientRect().width;en.style.letterSpacing=`${base+(target-current)/n}px`;
+  const residual=target-en.getBoundingClientRect().width;
+  en.style.letterSpacing=`${parseFloat(en.style.letterSpacing)+residual/n}px`;
+}function updateLayout(){equalizeHeroTitle();equalizeHeaderTitle();scheduleJapanesePagination();}
+let branchRetracted=false;
+function updateBranch(){const next=window.scrollY>80;if(next!==branchRetracted){branchRetracted=next;document.body.classList.toggle("branch-retracted",next);}}
+window.addEventListener("scroll",updateBranch,{passive:true});updateBranch();
+menuButton?.addEventListener("click",()=>{const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.getElementById("about")?.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});});
-renderSections();requestAnimationFrame(updateLayout);document.fonts?.ready.then(()=>{fontRevision++;updateLayout();
-});window.addEventListener("load",updateLayout,{once:true});window.addEventListener("resize",()=>{clearTimeout(resizeTimeout);
-resizeTimeout=setTimeout(updateLayout,120);});document.fonts?.addEventListener?.("loadingdone",()=>{fontRevision++;
-updateLayout();});
+renderSections();requestAnimationFrame(updateLayout);document.fonts?.ready.then(()=>{fontRevision++;updateLayout();});window.addEventListener("load",updateLayout,{once:true});window.addEventListener("resize",()=>{clearTimeout(resizeTimeout);
+resizeTimeout=setTimeout(updateLayout,120);});document.fonts?.addEventListener?.("loadingdone",()=>{fontRevision++;updateLayout();});
 </script>
-<script>
-function installCanonicalMetals(){const scope=document.getElementById('sections');if(!scope)return;const query='.jp-card .jp-page, .en-entry';
-const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
-const range=document.createRange();let pending=0;const watch=new MutationObserver(schedule);function observe(){watch.observe(scope,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-reading-mode']});}
-function schedule(){if(!pending)pending=requestAnimationFrame(paint);}function unwrap(){const parents=new Set();
-scope.querySelectorAll('[data-engi-metal]').forEach(span=>{parents.add(span.parentNode);span.replaceWith(...span.childNodes);});
-parents.forEach(parent=>parent.normalize());}function read(block,vertical){const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT,{acceptNode(n){const parent=n.parentElement;
-if(!parent||!n.data.length||(!vertical&&!parent.closest('p')))return NodeFilter.FILTER_REJECT;if(parent.closest('.aiki-seal'))return NodeFilter.FILTER_REJECT;
-return NodeFilter.FILTER_ACCEPT;}});const runs=[];let node,last=null;while((node=walker.nextNode())){let offset=0;
-const pitch=parseFloat(getComputedStyle(node.parentElement).lineHeight)||20;const parts=segmenter?Array.from(segmenter.segment(node.data),s=>s.segment):Array.from(node.data);
-for(const char of parts){const end=offset+char.length;range.setStart(node,offset);range.setEnd(node,end);
-const b=Array.from(range.getClientRects()).find(r=>r.width>.1&&r.height>.1);let pos=null;if(b&&char.trim())pos=vertical?(b.left+b.right)/2:(b.top+b.bottom)/2;
-if(pos!==null){if(!last||Math.abs(pos-last.pos)>Math.min(pitch,last.pitch)*.48){last={pos,pitch};}}runs.push({node,start:offset,end,line:last});offset=end;
-}}const first=runs.find(r=>r.line)?.line;if(!first)return[];runs.forEach(r=>{if(!r.line)r.line=first;});
-return runs;}function plan(){const replacements=new Map();for(const section of scope.querySelectorAll('.section')){let jp=0,en=0;
-for(const block of section.querySelectorAll(query)){if(!block.getClientRects().length)continue;const vertical=block.classList.contains('jp-page');
-const runs=read(block,vertical);let last=null,metal='kin';for(const r of runs){if(last!==r.line){metal=(vertical?jp++:en++)%2?'gin':'kin';last=r.line;}
-let arr=replacements.get(r.node);if(!arr)replacements.set(r.node,arr=[]);const prev=arr[arr.length-1];
-if(prev&&prev.metal===metal&&prev.end===r.start)prev.end=r.end;else arr.push({start:r.start,end:r.end,metal});
-}}}return replacements;}function apply(replacements){for(const[node,runs]of replacements){const frag=document.createDocumentFragment();
-for(const r of runs){const span=document.createElement('span');span.dataset.engiMetal=r.metal;span.textContent=node.data.slice(r.start,r.end);frag.appendChild(span);}
-node.replaceWith(frag);}}function paint(){pending=0;watch.disconnect();try{unwrap();apply(plan());}finally{observe();}}
-observe();window.addEventListener('resize',schedule,{passive:true});document.fonts?.ready.then(schedule);
-document.fonts?.addEventListener?.('loadingdone',schedule);schedule();}installCanonicalMetals();
-</script>
+
 </body>
 </html>
