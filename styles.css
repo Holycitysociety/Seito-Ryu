@@ -1,8 +1,5 @@
-/* SEITO-RYU — KONSHI × BOKASHI
-   Complete replacement stylesheet.
-   No overlays.
-   Continuous indigo manuscript field.
-*/
+
+/* SEITO-RYU — complete structural stylesheet + KONSHI KINGIN */
 
 :root{
   --paper:#e8d7c7;
@@ -35,7 +32,7 @@
 
   --hero-title-size:clamp(30px,8vw,44px);
   --hero-title-line:1.08;
-  --hero-title-track:.015em;
+  --hero-title-track:0.015em;
 
   --hero-rule-w:86px;
   --hero-rule-h:2px;
@@ -44,7 +41,7 @@
 
   --hero-romaji-size:clamp(12px,3.3vw,17px);
   --hero-romaji-line:1.15;
-  --hero-romaji-track:.075em;
+  --hero-romaji-track:0.075em;
 
   --hero-tagline-gap:24px;
   --hero-tagline-jp:clamp(21px,5.6vw,29px);
@@ -61,7 +58,9 @@
   --hero-place-size:12px;
 }
 
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
 
 html{
   width:100%;
@@ -100,7 +99,6 @@ main{
   position:sticky;
   top:0;
   z-index:100;
-
   height:var(--header-h);
   min-height:var(--header-h);
 
@@ -114,7 +112,6 @@ main{
   background:var(--paper);
   border-bottom:1px solid rgba(0,0,0,.08);
   box-shadow:0 4px 14px rgba(0,0,0,.045);
-
   overflow:visible;
   isolation:isolate;
 }
@@ -207,6 +204,7 @@ main{
 }
 
 @media (max-width:390px){
+
   .brand{
     margin-left:48px;
     gap:8px;
@@ -275,6 +273,7 @@ main{
 
 .hero h1{
   --match-extra:0px;
+
   margin:0;
   width:max-content;
   max-width:100%;
@@ -285,6 +284,7 @@ main{
   line-height:var(--hero-title-line);
 
   letter-spacing:calc(var(--hero-title-track) + var(--match-extra));
+
   white-space:nowrap;
 }
 
@@ -298,12 +298,15 @@ main{
 
 .hero .romaji{
   --match-extra:0px;
+
   width:max-content;
   max-width:100%;
+
   font-size:var(--hero-romaji-size);
   line-height:var(--hero-romaji-line);
 
   letter-spacing:calc(var(--hero-romaji-track) + var(--match-extra));
+
   white-space:nowrap;
 }
 
@@ -445,7 +448,7 @@ main{
   letter-spacing:.08em;
 }
 
-/* BILINGUAL MANUSCRIPT GRID */
+/* BILINGUAL GRID */
 
 .bilingual-block{
   width:100%;
@@ -460,6 +463,7 @@ main{
   display:flex;
   flex-direction:column;
   align-items:stretch;
+
   width:100%;
   min-width:0;
   max-width:100%;
@@ -475,6 +479,7 @@ main{
 .jp-page{
   display:block;
   flex:0 0 auto;
+
   width:100%;
   min-width:0;
   max-width:100%;
@@ -508,15 +513,19 @@ main{
   z-index:-9999;
 }
 
+/* ENGLISH */
+
 .en-block{
   width:100%;
   min-width:0;
   max-width:100%;
   padding:0 18px 0 14px;
+
   font-size:var(--en-size);
   font-weight:500;
   line-height:var(--en-leading);
   letter-spacing:.015em;
+
   font-kerning:normal;
   overflow-wrap:anywhere;
 }
@@ -558,32 +567,65 @@ main{
   --seal-order:0;
 
   display:none;
+
   width:max-content;
   max-width:100%;
   margin:0 0 .9em;
+
   color:var(--shu);
   font-family:var(--brush);
   line-height:1;
+
   opacity:0;
   transform:translateY(5px) scale(.97);
   transform-origin:left center;
 }
 
-.aiki-seal[data-seal="KAMAE"]{--seal-order:0}
-.aiki-seal[data-seal="MA-AI"]{--seal-order:1}
-.aiki-seal[data-seal="SEN"]{--seal-order:2}
-.aiki-seal[data-seal="TAI-SABAKI"]{--seal-order:3}
-.aiki-seal[data-seal="IRIMI"]{--seal-order:4}
-.aiki-seal[data-seal="SHIKAKU"]{--seal-order:5}
-.aiki-seal[data-seal="ATEMI"]{--seal-order:6}
-.aiki-seal[data-seal="KUZUSHI"]{--seal-order:7}
-.aiki-seal[data-seal="WAZA"]{--seal-order:8}
-.aiki-seal[data-seal="NAGE"]{--seal-order:9}
+.aiki-seal[data-seal="KAMAE"]{
+  --seal-order:0;
+}
+
+.aiki-seal[data-seal="MA-AI"]{
+  --seal-order:1;
+}
+
+.aiki-seal[data-seal="SEN"]{
+  --seal-order:2;
+}
+
+.aiki-seal[data-seal="TAI-SABAKI"]{
+  --seal-order:3;
+}
+
+.aiki-seal[data-seal="IRIMI"]{
+  --seal-order:4;
+}
+
+.aiki-seal[data-seal="SHIKAKU"]{
+  --seal-order:5;
+}
+
+.aiki-seal[data-seal="ATEMI"]{
+  --seal-order:6;
+}
+
+.aiki-seal[data-seal="KUZUSHI"]{
+  --seal-order:7;
+}
+
+.aiki-seal[data-seal="WAZA"]{
+  --seal-order:8;
+}
+
+.aiki-seal[data-seal="NAGE"]{
+  --seal-order:9;
+}
 
 body.aiki-imprint-revealed .aiki-seal{
   display:block;
   opacity:1;
   transform:none;
+
   animation:aiki-seal-arrive .42s ease both;
   animation-delay:calc(var(--seal-order) * 42ms);
 }
@@ -591,14 +633,18 @@ body.aiki-imprint-revealed .aiki-seal{
 .aiki-seal-jp{
   display:inline-block;
   padding:.30em .34em .26em;
+
   border:2px solid var(--shu);
   border-radius:.34em;
+
   background:rgba(242,231,219,.20);
   box-shadow:inset 0 0 0 1px rgba(176,42,32,.12);
+
   font-size:1.12em;
   letter-spacing:.14em;
   white-space:nowrap;
   line-height:1;
+
   writing-mode:vertical-rl;
   text-orientation:upright;
 }
@@ -630,6 +676,7 @@ body.aiki-imprint-revealed .aiki-seal{
 }
 
 @keyframes aiki-seal-arrive{
+
   from{
     opacity:0;
     transform:translateY(5px) scale(.97);
@@ -641,6 +688,8 @@ body.aiki-imprint-revealed .aiki-seal{
   }
 }
 
+/* AIKI REVEAL */
+
 .aiki-reveal-wrap{
   margin-top:2.4em;
   text-align:left;
@@ -649,12 +698,16 @@ body.aiki-imprint-revealed .aiki-seal{
 .aiki-reveal-button{
   appearance:none;
   -webkit-appearance:none;
+
   display:inline-block;
+
   margin:0;
   padding:0;
   border:0;
+
   background:transparent;
   color:var(--shu);
+
   text-align:left;
   cursor:pointer;
 }
@@ -692,6 +745,7 @@ body.aiki-imprint-revealed .aiki-seal{
 /* DESKTOP */
 
 @media (min-width:760px){
+
   :root{
     --header-h:82px;
     --reader-max:68rem;
@@ -702,6 +756,7 @@ body.aiki-imprint-revealed .aiki-seal{
     --en-leading:1.62;
 
     --jp-field-height:min(75svh,850px);
+
     --jp-gutter-left:8px;
     --jp-gutter-right:8px;
 
@@ -829,6 +884,7 @@ body.aiki-imprint-revealed .aiki-seal{
 }
 
 @media (min-width:1100px){
+
   .bilingual-block{
     column-gap:46px;
   }
@@ -869,7 +925,8 @@ body.aiki-imprint-revealed .aiki-seal{
 
 /* REDUCED MOTION */
 
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion:reduce){
+
   html{
     scroll-behavior:auto;
   }
@@ -879,257 +936,243 @@ body.aiki-imprint-revealed .aiki-seal{
   }
 }
 
-/* ==================================================
-   KONSHI × BOKASHI THEME
-   ================================================== */
+/* ==========================================================
+   KONSHI KINGIN — METALLIC MANUSCRIPT IDENTITY
+
+   Black indigo.
+   Imperial indigo.
+   Burnished gold.
+   Polished silver.
+   Cinnabar.
+   ========================================================== */
 
 :root{
-  --midnight:#0e223b;
-  --deep-indigo:#172e49;
-  --atlantic:#284d74;
-  --cerulean:#3f79a8;
-  --sky-indigo:#76a9c9;
-  --mist-blue:#b8d5e6;
 
-  --gold:#e2c16d;
-  --gold-soft:#f2d88e;
-  --gold-deep:#aa8130;
+  --midnight:#060f20;
+  --deep-indigo:#0b1931;
+  --imperial-indigo:#142f59;
+  --lapis:#204475;
 
-  --silver:#c8d2dc;
-  --silver-bright:#edf2f5;
-  --silver-soft:#d9e3eb;
+  --paper:#0b1931;
+  --folio:#0b1931;
+  --ink:#e5edf5;
+  --muted:#c6d2df;
+  --shu:#e45440;
 
-  --ink:#eef3f7;
-  --muted:#c8d2dc;
-  --paper:#0f2339;
-  --folio:#132840;
-  --shu:#b02a20;
+  --gold:#e7bc61;
+  --silver:#e5edf5;
+
+  /* BURNISHED GOLD LEAF */
+
+  --gold-leaf:linear-gradient(
+    166deg,
+    #b88a39 0%,
+    #eac66b 22%,
+    #fff0bc 39%,
+    #d4a54d 54%,
+    #f9dfa0 75%,
+    #c89b4c 100%
+  );
+
+  /* POLISHED SILVER LEAF */
+
+  --silver-leaf:linear-gradient(
+    165deg,
+    #a8bacd 0%,
+    #e4ecf4 24%,
+    #fff 39%,
+    #b1c1d2 56%,
+    #f3f8fc 78%,
+    #bccbda 100%
+  );
+
+  /* SILVER MANUSCRIPT RULING */
 
   --silver-rule:linear-gradient(
     90deg,
     transparent,
-    #8fa2b4 20%,
-    #edf2f5 50%,
-    #8fa2b4 80%,
+    #8297b0 15%,
+    #f5faff 47%,
+    #d3dfeb 54%,
+    #8297b0 85%,
     transparent
   );
 
+  /* GOLD MANUSCRIPT RULING */
+
+  --gold-rule:linear-gradient(
+    90deg,
+    transparent,
+    #ae843d 16%,
+    #f5dc91 49%,
+    #fef0b6 51%,
+    #ae843d 84%,
+    transparent
+  );
+
+  /* ANIMATED FRONTISPIECE SURFACE */
+
   --atlantic-folio:
+
     radial-gradient(
-      ellipse 78% 26% at 16% 24%,
-      rgba(118,169,201,.18) 0%,
-      rgba(118,169,201,.05) 38%,
-      transparent 100%
+      ellipse 88% 45% at 91% 38%,
+      #20447566,
+      transparent
     ),
+
     radial-gradient(
-      ellipse 92% 30% at 88% 66%,
-      rgba(63,121,168,.20) 0%,
-      rgba(63,121,168,.06) 42%,
-      transparent 100%
+      ellipse 80% 33% at 2% 78%,
+      #142f5977,
+      transparent
     ),
+
     linear-gradient(
-      162deg,
-      #0e223b 0%,
-      #132840 18%,
-      #1a3450 42%,
-      #203f60 64%,
-      #172e49 100%
+      164deg,
+      #060f20,
+      #0b1931 33%,
+      #142f59 65%,
+      #09162a
     );
 }
 
-/* PAGE FIELD */
+/* ==========================================================
+   CONTINUOUS FIXED MANUSCRIPT GROUND
+
+   No pastel areas.
+   No reading columns or mist overlays.
+   No artificial paper texture.
+   ========================================================== */
+
+html{
+  background:var(--midnight);
+  scrollbar-color:#9caec3 #0b1931;
+}
 
 body{
   isolation:isolate;
-  background:#0f2339;
-  color:var(--silver-bright);
+  background:var(--midnight);
+  color:var(--ink);
 }
 
-body::before,
-body::after{
+body::before{
+
   content:"";
   position:fixed;
   inset:0;
-  pointer-events:none;
-  z-index:-2;
-  background-repeat:no-repeat;
-  background-size:100% 100%;
-}
-
-/* primary manuscript field */
-body::before{
-  background-image:
-    radial-gradient(
-      ellipse 90% 18% at 50% 7%,
-      rgba(184,213,230,.17) 0%,
-      rgba(118,169,201,.08) 34%,
-      transparent 75%
-    ),
-    radial-gradient(
-      ellipse 82% 15% at 18% 28%,
-      rgba(63,121,168,.20) 0%,
-      rgba(63,121,168,.07) 46%,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 95% 21% at 86% 54%,
-      rgba(118,169,201,.12) 0%,
-      rgba(63,121,168,.05) 40%,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 100% 26% at 22% 84%,
-      rgba(184,213,230,.12) 0%,
-      rgba(184,213,230,0) 68%
-    ),
-    linear-gradient(
-      180deg,
-      #0c1d33 0%,
-      #122943 16%,
-      #17314e 33%,
-      #23486e 50%,
-      #2b5a86 63%,
-      #315f88 73%,
-      #477fa9 84%,
-      #7baecc 100%
-    );
-}
-
-/* secondary slow atmospheric drift */
-body::after{
   z-index:-1;
-  opacity:.24;
-  background-image:
+  pointer-events:none;
+
+  background:
+
     radial-gradient(
-      ellipse 88% 12% at 70% 18%,
-      rgba(242,216,142,.10) 0%,
-      rgba(242,216,142,0) 72%
+      ellipse 100% 35% at 105% 43%,
+      #204475b0,
+      transparent
     ),
+
     radial-gradient(
-      ellipse 60% 16% at 30% 62%,
-      rgba(200,210,220,.11) 0%,
-      rgba(200,210,220,0) 75%
+      ellipse 100% 25% at -15% 72%,
+      #1b3d6b9c,
+      transparent
     ),
+
     radial-gradient(
-      ellipse 64% 18% at 84% 86%,
-      rgba(242,216,142,.08) 0%,
-      rgba(242,216,142,0) 75%
+      ellipse 85% 20% at 88% 91%,
+      #20447588,
+      transparent
+    ),
+
+    linear-gradient(
+      165deg,
+      #060f20 0%,
+      #0b1931 30%,
+      #102547 62%,
+      #142f59 80%,
+      #0a192e 100%
     );
+
+  background-size:100% 100%;
+  background-repeat:no-repeat;
 }
 
-/* HEADER */
+body::after{
+  content:none;
+}
+
+/* ==========================================================
+   INSTITUTIONAL HEADER
+
+   Deep indigo.
+   Metallic botanical ornament.
+   Unboxed gold menu.
+   ========================================================== */
 
 .site-header{
-  color:var(--silver-bright);
-  background:
-    linear-gradient(
-      180deg,
-      rgba(12,29,51,.92),
-      rgba(18,41,67,.90)
-    );
-  border-bottom:0;
-  box-shadow:0 4px 18px rgba(0,0,0,.18);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-}
 
-.brand-stack .jp{
-  color:var(--silver-bright);
-}
-
-.brand-stack .romaji{
   color:var(--silver);
-}
 
-.menu{
-  background:transparent;
-  border-color:var(--gold);
-}
+  background:linear-gradient(
+    105deg,
+    #060f20,
+    #0b1931 76%,
+    #102747
+  );
 
-.menu span{
-  background:var(--gold-soft);
+  border-bottom:0;
+  box-shadow:0 3px 12px #060f2033;
 }
 
 .header-blossom{
-  opacity:.18;
-  mix-blend-mode:screen;
+
+  opacity:.52;
+
+  filter:
+    grayscale(1)
+    sepia(1)
+    saturate(1.7)
+    brightness(1.25);
 }
 
-/* HERO BECOMES PART OF SAME FIELD */
+.menu{
 
-.hero{
   background:transparent;
+  border:0;
+  border-radius:0;
+
+  min-width:44px;
+  min-height:44px;
 }
 
-.hero-title-block{
-  color:var(--gold-soft);
-  text-shadow:
-    0 0 1px rgba(255,245,219,.28),
-    0 1px 10px rgba(0,0,0,.16);
+.menu span{
+
+  height:2px;
+  background:var(--gold-leaf);
 }
 
-.hero-rule{
-  background:var(--silver-rule);
+.menu:focus-visible,
+body #reading-modes button:focus-visible,
+.aiki-reveal-button:focus-visible{
+
+  outline:1px solid var(--gold);
+  outline-offset:3px;
 }
 
-.hero .romaji{
-  color:var(--silver-bright);
-}
+/* ==========================================================
+   ONE CONTINUOUS MANUSCRIPT
 
-.hero-tagline{
-  color:var(--silver-bright);
-}
+   All content floats directly on the indigo field.
+   ========================================================== */
 
-.hero-tagline .tagline-jp{
-  color:var(--gold-soft);
-  text-shadow:0 1px 8px rgba(0,0,0,.14);
-}
-
-.hero-tagline .tagline-rom{
-  color:var(--silver-bright);
-}
-
-.hero-tagline .tagline-en{
-  color:var(--silver);
-}
-
-.hero-mark img{
-  filter:drop-shadow(0 0 6px rgba(0,0,0,.18));
-}
-
-.soryuki .jp{
-  color:var(--gold-soft);
-}
-
-.soryuki .rom,
-.soryuki .en,
-.soryuki .place{
-  color:var(--silver-bright);
-}
-
-/* SECTION SYSTEM */
-
+.hero,
 #sections,
 #aiki-musubi-visualization,
 .visualization-prelude,
 .colophon{
+
   background:transparent;
 }
 
-.section-title .kicker{
-  color:var(--gold-soft);
-  text-shadow:0 1px 8px rgba(0,0,0,.12);
-}
-
-.section-title .sub{
-  color:var(--silver-bright);
-}
-
-.section-mark img{
-  filter:drop-shadow(0 0 4px rgba(0,0,0,.16));
-}
-
-/* REMOVE ALL PANEL / COLUMN OVERLAY EFFECTS */
+/* REMOVE FORMER EDITORIAL OVERLAYS */
 
 #sections::before,
 #sections::after,
@@ -1139,144 +1182,328 @@ body::after{
 .visualization-prelude::after,
 .colophon::before,
 .colophon::after{
-  content:none !important;
+
+  content:none!important;
 }
 
-/* ENGI READING AREA — NO VISIBLE CARD */
+.hero-rule{
+  background:var(--silver-rule);
+}
+
+/* ==========================================================
+   METALLIC TYPOGRAPHIC HIERARCHY
+
+   Gold for Japanese principal headings.
+   Silver for English principal headings.
+
+   Solid pigment fallbacks for browsers
+   without text-clipped gradients.
+   ========================================================== */
+
+.hero-title-block,
+.brand-stack .jp,
+.hero-tagline .tagline-jp,
+.soryuki .jp,
+.formative-period-prelude .jp,
+.section-title .kicker,
+.colophon .jp{
+
+  color:var(--gold);
+}
+
+.brand-stack .romaji,
+.hero .romaji,
+.hero-tagline .tagline-rom,
+.hero-tagline .tagline-en,
+.soryuki .rom,
+.soryuki .en,
+.soryuki .place,
+.formative-period-prelude .rom,
+.formative-period-prelude .en,
+.formative-period-prelude .place,
+.section-title .sub,
+.colophon .romaji,
+.colophon .meta{
+
+  color:var(--silver);
+}
+
+/* ACTUAL METALLIC PIGMENT WITHIN LETTERFORMS */
+
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+
+  .brand-stack .jp,
+  .hero h1,
+  .hero-tagline .tagline-jp,
+  .soryuki .jp,
+  .formative-period-prelude .jp,
+  .section-title .kicker,
+  .colophon .jp{
+
+    background-image:var(--gold-leaf);
+
+    background-clip:text;
+    -webkit-background-clip:text;
+
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+  }
+
+  .brand-stack .romaji,
+  .hero .romaji,
+  .hero-tagline .tagline-rom,
+  .formative-period-prelude .rom,
+  .formative-period-prelude .en,
+  .section-title .sub,
+  .colophon .romaji{
+
+    background-image:var(--silver-leaf);
+
+    background-clip:text;
+    -webkit-background-clip:text;
+
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+  }
+}
+
+/* ==========================================================
+   CINNABAR MON
+
+   Preserve the existing institutional emblem.
+   Improve pigment clarity against the darker ground.
+   ========================================================== */
+
+.hero-mon,
+.brand .mon,
+.hero-mark img,
+.section-mark img,
+.colophon .mon{
+
+  filter:saturate(1.12) brightness(1.15);
+}
+
+/* ==========================================================
+   FORMATIVE PERIOD AND ANIMATED FRONTISPIECE
+   ========================================================== */
+
+body .formative-period-prelude,
+body #aiki-musubi-visualization{
+
+  color:var(--silver);
+}
+
+/* ==========================================================
+   ENGI
+
+   No visible cards.
+   No mist.
+   No translucent panels.
+
+   Fine metallic ruling between passages.
+   ========================================================== */
 
 body #sections .jp-card{
+
   background:transparent;
   border-color:transparent;
   box-shadow:none;
 }
 
 body #sections .jp-card:focus-within{
+
   border-color:transparent;
 }
 
 body #sections .bilingual-block + .bilingual-block{
-  border-color:rgba(200,210,220,.14);
+
+  border-top-color:transparent;
+  border-image:var(--gold-rule) 1;
 }
 
-/* MANUSCRIPT TEXT COLORS */
+/* ==========================================================
+   CHUSONJI-KYO INSPIRED JAPANESE MANUSCRIPT
+
+   Alternating gold and silver columns.
+
+   Preserve the existing responsive pagination,
+   glyph measurement and writing direction.
+   ========================================================== */
 
 .jp-page{
-  color:var(--gold-soft);
-  text-shadow:0 1px 8px rgba(0,0,0,.12);
+
+  color:#f1d38b;
 }
 
-.en-block{
-  color:var(--silver-bright);
+/* The vertical writing pitch equals font size times line height.
+   Alternate metallic bands right-to-left, without changing text layout. */
+
+@supports ((background-clip:text) or (-webkit-background-clip:text)) and (width:calc(1px * 2)){
+
+  #sections .jp-card .jp-page{
+
+    --column-pitch:calc(var(--jp-size) * var(--jp-leading));
+
+    background-image:repeating-linear-gradient(
+
+      to left,
+
+      #d9ad59 0,
+
+      #f9e2a4 calc(var(--column-pitch) * .32),
+
+      #e9c674 calc(var(--column-pitch) * .72),
+
+      #d9ad59 var(--column-pitch),
+
+      #b9cadb var(--column-pitch),
+
+      #f2f7fc calc(var(--column-pitch) * 1.32),
+
+      #dce7f0 calc(var(--column-pitch) * 1.72),
+
+      #b9cadb calc(var(--column-pitch) * 2)
+    );
+
+    background-clip:text;
+    -webkit-background-clip:text;
+
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+  }
 }
 
+/* ==========================================================
+   ENGLISH MANUSCRIPT
+
+   Satin silver for sustained reading.
+   Gold for ceremonial closing passages.
+   ========================================================== */
+
+.en-block,
 .en-entry p{
-  color:var(--silver-bright);
-}
 
-.en-entry .sequence{
   color:var(--silver);
 }
 
+.en-entry .sequence{
+
+  color:var(--muted);
+}
+
 .en-entry .closing{
-  color:var(--gold-soft);
+
+  color:#f2d58d;
 }
 
-body .formative-period-prelude{
-  color:var(--silver-bright);
+/* ==========================================================
+   UNBOXED READING CONTROLS
+
+   Silver inactive text.
+   Gold selected text.
+   Fine gold selection rule.
+   ========================================================== */
+
+body #reading-modes{
+
+  gap:8px;
 }
-
-/* VISUALIZATION PLACEMENT IN SAME WORLD */
-
-body #aiki-musubi-visualization{
-  color:var(--silver-bright);
-}
-
-/* READING MODE BUTTONS IF PRESENT */
 
 body #reading-modes button{
-  color:var(--deep-indigo);
-  background:rgba(237,242,245,.88);
-  border:1px solid rgba(200,210,220,.34);
+
+  min-height:40px;
+
+  padding:5px 10px;
+
+  border:0;
+  border-bottom:1px solid transparent;
+  border-radius:0;
+
+  color:var(--silver);
+  background:transparent;
 }
 
 body #reading-modes button[aria-pressed="true"]{
-  color:var(--silver-bright);
-  background:rgba(176,42,32,.88);
-  border-color:rgba(176,42,32,.88);
+
+  background:transparent;
+
+  color:#f3d48a;
+
+  border-bottom:1px solid #e7bc61;
 }
 
-/* AIKI SEALS */
+/* ==========================================================
+   CINNABAR SEALS
+   ========================================================== */
 
-.aiki-seal{
+.aiki-seal,
+.aiki-reveal-button{
+
   color:var(--shu);
 }
 
 .aiki-seal-jp{
-  background:rgba(242,216,142,.06);
+
+  background:#e454400b;
+
   border-color:var(--shu);
-  box-shadow:inset 0 0 0 1px rgba(176,42,32,.16);
+
+  box-shadow:inset 0 0 0 1px #e4544026;
 }
 
 .aiki-reveal-button:hover .aiki-seal-jp,
 .aiki-reveal-button:focus-visible .aiki-seal-jp{
-  color:var(--silver-bright);
+
+  color:#060f20;
   background:var(--shu);
 }
 
-/* COLOPHON */
+/* ==========================================================
+   COLOPHON
+   ========================================================== */
 
 .colophon{
-  color:var(--silver);
+
+  color:var(--muted);
 }
 
-.colophon .jp{
-  color:var(--gold-soft);
-}
+/* ==========================================================
+   ACCESSIBILITY
 
-.colophon .romaji,
-.colophon .meta{
-  color:var(--silver-bright);
-}
+   Preserve visible letterforms in forced-color modes.
+   ========================================================== */
 
-/* SUBTLE SCROLL ATMOSPHERE */
+@media (forced-colors:active){
 
-@supports (animation-timeline:scroll()) and (animation-range:0px 1600px){
-  @media (prefers-reduced-motion:no-preference){
-    body::after{
-      animation:konshi-bokashi-shift 1s linear both;
-      animation-timeline:scroll(root block);
-      animation-range:0px 1600px;
-    }
+  .brand-stack .jp,
+  .hero h1,
+  .hero-tagline .tagline-jp,
+  .soryuki .jp,
+  .formative-period-prelude .jp,
+  .section-title .kicker,
+  .colophon .jp,
+  .brand-stack .romaji,
+  .hero .romaji,
+  .hero-tagline .tagline-rom,
+  .formative-period-prelude .rom,
+  .formative-period-prelude .en,
+  .section-title .sub,
+  .colophon .romaji,
+  #sections .jp-card .jp-page{
 
-    @keyframes konshi-bokashi-shift{
-      0%{
-        opacity:.10;
-        transform:translateY(-1.5%);
-      }
-      50%{
-        opacity:.22;
-        transform:translateY(0%);
-      }
-      100%{
-        opacity:.34;
-        transform:translateY(1.5%);
-      }
-    }
+    background:none;
+    color:CanvasText;
+    -webkit-text-fill-color:CanvasText;
   }
 }
 
-/* DESKTOP ENHANCEMENTS */
+/* ==========================================================
+   END — KONSHI KINGIN
 
-@media (min-width:760px){
-  .header-blossom{
-    opacity:.14;
-  }
+   紺紙金銀
 
-  .jp-page{
-    text-shadow:0 1px 10px rgba(0,0,0,.13);
-  }
-
-  .section{
-    position:relative;
-  }
-}
+   CONTINUOUS INDIGO
+   BURNISHED GOLD
+   POLISHED SILVER
+   CINNABAR SEALS
+   ========================================================== */
