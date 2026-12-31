@@ -15,7 +15,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script type="module" src="/shared/seito-ryu-musubi.js"></script>
 <style>
 .hero{min-height: calc(100vh - var(--header-h,58px));min-height: calc(100svh - var(--header-h,58px));--hero-mon-w: min(78vw,410px,45vh);--hero-mon-w: min(78vw,410px,45svh);padding-top: clamp(14px,3vw,30px);padding-bottom: clamp(14px,3vw,26px);}
 .hero-poster{transform: none;}
@@ -78,13 +77,16 @@ body .formative-period-prelude .rom,body .formative-period-prelude .en,body .for
 #sections .en-entry{text-align:justify;text-align-last:start;hyphens:auto;-webkit-hyphens:auto}
 #sections .en-entry p{text-align:justify;text-align-last:start;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;word-spacing:normal;overflow-wrap:break-word;word-break:normal;font-variant-ligatures:common-ligatures}
 #sections .en-entry .sequence{letter-spacing:.015em}
-#sections .jp-card .jp-page,#sections .en-entry p{background:none!important;color:var(--canonical-kin);-webkit-text-fill-color:currentColor}
-#sections [data-engi-metal="kin"]{color:var(--canonical-kin)!important;-webkit-text-fill-color:var(--canonical-kin)!important}
-#sections [data-engi-metal="gin"]{color:var(--canonical-gin)!important;-webkit-text-fill-color:var(--canonical-gin)!important}
-#sections [data-engi-metal="kin"]::highlight(seito-kin),#sections [data-engi-metal="kin"]::highlight(seito-gin){color:#f2cf78!important}
-#sections [data-engi-metal="gin"]::highlight(seito-kin),#sections [data-engi-metal="gin"]::highlight(seito-gin){color:#e5edf5!important}
-@media(forced-colors:active){#sections [data-engi-metal]{color:CanvasText!important;-webkit-text-fill-color:CanvasText!important}
-}
+/* One metal per language, independent of reading mode. */
+#sections .jp-card .jp-page{background:none;color:var(--canonical-kin);-webkit-text-fill-color:currentColor}
+#sections .en-entry p{background:none;color:var(--canonical-gin);-webkit-text-fill-color:currentColor}
+body #reading-modes button[lang="ja"]{color:var(--canonical-kin)}
+body #reading-modes button[lang="en"]{color:var(--canonical-gin)}
+body #reading-modes button[aria-pressed="true"]{border-bottom-color:currentColor}
+.colophon .meta-jp{color:var(--canonical-kin);font-family:var(--jp-body)}
+/* Neutralize legacy highlights if an older module is cached. */
+#sections .jp-page::highlight(seito-kin),#sections .jp-page::highlight(seito-gin){color:var(--canonical-kin)}
+@media(forced-colors:active){#sections .jp-card .jp-page,#sections .en-entry p,.colophon .meta-jp{color:CanvasText;-webkit-text-fill-color:CanvasText}}
 </style>
 </head>
 <body class="notranslate" translate="no">
@@ -173,6 +175,7 @@ body .formative-period-prelude .rom,body .formative-period-prelude .en,body .for
 <section id="aiki-musubi-visualization"
   aria-label="Seito-ryū Aiki Musubi — 聖都流合気産び">
   <seito-ryu-musubi
+    style="--am-serif:var(--en-font)"
     start="0"
     autoplay="true"
     controls="true"
@@ -182,7 +185,7 @@ body .formative-period-prelude .rom,body .formative-period-prelude .en,body .for
     Seito-ryū Aiki Musubi visualization.
   </noscript>
 </section>
-<div id="sections"></div>
+<div id="engi-root"></div>
 <footer class="colophon">
   <img class="mon"
     src="/assets/seito-mon.png"
@@ -194,7 +197,7 @@ body .formative-period-prelude .rom,body .formative-period-prelude .en,body .for
     SEITO-RYŪ AIKI BUDŌ
   </div>
   <div class="meta">
-    創流期 — Sōryū-ki — Formative Period
+    <span lang="ja" class="meta-jp">創流期</span> — Sōryū-ki — Formative Period
   </div>
   <div class="meta">
     Charleston, South Carolina · 2026
@@ -202,8 +205,11 @@ body .formative-period-prelude .rom,body .formative-period-prelude .en,body .for
 </footer>
 </main>
 <script src="content.js"></script>
-<script>
-"use strict";const root=document.getElementById("sections");const menuButton=document.querySelector(".menu");
+<script type="module">
+// Initialize the frontispiece before the Engi exists. This keeps the
+// legacy column-highlighting installer in the shared module inactive.
+try{await import("/shared/seito-ryu-musubi.js");}catch(error){console.error("Frontispiece could not initialize:",error);}
+const root=document.getElementById("engi-root");root.id="sections";const menuButton=document.querySelector(".menu");
 const MODE_KEY="seito-ryu-engi-reading-mode";const paginationCache=new WeakMap();let fontRevision=0;let readingMode="dual",paginationFrame=null,resizeTimeout=null;
 try{const saved=localStorage.getItem(MODE_KEY);if(["ja","dual","en"].includes(saved)){readingMode=saved;
 }}catch{}function element(tag,className,text){const el=document.createElement(tag);if(className){el.className=className;
@@ -299,31 +305,6 @@ renderSections();requestAnimationFrame(updateLayout);document.fonts?.ready.then(
 });window.addEventListener("load",updateLayout,{once:true});window.addEventListener("resize",()=>{clearTimeout(resizeTimeout);
 resizeTimeout=setTimeout(updateLayout,120);});document.fonts?.addEventListener?.("loadingdone",()=>{fontRevision++;
 updateLayout();});
-</script>
-<script>
-function installCanonicalMetals(){const scope=document.getElementById('sections');if(!scope)return;const query='.jp-card .jp-page, .en-entry';
-const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
-const range=document.createRange();let pending=0;const watch=new MutationObserver(schedule);function observe(){watch.observe(scope,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-reading-mode']});}
-function schedule(){if(!pending)pending=requestAnimationFrame(paint);}function unwrap(){const parents=new Set();
-scope.querySelectorAll('[data-engi-metal]').forEach(span=>{parents.add(span.parentNode);span.replaceWith(...span.childNodes);});
-parents.forEach(parent=>parent.normalize());}function read(block,vertical){const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT,{acceptNode(n){const parent=n.parentElement;
-if(!parent||!n.data.length||(!vertical&&!parent.closest('p')))return NodeFilter.FILTER_REJECT;if(parent.closest('.aiki-seal'))return NodeFilter.FILTER_REJECT;
-return NodeFilter.FILTER_ACCEPT;}});const runs=[];let node,last=null;while((node=walker.nextNode())){let offset=0;
-const pitch=parseFloat(getComputedStyle(node.parentElement).lineHeight)||20;const parts=segmenter?Array.from(segmenter.segment(node.data),s=>s.segment):Array.from(node.data);
-for(const char of parts){const end=offset+char.length;range.setStart(node,offset);range.setEnd(node,end);
-const b=Array.from(range.getClientRects()).find(r=>r.width>.1&&r.height>.1);let pos=null;if(b&&char.trim())pos=vertical?(b.left+b.right)/2:(b.top+b.bottom)/2;
-if(pos!==null){if(!last||Math.abs(pos-last.pos)>Math.min(pitch,last.pitch)*.48){last={pos,pitch};}}runs.push({node,start:offset,end,line:last});offset=end;
-}}const first=runs.find(r=>r.line)?.line;if(!first)return[];runs.forEach(r=>{if(!r.line)r.line=first;});
-return runs;}function plan(){const replacements=new Map();for(const section of scope.querySelectorAll('.section')){let jp=0,en=0;
-for(const block of section.querySelectorAll(query)){if(!block.getClientRects().length)continue;const vertical=block.classList.contains('jp-page');
-const runs=read(block,vertical);let last=null,metal='kin';for(const r of runs){if(last!==r.line){metal=(vertical?jp++:en++)%2?'gin':'kin';last=r.line;}
-let arr=replacements.get(r.node);if(!arr)replacements.set(r.node,arr=[]);const prev=arr[arr.length-1];
-if(prev&&prev.metal===metal&&prev.end===r.start)prev.end=r.end;else arr.push({start:r.start,end:r.end,metal});
-}}}return replacements;}function apply(replacements){for(const[node,runs]of replacements){const frag=document.createDocumentFragment();
-for(const r of runs){const span=document.createElement('span');span.dataset.engiMetal=r.metal;span.textContent=node.data.slice(r.start,r.end);frag.appendChild(span);}
-node.replaceWith(frag);}}function paint(){pending=0;watch.disconnect();try{unwrap();apply(plan());}finally{observe();}}
-observe();window.addEventListener('resize',schedule,{passive:true});document.fonts?.ready.then(schedule);
-document.fonts?.addEventListener?.('loadingdone',schedule);schedule();}installCanonicalMetals();
 </script>
 </body>
 </html>
